@@ -4,13 +4,13 @@
 import Coords from './Coords.astro';
 import Faces from './Faces.astro';
 import { ui, tr, type Lang } from '../i18n/ui';
-import { MAPS, pixel, places as allPlaces, npcs, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName, below } from '../lib/wiki';
+import { MAPS, pixel, places as allPlaces, standing, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName, below } from '../lib/wiki';
 const { half, lang } = Astro.props as { half: 'sunwell' | 'underwell'; lang: Lang };
 const t = ui[lang];
 const map = MAPS[half];
 const deep = half === 'underwell';
 const places = allPlaces.filter((p) => p.data.half === half);
-const people = npcs.filter((n) => n.data.half === half);
+const people = standing.filter((n) => n.data.half === half);
 const of = (id: string) => people.filter((n) => n.data.place === id);
 const own = (n: (typeof people)[number]) => half === 'sunwell' && n.data.xyz;
 const at = ([x, y]: number[]) => `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`;

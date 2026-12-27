@@ -108,6 +108,8 @@ export const places = (await getCollection('places')).sort((a, b) => a.data.orde
 export const npcs = (await getCollection('npcs')).sort((a, b) => a.data.order - b.data.order);
 export type Place = (typeof places)[number];
 export type Npc = (typeof npcs)[number];
+// Everyone once per place where they stand.
+export const standing: Npc[] = npcs.flatMap((n) => [n, ...n.data.also.flatMap((a) => { const p = places.find((x) => x.id === a.place); return p ? [{ ...n, data: { ...n.data, half: p.data.half, place: p.id, xyz: a.xyz, rough: a.rough, at: undefined } }] : []; })]);
 export const placeName = (p: Place, lang: Lang) => (p.data.name ? tr(p.data.name, lang) : term(p.data.zone!, lang));
 export const placeLink = (p: Place, lang: Lang) => link(lang, `${p.data.half}/${p.id}`);
 export const face = (n: Npc) => n.data.img ?? icon('unknown');

@@ -247,6 +247,44 @@ content:
       label: Caption
       type: text
       required: true
+  - name: also
+    label: Also found in
+    type: object
+    list: true
+    fields:
+    - name: place
+      label: Place
+      type: reference
+      required: true
+      options:
+        collection: places
+        value: '{basename}'
+        label: '{basename}'
+    - name: xyz
+      label: Coordinates (x, y, z)
+      type: number
+      list:
+        min: 3
+        max: 3
+    - name: rough
+      label: Approximate
+      type: boolean
+  - name: talk
+    label: What they tell you (in our own words)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.ask}'
+    fields:
+    - name: ask
+      label: Question
+      type: string
+      required: true
+    - name: says
+      label: What they answer
+      type: text
+      required: true
 - name: places
   label: Places
   type: collection

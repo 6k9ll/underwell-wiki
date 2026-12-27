@@ -2,6 +2,32 @@ order: 19
 name: Gloomsong
 half: underwell
 place: gloom-keep
+also:
+- place: library
+  xyz:
+  - -241
+  - 1806
+  - -159
+  rough: true
 img: /img/wiki/gloomsong.webp
 players: true
-text: Sits with a guitar in the gloom keep. Finish all his quests to earn the Warden's Bell, which rings before the Dweller roars.
+text: Plays an old song outside the library in Sunwell and in the gloom keep. He knows a lot about what lives in the dark.
+tips:
+- Finish all his quests to earn the Warden's Bell, which rings before the Dweller roars.
+talk:
+- ask: What is that song?
+  says: 'It is older than the lift and the town. He heard it through the rock one night. He plays it so that the creatures below lean towards the music and not towards your lantern: for them it is a lullaby.'
+- ask: Something moves at the edge of my view
+  says: They are the small ones. First they watch and later they follow, but only out of curiosity. Worry about what comes behind them.
+- ask: Someone was standing behind me
+  says: Tall, pale and very still. It moves only while you look away and is gone when you turn. He says it has never hurt anyone.
+- ask: What happens if my lantern goes out?
+  says: You hear your name behind you, then silence, and then hands grab one leg and the other. Any flame makes them let go, so always carry coal.
+- ask: Is there anything worse?
+  says: A big one that waits until your sanity is low. The small ones run away before it comes. Hit it with your pickaxe and then stay beside a light until you recover.
+- ask: My lantern burns out too fast
+  says: 'That is the borrower, a long arm that reaches from the dark for what is burning. It is shy: look at it and it runs away.'
+- ask: Can I trust what I see?
+  says: 'Less and less the longer you stay: digging sounds with nobody there, ore that vanishes, tremors that only you feel. If you see a miner with your face, do not follow it and go up to the surface.'
+- ask: How does he know all this?
+  says: He went down with a full lantern and it ran out. He came back, but his eyes changed colour. He will not say what he saw, and he carries no light because the creatures already know his face.
