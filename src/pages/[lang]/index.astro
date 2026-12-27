@@ -5,7 +5,7 @@ import Descent from '../../components/Descent.astro';
 import Bestiary from '../../components/Bestiary.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, type Lang } from '../../i18n/ui';
-import { langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, MAPS } from '../../lib/wiki';
+import { langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, GAME, GROUP } from '../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
@@ -18,11 +18,11 @@ const quick = [['ores', cut('ruby')], ['creatures', cut('tree-bug')], ['races', 
 <Base lang={lang}>
   <main class="home">
     <section class="hero" id="hero">
-      <img class="px" src={scene('sunwell-night')} alt="" />
+      <img src={scene('art/key')} alt="" fetchpriority="high" />
       <div class="dark" aria-hidden="true"><i id="lamp"></i></div>
       <div class="title">
         <h1>Underwell Wiki</h1>
-        <p>{t.lead}</p>
+        <p>{t.tagline}</p>
         <button class="big" data-search><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>{t.searchHint}</span><kbd>/</kbd></button>
       </div>
       <nav class="quick" aria-label={t.quick}>
@@ -51,12 +51,16 @@ const quick = [['ores', cut('ruby')], ['creatures', cut('tree-bug')], ['races', 
       <div class="intro"><h2>{t.halves}</h2><p>{t.halvesHelp}</p></div>
       {(['sunwell', 'underwell'] as const).map((h) => (
         <a class={`door ${h}`} href={link(lang, h)}>
-          <img class="px" src={h === 'sunwell' ? scene('town') : MAPS.underwell.img} alt="" loading="lazy" />
+          <img src={scene(h === 'sunwell' ? 'art/sunwell' : 'art/gate')} alt="" loading="lazy" />
           <span><b>{name(h)}</b><small>{places.filter((p) => p.data.half === h).map((p) => placeName(p, lang)).slice(0, 7).join(', ')}</small></span>
         </a>
       ))}
     </section>
     <Descent lang={lang} />
     <Bestiary lang={lang} />
+    <section class="makers">
+      <img class="px" src={scene('forge')} alt="" loading="lazy" />
+      <div><h2>{t.madeBy}</h2><p>{t.madeByText}</p><p class="acts"><a class="btn" href={GROUP}>{t.group}</a><a class="btn quiet" href={GAME}>{t.play}</a></p></div>
+    </section>
   </main>
 </Base>

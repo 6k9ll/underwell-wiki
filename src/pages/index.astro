@@ -1,10 +1,11 @@
 ---
-import { langs } from '../i18n/ui';
+import { langs, ui } from '../i18n/ui';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Underwell Wiki</title>
+    <meta name="description" content={ui.en.seoHomeDesc} /><link rel="canonical" href={new URL('/en/', Astro.site)} />
     <script is:inline define:vars={{ langs }}>
       // English by default. Another language only if the visitor picked it before.
       let saved; try { saved = localStorage.getItem('lang'); } catch {}

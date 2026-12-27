@@ -1,14 +1,23 @@
 ---
 // Page shell: the elevator rail with every section, a top strip and the footer.
+import { ClientRouter } from 'astro:transitions';
 import '@fontsource/fondamento/400.css';
 import '@fontsource/merriweather/400.css';
 import '@fontsource/merriweather/700.css';
 import '../styles/wiki.css';
 import { ui, languages, langs, type Lang } from '../i18n/ui';
-import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, GAME, DISCORD } from '../lib/wiki';
-interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean }
-const { lang, title, path = '', description, accent, missing } = Astro.props;
+import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
+interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean; full?: string }
+const { lang, title, path = '', description, accent, missing, full } = Astro.props;
 const t = ui[lang];
+const head = full ?? (title ? `${title} | Underwell Wiki` : t.seoHome);
+const about = description ?? t.seoHomeDesc;
+const share = new URL('/img/share.png', Astro.site);
+const facts = {
+  '@context': 'https://schema.org', '@type': 'WebPage', name: head, description: about, inLanguage: lang, url: new URL(link(lang, path), Astro.site),
+  isPartOf: { '@type': 'WebSite', name: 'Underwell Wiki', url: Astro.site },
+  about: { '@type': 'VideoGame', name: 'Underwell', gamePlatform: 'Roblox', url: GAME, author: { '@type': 'Organization', name: 'PICKHELM', url: GROUP } },
+};
 const top = path.split('/')[0];
 const here = sections.find((s) => s.id === top);
 ---
@@ -17,8 +26,9 @@ const here = sections.find((s) => s.id === top);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{title ? `${title} | Underwell Wiki` : 'Underwell Wiki'}</title>
-    <meta name="description" content={description ?? t.lead} />
+    <title>{head}</title>
+    <meta name="description" content={about} />
+    {GOOGLE && <meta name="google-site-verification" content={GOOGLE} />}
     <meta name="theme-color" content="#0e1519" />
     <link rel="icon" href={icon('logo')} type="image/webp" />
     {Astro.site && !missing && <Fragment>
@@ -28,13 +38,14 @@ const here = sections.find((s) => s.id === top);
     {missing && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Underwell Wiki" />
-    <meta property="og:title" content={title ?? 'Underwell Wiki'} />
-    <meta property="og:description" content={description ?? t.lead} />
-    <meta property="og:image" content={new URL('/img/share.png', Astro.site)} />
+    <meta property="og:title" content={head} />
+    <meta property="og:description" content={about} />
+    <meta property="og:image" content={share} />
     <meta name="twitter:card" content="summary_large_image" />
     {Astro.site && !missing && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(link(l, path), Astro.site)} />)}
+    {!missing && <script is:inline type="application/ld+json" set:html={JSON.stringify(facts)} />}
     <script is:inline defer src="/wiki.js"></script>
-    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
+    <ClientRouter />
   </head>
   <body>
     <div class={`site in-${here?.data.group ?? 'home'}`} style={`--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`}>
@@ -75,10 +86,21 @@ const here = sections.find((s) => s.id === top);
         </header>
         <slot />
         <footer>
-          <p><a class="btn quiet" href={report(link(lang, path))} target="_blank" rel="noopener">{t.report}</a></p>
-          <p>{t.legal}</p>
-          <p>{t.source}</p>
-          <p><a href={GAME}>{t.play}</a><a href={DISCORD}>{t.discord}</a></p>
+          <div class="foot">
+            <div>
+              <a class="brand" href={link(lang)}><img src={icon('logo')} alt="" width="36" height="36" />Underwell Wiki</a>
+              <p>{t.legal}</p>
+              <p>{t.source}</p>
+            </div>
+            <nav aria-label={t.official}>
+              <h2>{t.official}</h2>
+              <a href={GAME}>{t.play}</a><a href={GROUP}>{t.group}</a><a href={DISCORD}>{t.discord}</a>
+            </nav>
+            <nav aria-label={t.wiki}>
+              <h2>{t.wiki}</h2>
+              <a href={report(link(lang, path))} target="_blank" rel="noopener">{t.report}</a><a href={link(lang, 'credits')}>{pick(sections.find((x) => x.id === 'credits')!.data.name, lang)}</a><a href={link(lang, 'updates')}>{pick(sections.find((x) => x.id === 'updates')!.data.name, lang)}</a>
+            </nav>
+          </div>
         </footer>
       </div>
     </div>

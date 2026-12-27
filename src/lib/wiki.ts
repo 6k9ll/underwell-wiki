@@ -3,6 +3,11 @@ import { ui, langs, tr, type Lang } from '../i18n/ui';
 import colors from '../data/colors.json';
 
 export const GAME = 'https://www.roblox.com/games/92696620593560/Underwell';
+export const GROUP = 'https://www.roblox.com/communities/734359111';
+// Date of the last check of the codes, shown in titles and texts for search engines.
+export const CHECKED = '2026-12-27';
+// Code from Google Search Console (Settings, Ownership, HTML tag). Leave empty until you have it.
+export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
 export const REPO = 'https://github.com/6k9ll/underwell-wiki';
 // Opens the form in .github/ISSUE_TEMPLATE/info.yml with the page filled in.
@@ -25,14 +30,18 @@ const label = (map: Map<string, Text>, id: string, lang: Lang) => {
 export const item = (id: string, lang: Lang) => label(items, id, lang);
 export const term = (id: string, lang: Lang) => label(terms, id, lang);
 
-export const ores = (await getCollection('ores')).sort((a, b) => a.data.order - b.data.order);
+// From the easiest layer to the hardest; plain ground comes last.
+const rock = (o: { data: { kind: string } }) => Number(o.data.kind === 'ground');
+export const ores = (await getCollection('ores')).sort((a, b) => rock(a) - rock(b) || a.data.depth.from - b.data.depth.from || (a.data.toughness ?? 0) - (b.data.toughness ?? 0));
 export const creatures = (await getCollection('creatures')).sort((a, b) => a.data.order - b.data.order);
 export const sections = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
 export const groups = ['world', 'gear', 'progress', 'news'] as const;
 export const tint = (id: string) => (colors as Record<string, string>)[id] ?? '#f0dcae';
 export const cut = (id: string) => `/img/cut/${id}.webp`;
 export const icon = (id: string) => `/img/icons/${id}.webp`;
-export const scene = (id: string) => `/img/scenes/${id}.webp`;
+// Pixel art lives in img/scenes and full pictures in img/art (written as art/<name>).
+export const scene = (id: string) => (id.startsWith('art/') ? `/img/${id}.webp` : `/img/scenes/${id}.webp`);
+export const pixel = (src: string) => src.includes('/scenes/');
 export const MAX_DEPTH = 820;
 type Ore = (typeof ores)[number]['data'];
 

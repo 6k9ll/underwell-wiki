@@ -2,18 +2,19 @@
 // Inner pages: scene header, article and the "on this page" list (filled in by public/wiki.js).
 import Base from './Base.astro';
 import { ui, type Lang } from '../i18n/ui';
-import { sections, pick, link, icon, scene } from '../lib/wiki';
-interface Props { lang: Lang; title: string; path: string; description?: string; accent?: string; picture?: string; backdrop?: string; sub?: string; wide?: boolean }
+import { sections, pick, link, icon, scene, pixel } from '../lib/wiki';
+interface Props { lang: Lang; title: string; path: string; description?: string; accent?: string; picture?: string; backdrop?: string; sub?: string; wide?: boolean; full?: string }
 const { lang, title, path, picture, backdrop, sub, wide } = Astro.props;
 const t = ui[lang];
 const top = path.split('/')[0];
 const section = sections.find((s) => s.id === top)!;
+const cover = backdrop ?? scene(section.data.scene);
 const inner = path.includes('/');
 ---
 <Base {...Astro.props}>
   <main>
     <header class:list={['head', { inner }]}>
-      <img class="px" src={backdrop ?? scene(section.data.scene)} alt="" />
+      {cover.includes('/forest.') ? <picture><source media="(prefers-reduced-motion: reduce)" srcset={cover} /><img class="px" src="/img/art/forest-live.webp" alt="" /></picture> : <img class:list={{ px: pixel(cover) }} src={cover} alt="" fetchpriority="high" />}
       <div>
         <nav class="crumbs"><a href={link(lang)}>{t.home}</a><span>{t[section.data.group]}</span>{inner && <a href={link(lang, top)}>{pick(section.data.name, lang)}</a>}</nav>
         <h1>{!picture && <img src={icon(top)} alt="" width="60" height="60" />}{title}</h1>

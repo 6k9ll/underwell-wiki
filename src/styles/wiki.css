@@ -8,7 +8,6 @@
 }
 .site { --up: color-mix(in oklab, var(--bg), #fff 7%); --up2: color-mix(in oklab, var(--bg), #fff 13%); --down: color-mix(in oklab, var(--bg), #000 32%); }
 .in-gear { --bg: #2a2019; } .in-progress { --bg: #242036; } .in-news { --bg: #1b2a40; } .in-home { --bg: #1d2733; }
-@view-transition { navigation: auto; }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { color-scheme: dark; background: var(--rail); scrollbar-color: #4b5a60 var(--rail); scroll-padding-top: 5.5rem; }
 body { margin: 0; color: var(--text); font: 16px/1.7 var(--body); overflow-x: clip; }
@@ -189,7 +188,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--lamp); }
 dialog { width: min(42rem, 100% - 1.5rem); max-height: 82svh; margin: 10svh auto auto; padding: 0; color: var(--text); background: #111a20; border: 14px solid transparent; border-image: url(/img/frame.png) 14 / 14px stretch; box-shadow: 0 30px 80px #000; } dialog::backdrop { background: #070a0dcc; }
 dialog input { width: 100%; min-height: 58px; padding: 0 1rem; font-size: 1.125rem; background: none; border: 0; border-bottom: 1px solid var(--line); outline: 0; } #results { padding: .4rem; } #results a { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 1rem; min-height: 54px; padding: .3rem .7rem; text-decoration: none; } #results img { width: 48px; height: 42px; object-fit: contain; } #results .on, #results a:hover { background: #ffb34726; } #results small { color: var(--dim); } #results li:only-child:not(:has(a)) { padding: 1rem; color: var(--dim); }
 
-footer { margin-top: auto; padding: 2rem clamp(1rem, 4vw, 3.5rem) 2.5rem; color: #b4bcb9; background: #080b0d; font-size: .875rem; } footer p { margin: 0 0 .4rem; max-width: 85ch; } footer a { display: inline-block; margin-right: 1.5rem; color: var(--text); line-height: 40px; }
+footer { margin-top: auto; padding: 3rem max(clamp(1rem, 4vw, 3.5rem), 4.6rem) 3rem clamp(1rem, 4vw, 3.5rem); color: #b4bcb9; background: #080b0d; font-size: .875rem; } .foot { display: grid; grid-template-columns: minmax(0, 2fr) 1fr 1fr; gap: 2rem 3rem; } .foot .brand { padding: 0; margin-bottom: .8rem; color: var(--text); } .foot p { margin: 0 0 .5rem; max-width: 62ch; } .foot h2 { font-size: 1.25rem; margin-bottom: .4rem; color: var(--text); } .foot nav a { display: block; width: fit-content; padding: .35rem 0; text-decoration: none; } .foot nav a:hover { color: var(--lamp); }
 
 @media (max-width: 1240px) {
   .board { grid-template-columns: 1fr 1fr; } .winter { grid-column: 1 / -1; min-height: 14rem; }
@@ -312,6 +311,18 @@ input[type=range]::-moz-range-thumb { width: 38px; height: 31px; border: 0; bord
 a, button { transition: color .15s, background-color .15s; } .places .shot, .cast .face, .beasts .light { transition: filter .2s; }
 dialog { transition: opacity .18s, translate .18s, overlay .18s allow-discrete, display .18s allow-discrete; opacity: 0; translate: 0 -10px; } dialog[open] { opacity: 1; translate: 0; } @starting-style { dialog[open] { opacity: 0; translate: 0 -10px; } }
 .crumbs a { text-decoration: none; } .crumbs a:hover { text-decoration: underline; }
+
+/* Ore layers, credits, makers */
+.tier { margin-bottom: 2.4rem; } .tier header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.2rem; margin: 0 0 .9rem; } .tier h2 { margin: 0; font-size: 1.7rem; } .tier header p { margin: 0; color: var(--dim); font-size: .9375rem; } .tier + .tier { padding-top: 1.8rem; border-top: 1px solid var(--line); }
+.intro-line { font-size: 1.0625rem; max-width: 70ch; } .cols .codes { margin-bottom: 2.5rem; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; margin-bottom: 2rem; } .links a { display: block; height: 100%; padding: 1.1rem 1.3rem; text-decoration: none; background: #0000004d; border-left: 5px solid var(--a); } .links a:hover { background: #ffffff1a; } .links b { display: block; font: 1.6rem/1.2 var(--title); } .links span { color: var(--dim); font-size: .9rem; }
+.makers { position: relative; display: grid; align-items: center; min-height: 26rem; overflow: hidden; isolation: isolate; } .makers > img { position: absolute; z-index: -1; right: 0; top: 0; width: 72%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(90deg, #0000, #000 45%); mask: linear-gradient(90deg, #0000, #000 45%); } .makers { background: #160d0b; } .makers > div { padding: 3rem clamp(1rem, 4vw, 3.5rem); max-width: 34rem; } .makers h2 { font-size: clamp(2.2rem, 4.6vw, 3.2rem); margin-bottom: .8rem; } .acts { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.4rem 0 0; }
+/* Real pictures of the game deserve room */
+.head { min-height: 22rem; } .head.inner { min-height: 15rem; } .head img { object-position: 50% 42%; } .head img[src*='art/sunwell'], .head img[data-i='art/sunwell'] { object-position: 50% 26%; } .head img[src*='art/gate'], .head img[data-i='art/gate'] { object-position: 50% 72%; } .head picture { position: absolute; z-index: -1; inset: 0; } .head picture img { width: 100%; height: 100%; object-fit: cover; } .head > img, .head picture img { background: var(--down); }
+.head::after { background: linear-gradient(#0000 25%, var(--bg) 99%), linear-gradient(90deg, color-mix(in srgb, var(--bg) 72%, transparent), transparent 60%); }
+.hero > img { object-position: 54% 0; } .head h1 img { flex: none; } .dark::after { background: linear-gradient(#0000 50%, var(--bg) 98%), linear-gradient(90deg, #0d131ad9, #0d131a80 38%, #0000 66%); }
+.dark i { background: radial-gradient(circle 34rem, #ffb3471a, #0d131a14 45%, #0d131a7a 80%, #0d131a94); }
+@media (max-width: 900px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div { grid-column: 1 / -1; } footer { padding-right: 1.6rem; } .head { min-height: 16rem; } .head.inner { min-height: 12rem; } .hero > img { object-position: 67% 0; } .makers > img { width: 100%; opacity: .45; -webkit-mask: none; mask: none; } }
 
 /* Long words in other languages */
 .board .codes li { grid-template-columns: 1fr auto; gap: 0 1rem; } .board .codes span { grid-row: 2; font-size: .875rem; } .board .codes .btn { grid-row: 1 / 3; grid-column: 2; }

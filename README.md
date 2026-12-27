@@ -26,6 +26,7 @@ Unofficial fan wiki, built with [Astro](https://astro.build).
 | Interface text | `src/i18n/<language>.json` |
 | The two maps | `public/img/scenes/plan.webp` (Sunwell), `public/img/scenes/underwell.webp` |
 | Portraits | `public/img/wiki/` |
+| Full pictures of the game | `public/img/art/` (written as `art/<name>`) |
 | Background scenes and icons | `public/img/scenes/`, `public/img/icons/` |
 | Ore and creature cut-outs (no background) | `public/img/cut/` |
 | Colour of each ore, creature and section | `src/data/colors.json` |
@@ -62,3 +63,8 @@ The site is built with `npm run build` into `dist`. Any static host works: impor
 
 ## Reports from readers
 Every page links to the form in `.github/ISSUE_TEMPLATE/info.yml`. The repository address is `REPO` in `src/lib/wiki.ts`.
+
+## Search engines
+- After checking the codes, change `CHECKED` in `src/lib/wiki.ts` to that day. The month in the title of the codes page and the date in its text come from there. Update `codesDate` in `src/i18n/*.json` too.
+- `sitemap.xml` and `robots.txt` are made on every build.
+- `GOOGLE` in `src/lib/wiki.ts` holds the Google Search Console code.

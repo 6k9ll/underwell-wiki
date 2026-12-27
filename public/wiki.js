@@ -175,10 +175,11 @@
   function filter() {
     const q = norm($('f-text').value.trim()), d = +$('f-depth').value; let n = 0;
     $('f-out').textContent = d < 0 ? $('f-out').dataset.any : d;
-    for (const el of [...$('grid').children, ...$('table').tBodies[0].rows]) {
+    for (const el of all('#grid [data-from], #table [data-from]')) {
       const ok = (!kind || el.dataset.kind === kind) && norm(el.dataset.name).includes(q) && (d < 0 || (+el.dataset.from <= d && d <= +el.dataset.to));
       el.hidden = !ok; n += ok;
     }
+    all('.tier').forEach((s) => (s.hidden = !s.querySelector('li:not([hidden])')));
     $('f-none').hidden = n > 0;
   }
   function sort(th) {
@@ -278,5 +279,8 @@
   }
   addEventListener('pagehide', () => store.set('uw-rail', $('rail').scrollTop));
   document.addEventListener('uw:page', start);
+  // Astro swaps the page without a reload
+  document.addEventListener('astro:before-swap', () => { window.UW_RAIL = $('rail').scrollTop; });
+  document.addEventListener('astro:after-swap', start);
   start(); setInterval(count, 6e4);
 })();
