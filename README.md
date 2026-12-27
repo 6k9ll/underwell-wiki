@@ -26,7 +26,7 @@ Every entry is one file, `src/data/<collection>/<id>.yaml`, and its name is part
 | Translations of texts and data | `src/i18n/data/<language>.json` |
 | Interface text | `src/i18n/<language>.json` |
 | Pictures | `public/img/`: `wiki/` portraits, `wiki/sent/` sent by players, `art/`, `scenes/`, `icons/`, `cut/` cut-outs without background |
-| The two maps | `public/img/scenes/plan.webp` (Sunwell), `public/img/scenes/underwell.webp` |
+| The two maps | `public/img/scenes/plan.webp` (Sunwell), `public/img/scenes/underwell.webp`; the icon of each place is `public/img/icons/map/<id>.webp` |
 | Colour of each ore, creature and section | `src/data/colors.json` |
 | Colours and layout; interactive parts | `src/styles/wiki.css`, `public/wiki.js` |
 | Fields of the public editor | `src/lib/forms.js` (used by the form and by `api/propose.js`) |
@@ -38,7 +38,7 @@ Every entry is one file, `src/data/<collection>/<id>.yaml`, and its name is part
 - Pictures are written as an address: `/img/wiki/duke.webp`. Without one, ores and creatures use `public/img/cut/<id>.webp`.
 - `xyz: [-88, 1808, 51]` are the coordinates from the game's screen. In Sunwell the pin moves there by itself. `rough: true` means approximate.
 - Depths are written without the minus sign; the pages add it.
-- `at` puts a place on its map: `[x, z]` in Sunwell, `[position across the drawing, depth]` in Underwell. One pixel of the drawing is one unit of the game.
+- `at` puts a place's sign (or a person, when the drawing needs it) on its map: `[x, z]` in Sunwell, `[position across the drawing, depth]` in Underwell. One pixel of the drawing is one unit of the game.
 - `left: true` puts the label on the left of the pin. `visitor: true` means that person comes and goes. `players: true` shows "From player guides". `by` is the list of people to thank.
 - `sells` lists kinds from `gear`, or `from:<name>` for relics that come from someone. `levels` is the name used in `unlocks`.
 

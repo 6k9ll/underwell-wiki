@@ -2,11 +2,11 @@ half: sunwell
 order: 1
 name: Library
 at:
-  - -245
-  - -184
+- -245
+- -143
 xyz:
-  - -245
-  - 1807
-  - -184
+- -245
+- 1807
+- -184
 img: /img/scenes/library.webp
 text: A tower across the bridge. The index book inside lists every ore you have found.

@@ -4,7 +4,7 @@
 import Coords from './Coords.astro';
 import Faces from './Faces.astro';
 import { ui, tr, type Lang } from '../i18n/ui';
-import { MAPS, pixel, places as allPlaces, standing, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName, below } from '../lib/wiki';
+import { MAPS, pixel, places as allPlaces, standing, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName, below, mapIcon } from '../lib/wiki';
 const { half, lang } = Astro.props as { half: 'sunwell' | 'underwell'; lang: Lang };
 const t = ui[lang];
 const map = MAPS[half];
@@ -43,8 +43,8 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
     {placed.map((p) => {
       const crew = of(p.id).filter((n) => !own(n));
       return (
-        <div class:list={['spot', { left: p.data.left || placeSpot(p)![0] > 80 }]} style={at(placeSpot(p)!)}>
-          <a class:list={['pin', { rough: p.data.rough }]} href={placeLink(p, lang)} data-pin={p.id} data-from={p.data.at![1]}><i></i><b>{placeName(p, lang)}</b></a>
+        <div class:list={['spot', { left: p.data.left || placeSpot(p)![0] > 80 && deep }]} style={at(placeSpot(p)!)}>
+          <a class:list={['pin', { rough: p.data.rough }]} href={placeLink(p, lang)} data-pin={p.id} data-from={p.data.at![1]}><i style={`--i:url(${mapIcon(p)})`}></i><b>{placeName(p, lang)}</b></a>
           <span class="crew">
             {crew.map((n) => <a class={`face ${faceKind(n)}`} href={link(lang, `npcs/${n.id}`)} data-pin={n.id} title={n.data.name}><img src={face(n)} alt={n.data.name} loading="lazy" /></a>)}
             {p.data.beasts.map((id) => { const c = pick(creatures.find((x) => x.id === id)!.data.name, lang); return <a class="face whole beast" href={link(lang, `creatures/${id}`)} title={c}><img src={cut(id)} alt={c} loading="lazy" /></a>; })}
@@ -58,6 +58,7 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
       </div>
     ))}
    </div>
+   {!deep && <img class="compass" src="/img/icons/map/compass.webp" alt="" width="52" height="52" />}
    {!deep && <div class="zoom"><button data-zoom="1.6" aria-label={t.zoomIn}>+</button><button data-zoom="0.625" aria-label={t.zoomOut}>−</button><button data-zoom="0" class="all">{t.seeAll}</button></div>}
   </div>
   <aside class="panel" id="panel">

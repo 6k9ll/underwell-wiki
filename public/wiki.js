@@ -119,10 +119,10 @@
   }
   function fly(pin) {
     const m = $('map'), spot = pin.closest('.spot'); if (!document.querySelector('.world.sunwell') || !spot) return;
-    const z = Math.max(view3.z, 2.1); place({ z, x: m.clientWidth / 2 - spot.offsetLeft * z, y: m.clientHeight / 2 - spot.offsetTop * z });
+    const z = Math.max(view3.z, 1.8); place({ z, x: m.clientWidth / 2 - spot.offsetLeft * z, y: m.clientHeight / 2 - spot.offsetTop * z });
   }
   // The map opens on the town itself; the library is one button away
-  function town() { if (document.querySelector('.world.sunwell')) { const m = $('map'), z = 1.65; place({ z, x: m.clientWidth * (0.5 - 0.72 * z), y: m.clientHeight * (0.5 - 0.67 * z) }, false); inform('elevator'); } }
+  function town() { if (document.querySelector('.world.sunwell')) { const m = $('map'), z = m.clientWidth > 640 ? 1.5 : 1.75; place({ z, x: m.clientWidth * (0.5 - 0.7 * z), y: m.clientHeight * (0.5 - 0.68 * z) }, false); inform('elevator'); } }
   let drag = null, dragged = -1e3;
 
   function openPin() {

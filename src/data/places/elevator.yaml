@@ -2,11 +2,11 @@ half: sunwell
 order: 6
 name: Elevator
 at:
-  - 65
-  - -37
+- 60
+- -74
 rough: true
 img: /img/scenes/elevator.webp
 text: The way down to Underwell. The bell above the door warns of the next cave-in.
 tips:
-  - Maestro and Duke stand to its left and Stonetaker to its right.
-  - Two masks beside the sign mean the Eclipsed is in the gloom keep.
+- Maestro and Duke stand to its left and Stonetaker to its right.
+- Two masks beside the sign mean the Eclipsed is in the gloom keep.

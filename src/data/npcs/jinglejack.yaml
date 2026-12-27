@@ -4,14 +4,17 @@ half: sunwell
 visitor: true
 place: circus
 xyz:
-  - -63
-  - 1811
-  - 81
+- -63
+- 1811
+- 81
 left: true
 img: /img/wiki/jinglejack.webp
 sells:
-  - helmet
-  - alter
-  - from:Circus
+- helmet
+- alter
+- from:Circus
 levels: Circus
 text: Brings the circus. He sells helmets and relics, and alters what you bring him.
+at:
+- -82
+- 112

@@ -2,8 +2,8 @@ half: sunwell
 order: 8
 name: Yonca's camp
 at:
-- 14
-- 86
+- 12
+- 118
 rough: true
 img: /img/art/camp.webp
 text: A red tent and a fire beside the workshop. Yonca gives the race trials here.

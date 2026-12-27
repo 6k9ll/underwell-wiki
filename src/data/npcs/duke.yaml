@@ -3,12 +3,15 @@ name: Duke
 half: sunwell
 place: elevator
 xyz:
-  - 18
-  - 1808
-  - -27
+- 18
+- 1808
+- -27
 rough: true
 left: true
 img: /img/wiki/duke.webp
 levels: Duke
 page: lanterns
 text: Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.
+at:
+- 10
+- -6

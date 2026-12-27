@@ -3,11 +3,14 @@ name: Stonetaker
 half: sunwell
 place: elevator
 xyz:
-  - 59
-  - 1808
-  - 3
+- 59
+- 1808
+- 3
 rough: true
 left: true
 img: /img/wiki/stonetaker.webp
 page: ores
 text: Buys ore and sells coal for 12 coins. His prices change every few minutes.
+at:
+- 88
+- -1

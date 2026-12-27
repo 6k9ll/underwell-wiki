@@ -117,9 +117,10 @@ export const faceKind = (n: Npc) => (n.data.img?.includes('/cut/') ? 'whole' : n
 
 // The two maps. Pins are placed in % of the drawing.
 export const MAPS = {
-  sunwell: { img: scene('plan'), w: 390, h: 350, spot: ([x, z]: number[]) => [((x + 290) / 390) * 100, ((z + 225) / 350) * 100] },
+  sunwell: { img: scene('plan'), w: 390, h: 378, spot: ([x, z]: number[]) => [((x + 290) / 390) * 100, ((z + 228) / 378) * 100] },
   underwell: { img: scene('underwell'), w: 480, h: 1020, spot: ([x, d]: number[]) => [(x / 480) * 100, (d / 1020) * 100] },
 };
+export const mapIcon = (p: Place) => `/img/icons/map/${existsSync(`public/img/icons/map/${p.id}.webp`) ? p.id : 'spot'}.webp`;
 export const placeSpot = (p?: Place) => p?.data.at && MAPS[p.data.half].spot(p.data.at);
 // People stand where `at` says, on their own coordinates, or with the place they belong to.
 export const npcSpot = (n: Npc) => (n.data.at ? MAPS[n.data.half].spot(n.data.at) : n.data.half === 'sunwell' && n.data.xyz ? MAPS.sunwell.spot([n.data.xyz[0], n.data.xyz[2]]) : placeSpot(places.find((p) => p.id === n.data.place)));
