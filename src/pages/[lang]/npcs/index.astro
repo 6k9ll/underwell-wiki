@@ -1,0 +1,24 @@
+---
+// Everyone, as a wall of portraits. Each portrait opens that person's page.
+import Page from '../../../layouts/Page.astro';
+import Coords from '../../../components/Coords.astro';
+import { ui, type Lang } from '../../../i18n/ui';
+import { langPaths, sections, npcs, places, pick, link, face, faceKind, placeName } from '../../../lib/wiki';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const groups = [[t.town, npcs.filter((n) => n.data.half === 'sunwell' && !n.data.visitor)], [t.visitor, npcs.filter((n) => n.data.half === 'sunwell' && n.data.visitor)], [t.cave, npcs.filter((n) => n.data.half === 'underwell')]] as const;
+---
+<Page lang={lang} title={pick(sections.find((s) => s.id === 'npcs')!.data.name, lang)} path="npcs" wide>
+  <div class="filters"><input id="p-text" type="search" placeholder={t.filter} aria-label={t.filter} autocomplete="off" /></div>
+  {groups.map(([title, list]) => (
+    <section class="cast-group">
+      <h2>{title}</h2>
+      <ul class="cast">
+        {list.map((n) => { const home = places.find((p) => p.id === n.data.place); return (
+          <li data-name={n.data.name}><a href={link(lang, `npcs/${n.id}`)}><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span><b>{n.data.name}</b><small>{home ? placeName(home, lang) : t.notPlaced}</small><Coords xyz={n.data.xyz} rough={n.data.rough} lang={lang} /></a></li>
+        ); })}
+      </ul>
+    </section>
+  ))}
+</Page>

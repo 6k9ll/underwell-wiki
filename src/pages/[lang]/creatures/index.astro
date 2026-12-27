@@ -1,0 +1,16 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { ui, type Lang } from '../../../i18n/ui';
+import { langPaths, link, creatures, pick, term, sections, cut } from '../../../lib/wiki';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const title = pick(sections.find((s) => s.id === 'creatures')!.data.name, lang);
+---
+<Page lang={lang} title={title} path="creatures" wide>
+  <p class="tally" data-tally="creatures" data-total={creatures.length} data-tpl={ui[lang].foundOf}></p>
+  <ul class="beasts">
+    {creatures.map(({ id, data: c }) => (
+      <li data-id={`creatures/${id}`}><a href={link(lang, `creatures/${id}`)}><span class="light"><img src={cut(id)} alt="" loading="lazy" /></span><b>{pick(c.name, lang)}</b>{c.effect && <small>{term(c.effect, lang)}</small>}</a></li>
+    ))}
+  </ul>
+</Page>

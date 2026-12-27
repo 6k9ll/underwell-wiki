@@ -1,0 +1,38 @@
+---
+// Everything in gear.yaml. Boxes show their odds, relics a list, and the rest cards with a bar to compare them.
+import { ui, tr, type Lang } from '../i18n/ui';
+import { gear, icon, fill } from '../lib/wiki';
+// kind can also be "from:<name>": relics that come from someone.
+const { kind, lang } = Astro.props as { kind: string; lang: Lang };
+const t = ui[lang];
+const list = gear.filter((g) => (kind.startsWith('from:') ? g.data.from === kind.slice(5) : g.data.kind === kind));
+const top = Math.max(...list.map((g) => g.data.carry ?? g.data.damage ?? 0));
+const main = (g: (typeof list)[number]['data']) => (g.carry ? fill(t.carries, { n: g.carry }) : g.damage ? fill(t.damage, { n: g.damage }) : '');
+const box = kind.endsWith('box');
+---
+{box ? (
+  <ul class="odds">
+    {list.map(({ data: g }) => (
+      <li class={`q-${g.rarity}`}>
+        <b>{g.name}</b><em>{g.chance!.toLocaleString(lang)}%</em>
+        <i style={`--v:${Math.max(0.6, g.chance!)}%`}></i>
+        <span>{t[`q-${g.rarity}`]}</span><span>{main(g)}{g.note && `. ${tr(g.note, lang)}`}</span>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class:list={['gear', { plain: !list.some((g) => g.data.img) }]}>
+    {list.map(({ data: g }) => (
+      <li class={`q-${g.rarity}`}>
+        {g.img && <img src={`/img/gear/${g.img}.webp`} alt="" loading="lazy" />}
+        <b>{g.name}</b>
+        {main(g) && <Fragment><span>{main(g)}</span><i class="meter" style={`--v:${((g.carry ?? g.damage)! / top) * 100}%`}></i></Fragment>}
+        {g.extra && <span>{fill(t.extra, { n: g.extra })}</span>}
+        {g.note && <span>{tr(g.note, lang)}</span>}
+        {g.from && !kind.startsWith('from:') && <span class="dim">{fill(t.from, { n: tr(g.from, lang) })}</span>}
+        {kind === 'card' && <span class="dim">{fill(t.robux, { n: 5 })}</span>}
+        {(g.price || g.trade || g.level) && <small>{g.price && <Fragment><img src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price.toLocaleString(lang) })}</Fragment>}{g.trade && <b class="trade">{fill(t.tradeCoins, { n: g.trade })}</b>}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>}
+      </li>
+    ))}
+  </ul>
+)}

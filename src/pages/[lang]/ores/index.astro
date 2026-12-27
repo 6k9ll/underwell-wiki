@@ -1,0 +1,48 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { ui, type Lang } from '../../../i18n/ui';
+import { langPaths, link, ores, pick, term, sections, cut, tint } from '../../../lib/wiki';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const title = pick(sections.find((s) => s.id === 'ores')!.data.name, lang);
+const rank = ['everywhere', 'soft', 'common', 'uncommon', 'rare', 'very-rare', 'legendary'];
+const last = { ore: 0, gem: 0, ground: 1, unknown: 2 }; // ground and undiscovered blocks go last
+const list = [...ores].sort((a, b) => last[a.data.kind] - last[b.data.kind]);
+const cols = [['name', t.name], ['depth', t.depth], ['rarity', t.rarity], ['toughness', t.toughness], ['power', t.power], ['price', t.price]];
+---
+<Page lang={lang} title={title} path="ores" wide>
+  <div class="filters">
+    <input id="f-text" type="search" placeholder={t.filter} aria-label={t.filter} />
+    <div class="seg" role="group"><button data-view="grid" aria-pressed="true">{t.grid}</button><button data-view="table" aria-pressed="false">{t.table}</button></div>
+    <div class="seg" role="group" aria-label={t.type}>
+      <button data-kind="" aria-pressed="true">{t.all}</button>
+      {(['ore', 'gem', 'ground', 'unknown'] as const).map((k) => <button data-kind={k} aria-pressed="false">{t[k]}</button>)}
+    </div>
+  </div>
+  <div class="at"><label for="f-depth">{t.showsAt}</label><input id="f-depth" type="range" min="-5" max="820" step="5" value="-5" /><output id="f-out" data-any={t.anyDepth}>{t.anyDepth}</output></div>
+  <p class="tally" data-tally="ores" data-total={ores.length} data-tpl={t.foundOf}></p>
+  <ul class="tiles" id="grid">
+    {list.map(({ id, data: o }) => (
+      <li data-from={o.depth.from} data-to={o.depth.to ?? 9999} data-kind={o.kind} data-name={pick(o.name, lang)} data-id={`ores/${id}`}>
+        <a href={link(lang, `ores/${id}`)} class={`r-${o.rarity ?? "none"}`} style={`--c:${tint(id)}`}><img src={cut(id)} alt="" loading="lazy" /><b>{pick(o.name, lang)}</b><small>{o.depth.from}{o.depth.to ? `–${o.depth.to}` : '+'}</small></a>
+      </li>
+    ))}
+  </ul>
+  <table class="index" id="table" hidden>
+    <thead><tr>{cols.map(([k, l]) => <th data-key={k}><button>{l}</button></th>)}</tr></thead>
+    <tbody>
+      {list.map(({ id, data: o }) => (
+        <tr data-from={o.depth.from} data-to={o.depth.to ?? 9999} data-id={`ores/${id}`} data-kind={o.kind} data-name={pick(o.name, lang)} data-depth={o.depth.from} data-rarity={rank.indexOf(o.rarity ?? '')} data-toughness={o.toughness ?? -1} data-power={o.head?.power ?? -1} data-price={o.price ?? -1}>
+          <td><a href={link(lang, `ores/${id}`)}><img src={cut(id)} alt="" loading="lazy" />{pick(o.name, lang)}</a></td>
+          <td data-l={t.depth}>{o.depth.from}{o.depth.to ? `–${o.depth.to}` : '+'}</td>
+          <td data-l={t.rarity} class={`r-${o.rarity ?? "none"}`}>{o.rarity && term(o.rarity, lang)}</td>
+          <td data-l={t.toughness}>{o.toughness}</td>
+          <td data-l={t.power}>{o.head?.power}</td>
+          <td data-l={t.price}>{o.price}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="note" id="f-none" hidden>{t.noResults}</p>
+</Page>

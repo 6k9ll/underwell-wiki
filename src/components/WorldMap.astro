@@ -1,0 +1,87 @@
+---
+// The interactive map of one half of the world: pins on the drawing and a panel about the one you pick.
+// Without JavaScript every pin is still a link to its page.
+import Coords from './Coords.astro';
+import Faces from './Faces.astro';
+import { ui, tr, type Lang } from '../i18n/ui';
+import { MAPS, places as allPlaces, npcs, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName } from '../lib/wiki';
+const { half, lang } = Astro.props as { half: 'sunwell' | 'underwell'; lang: Lang };
+const t = ui[lang];
+const map = MAPS[half];
+const deep = half === 'underwell';
+const places = allPlaces.filter((p) => p.data.half === half);
+const people = npcs.filter((n) => n.data.half === half);
+const of = (id: string) => people.filter((n) => n.data.place === id);
+const own = (n: (typeof people)[number]) => half === 'sunwell' && n.data.xyz;
+const at = ([x, y]: number[]) => `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`;
+const placed = places.filter((p) => p.data.at);
+const lost = [...places.filter((p) => !p.data.at).map((p) => [placeLink(p, lang), placeName(p, lang)]), ...people.filter((n) => !npcSpot(n)).map((n) => [link(lang, `npcs/${n.id}`), n.data.name])];
+// Ores sit in the rock at the depth where they start, up to nine side by side.
+const starts = [...new Set(ores.map((o) => o.data.depth.from))].sort((a, b) => a - b);
+let row = -99;
+const veins = !deep ? [] : starts.flatMap((from) => {
+  const list = ores.filter((o) => o.data.depth.from === from && o.data.kind !== 'ground');
+  if (!list.length) return [];
+  row = Math.max(from + 16, row + 34);
+  const top = row; row += Math.floor((list.length - 1) / 7) * 34;
+  return list.map((o, i) => ({ o, spot: [((20 + (i % 7) * 34) / map.w) * 100, ((top + Math.floor(i / 7) * 34) / map.h) * 100] }));
+});
+const name = (id: string) => pick(sections.find((s) => s.id === id)!.data.name, lang);
+const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts', name('creatures')], ['veins', name('ores')]] : [])];
+---
+<div class={`world ${half}`} id="world" data-depth-max={deep ? map.h : undefined}>
+  <div class="world-bar">
+    <p>{deep ? t.mapDown : t.mapHelp}</p>
+    <div class="seg layers">{layers.map(([k, label]) => <button data-layer={k} aria-pressed="true">{label}</button>)}</div>
+  </div>
+  <div class="map" id="map">
+   <div class="canvas" id="canvas">
+    <img class="px" src={map.img} alt="" width={map.w} height={map.h} />
+    {deep && [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map((d) => <span class="mark" style={`top:${(d / map.h) * 100}%`}>{d}</span>)}
+    {deep && <Fragment><div class="gloom" id="gloom" aria-hidden="true"></div><div class="shaft" aria-hidden="true"><i id="lift"><b>0</b></i></div></Fragment>}
+    {veins.map(({ o, spot }) => <a class="vein" href={link(lang, `ores/${o.id}`)} style={at(spot)} title={oreName(o.data, lang)}><img src={cut(o.id)} alt={oreName(o.data, lang)} loading="lazy" /></a>)}
+    {placed.map((p) => {
+      const crew = of(p.id).filter((n) => !own(n));
+      return (
+        <div class:list={['spot', { left: p.data.left || placeSpot(p)![0] > 80 }]} style={at(placeSpot(p)!)}>
+          <a class:list={['pin', { rough: p.data.rough }]} href={placeLink(p, lang)} data-pin={p.id} data-from={p.data.at![1]}><i></i><b>{placeName(p, lang)}</b></a>
+          <span class="crew">
+            {crew.map((n) => <a class={`face ${faceKind(n)}`} href={link(lang, `npcs/${n.id}`)} data-pin={n.id} title={n.data.name}><img src={face(n)} alt={n.data.name} loading="lazy" /></a>)}
+            {p.data.beasts.map((id) => { const c = pick(creatures.find((x) => x.id === id)!.data.name, lang); return <a class="face whole beast" href={link(lang, `creatures/${id}`)} title={c}><img src={cut(id)} alt={c} loading="lazy" /></a>; })}
+          </span>
+        </div>
+      );
+    })}
+    {people.filter(own).map((n) => (
+      <div class:list={['spot', 'person', { left: n.data.left }]} style={at(npcSpot(n)!)}>
+        <a class:list={['pin', { rough: n.data.rough }]} href={link(lang, `npcs/${n.id}`)} data-pin={n.id}><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span><b>{n.data.name}</b></a>
+      </div>
+    ))}
+   </div>
+   {!deep && <div class="zoom"><button data-zoom="1.6" aria-label={t.zoomIn}>+</button><button data-zoom="0.625" aria-label={t.zoomOut}>−</button><button data-zoom="0" class="all">{t.seeAll}</button></div>}
+  </div>
+  <aside class="panel" id="panel">
+    <button class="shut" data-close aria-label={t.close}>×</button>
+    {places.filter((p) => p.data.at).map((p, i) => (
+      <article data-info={p.id} hidden={deep ? i > 0 : p.id !== 'elevator'}>
+        {p.data.img && <img class:list={['shot', { px: p.data.img.startsWith('scenes') }]} src={`/img/${p.data.img}.webp`} alt="" loading="lazy" />}
+        <h3>{placeName(p, lang)}</h3>
+        {deep ? <p class="dim">{p.data.depth && `${t.depth}: `}{placeDepth(p, lang)}</p> : <Coords xyz={p.data.xyz} lang={lang} />}
+        <p>{tr(p.data.text, lang)}</p>
+        {(of(p.id).length > 0 || p.data.beasts.length > 0) && <Faces people={of(p.id)} beasts={p.data.beasts} lang={lang} />}
+        {oresIn(p).length > 0 && <p class="ore-row">{oresIn(p).slice(0, 14).map((o) => <a href={link(lang, `ores/${o.id}`)} title={oreName(o.data, lang)}><img src={cut(o.id)} alt={oreName(o.data, lang)} loading="lazy" /></a>)}</p>}
+        <a class="btn" href={placeLink(p, lang)}>{t.openPage}</a>
+      </article>
+    ))}
+    {people.filter((n) => npcSpot(n)).map((n) => (
+      <article data-info={n.id} hidden>
+        <span class={`face big-face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span>
+        <h3>{n.data.name}</h3>
+        <Coords xyz={n.data.xyz} rough={n.data.rough} lang={lang} />
+        <p>{tr(n.data.text, lang)}</p>
+        <a class="btn" href={link(lang, `npcs/${n.id}`)}>{t.openPage}</a>
+      </article>
+    ))}
+  </aside>
+  {lost.length > 0 && <div class="lost"><h2>{t.notPlaced}</h2><ul class="chips">{lost.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul></div>}
+</div>

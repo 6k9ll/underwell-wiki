@@ -1,0 +1,76 @@
+# Everything sold, found or unlocked. Names stay as they appear in the game.
+# carry = pack space, damage = +% damage, extra = extra ore to forge, chance = % in a box, note = free text (translate it in src/i18n/data).
+# trade = price in trade coins. price is in coins and level is what unlocks it: leave them out when unknown. Picture (optional): public/img/gear/<img>.webp
+
+- { id: pack-drifters-pack, order: 1, kind: pack, name: "Drifter's pack", rarity: common, img: drifters-pack, carry: 38 }
+- { id: pack-ropers-pack, order: 2, kind: pack, name: "Roper's pack", rarity: common, price: 300, img: ropers-pack, carry: 48 }
+- { id: pack-field-satchel, order: 3, kind: pack, name: "Field satchel", rarity: uncommon, img: field-satchel, carry: 60 }
+- { id: pack-lamplighters-pack, order: 4, kind: pack, name: "Lamplighter's pack", rarity: uncommon, price: 1300, level: 6, img: lamplighters-pack, carry: 74 }
+- { id: pack-prospectors-pack, order: 5, kind: pack, name: "Prospector's pack", rarity: rare, level: 9, img: prospectors-pack, carry: 90 }
+- { id: pack-surveyors-pack, order: 6, kind: pack, name: "Surveyor's pack", rarity: rare, price: 4200, level: 13, img: surveyors-pack, carry: 108 }
+- { id: pack-geode-pack, order: 7, kind: pack, name: "Geode pack", rarity: epic, price: 7000, level: 17, img: geode-pack, carry: 128 }
+- { id: pack-furnace-pack, order: 8, kind: pack, name: "Furnace pack", rarity: legendary, level: 22, img: furnace-pack, carry: 155 }
+- { id: schematic-miners-way, order: 9, kind: schematic, name: "Miner's Way", rarity: common, img: miners-way, note: "Starting shape" }
+- { id: schematic-parrothead, order: 10, kind: schematic, name: "Parrothead", rarity: common, price: 300, img: parrothead, damage: 4 }
+- { id: schematic-strongarm, order: 11, kind: schematic, name: "Strongarm", rarity: uncommon, price: 500, img: strongarm, damage: 6 }
+- { id: schematic-gloomsong, order: 12, kind: schematic, name: "Gloomsong", rarity: uncommon, img: gloomsong, damage: 8 }
+- { id: schematic-flintlock, order: 13, kind: schematic, name: "Flintlock", rarity: uncommon, price: 1200, level: 6, img: flintlock, damage: 10, extra: 1 }
+- { id: schematic-champions, order: 14, kind: schematic, name: "Champion's", rarity: rare, price: 1800, level: 8, img: champions, damage: 12, extra: 1 }
+- { id: schematic-deepminer, order: 15, kind: schematic, name: "Deepminer", rarity: rare, price: 2600, level: 10, img: deepminer, damage: 14, extra: 1 }
+- { id: schematic-crystal-core, order: 16, kind: schematic, name: "Crystal Core", rarity: epic, price: 3800, level: 13, img: crystal-core, damage: 16, extra: 1 }
+- { id: schematic-needlepoint, order: 17, kind: schematic, name: "Needlepoint", rarity: epic, level: 16, img: needlepoint, damage: 18, extra: 2 }
+- { id: schematic-reaper, order: 18, kind: schematic, name: "Reaper", rarity: legendary, price: 8000, level: 19, img: reaper, damage: 20, extra: 2 }
+- { id: schematic-flintforged, order: 19, kind: schematic, name: "Flintforged", rarity: legendary, price: 12000, level: 23, img: flintforged, damage: 22, extra: 2 }
+- { id: drill-drill, order: 20, kind: drill, name: "Drill", rarity: common, img: drill, note: "The basic drill" }
+- { id: drill-emberjaw, order: 21, kind: drill, name: "Emberjaw", rarity: rare, price: 9000, level: 10, img: emberjaw, note: "1.7× faster, burns 1.5× coal, feeds itself" }
+- { id: drill-longbore, order: 22, kind: drill, name: "Longbore", rarity: epic, level: 15, img: longbore, note: "2.8× faster" }
+- { id: drill-sunauger, order: 23, kind: drill, name: "Sunauger", rarity: legendary, price: 54000, level: 21, img: sunauger, note: "4.5× faster, same coal, feeds itself" }
+- { id: pickbox-demon-king, order: 24, kind: pickbox, name: "Demon King", rarity: mythic, damage: 33, chance: 0.05, note: "Every 6th hit in a row lands twice as hard" }
+- { id: pickbox-spine-ripper, order: 25, kind: pickbox, name: "Spine Ripper", rarity: legendary, damage: 28, chance: 0.25 }
+- { id: pickbox-thornlash-reaper, order: 26, kind: pickbox, name: "Thornlash Reaper", rarity: epic, damage: 24, chance: 0.7 }
+- { id: pickbox-watchers-choice, order: 27, kind: pickbox, name: "Watcher's Choice", rarity: epic, damage: 20, chance: 3.0 }
+- { id: pickbox-twinfang, order: 28, kind: pickbox, name: "Twinfang", rarity: rare, damage: 17, chance: 8.0 }
+- { id: pickbox-sicklehorn, order: 29, kind: pickbox, name: "Sicklehorn", rarity: rare, damage: 14, chance: 15.0 }
+- { id: pickbox-longreach, order: 30, kind: pickbox, name: "Longreach", rarity: uncommon, damage: 11, chance: 28.0 }
+- { id: pickbox-reaptech, order: 31, kind: pickbox, name: "Reaptech", rarity: common, damage: 8, chance: 45.0 }
+- { id: packbox-duckmod-rig, order: 32, kind: packbox, name: "Duckmod Rig", rarity: mythic, carry: 180, chance: 0.1 }
+- { id: packbox-sprout-saddle, order: 33, kind: packbox, name: "Sprout Saddle", rarity: legendary, carry: 165, chance: 0.3 }
+- { id: packbox-voidscript-tome, order: 34, kind: packbox, name: "Voidscript Tome", rarity: epic, carry: 148, chance: 1.6 }
+- { id: packbox-dragonhide-pack, order: 35, kind: packbox, name: "Dragonhide Pack", rarity: rare, carry: 128, chance: 6.0 }
+- { id: packbox-wraithwing-chest, order: 36, kind: packbox, name: "Wraithwing Chest", rarity: rare, carry: 108, chance: 14.0 }
+- { id: packbox-solar-cell, order: 37, kind: packbox, name: "Solar Cell", rarity: uncommon, carry: 90, chance: 28.0 }
+- { id: packbox-old-telly, order: 38, kind: packbox, name: "Old Telly", rarity: common, carry: 75, chance: 50.0 }
+- { id: relic-grinning-toadstool, order: 39, kind: relic, name: "Grinning toadstool", rarity: common, from: "Daily rewards", note: "+7% XP from everything" }
+- { id: relic-watchers-scroll, order: 40, kind: relic, name: "Watcher's scroll", rarity: common, from: "Daily rewards", note: "+10% coins from jobs" }
+- { id: relic-fire-beetle, order: 41, kind: relic, name: "Fire beetle", rarity: common, from: "The Eclipsed", note: "+5% selling prices" }
+- { id: relic-celestial-ankh, order: 42, kind: relic, name: "Celestial ankh", rarity: rare, from: "The Eclipsed", note: "+5 pack space" }
+- { id: relic-wraithbone-wand, order: 43, kind: relic, name: "Wraithbone wand", rarity: rare, from: "The Eclipsed", note: "+5% mining damage" }
+- { id: relic-astral-orrery, order: 44, kind: relic, name: "Astral orrery", rarity: rare, from: "The Eclipsed", note: "+4% chance of double ore" }
+- { id: relic-haunted-codex, order: 45, kind: relic, name: "Haunted codex", rarity: epic, from: "The Eclipsed", note: "+10% slower sanity loss" }
+- { id: relic-ethereal-quill, order: 46, kind: relic, name: "Ethereal quill", rarity: rare, level: 10, from: "Circus", note: "+10 items your duck carries" }
+- { id: relic-veinseer-reliquary, order: 47, kind: relic, name: "Veinseer reliquary", rarity: epic, from: "The Eclipsed", note: "+15% pack space. J shows ore through rock and costs sanity" }
+- { id: relic-moonfall-plume, order: 48, kind: relic, name: "Moonfall plume", rarity: rare, from: "The Eclipsed", note: "Each ore has a 50% chance to stay with you when you die" }
+- { id: relic-sun-stone, order: 49, kind: relic, name: "Sun stone", rarity: legendary, from: "The Eclipsed", note: "A small sun lights your way with no lantern. Sanity stays at 50%" }
+- { id: relic-umbral-gourd, order: 50, kind: relic, name: "Umbral gourd", rarity: legendary, from: "The Eclipsed", note: "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%" }
+- { id: card-the-restless-tree, order: 52, kind: card, name: "The Restless Tree", rarity: common, img: the-restless-tree }
+- { id: card-first-light, order: 53, kind: card, name: "First Light", rarity: common, img: first-light }
+- { id: card-miners-together, order: 54, kind: card, name: "Miners Together", rarity: common, img: miners-together }
+- { id: card-the-green-below, order: 55, kind: card, name: "The Green Below", rarity: common, img: the-green-below }
+- { id: card-it-hears-you-digging, order: 56, kind: card, name: "It Hears You Digging", rarity: common, img: it-hears-you-digging }
+- { id: card-arakratians-artwork, order: 57, kind: card, name: "Arakratian's Artwork", rarity: common, img: arakratians-artwork }
+- { id: helmet-redband, order: 60, kind: helmet, name: "Redband lamp helmet", rarity: uncommon, price: 1200, level: 5, note: "Only changes the light" }
+- { id: helmet-straw, order: 61, kind: helmet, name: "Straw lamp hat", rarity: rare, price: 2500, level: 10, note: "Effect not recorded" }
+- { id: helmet-prospectors, order: 62, kind: helmet, name: "Prospector's lamp hat", rarity: rare, price: 4000, level: 14, note: "+2% mining damage" }
+- { id: helmet-goggles, order: 63, kind: helmet, name: "Tunneler's goggles", rarity: epic, level: 18, note: "+2% light" }
+- { id: helmet-ironvisor, order: 64, kind: helmet, name: "Ironvisor helmet", rarity: epic, price: 8000, level: 24, note: "+3% mining damage, +3% health" }
+- { id: helmet-jinglejack, order: 65, kind: helmet, name: "Jinglejack's cap", rarity: legendary, price: 14000, note: "+2% mining damage, +2% carry, +2% stamina, 2% slower sanity loss" }
+- { id: alter-veteran, order: 66, kind: alter, name: "Veteran miner's helmet", rarity: uncommon, price: 2000, level: 8, note: "Ingredients not recorded" }
+- { id: alter-silver, order: 67, kind: alter, name: "Raw silver (2)", rarity: rare, price: 60, note: "Takes 12 raw iron" }
+- { id: alter-bloodglass, order: 68, kind: alter, name: "Bloodglass", rarity: legendary, price: 150, note: "Ingredients not recorded" }
+- { id: hold-ironwing, order: 70, kind: hold, name: "Ironwing", rarity: rare, damage: 25, extra: 2, trade: 100 }
+- { id: hold-pumpjack, order: 71, kind: hold, name: "Pumpjack", rarity: rare, trade: 130, note: "Effect not recorded" }
+- { id: hold-stirrup, order: 72, kind: hold, name: "Stirrup", rarity: rare, damage: 29, extra: 2, trade: 160 }
+- { id: hold-tidecutter, order: 73, kind: hold, name: "Tidecutter", rarity: legendary, damage: 32, extra: 2, trade: 320, note: "Each hit swings faster, up to +50%" }
+- { id: hold-bloodwing, order: 74, kind: hold, name: "Bloodwing", rarity: legendary, damage: 32, extra: 2, trade: 350, note: "Every hit gives you 4 health" }
+- { id: hold-powderjaw, order: 75, kind: hold, name: "Powderjaw", rarity: legendary, damage: 34, extra: 2, trade: 380, note: "After 5 hits, every third hit blasts and weakens the ore around it. Loud" }
+- { id: hold-muffler, order: 76, kind: hold, name: "Muffler coat", rarity: rare, trade: 200, note: "Creatures are 10% less aggressive" }

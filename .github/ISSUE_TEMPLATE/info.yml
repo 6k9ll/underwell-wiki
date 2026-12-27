@@ -1,0 +1,42 @@
+name: Send info or a fix
+description: Tell us what is missing or wrong on a page.
+title: '[Info] '
+body:
+- type: input
+  id: page
+  attributes:
+    label: Page
+    description: Which page is this about?
+    placeholder: /en/npcs/maestro/
+  validations:
+    required: true
+- type: dropdown
+  id: kind
+  attributes:
+    label: What are you sending?
+    options:
+    - Missing information
+    - Something is wrong
+    - Translation
+    - Picture
+    - Something else
+  validations:
+    required: true
+- type: input
+  id: coords
+  attributes:
+    label: Coordinates (optional)
+    description: As shown on your screen
+    placeholder: x -88, y 1808, z 51
+- type: textarea
+  id: details
+  attributes:
+    label: Details
+    description: Write in any language. You can drop screenshots here; please hide
+      other players' names.
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Game version (optional)

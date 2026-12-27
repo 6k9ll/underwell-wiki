@@ -1,0 +1,80 @@
+---
+// Page shell: the elevator rail with every section, a top strip and the footer.
+import '@fontsource/fondamento/400.css';
+import '@fontsource/merriweather/400.css';
+import '@fontsource/merriweather/700.css';
+import '../styles/wiki.css';
+import { ui, languages, langs, type Lang } from '../i18n/ui';
+import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, GAME, DISCORD } from '../lib/wiki';
+interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string }
+const { lang, title, path = '', description, accent } = Astro.props;
+const t = ui[lang];
+const top = path.split('/')[0];
+const here = sections.find((s) => s.id === top);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title ? `${title} | Underwell Wiki` : 'Underwell Wiki'}</title>
+    <meta name="description" content={description ?? t.lead} />
+    <meta name="theme-color" content="#0e1519" />
+    <link rel="icon" href={icon('logo')} type="image/webp" />
+    {Astro.site && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(link(l, path), Astro.site)} />)}
+    <script is:inline defer src="/wiki.js"></script>
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
+  </head>
+  <body>
+    <div class={`site in-${here?.data.group ?? 'home'}`} style={`--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`}>
+      <aside class="rail" id="rail">
+        <a class="brand" href={link(lang)}><img src={icon('logo')} alt="" width="44" height="44" />Underwell Wiki</a>
+        <nav aria-label={t.contents}>
+          {groups.map((g) => (
+            <section>
+              <h2>{t[g]}</h2>
+              <ul>
+                {sections.filter((s) => s.data.group === g).map((s) => (
+                  <li><a href={link(lang, s.id)} aria-current={path === s.id ? 'page' : top === s.id ? 'true' : undefined} style={`--c:${tint(`icon:${s.id}`)}`}><img src={icon(s.id)} alt="" width="22" height="22" />{pick(s.data.name, lang)}</a>
+                    {top === s.id && places.some((p) => p.data.half === s.id) && (
+                      <ul class="stops">{places.filter((p) => p.data.half === s.id).map((p) => <li><a href={placeLink(p, lang)} aria-current={path === `${s.id}/${p.id}` ? 'page' : undefined}>{placeName(p, lang)}</a></li>)}</ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <i class="car" id="car" aria-hidden="true"></i>
+        </nav>
+      </aside>
+      <button class="shade" data-menu tabindex="-1" aria-hidden="true"></button>
+      <div class="page">
+        <header class="strip">
+          <button class="burger" data-menu aria-label={t.menu} aria-controls="rail"><i></i></button>
+          <a class="brand small" href={link(lang)}><img src={icon('logo')} alt="" width="32" height="32" />Underwell</a>
+          <button class="find" data-search aria-label={t.search}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>{t.search}</span><kbd>/</kbd></button>
+          <a class="play" href={GAME}>{t.play}</a>
+          <label class="lang" title={t.language}>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
+            <span aria-hidden="true">{lang.toUpperCase()}</span>
+            <select id="lang" aria-label={t.language}>
+              {langs.map((l) => <option value={link(l, path)} lang={l} selected={l === lang}>{languages[l]}</option>)}
+            </select>
+          </label>
+        </header>
+        <slot />
+        <footer>
+          <p><a class="btn quiet" href={report(link(lang, path))} target="_blank" rel="noopener">{t.report}</a></p>
+          <p>{t.legal}</p>
+          <p>{t.source}</p>
+          <p><a href={GAME}>{t.play}</a><a href={DISCORD}>{t.discord}</a></p>
+        </footer>
+      </div>
+    </div>
+    <div class="track" id="track" title={t.cart} aria-hidden="true"><i class="run"></i><span class="cart" id="cart"><b id="depth-out"></b></span></div>
+    <dialog id="search" aria-label={t.search}>
+      <input id="q" type="search" autocomplete="off" placeholder={t.searchHint} aria-label={t.search} data-lang={lang} />
+      <ul id="results" data-none={t.noResults}></ul>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+---
+// "Mark as found" button. Progress is saved in the visitor's browser.
+import { ui, type Lang } from '../i18n/ui';
+const { lang, id } = Astro.props as { lang: Lang; id: string };
+---
+<button class="found" data-found={id} aria-pressed="false" data-on={ui[lang].found} data-off={ui[lang].mark}>{ui[lang].mark}</button>

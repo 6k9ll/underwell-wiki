@@ -1,0 +1,10 @@
+---
+// Small links to people and creatures.
+import type { Lang } from '../i18n/ui';
+import { link, pick, cut, face, faceKind, creatures, type Npc } from '../lib/wiki';
+const { people = [], beasts = [], lang } = Astro.props as { people?: Npc[]; beasts?: string[]; lang: Lang };
+---
+<ul class="faces-row">
+  {people.map((n) => <li><a href={link(lang, `npcs/${n.id}`)}><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span>{n.data.name}</a></li>)}
+  {beasts.map((id) => <li><a href={link(lang, `creatures/${id}`)}><span class="face whole beast"><img src={cut(id)} alt="" loading="lazy" /></span>{pick(creatures.find((c) => c.id === id)!.data.name, lang)}</a></li>)}
+</ul>

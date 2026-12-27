@@ -1,0 +1,26 @@
+---
+// Creature viewer: choose one from the strip and it steps into the light.
+import { ui, tr, type Lang } from '../i18n/ui';
+import { creatures, pick, term, link, cut } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+<section class="den" id="bestiary">
+  <div class="intro"><h2>{t.bestiary}</h2><p>{t.bestiaryHelp}</p></div>
+  <div class="stage">
+    {creatures.map(({ id, data: c }, i) => (
+      <article id={`beast-${id}`} hidden={i !== 6}>
+        <div class="light"><img src={cut(id)} alt={pick(c.name, lang)} loading="lazy" /></div>
+        <div>
+          <h3>{pick(c.name, lang)}</h3>
+          {c.effect && <p class="tag">{term(c.effect, lang)}</p>}
+          <p>{pick(c.about, lang)}</p>
+          <a class="btn" href={link(lang, `creatures/${id}`)}>{t.survive}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <ul class="strip-beasts">
+    {creatures.map(({ id, data: c }, i) => <li><button data-beast={id} aria-pressed={i === 6 ? 'true' : 'false'} aria-label={pick(c.name, lang)} title={pick(c.name, lang)}><img src={cut(id)} alt="" loading="lazy" /></button></li>)}
+  </ul>
+</section>

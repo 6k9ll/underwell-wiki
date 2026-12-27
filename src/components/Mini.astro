@@ -1,0 +1,23 @@
+---
+// A piece of the map centred on one place or person.
+import type { Lang } from '../i18n/ui';
+import { MAPS, link, npcSpot, placeSpot, placeName, places, type Npc, type Place } from '../lib/wiki';
+const { place, npc, lang, small } = Astro.props as { place?: Place; npc?: Npc; lang: Lang; small?: boolean };
+const half = (place ?? npc)!.data.half;
+const spot = npc ? npcSpot(npc) : placeSpot(place);
+const map = MAPS[half];
+const home = place ?? places.find((p) => p.id === npc!.data.place);
+const own = Boolean(npc?.data.xyz && half === 'sunwell');
+const rough = own ? npc!.data.rough : home?.data.rough;
+const [px, py] = spot ?? [50, 50];
+// Keep the drawing's edges out of the frame: the pin moves instead.
+const [w, mx, my] = half === 'sunwell' ? [60, small ? 17 : 29, 14] : [40, small ? 26 : 43, 9];
+const keep = (n: number, m: number) => Math.min(100 - m, Math.max(m, n));
+const [x, y] = [keep(px, mx), keep(py, my)];
+const dot = `translate:${(((px - x) * w) / 100).toFixed(2)}rem ${(((py - y) * w * map.h) / map.w / 100).toFixed(2)}rem`;
+---
+<a class:list={['minimap', half, { lost: !spot }]} href={`${link(lang, half)}${own ? '#' + npc!.id : home ? '#' + home.id : ''}`}>
+  <img class="px" src={map.img} alt="" loading="lazy" style={`aspect-ratio:${map.w}/${map.h};transform:translate(-${x}%,-${y}%)`} />
+  {spot && <i class:list={['dot', { rough }]} style={dot}></i>}
+  <span>{own || !home ? npc!.data.name : placeName(home, lang)}</span>
+</a>

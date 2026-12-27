@@ -1,0 +1,59 @@
+---
+// Every other section: Markdown text, plus data blocks where there are any.
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Gear from '../../components/Gear.astro';
+import Race from '../../components/Race.astro';
+import Planner from '../../components/Planner.astro';
+import Codes from '../../components/Codes.astro';
+import { ui, langs, type Lang } from '../../i18n/ui';
+import { sections, ores, races, raceIcon, item, pick, link, cut, tint } from '../../lib/wiki';
+export const getStaticPaths = () => langs.flatMap((lang) => sections.filter((s) => !['ores', 'creatures', 'npcs', 'sunwell', 'underwell'].includes(s.id)).map((s) => ({ params: { lang, section: s.id }, props: { s } })));
+const lang = Astro.params.lang as Lang;
+const { s } = Astro.props;
+const t = ui[lang];
+const pages = await getCollection('pages');
+const entry = pages.find((p) => p.id === `${lang}/${s.id}`);
+const Content = entry && (await render(entry)).Content;
+const heads = ores.filter((o) => o.data.head && o.data.material).sort((a, b) => b.data.head!.power - a.data.head!.power);
+const power = Math.max(...heads.map((o) => o.data.head!.power));
+---
+<Page lang={lang} title={pick(s.data.name, lang)} path={s.id} wide={s.id === 'races'}>
+  {Content && <div class={`prose p-${s.id}`}><Content /></div>}
+  {s.id === 'pickaxes' && (
+    <Fragment>
+      <h2>{t.schematics}</h2><Gear kind="schematic" lang={lang} />
+      <h2>{t.headsTable}</h2>
+      <table>
+        <thead><tr><th>{t.material}</th><th>{t.tier}</th><th>{t.power}</th><th>{t.handle}</th></tr></thead>
+        <tbody>{heads.map((o) => <tr><td><a class="mat" href={link(lang, `ores/${o.id}`)}><img src={cut(o.id)} alt="" loading="lazy" />{item(o.data.material!, lang)}</a></td><td>{o.data.head!.tier}</td><td><span class="bar" style={`--v:${(o.data.head!.power / power) * 100}%;--c:${tint(o.id)}`}>{o.data.head!.power}</span></td><td>×{o.data.handle?.toFixed(2)}</td></tr>)}</tbody>
+      </table>
+    </Fragment>
+  )}
+  {s.id === 'races' && (
+    <div class="picker">
+      <ul class="faces">
+        {races.map((r, i) => <li><button class={`q-${r.data.rarity}`} data-race={r.id} aria-pressed={i === 0 ? 'true' : 'false'}><img src={raceIcon(r)} alt="" width="56" height="56" /><b>{r.data.name}</b><small>{t[`q-${r.data.rarity}`]}</small></button></li>)}
+      </ul>
+      {races.map((r, i) => <div data-panel={r.id} hidden={i > 0}><Race race={r} lang={lang} link={link(lang, `races/${r.id}`)} /></div>)}
+    </div>
+  )}
+  {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /></Fragment>}
+  {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
+  {s.id === 'relics' && <Fragment><h2>{t.relicsKnown}</h2><Gear kind="relic" lang={lang} /></Fragment>}
+  {s.id === 'shop' && (
+    <Fragment>
+      <h2>{t.pickBox}</h2><div class="box"><img src="/img/gear/pickaxe-box.webp" alt="" /><Gear kind="pickbox" lang={lang} /></div>
+      <h2>{t.packBox}</h2><div class="box"><img src="/img/gear/backpack-box.webp" alt="" /><Gear kind="packbox" lang={lang} /></div>
+      <h2>{t.cards}</h2><Gear kind="card" lang={lang} />
+    </Fragment>
+  )}
+  {s.id === 'jobs' && <Planner lang={lang} />}
+  {s.id === 'codes' && (
+    <Fragment>
+      <p>{t.codesHelp}</p>
+      <Codes lang={lang} />
+      <p class="note">{t.codesDate}</p>
+    </Fragment>
+  )}
+</Page>

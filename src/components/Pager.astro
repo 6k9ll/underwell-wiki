@@ -1,0 +1,12 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { pick, link } from '../lib/wiki';
+const { lang, list, id, base } = Astro.props as { lang: Lang; list: any[]; id: string; base: string };
+const i = list.findIndex((x) => x.id === id);
+const [prev, next] = [list[i - 1], list[i + 1]];
+const name = (x: any) => (typeof x.data.name === 'string' ? x.data.name : pick(x.data.name, lang));
+---
+<nav class="pager">
+  {prev && <a rel="prev" href={link(lang, `${base}/${prev.id}`)}><small>{ui[lang].prev}</small>{name(prev)}</a>}
+  {next && <a rel="next" href={link(lang, `${base}/${next.id}`)}><small>{ui[lang].next}</small>{name(next)}</a>}
+</nav>

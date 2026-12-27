@@ -1,0 +1,10 @@
+---
+// X, Y and Z as the game shows them. Unknown values are shown as "?".
+import { ui, type Lang } from '../i18n/ui';
+const { xyz, rough, lang } = Astro.props as { xyz?: number[]; rough?: boolean; lang: Lang };
+const t = ui[lang];
+---
+<div class:list={['coords', { none: !xyz }]} aria-label={t.coords}>
+  {['x', 'y', 'z'].map((k, i) => <span class={k}><small>{k}</small>{xyz ? xyz[i] : '?'}</span>)}
+  <em>{!xyz ? t.noCoords : rough ? t.approx : t.coords}</em>
+</div>

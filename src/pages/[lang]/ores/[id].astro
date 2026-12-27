@@ -1,0 +1,42 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Pager from '../../../components/Pager.astro';
+import Found from '../../../components/Found.astro';
+import { ui, langs, type Lang } from '../../../i18n/ui';
+import { ores, pick, stats, fill, term, item, link, cut, tint, opens, oreId, oreName, overlaps, places, placeName, placeLink, MAX_DEPTH } from '../../../lib/wiki';
+export const getStaticPaths = () => langs.flatMap((lang) => ores.map((ore) => ({ params: { lang, id: ore.id }, props: { ore } })));
+const lang = Astro.params.lang as Lang;
+const { ore } = Astro.props;
+const t = ui[lang];
+const o = ore.data;
+const name = pick(o.name, lang);
+const { from, to = MAX_DEPTH } = o.depth;
+const next = opens(o.material);
+const homes = places.filter((p) => p.data.zone && o.zones.includes(p.data.zone));
+const near = ores.filter((x) => x.id !== ore.id && x.data.kind !== 'unknown' && x.data.kind !== 'ground' && overlaps(x.data, o)).slice(0, 12);
+const tile = (id: string, label: string) => ({ id, label });
+const needs = (o.breaksWith ?? []).map((m) => tile(oreId(m)!, item(m, lang)));
+---
+<Page lang={lang} title={name} path={`ores/${ore.id}`} accent={tint(ore.id)} picture="cut" sub={lang !== 'en' && o.kind !== 'unknown' ? fill(t.inGame, { n: o.name.en }) : undefined}>
+  <div class="entry">
+    <div class={`card r-${o.rarity ?? "none"}`}>
+      <div class="light"><img src={cut(ore.id)} alt={name} /></div>
+      {o.rarity && <p class="tag">{term(o.rarity, lang)}</p>}
+      <div class="depthbar"><span>{t.depth}</span><div><i style={`left:${(from / MAX_DEPTH) * 100}%;width:${((to - from) / MAX_DEPTH) * 100}%`}></i></div><small>0</small><small>{MAX_DEPTH}</small></div>
+      {o.kind !== 'unknown' && <Found lang={lang} id={`ores/${ore.id}`} />}
+    </div>
+    <div>
+      {o.kind === 'unknown' ? <p>{fill(t.mystery, { n: from })}</p> : <dl class="stats">{stats(o, lang).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+      {(needs.length > 0 || o.refine || next.length > 0) && (
+        <div class="chain">
+          <div><h2>{t.needsFirst}</h2>{needs.length ? <ul>{needs.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" />{n.label}</a></li>)}</ul> : <p>{t.anyPick}</p>}</div>
+          {o.refine && <div class="mid"><h2>{t.becomes}</h2><p><img src={cut(ore.id)} alt="" />{item(o.refine.into, lang)}</p></div>}
+          {next.length > 0 && <div><h2>{t.opens}</h2><ul>{next.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" />{oreName(n.data, lang)}</a></li>)}</ul></div>}
+        </div>
+      )}
+      {homes.length > 0 && <Fragment><h2>{t.foundIn}</h2><ul class="chips">{homes.map((p) => <li><a href={placeLink(p, lang)}>{placeName(p, lang)}</a></li>)}</ul></Fragment>}
+      {o.kind !== 'ground' && near.length > 0 && <Fragment><h2>{t.sameDepth}</h2><ul class="mini">{near.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" loading="lazy" />{oreName(n.data, lang)}</a></li>)}</ul></Fragment>}
+    </div>
+  </div>
+  <Pager lang={lang} list={ores} id={ore.id} base="ores" />
+</Page>

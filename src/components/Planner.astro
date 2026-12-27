@@ -1,0 +1,33 @@
+---
+// Level planner: every row carries its level and public/wiki.js shows what applies.
+import { getCollection } from 'astro:content';
+import { ui, tr, type Lang } from '../i18n/ui';
+import { gear, fill } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const kinds = ['pack', 'schematic', 'drill'] as const;
+const hook = gear.filter((g) => (kinds as readonly string[]).includes(g.data.kind));
+const rows = [
+  ...(await getCollection('unlocks')).map((u) => ({ level: u.data.level, who: u.data.who, what: tr(u.data.what, lang) })),
+  ...hook.filter((g) => g.data.level).map((g) => ({ level: g.data.level!, who: 'Hook', what: `${g.data.name} (${low(t[g.data.kind as 'pack'])})` })),
+].sort((a, b) => a.level - b.level);
+function low(s: string) { return lang === 'de' ? s : s.toLocaleLowerCase(lang); }
+---
+<section class="planner" id="planner">
+  <h2>{t.planner}</h2>
+  <p>{t.plannerHelp}</p>
+  <div class="dial"><output id="lvl-out" data-tpl={t.level}>{fill(t.level, { n: 10 })}</output><input id="lvl" type="range" min="1" max="25" value="10" aria-label={t.planner} /></div>
+  <h3>{t.best}</h3>
+  <ul class="gear best">
+    {kinds.map((k) => hook.filter((g) => g.data.kind === k).map(({ data: g }) => (
+      <li class={`q-${g.rarity}`} data-best={k} data-level={g.level ?? 1} hidden>
+        <img src={`/img/gear/${g.img}.webp`} alt="" /><small>{t[k]}</small><b>{g.name}</b>
+        <span>{g.carry ? fill(t.carries, { n: g.carry }) : g.damage ? fill(t.damage, { n: g.damage }) : tr(g.note ?? '', lang)}</span>
+      </li>
+    )))}
+  </ul>
+  <h3>{t.nextUp}</h3>
+  <p id="lvl-next" data-none={t.allDone} data-tpl={t.level}></p>
+  <h3>{t.unlocked}</h3>
+  <ol class="unlocks">{rows.map((u) => <li data-unlock={u.level}><b>{u.level}</b><span>{tr(u.who, lang)}</span><em>{u.what}</em></li>)}</ol>
+</section>

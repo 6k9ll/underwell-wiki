@@ -1,0 +1,133 @@
+# Races. source: game = seen in the race menu, players = player guide on the official Discord. Icon: public/img/icons/race-<id>.webp
+
+- id: miner
+  order: 1
+  name: Miner
+  rarity: common
+  odds: "42.0%"
+  use: "always on"
+  gives: ["Works with every tool, lantern and pack", "Now and then a vein gives one extra ore"]
+  costs: ["No special power"]
+  tiers: ["+5% XP from everything", "+10% XP, +5% mining damage", "+15% XP, +10% mining damage, +5 pack space", "Shift call: people digging near you share a little of your lucky strike"]
+  source: game
+
+- id: hauler
+  order: 2
+  name: Hauler
+  rarity: uncommon
+  odds: "15.4%"
+  use: "always on"
+  gives: ["+10 pack space in leg pouches"]
+  costs: ["Walks 8% slower"]
+  tiers: ["Pouches hold 15, a little less slow", "Pouches hold 21, barely slowed", "Pouches hold 28, no longer slowed", "Pack mule: others can load ore into your pouches and get it back on the surface"]
+  source: game
+
+- id: emberheart
+  order: 3
+  name: Emberheart
+  rarity: uncommon
+  odds: "13.8%"
+  use: "F to feed it"
+  gives: ["A lamp in the chest, so both hands stay free", "15% brighter than a carried lantern"]
+  costs: ["Cannot carry a lantern", "Still burns coal"]
+  tiers: ["Chest lamp 25% brighter", "35% brighter, sanity drains 5% slower", "50% brighter, sanity drains 10% slower", "Hearth: lanterns near you burn 15% less and minds recover a little in your light"]
+  source: game
+
+- id: owl-eye
+  order: 4
+  name: Owl-eye
+  rarity: uncommon
+  odds: "11.8%"
+  use: "T opens the eye"
+  gives: ["Sees in the dark for 20 seconds"]
+  costs: ["The eye then rests for 60 seconds", "Seeing is not light, so the dark still comes for you"]
+  tiers: ["Open 28 s, rests 52 s", "Open 36 s, rests 44 s", "Open 45 s, rests 35 s, sees further", "Shared sight: people nearby see a little too"]
+  source: game
+
+- id: hushed
+  order: 5
+  name: Hushed
+  rarity: rare
+  odds: "8.7%"
+  use: "always on"
+  gives: ["Sanity drains half as fast", "Underground sounds are muffled"]
+  costs: ["None"]
+  tiers: ["Sanity drains 58% slower", "66% slower", "Four times slower, and the last of it can never be taken", "Quiet company: minds near you slip 15% slower"]
+  source: game
+
+- id: dwarf
+  order: 6
+  name: Dwarf
+  rarity: rare
+  odds: "6.7%"
+  use: "always on"
+  gives: ["20% faster on foot", "Half the size, lands lighter and treads quieter"]
+  costs: ["8 less pack space"]
+  tiers: ["+25% speed, carries a little more", "+30% speed, carries more", "+36% speed, carries almost a full pack", "Pathfinder: those who follow closely walk 6% faster and quieter"]
+  source: game
+
+- id: weaver
+  order: 7
+  name: Weaver
+  rarity: epic
+  odds: "not shown"
+  use: "T unfolds the legs"
+  gives: ["Four legs make you 25% faster and taller", "Walks on walls and ceilings"]
+  costs: ["The legs burn 2 lantern fuel every second"]
+  tiers: ["Legs burn 15% less fuel", "30% less fuel", "Half the fuel, and they hold 8 seconds after it runs out", "Silk line: lay a short line that anyone can climb"]
+  source: game
+
+- id: sunforged
+  order: 8
+  name: Sunforged
+  rarity: epic
+  odds: "1.0%"
+  use: "T picks a boost"
+  gives: ["Panels charge a battery in daylight", "Spend it on one boost: speed, damage, jump or carry"]
+  costs: ["A boost needs a full battery", "No charge at night or underground"]
+  tiers: ["Charges 30% faster", "60% faster", "Twice as fast, and runs two boosts at once", "Jump start: put fuel in the lantern of the digger beside you"]
+  source: game
+
+- id: gnawer
+  order: 9
+  name: Gnawer
+  rarity: legendary
+  odds: "0.51%"
+  use: "T opens your gut"
+  gives: ["Eats rock and ore", "Rock turns into coins", "Metal hardens the body for a while and gems steady the mind"]
+  costs: ["A full gut has to empty first", "What you eat is not sold"]
+  tiers: ["Digests 25% faster", "50% faster", "Twice as fast, and a full gut takes one more ore or gem", "Share the meal: gives health and a steadier mind to the digger beside you"]
+  source: game
+
+- id: hollow
+  order: 10
+  name: Hollow
+  rarity: legendary
+  odds: "0.10%"
+  use: "T to shadow step, once awakened"
+  gives: ["Sees without light below", "Sanity holds in the dark", "A red lantern wards off light while it is fed"]
+  costs: ["Light drains sanity and brings the hands", "Daylight slowly wears on it", "Its red light hurts the sanity of others nearby"]
+  tiers: ["Daylight wears slower, two steps of 16 studs", "Slower still, three steps in a row and further", "Daylight barely touches it, steps reach 32 studs", "Shade: your ward stops hurting those near you, and the hands are slower to come"]
+  source: game
+
+- id: many-eyed
+  order: 11
+  name: Many-Eyed
+  rarity: secret
+  odds: "quest only"
+  use: "T escapes when all eyes are open"
+  gives: ["Two of 12 eyes open when you drive off a hunter or get hurt below", "All open: sanity fills, slips 1.2 times slower, +20% mining damage, and you see creatures through walls", "Escape to a hollow of your own with your pack"]
+  costs: ["The eyes close after the escape", "An eye only opens the hard way"]
+  tiers: ["Eyes rest half as long", "Sees further through rock", "Sanity slips 1.4 times slower", "Open their eyes: mark a creature for people near you for 15 seconds"]
+  source: players
+
+- id: eclipseborn
+  order: 12
+  name: Eclipseborn
+  rarity: secret
+  odds: "eclipse quill"
+  use: "always on"
+  gives: ["Glows, so it needs no lantern or fuel", "Sanity slips at 15% of the usual pace, and half as fast for people within 24 studs", "Day: +25% mining damage", "Night: sees in the dark, carries 5% more, and half the time hunters pass by"]
+  costs: ["Cannot carry a lantern or wear a helmet", "Each half of the gift sleeps while the other is awake"]
+  tiers: []
+  source: players

@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Descent from '../../components/Descent.astro';
+import Bestiary from '../../components/Bestiary.astro';
+import Codes from '../../components/Codes.astro';
+import { ui, type Lang } from '../../i18n/ui';
+import { langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, MAPS } from '../../lib/wiki';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const pages = await getCollection('pages');
+const news = pages.find((p) => p.id === `${lang}/updates`)!;
+const [, version, date, body] = news.body!.match(/## (.+)\n(.+)\n((?:- .+\n?)+)/)!;
+const name = (id: string) => pick(sections.find((s) => s.id === id)!.data.name, lang);
+const quick = [['ores', cut('ruby')], ['creatures', cut('tree-bug')], ['races', icon('races')], ['pickaxes', icon('pickaxes')], ['guides', cut('trader')], ['quests', icon('quests')]];
+---
+<Base lang={lang}>
+  <main class="home">
+    <section class="hero" id="hero">
+      <img class="px" src={scene('sunwell-night')} alt="" />
+      <div class="dark" aria-hidden="true"><i id="lamp"></i></div>
+      <div class="title">
+        <h1>Underwell Wiki</h1>
+        <p>{t.lead}</p>
+        <button class="big" data-search><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>{t.searchHint}</span><kbd>/</kbd></button>
+      </div>
+      <nav class="quick" aria-label={t.quick}>
+        {quick.map(([id, img]) => <a href={link(lang, id)} style={`--c:${tint(`icon:${id}`)}`}><img src={img} alt="" /><b>{name(id)}</b></a>)}
+      </nav>
+    </section>
+    <section class="board">
+      <div class="codebox">
+        <h2>{t.codesTitle}</h2>
+        <Codes lang={lang} />
+        <p class="note">{t.codesDate}</p>
+      </div>
+      <div class="news">
+        <h2>{t.latest}</h2>
+        <h3>{version}</h3>
+        <p class="note">{date}</p>
+        <ul>{body.trim().split('\n').slice(0, 4).map((l) => <li>{l.slice(2)}</li>)}</ul>
+        <a class="btn quiet" href={link(lang, 'updates')}>{t.allUpdates}</a>
+      </div>
+      <a class="winter" href={link(lang, 'events')}>
+        <img class="px" src={scene('sunwell-winter')} alt="" loading="lazy" />
+        <span class="count" data-until="2027-01-01T00:00:00Z" data-days={t.days} data-hours={t.hours} data-over={t.eventOver}><span>{t.eventEnds}</span><b></b></span>
+      </a>
+    </section>
+    <section class="halves">
+      <div class="intro"><h2>{t.halves}</h2><p>{t.halvesHelp}</p></div>
+      {(['sunwell', 'underwell'] as const).map((h) => (
+        <a class={`door ${h}`} href={link(lang, h)}>
+          <img class="px" src={h === 'sunwell' ? scene('town') : MAPS.underwell.img} alt="" loading="lazy" />
+          <span><b>{name(h)}</b><small>{places.filter((p) => p.data.half === h).map((p) => placeName(p, lang)).slice(0, 7).join(', ')}</small></span>
+        </a>
+      ))}
+    </section>
+    <Descent lang={lang} />
+    <Bestiary lang={lang} />
+  </main>
+</Base>

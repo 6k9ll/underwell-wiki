@@ -1,0 +1,151 @@
+# Items: name in each language. English is shown when a language is missing.
+
+- id: copper
+  name: { en: "Copper", es: "Cobre", pt: "Cobre", tr: "Bakır" }
+- id: tin
+  name: { en: "Tin", es: "Estaño", pt: "Estanho", tr: "Kalay" }
+- id: iron
+  name: { en: "Iron", es: "Hierro", pt: "Ferro", tr: "Demir" }
+- id: lead
+  name: { en: "Lead", es: "Plomo", pt: "Chumbo", tr: "Kurşun" }
+- id: zinc
+  name: { en: "Zinc", es: "Zinc", pt: "Zinco", tr: "Çinko" }
+- id: nickel
+  name: { en: "Nickel", es: "Níquel", pt: "Níquel", tr: "Nikel" }
+- id: cobalt
+  name: { en: "Cobalt", es: "Cobalto", pt: "Cobalto", tr: "Kobalt" }
+- id: silver
+  name: { en: "Silver", es: "Plata", pt: "Prata", tr: "Gümüş" }
+- id: titanium
+  name: { en: "Titanium", es: "Titanio", pt: "Titânio", tr: "Titanyum" }
+- id: gold
+  name: { en: "Gold", es: "Oro", pt: "Ouro", tr: "Altın" }
+- id: platinum
+  name: { en: "Platinum", es: "Platino", pt: "Platina", tr: "Platin" }
+- id: mithril
+  name: { en: "Mithril", es: "Mithril", pt: "Mithril", tr: "Mithril" }
+- id: adamantite
+  name: { en: "Adamantite", es: "Adamantita", pt: "Adamantita", tr: "Adamantit" }
+- id: topaz
+  name: { en: "Topaz", es: "Topacio", pt: "Topázio", tr: "Topaz" }
+- id: amethyst
+  name: { en: "Amethyst", es: "Amatista", pt: "Ametista", tr: "Ametist" }
+- id: ruby
+  name: { en: "Ruby", es: "Rubí", pt: "Rubi", tr: "Yakut" }
+- id: sapphire
+  name: { en: "Sapphire", es: "Zafiro", pt: "Safira", tr: "Safir" }
+- id: sunstone
+  name: { en: "Sunstone", es: "Piedra solar", pt: "Pedra do sol", tr: "Güneş taşı" }
+- id: opal
+  name: { en: "Opal", es: "Ópalo", pt: "Opala", tr: "Opal" }
+- id: diamond
+  name: { en: "Diamond", es: "Diamante", pt: "Diamante", tr: "Elmas" }
+- id: moonstone
+  name: { en: "Moonstone", es: "Piedra lunar", pt: "Pedra da lua", tr: "Ay taşı" }
+- id: crystalium
+  name: { en: "Crystalium", es: "Crystalium", pt: "Crystalium", tr: "Crystalium" }
+- id: emerald
+  name: { en: "Emerald", es: "Esmeralda", pt: "Esmeralda", tr: "Zümrüt" }
+- id: obsidian
+  name: { en: "Obsidian", es: "Obsidiana", pt: "Obsidiana", tr: "Obsidyen" }
+- id: coal
+  name: { en: "Coal", es: "Carbón", pt: "Carvão", tr: "Kömür" }
+- id: meteorite
+  name: { en: "Meteorite", es: "Meteorito", pt: "Meteorito", tr: "Göktaşı" }
+- id: nest-pearl
+  name: { en: "Nest pearl", es: "Perla del nido", pt: "Pérola do ninho", tr: "Yuva incisi" }
+- id: bloodglass
+  name: { en: "Bloodglass", es: "Vidrio de sangre", pt: "Vidro de sangue", tr: "Kan camı" }
+- id: raw-copper
+  name: { en: "Raw copper", es: "Cobre en bruto", pt: "Cobre em bruto", tr: "Ham bakır" }
+- id: copper-ingot
+  name: { en: "Copper ingot", es: "Lingote de cobre", pt: "Lingote de cobre", tr: "Bakır külçesi" }
+- id: raw-tin
+  name: { en: "Raw tin", es: "Estaño en bruto", pt: "Estanho em bruto", tr: "Ham kalay" }
+- id: tin-ingot
+  name: { en: "Tin ingot", es: "Lingote de estaño", pt: "Lingote de estanho", tr: "Kalay külçesi" }
+- id: raw-iron
+  name: { en: "Raw iron", es: "Hierro en bruto", pt: "Ferro em bruto", tr: "Ham demir" }
+- id: iron-ingot
+  name: { en: "Iron ingot", es: "Lingote de hierro", pt: "Lingote de ferro", tr: "Demir külçesi" }
+- id: raw-lead
+  name: { en: "Raw lead", es: "Plomo en bruto", pt: "Chumbo em bruto", tr: "Ham kurşun" }
+- id: lead-ingot
+  name: { en: "Lead ingot", es: "Lingote de plomo", pt: "Lingote de chumbo", tr: "Kurşun külçesi" }
+- id: raw-zinc
+  name: { en: "Raw zinc", es: "Zinc en bruto", pt: "Zinco em bruto", tr: "Ham çinko" }
+- id: zinc-ingot
+  name: { en: "Zinc ingot", es: "Lingote de zinc", pt: "Lingote de zinco", tr: "Çinko külçesi" }
+- id: raw-nickel
+  name: { en: "Raw nickel", es: "Níquel en bruto", pt: "Níquel em bruto", tr: "Ham nikel" }
+- id: nickel-ingot
+  name: { en: "Nickel ingot", es: "Lingote de níquel", pt: "Lingote de níquel", tr: "Nikel külçesi" }
+- id: raw-cobalt
+  name: { en: "Raw cobalt", es: "Cobalto en bruto", pt: "Cobalto em bruto", tr: "Ham kobalt" }
+- id: cobalt-ingot
+  name: { en: "Cobalt ingot", es: "Lingote de cobalto", pt: "Lingote de cobalto", tr: "Kobalt külçesi" }
+- id: raw-silver
+  name: { en: "Raw silver", es: "Plata en bruto", pt: "Prata em bruto", tr: "Ham gümüş" }
+- id: silver-ingot
+  name: { en: "Silver ingot", es: "Lingote de plata", pt: "Lingote de prata", tr: "Gümüş külçesi" }
+- id: raw-titanium
+  name: { en: "Raw titanium", es: "Titanio en bruto", pt: "Titânio em bruto", tr: "Ham titanyum" }
+- id: titanium-ingot
+  name: { en: "Titanium ingot", es: "Lingote de titanio", pt: "Lingote de titânio", tr: "Titanyum külçesi" }
+- id: raw-gold
+  name: { en: "Raw gold", es: "Oro en bruto", pt: "Ouro em bruto", tr: "Ham altın" }
+- id: gold-ingot
+  name: { en: "Gold ingot", es: "Lingote de oro", pt: "Lingote de ouro", tr: "Altın külçesi" }
+- id: raw-platinum
+  name: { en: "Raw platinum", es: "Platino en bruto", pt: "Platina em bruto", tr: "Ham platin" }
+- id: platinum-ingot
+  name: { en: "Platinum ingot", es: "Lingote de platino", pt: "Lingote de platina", tr: "Platin külçesi" }
+- id: mithril-ingot
+  name: { en: "Mithril ingot", es: "Lingote de mithril", pt: "Lingote de mithril", tr: "Mithril külçesi" }
+- id: adamantite-ingot
+  name: { en: "Adamantite ingot", es: "Lingote de adamantita", pt: "Lingote de adamantita", tr: "Adamantit külçesi" }
+- id: cut-topaz
+  name: { en: "Cut topaz", es: "Topacio tallado", pt: "Topázio lapidado", tr: "İşlenmiş topaz" }
+- id: cut-amethyst
+  name: { en: "Cut amethyst", es: "Amatista tallada", pt: "Ametista lapidada", tr: "İşlenmiş ametist" }
+- id: cut-ruby
+  name: { en: "Cut ruby", es: "Rubí tallado", pt: "Rubi lapidado", tr: "İşlenmiş yakut" }
+- id: cut-sapphire
+  name: { en: "Cut sapphire", es: "Zafiro tallado", pt: "Safira lapidada", tr: "İşlenmiş safir" }
+- id: cut-sunstone
+  name: { en: "Cut sunstone", es: "Piedra solar tallada", pt: "Pedra do sol lapidada", tr: "İşlenmiş güneş taşı" }
+- id: cut-opal
+  name: { en: "Cut opal", es: "Ópalo tallado", pt: "Opala lapidada", tr: "İşlenmiş opal" }
+- id: cut-diamond
+  name: { en: "Cut diamond", es: "Diamante tallado", pt: "Diamante lapidado", tr: "İşlenmiş elmas" }
+- id: cut-moonstone
+  name: { en: "Cut moonstone", es: "Piedra lunar tallada", pt: "Pedra da lua lapidada", tr: "İşlenmiş ay taşı" }
+- id: cut-crystalium
+  name: { en: "Cut crystalium", es: "Crystalium tallado", pt: "Crystalium lapidado", tr: "İşlenmiş crystalium" }
+- id: cut-emerald
+  name: { en: "Cut emerald", es: "Esmeralda tallada", pt: "Esmeralda lapidada", tr: "İşlenmiş zümrüt" }
+- id: polished-obsidian
+  name: { en: "Polished obsidian", es: "Obsidiana pulida", pt: "Obsidiana polida", tr: "Cilalı obsidyen" }
+- id: crystalium-shard
+  name: { en: "Crystalium shard", es: "Fragmento de crystalium", pt: "Fragmento de crystalium", tr: "Crystalium parçası" }
+- id: meteorite-fragment
+  name: { en: "Meteorite fragment", es: "Fragmento de meteorito", pt: "Fragmento de meteorito", tr: "Göktaşı parçası" }
+- id: meteoric-iron
+  name: { en: "Meteoric iron", es: "Hierro meteórico", pt: "Ferro meteórico", tr: "Göktaşı demiri" }
+- id: cobblestone
+  name: { en: "Cobblestone", es: "Adoquín", pt: "Pedregulho", tr: "Kırık taş" }
+- id: gravel
+  name: { en: "Gravel", es: "Grava", pt: "Cascalho", tr: "Çakıl" }
+- id: clay
+  name: { en: "Clay", es: "Arcilla", pt: "Argila", tr: "Kil" }
+- id: dirt
+  name: { en: "Dirt", es: "Tierra", pt: "Terra", tr: "Toprak" }
+- id: sand
+  name: { en: "Sand", es: "Arena", pt: "Areia", tr: "Kum" }
+- id: mud
+  name: { en: "Mud", es: "Barro", pt: "Lama", tr: "Çamur" }
+- id: ice
+  name: { en: "Ice", es: "Hielo", pt: "Gelo", tr: "Buz" }
+
+- id: eyestone
+  name: { en: "Eyestone" }

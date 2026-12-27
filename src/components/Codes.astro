@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { pick } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const codes = await getCollection('codes', (c) => c.data.active);
+---
+<ul class="codes">
+  {codes.map((c) => <li><code>{c.id}</code><span>{pick(c.data.reward, lang)}</span><button class="btn" data-copy={c.id} data-done={t.copied}>{t.copy}</button></li>)}
+</ul>

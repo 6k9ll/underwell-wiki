@@ -1,0 +1,95 @@
+import { getCollection } from 'astro:content';
+import { ui, langs, tr, type Lang } from '../i18n/ui';
+import colors from '../data/colors.json';
+
+export const GAME = 'https://www.roblox.com/games/92696620593560/Underwell';
+export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
+export const REPO = 'https://github.com/6k9ll/underwell-wiki';
+// Opens the form in .github/ISSUE_TEMPLATE/info.yml with the page filled in.
+export const report = (path: string) => `${REPO}/issues/new?template=info.yml&page=${encodeURIComponent(path)}`;
+type Text = Record<string, string | undefined>;
+
+export const pick = (t: Text, lang: Lang) => t[lang] ?? tr(t.en ?? '', lang);
+export const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+export const link = (lang: Lang, path = '') => `/${lang}/${path ? path + '/' : ''}`;
+export const langPaths = () => langs.map((lang) => ({ params: { lang } }));
+
+const byId = (list: { id: string; data: { name: Text } }[]) => new Map(list.map((x) => [x.id, x.data.name]));
+const items = byId(await getCollection('items'));
+const terms = byId(await getCollection('terms'));
+const label = (map: Map<string, Text>, id: string, lang: Lang) => {
+  const t = map.get(id);
+  if (!t) throw new Error(`Missing "${id}" in src/data (items.yaml or terms.yaml)`);
+  return pick(t, lang);
+};
+export const item = (id: string, lang: Lang) => label(items, id, lang);
+export const term = (id: string, lang: Lang) => label(terms, id, lang);
+
+export const ores = (await getCollection('ores')).sort((a, b) => a.data.order - b.data.order);
+export const creatures = (await getCollection('creatures')).sort((a, b) => a.data.order - b.data.order);
+export const sections = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
+export const groups = ['world', 'gear', 'progress', 'news'] as const;
+export const tint = (id: string) => (colors as Record<string, string>)[id] ?? '#f0dcae';
+export const cut = (id: string) => `/img/cut/${id}.webp`;
+export const icon = (id: string) => `/img/icons/${id}.webp`;
+export const scene = (id: string) => `/img/scenes/${id}.webp`;
+export const MAX_DEPTH = 820;
+type Ore = (typeof ores)[number]['data'];
+
+// German nouns keep their capital letter.
+export const low = (s: string, lang: Lang) => (lang === 'de' ? s : s.toLocaleLowerCase(lang));
+const cap = (s: string, lang: Lang) => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
+export const depthText = (d: Ore['depth'], lang: Lang) => (d.to ? `${d.from}–${d.to}` : fill(ui[lang].deeper, { a: d.from }));
+export const breaks = (o: Ore, lang: Lang) =>
+  o.breaksWith ? fill(ui[lang].pickOr, { a: low(item(o.breaksWith[0], lang), lang), b: low(item(o.breaksWith[1], lang), lang) }) : ui[lang].anyPick;
+export const oreId = (material: string) => ores.find((o) => o.data.material === material)?.id;
+
+export const oreName = (o: Ore, lang: Lang) => (o.material ? item(o.material, lang) : pick(o.name, lang));
+// Ores that a pickaxe made of this material is the first to break.
+export const opens = (material?: string) => (material ? ores.filter((o) => o.data.breaksWith?.includes(material)) : []);
+export const overlaps = (a: Ore, b: Ore) => a.depth.from <= (b.depth.to ?? MAX_DEPTH) && b.depth.from <= (a.depth.to ?? MAX_DEPTH);
+
+export const races = (await getCollection('races')).sort((a, b) => a.data.order - b.data.order);
+export const gear = (await getCollection('gear')).sort((a, b) => a.data.order - b.data.order);
+export const raceIcon = (r: (typeof races)[number]) => icon(`race-${r.id}`);
+
+export function stats(o: Ore, lang: Lang): [string, string][] {
+  const t = ui[lang];
+  const rows: [string, string | undefined | false][] = [
+    [t.depth, depthText(o.depth, lang)],
+    [t.foundIn, o.zones.map((z) => term(z, lang)).join(', ')],
+    [t.form, o.form && term(o.form, lang)],
+    [t.breaksWith, cap(breaks(o, lang), lang)],
+    [t.rarity, o.rarity && term(o.rarity, lang)],
+    [t.toughness, o.toughness?.toString()],
+    [t.xp, o.xp?.toString()],
+    [t.drops, o.drops && `${item(o.drops.item, lang)} ×${o.drops.qty.replace('-', '–')}`],
+    [o.refine?.by === 'cut' ? t.cut : t.smelt, o.refine && `${item(o.refine.into, lang)} (${fill(t.needs, { n: o.refine.needs })})`],
+    [t.fuel, o.fuel && fill(t.secs, { n: o.fuel })],
+    [t.head, o.head && fill(t.tierPower, { t: o.head.tier, p: o.head.power })],
+    [t.handle, o.handle && fill(t.swing, { n: o.handle.toFixed(2) })],
+    [t.price, o.price && fill(t.coins, { n: o.price })],
+  ];
+  return rows.filter((r): r is [string, string] => Boolean(r[1]));
+}
+
+
+export const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+export const npcs = (await getCollection('npcs')).sort((a, b) => a.data.order - b.data.order);
+export type Place = (typeof places)[number];
+export type Npc = (typeof npcs)[number];
+export const placeName = (p: Place, lang: Lang) => (p.data.name ? tr(p.data.name, lang) : term(p.data.zone!, lang));
+export const placeLink = (p: Place, lang: Lang) => link(lang, `${p.data.half}/${p.id}`);
+export const face = (n: Npc) => (n.data.img === 'trader' ? cut('trader') : n.data.img ? `/img/wiki/${n.data.img}.webp` : icon('unknown'));
+export const faceKind = (n: Npc) => (n.data.img === 'trader' ? 'whole' : n.data.img ? 'photo' : 'blank');
+
+// The two maps. Pins are placed in % of the drawing.
+export const MAPS = {
+  sunwell: { img: scene('plan'), w: 390, h: 350, spot: ([x, z]: number[]) => [((x + 290) / 390) * 100, ((z + 225) / 350) * 100] },
+  underwell: { img: scene('underwell'), w: 480, h: 1020, spot: ([x, d]: number[]) => [(x / 480) * 100, (d / 1020) * 100] },
+};
+export const placeSpot = (p?: Place) => p?.data.at && MAPS[p.data.half].spot(p.data.at);
+// People stand on their own coordinates, or with the place they belong to.
+export const npcSpot = (n: Npc) => (n.data.half === 'sunwell' && n.data.xyz ? MAPS.sunwell.spot([n.data.xyz[0], n.data.xyz[2]]) : placeSpot(places.find((p) => p.id === n.data.place)));
+export const placeDepth = (p: Place, lang: Lang) => (p.data.depth ? depthText({ from: p.data.depth[0], to: p.data.depth[1] }, lang) : ui[lang].noDepth);
+export const oresIn = (p: Place) => ores.filter((o) => p.data.zone && o.data.zones.includes(p.data.zone));

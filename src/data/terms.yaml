@@ -1,0 +1,38 @@
+# Glossary: zones, rarities, forms and effects in each language.
+- { id: first-cave, name: { en: "First cave", es: "Primera cueva", pt: "Primeira caverna", tr: "Birinci mağara" } }
+- { id: second-cave, name: { en: "Second cave", es: "Segunda cueva", pt: "Segunda caverna", tr: "İkinci mağara" } }
+- { id: third-cave, name: { en: "Third cave", es: "Tercera cueva", pt: "Terceira caverna", tr: "Üçüncü mağara" } }
+- { id: deep-reaches, name: { en: "Deep reaches", es: "Profundidades", pt: "Profundezas", tr: "Derinlikler" } }
+- { id: lush-caves, name: { en: "Lush caves", es: "Cuevas frondosas", pt: "Cavernas exuberantes", tr: "Yemyeşil mağaralar" } }
+- { id: valley, name: { en: "Valley", es: "Valle", pt: "Vale", tr: "Vadi" } }
+- { id: halls, name: { en: "Halls", es: "Salones", pt: "Salões", tr: "Salonlar" } }
+- { id: gloom-keep, name: { en: "Gloom keep", es: "Fortaleza lúgubre", pt: "Fortaleza sombria", tr: "Kasvet kalesi" } }
+- { id: great-canyon, name: { en: "Great canyon", es: "Gran cañón", pt: "Grande cânion", tr: "Büyük kanyon" } }
+- { id: limestone, name: { en: "Limestone", es: "Caliza", pt: "Calcário", tr: "Kireçtaşı" } }
+- { id: granite, name: { en: "Granite", es: "Granito", pt: "Granito", tr: "Granit" } }
+- { id: red-band, name: { en: "Red band", es: "Banda roja", pt: "Faixa vermelha", tr: "Kızıl kuşak" } }
+- { id: red-band-crystals, name: { en: "Red band crystals", es: "Cristales de la banda roja", pt: "Cristais da faixa vermelha", tr: "Kızıl kuşak kristalleri" } }
+- { id: geodes, name: { en: "Geodes", es: "Geodas", pt: "Geodos", tr: "Jeotlar" } }
+- { id: worms-nest, name: { en: "Worms' nest", es: "Nido de gusanos", pt: "Ninho dos vermes", tr: "Solucan yuvası" } }
+- { id: near-top, name: { en: "Near the top", es: "Cerca de la superficie", pt: "Perto da superfície", tr: "Yüzeye yakın" } }
+- { id: everywhere, name: { en: "Everywhere", es: "En todas partes", pt: "Em toda parte", tr: "Her yerde", fr: "Partout", de: "Überall", it: "Ovunque", pl: "Wszędzie", ru: "Повсюду", id: "Di mana-mana", vi: "Khắp nơi", ja: "どこでも", ko: "어디서나", zh: "随处可见" } }
+- { id: soft, name: { en: "Soft ground", es: "Terreno blando", pt: "Solo macio", tr: "Yumuşak zemin", fr: "Sol meuble", de: "Weicher Boden", it: "Terreno morbido", pl: "Miękkie podłoże", ru: "Мягкая порода", id: "Tanah lunak", vi: "Đất mềm", ja: "柔らかい地面", ko: "무른 지면", zh: "松软地面" } }
+- { id: common, name: { en: "Common", es: "Común", pt: "Comum", tr: "Yaygın", fr: "Commun", de: "Häufig", it: "Comune", pl: "Pospolite", ru: "Обычное", id: "Umum", vi: "Phổ biến", ja: "よくある", ko: "흔함", zh: "常见" } }
+- { id: uncommon, name: { en: "Uncommon", es: "Poco común", pt: "Incomum", tr: "Seyrek", fr: "Peu commun", de: "Ungewöhnlich", it: "Non comune", pl: "Niepospolite", ru: "Необычное", id: "Tidak umum", vi: "Ít gặp", ja: "少し珍しい", ko: "드묾", zh: "少见" } }
+- { id: rare, name: { en: "Rare", es: "Raro", pt: "Raro", tr: "Nadir", fr: "Rare", de: "Selten", it: "Raro", pl: "Rzadkie", ru: "Редкое", id: "Langka", vi: "Hiếm", ja: "レア", ko: "희귀", zh: "稀有" } }
+- { id: very-rare, name: { en: "Very rare", es: "Muy raro", pt: "Muito raro", tr: "Çok nadir", fr: "Très rare", de: "Sehr selten", it: "Molto raro", pl: "Bardzo rzadkie", ru: "Очень редкое", id: "Sangat langka", vi: "Rất hiếm", ja: "とても珍しい", ko: "매우 희귀", zh: "非常稀有" } }
+- { id: legendary, name: { en: "Legendary", es: "Legendario", pt: "Lendário", tr: "Efsanevi", fr: "Légendaire", de: "Legendär", it: "Leggendario", pl: "Legendarne", ru: "Легендарное", id: "Legendaris", vi: "Huyền thoại", ja: "伝説", ko: "전설", zh: "传说" } }
+- { id: veins, name: { en: "Veins, most in granite", es: "Vetas, sobre todo en granito", pt: "Veios, sobretudo em granito", tr: "Damarlar, çoğu granitte" } }
+- { id: pockets, name: { en: "Small pockets", es: "Bolsas pequeñas", pt: "Pequenos bolsões", tr: "Küçük cepler" } }
+- { id: hallucinations, name: { en: "Causes visions", es: "Provoca visiones", pt: "Causa visões", tr: "Halüsinasyon gördürür" } }
+- { id: traps, name: { en: "Traps you", es: "Te atrapa", pt: "Prende você", tr: "Seni yakalar" } }
+- { id: venom, name: { en: "Venomous bite", es: "Mordisco venenoso", pt: "Mordida venenosa", tr: "Zehirli ısırık" } }
+- { id: spills, name: { en: "Spills your ore", es: "Te tira el mineral", pt: "Derruba seu minério", tr: "Cevherini döker" } }
+- { id: death, name: { en: "Kills on contact", es: "Mata al contacto", pt: "Mata ao toque", tr: "Dokununca öldürür" } }
+- { id: slams, name: { en: "Slams you", es: "Te golpea", pt: "Golpeia você", tr: "Sana vurur" } }
+- { id: hunts, name: { en: "Hunts you", es: "Te da caza", pt: "Caça você", tr: "Seni avlar" } }
+- { id: sanity, name: { en: "Drains sanity", es: "Quita cordura", pt: "Reduz a sanidade", tr: "Akıl sağlığını azaltır" } }
+- { id: grabs, name: { en: "Grabs you", es: "Te agarra", pt: "Agarra você", tr: "Seni tutar" } }
+- { id: half-health, name: { en: "Takes half your health when deep", es: "Quita media vida en lo profundo", pt: "Tira metade da vida nas profundezas", tr: "Derinde canının yarısını alır" } }
+
+- { id: lower-caves, name: { en: "Lower caves" } }

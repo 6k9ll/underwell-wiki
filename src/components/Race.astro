@@ -1,0 +1,28 @@
+---
+import { ui, tr, type Lang } from '../i18n/ui';
+import { raceIcon, races } from '../lib/wiki';
+const { race, lang, link: href } = Astro.props as { race: (typeof races)[number]; lang: Lang; link?: string };
+const t = ui[lang];
+const r = race.data;
+const ranks = [t.awakened, t.tempered, t.ascended, t.bonded];
+---
+<div class={`race q-${r.rarity}`}>
+  <div class="who">
+    <img src={raceIcon(race)} alt="" width="128" height="128" />
+    <dl>
+      <div><dt>{t.rarity}</dt><dd class="q">{t[`q-${r.rarity}`]}</dd></div>
+      <div><dt>{t.odds}</dt><dd>{tr(r.odds, lang)}</dd></div>
+      <div><dt>{t.ability}</dt><dd>{tr(r.use, lang)}</dd></div>
+    </dl>
+    <p class="note">{r.source === 'game' ? t.fromGame : t.fromPlayers}</p>
+  </div>
+  <div>
+    {href && <h2><a href={href}>{r.name}</a></h2>}
+    <h3>{t.gives}</h3>
+    <ul class="pros">{r.gives.map((x) => <li>{tr(x, lang)}</li>)}</ul>
+    <h3>{t.costs}</h3>
+    <ul class="cons">{r.costs.map((x) => <li>{tr(x, lang)}</li>)}</ul>
+    <h3>{t.tiers}</h3>
+    {r.tiers.length ? <ol class="ladder">{r.tiers.map((x, i) => <li><b>{ranks[i]}</b><span>{tr(x, lang)}</span></li>)}</ol> : <p>{t.noTiers}</p>}
+  </div>
+</div>

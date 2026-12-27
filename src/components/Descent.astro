@@ -1,0 +1,33 @@
+---
+// The home page goes down the well: one layer per tier of ore.
+import { ui, type Lang } from '../i18n/ui';
+import { ores, creatures, item, low, pick, link, fill, cut, tint, oreName, MAX_DEPTH } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+// Creatures appear only where their depth is known.
+const beasts: Record<number, string[]> = { 300: ['crystal-worm'], 380: ['canyon-worm', 'dweller'] };
+const starts = [...new Set(ores.filter((o) => o.data.kind !== 'ground').map((o) => o.data.depth.from))].sort((a, b) => a - b);
+const layers = starts.map((from) => {
+  const list = ores.filter((o) => o.data.kind !== 'ground' && o.data.depth.from === from);
+  const need = list.find((o) => o.data.breaksWith)?.data.breaksWith;
+  return { from, list, need: need && need.map((m) => low(item(m, lang), lang)), beasts: (beasts[from] ?? []).map((id) => creatures.find((c) => c.id === id)!) };
+});
+---
+<section class="descent" id="descent" data-max={MAX_DEPTH}>
+  <i class="torch" id="torch" aria-hidden="true"></i>
+  <div class="intro"><h2>{t.descend}</h2><p>{t.descendHelp}</p></div>
+  {layers.map((l, i) => (
+    <section class={`layer l${i}`} data-depth={l.from}>
+      <header>
+        <b>{l.from}</b>
+        <p>{l.need ? fill(t.needsPick, { a: l.need[0], b: l.need[1] }) : t.anyPickHere}</p>
+      </header>
+      <ul class="blocks">
+        {l.list.map((o) => (
+          <li><a href={link(lang, `ores/${o.id}`)} style={`--c:${tint(o.id)}`}><img src={cut(o.id)} alt="" loading="lazy" /><b>{oreName(o.data, lang)}</b><small>{o.data.price ? fill(t.coins, { n: o.data.price }) : o.data.kind === 'unknown' ? t.unknown : ''}</small></a></li>
+        ))}
+      </ul>
+      {l.beasts.length > 0 && <div class="lurk">{l.beasts.map((c) => <a href={link(lang, `creatures/${c.id}`)}><img src={cut(c.id)} alt="" loading="lazy" /><b>{pick(c.data.name, lang)}</b></a>)}</div>}
+    </section>
+  ))}
+</section>
