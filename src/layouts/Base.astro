@@ -53,7 +53,6 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
       <aside class="rail" id="rail">
         <a class="brand" href={link(lang)}><img src={icon('logo')} alt="" width="44" height="44" />Underwell Wiki</a>
         <nav aria-label={t.contents}>
-          <span class="shaft-l" aria-hidden="true"><i class="rope" id="rope"></i></span><i class="pulley" id="pulley" aria-hidden="true"></i>
           {groups.map((g) => (
             <section>
               <h2>{t[g]}</h2>
@@ -68,7 +67,6 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
               </ul>
             </section>
           ))}
-          <i class="car" id="car" aria-hidden="true"></i>
         </nav>
       </aside>
       <button class="shade" data-menu tabindex="-1" aria-hidden="true"></button>
@@ -78,13 +76,14 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
           <a class="brand small" href={link(lang)}><img src={icon('logo')} alt="" width="32" height="32" />Underwell</a>
           <button class="find" data-search aria-label={t.search}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>{t.search}</span><kbd>/</kbd></button>
           <a class="play" href={GAME}>{t.play}</a>
-          <label class="lang" title={t.language}>
+          <button class="lang" popovertarget="langs" aria-label={`${t.language}: ${languages[lang]}`}>
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
             <span aria-hidden="true">{lang.toUpperCase()}</span>
-            <select id="lang" aria-label={t.language}>
-              {langs.map((l) => <option value={link(l, path)} lang={l} selected={l === lang}>{languages[l]}</option>)}
-            </select>
-          </label>
+          </button>
+          <div class="langs" id="langs" popover>
+            <h2>{t.language}</h2>
+            <ul>{langs.map((l) => <li><a href={link(l, path)} lang={l} hreflang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{languages[l]}</a></li>)}</ul>
+          </div>
         </header>
         <slot />
         <footer>
@@ -106,7 +105,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
         </footer>
       </div>
     </div>
-    <div class="track" id="track" style={glow} aria-hidden="true"><span class="shaft-r"><i class="rope" id="line"></i></span><i class="pulley" id="wheel"></i><span id="stops"></span><span class="cart" id="cart" title={t.cart}><i class="bail"></i><i class="load"></i><i class="body"></i><i class="w"></i><i class="w two"></i><b id="depth-out"></b></span></div>
+    <div class="track" id="track" style={glow} aria-hidden="true"><i class="cable"></i><i class="cable done" id="line"></i><i class="pulley" id="wheel"></i><span id="stops"></span><span class="cart" id="cart" title={t.cart}><i class="bail"></i><i class="load"></i><i class="body"></i><i class="w"></i><i class="w two"></i><b id="depth-out"></b></span></div>
     <dialog id="search" aria-label={t.search}>
       <input id="q" type="search" autocomplete="off" placeholder={t.searchHint} aria-label={t.search} data-lang={lang} />
       <ul id="results" data-none={t.noResults}></ul>

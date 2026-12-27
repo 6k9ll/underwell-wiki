@@ -57,19 +57,16 @@
     hero.addEventListener('pointerleave', rest);
   }
 
-  let hold = false, lastCart = 0;
+  let hold = false;
   /* Minecart: follows the scroll on every page, and you can drag it */
   function ride() {
     const track = $('track'), max = document.documentElement.scrollHeight - innerHeight;
     if (!track) return;
     track.hidden = max < 200;
-    const cart = $('cart'), rope = $('line'), pulley = $('wheel'), wheels = all('.w', cart), lamps = all('.stop', track), run = track.clientHeight - cart.offsetHeight;
-    let last = lastCart;
+    const cart = $('cart'), rope = $('line'), pulley = $('wheel'), lamps = all('.stop', track), run = track.clientHeight - cart.offsetHeight;
     ease('cart', (max > 0 ? Math.min(1, scrollY / max) : 0) * run, mover(cart, (v) => {
-      // It hangs from the cable, so it sways a little when it speeds up or brakes
-      const sway = Math.max(-9, Math.min(9, (v - last) * 0.7)); last = lastCart = v;
-      cart.style.transform = `translate3d(0,${v}px,0) rotate(${sway}deg)`; rope.style.transform = `translate3d(0,${v}px,0)`; pulley.style.transform = `rotate(${v * 3}deg)`;
-      wheels.forEach((w) => (w.style.transform = `rotate(${v * 4}deg)`)); lamps.forEach((l) => l.classList.toggle('lit', +l.dataset.at * run <= v + 6));
+      cart.style.transform = `translate3d(0,${v}px,0)`; rope.style.transform = `scaleY(${(v + 6) / track.clientHeight})`; pulley.style.transform = `rotate(${v * 2}deg)`;
+      lamps.forEach((l) => l.classList.toggle('lit', +l.dataset.at * run <= v + 6));
     }), hold ? 0.4 : 0.2);
     const d = descent() ?? shaft(), out = $('depth-out'), text = d === undefined ? '' : String(Math.round(d / 5) * 5); if (out.textContent !== text) out.textContent = text;
   }
@@ -133,6 +130,20 @@
     pin.scrollIntoView({ block: 'center' }); picked = scrollY; inform(id); fly(pin);
   }
 
+  /* One steady glide to a heading; the wheel or a finger stops it */
+  let gliding = 0;
+  function glide(to) {
+    const from = scrollY, dist = to - from, time = Math.min(900, 320 + Math.abs(dist) * 0.18), t0 = performance.now(), id = ++gliding;
+    if (calm.matches) return scrollTo({ top: to, behavior: 'instant' });
+    const step = (t) => {
+      if (id !== gliding) return;
+      const k = Math.min(1, (t - t0) / time), e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+      scrollTo({ top: from + dist * e, behavior: 'instant' }); if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => gliding++, { passive: true });
+
   /* A lantern on the track for every heading of the page */
   function stops() {
     const box = $('stops'), track = $('track'), max = document.documentElement.scrollHeight - innerHeight; if (!box) return;
@@ -143,12 +154,6 @@
       prev = at; const b = document.createElement('button'); b.className = 'stop'; b.tabIndex = -1; b.dataset.at = at; b.dataset.label = h.textContent; b.style.top = `calc(${at} * (100% - 24 * var(--u)) + 8 * var(--u))`; list.push(b);
     }
     box.replaceChildren(...list); moving.delete('cart'); ride();
-  }
-
-  /* The elevator car in the menu goes to the link under the pointer */
-  function car(to) {
-    const c = $('car'), li = to ?? document.querySelector('.rail [aria-current=page]') ?? document.querySelector('.rail [aria-current]'); if (!c) return;
-    c.hidden = !li; if (li) { const y = li.getBoundingClientRect().top - c.parentElement.getBoundingClientRect().top + li.offsetHeight / 2; c.style.transform = $('rope').style.transform = `translate3d(0,${y}px,0)`; $('pulley').style.transform = `rotate(${y * 3}deg)`; };
   }
 
   /* Choose one of a set: creatures, races */
@@ -174,7 +179,7 @@
   function contents() {
     const nav = $('onpage'), heads = all('#article h2'); if (!nav || heads.length < 2) return;
     nav.hidden = false;
-    nav.querySelector('ul').replaceChildren(...heads.map((h) => { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = h.textContent; b.onclick = () => h.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); li.append(b); return li; }));
+    nav.querySelector('ul').replaceChildren(...heads.map((h) => { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = h.textContent; b.onclick = () => glide(h.getBoundingClientRect().top + scrollY - 88); li.append(b); return li; }));
   }
 
   /* Collection */
@@ -231,11 +236,6 @@
     if (e.target.id === 'lvl') level();
     if (e.target.id === 'p-text') { const q = norm(e.target.value.trim()); all('.cast li').forEach((li) => (li.hidden = !norm(li.dataset.name).includes(q))); all('.cast-group').forEach((g) => (g.hidden = !g.querySelector('li:not([hidden])'))); }
   });
-  document.addEventListener('change', (e) => {
-    if (e.target.id !== 'lang') return;
-    try { localStorage.setItem('lang', e.target.selectedOptions[0].lang); } catch {}
-    location.href = e.target.value;
-  });
   document.addEventListener('keydown', (e) => {
     const typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
     if ((e.key === '/' && !typing) || (e.key === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); openSearch(); }
@@ -247,12 +247,10 @@
     }
     if (e.key === 'Escape') document.body.classList.remove('nav-open');
   });
-  document.addEventListener('pointerover', (e) => { const a = e.target.closest?.('.rail nav a'); if (a) car(a); });
-  document.addEventListener('pointerout', (e) => { if (e.target.closest?.('.rail nav') && !e.relatedTarget?.closest?.('.rail nav')) car(); });
   document.addEventListener('pointerdown', (e) => { if (e.target.closest?.('#map.zoomed') && !e.target.closest('.zoom') && !e.button) drag = { id: e.pointerId, px: e.clientX, py: e.clientY, x: view3.x, y: view3.y }; });
   document.addEventListener('dragstart', (e) => { if (e.target.closest?.('#map')) e.preventDefault(); });
   document.addEventListener('pointerdown', (e) => { const t = e.target.closest?.('#track'); if (!t) return; e.preventDefault();
-    const stop = e.target.closest('.stop'); if (stop) return scrollTo({ top: +stop.dataset.at * (document.documentElement.scrollHeight - innerHeight), behavior: calm.matches ? 'auto' : 'smooth' });
+    const stop = e.target.closest('.stop'); if (stop) return glide(+stop.dataset.at * (document.documentElement.scrollHeight - innerHeight));
     hold = true; t.classList.add('held'); t.setPointerCapture(e.pointerId); drive(e.clientY); });
   for (const up of ['pointerup', 'pointercancel']) document.addEventListener(up, () => { hold = false; $('track')?.classList.remove('held'); if (drag?.on) { $('map')?.classList.remove('held'); dragged = performance.now(); } drag = null; });
   addEventListener('resize', () => { stops(); place(view3, false); });
@@ -268,8 +266,10 @@
   });
   let tick; addEventListener('scroll', () => (tick ||= requestAnimationFrame(() => { tick = 0; ride(); })), { passive: true });
   document.addEventListener('click', async (e) => {
+    let el0;
     const on = (sel) => e.target.closest(sel);
     if (performance.now() - dragged < 60 && on('#map') && !on('.zoom')) return e.preventDefault();
+    if ((el0 = on('[data-lang]')?.dataset.lang)) try { localStorage.setItem('lang', el0); } catch {}
     if (on('[data-menu]')) document.body.classList.toggle('nav-open');
     if (on('[data-search]')) openSearch();
     if (e.target.id === 'search') e.target.close();
@@ -296,7 +296,7 @@
     found(); count(); level(); contents(); picked = -1e4; moving.clear(); view3 = { z: 1, x: 0, y: 0 }; ride(); lantern(); town();
     view(store.get('uw-view', 'grid') === 'table' ? 'table' : 'grid');
     const now = document.querySelector('.rail [aria-current=page]') ?? document.querySelector('.rail [aria-current]'); if (now) { const r = $('rail'); r.scrollTop = window.UW_RAIL ?? store.get('uw-rail', 0); const b = now.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight - 40) r.scrollTop += b.top - innerHeight / 2; }
-    car(); openPin(); stops(); setTimeout(stops, 900);
+    openPin(); stops(); setTimeout(stops, 900);
   }
   addEventListener('pagehide', () => store.set('uw-rail', $('rail').scrollTop));
   document.addEventListener('uw:page', start);
