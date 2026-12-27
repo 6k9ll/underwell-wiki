@@ -264,5 +264,7 @@
   "fAbout": "Nó như thế nào",
   "fCode": "Mã",
   "fActive": "Vẫn dùng được",
-  "talk": "Những điều được kể"
+  "talk": "Những điều được kể",
+  "codesOld": "Mã đã hết hạn",
+  "codeOff": "Không còn dùng được"
 }

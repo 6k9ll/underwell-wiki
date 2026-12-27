@@ -264,5 +264,7 @@
   "fAbout": "Com'è",
   "fCode": "Codice",
   "fActive": "Funziona ancora",
-  "talk": "Cosa racconta"
+  "talk": "Cosa racconta",
+  "codesOld": "Codici scaduti",
+  "codeOff": "Non funziona più"
 }

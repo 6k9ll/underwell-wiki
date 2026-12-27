@@ -264,5 +264,7 @@
   "fAbout": "特徴",
   "fCode": "コード",
   "fActive": "まだ使える",
-  "talk": "聞ける話"
+  "talk": "聞ける話",
+  "codesOld": "期限切れのコード",
+  "codeOff": "使用不可"
 }

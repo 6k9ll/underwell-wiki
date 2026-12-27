@@ -264,5 +264,7 @@
   "fAbout": "Nasıl biri",
   "fCode": "Kod",
   "fActive": "Hâlâ çalışıyor",
-  "talk": "Sana ne anlatır"
+  "talk": "Sana ne anlatır",
+  "codesOld": "Süresi dolan kodlar",
+  "codeOff": "Artık çalışmıyor"
 }

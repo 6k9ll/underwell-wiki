@@ -264,5 +264,7 @@
   "fAbout": "Seperti apa",
   "fCode": "Kode",
   "fActive": "Masih berfungsi",
-  "talk": "Yang ia ceritakan"
+  "talk": "Yang ia ceritakan",
+  "codesOld": "Kode kedaluwarsa",
+  "codeOff": "Sudah tidak berlaku"
 }

@@ -2,10 +2,18 @@
 import { getCollection } from 'astro:content';
 import { ui, type Lang } from '../i18n/ui';
 import { pick } from '../lib/wiki';
-const { lang } = Astro.props as { lang: Lang };
+// expired: also lists the codes that stopped working, without a copy button.
+const { lang, expired } = Astro.props as { lang: Lang; expired?: boolean };
 const t = ui[lang];
-const codes = await getCollection('codes', (c) => c.data.active);
+const all = await getCollection('codes');
+const codes = all.filter((c) => c.data.active), old = expired ? all.filter((c) => !c.data.active) : [];
 ---
 <ul class="codes">
   {codes.map((c) => <li><code>{c.id}</code><span>{pick(c.data.reward, lang)}</span><button class="btn" data-copy={c.id} data-done={t.copied}>{t.copy}</button></li>)}
 </ul>
+{old.length > 0 && <Fragment>
+  <h2>{t.codesOld}</h2>
+  <ul class="codes old">
+    {old.map((c) => <li><code>{c.id}</code><span>{pick(c.data.reward, lang)}</span><em>{t.codeOff}</em></li>)}
+  </ul>
+</Fragment>}
