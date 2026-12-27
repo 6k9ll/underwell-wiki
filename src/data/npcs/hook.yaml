@@ -1,10 +1,10 @@
 order: 4
 name: Hook
 half: sunwell
-place: hook-shop
+place: workshop
 img: /img/wiki/hook.webp
 sells:
-  - pack
-  - schematic
-  - drill
-text: Sells packs, pickaxe schematics and drills. He hangs upside down by the forge.
+- pack
+- schematic
+- drill
+text: 'Sells the basic gear in the workshop: packs, pickaxe schematics and drills that do not come from events or quests.'

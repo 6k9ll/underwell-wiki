@@ -375,6 +375,47 @@ content:
     label: Thanks to
     type: string
     list: true
+  - name: stations
+    label: Things to use there
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.name}'
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: img
+      label: Picture
+      type: image
+      required: true
+      options:
+        media: pictures
+    - name: text
+      label: What it does
+      type: text
+      required: true
+    - name: to
+      label: Page that explains it, such as forge or npcs/hook
+      type: string
+      required: true
+  - name: shots
+    label: More pictures
+    type: object
+    list: true
+    fields:
+    - name: img
+      label: Picture
+      type: image
+      required: true
+      options:
+        media: pictures
+    - name: text
+      label: Caption
+      type: text
+      required: true
 - name: creatures
   label: Creatures
   type: collection

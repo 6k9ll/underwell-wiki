@@ -1,5 +1,19 @@
 {
   "redirects": [
-    { "source": "/:lang/npcs/guitarist/", "destination": "/:lang/npcs/gloomsong/", "permanent": true }
+    {
+      "source": "/:lang/npcs/guitarist/",
+      "destination": "/:lang/npcs/gloomsong/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang/sunwell/hook-shop/",
+      "destination": "/:lang/sunwell/workshop/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang/sunwell/storage/",
+      "destination": "/:lang/sunwell/workshop/",
+      "permanent": true
+    }
   ]
 }

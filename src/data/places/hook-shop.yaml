@@ -1,9 +1,0 @@
-half: sunwell
-order: 7
-name: Hook's shop
-at:
-  - 48
-  - 61
-rough: true
-img: /img/art/hook-shop.webp
-text: Where you buy pickaxe schematics, packs and drills. The forge, the smelter and the gem cutter share its roof.

@@ -1,0 +1,35 @@
+half: sunwell
+order: 7
+name: Workshop
+at:
+- 46
+- 58
+rough: true
+img: /img/art/workshop.webp
+text: The covered corner beside the town square where you forge, smelt, cut gems, shop and store your things.
+stations:
+- name: Anvil
+  img: /img/wiki/station-anvil.webp
+  text: Forge a pickaxe from a head, a handle and a shape.
+  to: forge
+- name: Smelter
+  img: /img/wiki/station-smelter.webp
+  text: Turns raw ore and coal into ingots.
+  to: forge
+- name: Gem cutter
+  img: /img/wiki/station-cutter.webp
+  text: Cuts raw gems for a few coins, without fuel.
+  to: forge
+- name: Hook's shop
+  img: /img/wiki/station-hook.webp
+  text: 'Packs, pickaxe schematics and drills: the basic gear that does not come from events or quests.'
+  to: npcs/hook
+- name: Storage chest
+  img: /img/wiki/station-storage.webp
+  text: Keeps up to 500 items safe while you dig. Deposit all empties your whole pack in one go.
+  to: backpacks
+shots:
+- img: /img/wiki/workshop-above.webp
+  text: 'Seen from above: the workshop is inside the red square, next to the tree.'
+- img: /img/wiki/forge-menu.webp
+  text: The pickaxe forge menu.

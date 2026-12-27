@@ -59,6 +59,8 @@ const places = defineCollection({
   schema: z.object({
     order, half, name: z.string().optional(), zone: z.string().optional(), depth: z.array(z.number()).min(1).max(2).optional(),
     at: z.tuple([z.number(), z.number()]).optional(), rough: flag, left: flag, players: flag, xyz, img, beasts: z.array(z.string()).default([]), text, tips, by,
+    // stations: things to use there; `to` is the page that explains them.
+    stations: z.array(z.object({ name: text, img: z.string(), text, to: z.string() })).default([]), shots: z.array(z.object({ img: z.string(), text })).default([]),
   }),
 });
 const npcs = defineCollection({
