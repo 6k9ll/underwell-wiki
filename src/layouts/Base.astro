@@ -1,6 +1,7 @@
 ---
 // Page shell: the elevator rail with every section, a top strip and the footer.
 import { ClientRouter } from 'astro:transitions';
+import Analytics from '@vercel/analytics/astro';
 import '@fontsource/fondamento/400.css';
 import '@fontsource/merriweather/400.css';
 import '@fontsource/merriweather/700.css';
@@ -110,5 +111,6 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
       <input id="q" type="search" autocomplete="off" placeholder={t.searchHint} aria-label={t.search} data-lang={lang} />
       <ul id="results" data-none={t.noResults}></ul>
     </dialog>
+    <Analytics />
   </body>
 </html>

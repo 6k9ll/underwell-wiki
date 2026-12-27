@@ -5,7 +5,8 @@ Unofficial fan wiki, built with [Astro](https://astro.build).
 ## Run it on your computer
 1. Install [Node.js](https://nodejs.org) LTS (22.23.4 or newer).
 2. Double-click `START-WIKI.bat`. The first run takes longer because it downloads the dependencies.
-3. It opens at `http://localhost:4321`. Saved changes show up right away.
+3. The project uses [pnpm](https://pnpm.io); the file gets it for you. By hand: `pnpm install` and `pnpm dev`.
+4. It opens at `http://localhost:4321`. Saved changes show up right away.
 
 ## Where things live
 Every entry is one file, `src/data/<collection>/<id>.yaml`, and its name is part of the page's address. Delete the file and the entry is gone.
@@ -31,7 +32,7 @@ Every entry is one file, `src/data/<collection>/<id>.yaml`, and its name is part
 | Fields of the public editor | `src/lib/forms.js` (used by the form and by `api/propose.js`) |
 | Fields of the owner panel | `.pages.yml` |
 
-`npm run check` finds missing pictures and says what has no translation yet (`-- --list` shows each text).
+`pnpm check` finds missing pictures and says what has no translation yet (`pnpm check --list` shows each text).
 
 ## Notes on some fields
 - Pictures are written as an address: `/img/wiki/duke.webp`. Without one, ores and creatures use `public/img/cut/<id>.webp`.
@@ -55,7 +56,7 @@ The countdown date is `data-until` in `src/pages/[lang]/index.astro`.
 - To add a language, follow the steps at the top of `src/i18n/ui.ts`.
 
 ## Publish
-The site is built with `npm run build` into `dist`. Any static host works: import this repository and it is rebuilt after every push. Set your address in `astro.config.mjs`.
+The site is built with `pnpm build` into `dist`. Any static host works: import this repository and it is rebuilt after every push. Set your address in `astro.config.mjs`.
 
 ## Contributions
 - **Editor for everyone** (`/contribute/edit/`): quests with steps and screenshots, NPCs, places, creatures, ores and codes, with no account. `api/propose.js` checks what arrives, saves the pictures again as WebP and opens a pull request. **Merge** publishes it and **Close** discards it.
@@ -63,6 +64,9 @@ The site is built with `npm run build` into `dist`. Any static host works: impor
 - Both need `REPORT_TOKEN` in Vercel (Settings, Environment Variables): a fine-grained GitHub token limited to this repository, with Contents, Issues and Pull requests set to read and write. Never put it in a file. Until it is set, the editor keeps the draft on the reader's device.
 - **Owner panel**: [Pages CMS](https://app.pagescms.org) with `.pages.yml`. It saves straight to `main`, so invite only people you trust.
 - `.github/workflows/check.yml` builds every proposal before you accept it. If a build fails, the last good version stays online.
+
+## Visits
+Vercel Web Analytics counts visits (`<Analytics />` in `src/layouts/Base.astro`). See them in the Analytics tab of the project on Vercel.
 
 ## Search engines
 - After checking the codes, change `CHECKED` in `src/lib/wiki.ts` to that day. The month in the title of the codes page and the date in its text come from there. Update `codesDate` in `src/i18n/*.json` too.

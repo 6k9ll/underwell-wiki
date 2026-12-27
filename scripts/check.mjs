@@ -1,4 +1,4 @@
-// npm run check: finds pictures that do not exist and lists the texts that still have no translation.
+// pnpm check: finds pictures that do not exist and lists the texts that still have no translation.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { parse } from 'yaml';
 const SKIP = new Set(['img', 'icon', 'scene', 'image', 'npc', 'with', 'place', 'zone', 'zones', 'half', 'kind', 'group', 'status', 'rarity', 'source', 'material', 'form', 'effect', 'beasts', 'sells', 'levels', 'page', 'by', 'odds', 'breaksWith', 'drops', 'refine']);

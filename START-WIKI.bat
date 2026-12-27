@@ -6,11 +6,11 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not exist node_modules call npm install
+if not exist node_modules call npx --yes pnpm@10.28.0 install
 if errorlevel 1 (
   echo The dependencies could not be installed.
   pause
   exit /b 1
 )
-call npm run dev -- --open
+call npx --yes pnpm@10.28.0 dev --open
 pause
