@@ -7,3 +7,8 @@ at:
 rough: true
 img: /img/art/sunwell.webp
 text: The middle of town, with the Christmas tree during the winter event.
+shots:
+- img: /img/wiki/sunwell-above.webp
+  text: "Sunwell from above: the bell tower over the elevator, the tree in the square, the workshop behind it and the bridge on the left"
+- img: /img/wiki/square-tree.webp
+  text: The Christmas tree in the town square during the winter event

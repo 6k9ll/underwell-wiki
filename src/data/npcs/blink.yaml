@@ -3,6 +3,7 @@ name: Blink
 half: underwell
 place: red-band
 rough: true
+img: /img/wiki/blink.webp
 players: true
 levels: Blink
 page: quests
