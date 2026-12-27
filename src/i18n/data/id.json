@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Menjual relik, lentera, dan alat seperti tangga, api unggun, dan pistol zipline.",
  "Guides your first descent and gives jobs.": "Memandu penurunan pertamamu dan memberi pekerjaan.",
  "Reads your blood and sets the race trials.": "Membaca darahmu dan memberi ujian ras.",
- "Changes your body, helmet and colours. Stands by the bridge.": "Mengubah tubuh, helm, dan warnamu. Berdiri di dekat jembatan.",
  "Part of a story about five lost miners. Stands by the bridge.": "Bagian dari kisah lima penambang hilang. Berdiri di dekat jembatan.",
  "Keeps the tribute.": "Menjaga upeti.",
  "Trades gingerbread men for winter items during the event.": "Menukar manusia jahe dengan barang musim dingin selama acara.",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "Berakhir dengan kelahiran kembali: kamu kehilangan hampir semuanya di save itu kecuali relik, barang yang dibeli dengan Robux, dan mata uang khusus.",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "Semua misi yang diketahui sejauh ini, langkah demi langkah: siapa pemberinya, apa yang diminta, dan apa yang kamu dapat.",
  "20 gingerbread men": "20 manusia jahe",
- "Father Underwell is limited to Christmas time": "Father Underwell hanya ada pada masa Natal"
+ "Father Underwell is limited to Christmas time": "Father Underwell hanya ada pada masa Natal",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "Mengecat ulang karaktermu. Ia berdiri di pintu masuk jembatan menuju perpustakaan.",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "Pilih tubuh pria atau wanita dan warna untuk tiap bagian, seperti kepala, lengan, dan badan.",
+ "Drag the portrait to turn it and see the result before you paint it.": "Seret potret untuk memutarnya dan melihat hasilnya sebelum dicat.",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel, menu yang terbuka saat kamu berbicara dengannya."
 }

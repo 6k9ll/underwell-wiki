@@ -65,6 +65,7 @@ const npcs = defineCollection({
   loader: from('npcs'),
   schema: z.object({
     order, name: z.string(), half, place: z.string().optional(), visitor: flag, rough: flag, left: flag, players: flag, xyz, img, text, tips, by,
+    at: z.tuple([z.number(), z.number()]).optional(), shots: z.array(z.object({ img: z.string(), text })).default([]),
     sells: z.array(z.string()).default([]), levels: z.string().optional(), page: z.string().optional(),
   }),
 });

@@ -6,6 +6,15 @@ xyz:
   - -81
   - 1808
   - -41
+at:
+  - -71
+  - -50
 rough: true
 img: /img/wiki/quill-knight.webp
-text: Changes your body, helmet and colours. Stands by the bridge.
+text: Repaints your character. He stands at the entrance of the bridge to the library.
+tips:
+  - Choose a male or female body and a colour for each part, such as the head, arms and torso.
+  - Drag the portrait to turn it and see the result before you paint it.
+shots:
+  - img: /img/wiki/quill-knight-easel.webp
+    text: The Quill Knight's Easel, the menu that opens when you talk to him.

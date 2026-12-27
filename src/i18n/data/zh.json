@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "出售遗物、提灯，以及梯子、营火、滑索枪等道具。",
  "Guides your first descent and gives jobs.": "带你第一次下井，并发布工作。",
  "Reads your blood and sets the race trials.": "读取你的血，并设下种族试炼。",
- "Changes your body, helmet and colours. Stands by the bridge.": "更改你的身体、头盔和颜色。站在桥边。",
  "Part of a story about five lost miners. Stands by the bridge.": "与五名失踪矿工的故事有关。站在桥边。",
  "Keeps the tribute.": "看守贡品。",
  "Trades gingerbread men for winter items during the event.": "活动期间用姜饼人兑换冬季物品。",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "它以重生结束：除遗物、用 Robux 购买的物品和特殊货币外，你会失去该存档中的几乎一切。",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "目前已知的所有任务，逐步讲解：谁发布、要求什么、能得到什么。",
  "20 gingerbread men": "20个姜饼人",
- "Father Underwell is limited to Christmas time": "Father Underwell 只在圣诞节期间出现"
+ "Father Underwell is limited to Christmas time": "Father Underwell 只在圣诞节期间出现",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "为你的角色重新上色。他站在通往图书馆的桥的入口处。",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "选择男性或女性身体，并为头部、手臂、躯干等各部位选择颜色。",
+ "Drag the portrait to turn it and see the result before you paint it.": "拖动肖像可旋转，在上色前查看效果。",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel，与他交谈时打开的菜单。"
 }

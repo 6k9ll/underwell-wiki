@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "レリック、ランタン、はしご、たき火、ジップラインガンなどの道具を売ります。",
  "Guides your first descent and gives jobs.": "最初の降下を案内し、仕事をくれます。",
  "Reads your blood and sets the race trials.": "血を読み、種族の試練を課します。",
- "Changes your body, helmet and colours. Stands by the bridge.": "体、ヘルメット、色を変えられます。橋のそばにいます。",
  "Part of a story about five lost miners. Stands by the bridge.": "行方不明の鉱夫5人の物語に関わります。橋のそばにいます。",
  "Keeps the tribute.": "貢ぎ物を守っています。",
  "Trades gingerbread men for winter items during the event.": "イベント中、ジンジャーブレッドマンを冬のアイテムと交換します。",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "最後は転生になります。レリック、Robuxで買った物、特別な通貨を除き、そのセーブのほぼすべてを失います。",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "これまでに判明したクエストを手順ごとに紹介します。依頼者、求められること、報酬がわかります。",
  "20 gingerbread men": "ジンジャーブレッドマン20個",
- "Father Underwell is limited to Christmas time": "Father Underwellがいるのはクリスマスの時期だけです"
+ "Father Underwell is limited to Christmas time": "Father Underwellがいるのはクリスマスの時期だけです",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "キャラクターを塗り替えてくれます。図書館へ続く橋の入口に立っています。",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "男性か女性の体を選び、頭や腕、胴など部位ごとに色を決めます。",
+ "Drag the portrait to turn it and see the result before you paint it.": "肖像をドラッグして回すと、塗る前に仕上がりを確認できます。",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel。話しかけると開くメニューです。"
 }

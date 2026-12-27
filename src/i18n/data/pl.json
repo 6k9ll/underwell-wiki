@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Sprzedaje relikty, latarnie i gadżety, takie jak drabiny, ognisko i pistolet do tyrolki.",
  "Guides your first descent and gives jobs.": "Prowadzi pierwsze zejście i daje zlecenia.",
  "Reads your blood and sets the race trials.": "Czyta z krwi i wyznacza próby rasy.",
- "Changes your body, helmet and colours. Stands by the bridge.": "Zmienia ciało, hełm i kolory. Stoi przy moście.",
  "Part of a story about five lost miners. Stands by the bridge.": "Część historii o pięciu zaginionych górnikach. Stoi przy moście.",
  "Keeps the tribute.": "Strzeże daniny.",
  "Trades gingerbread men for winter items during the event.": "Podczas wydarzenia wymienia piernikowe ludziki na zimowe przedmioty.",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "Kończy się odrodzeniem: tracisz w tym zapisie prawie wszystko oprócz reliktów, rzeczy kupionych za Robux i walut specjalnych.",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "Wszystkie znane dotąd zadania, krok po kroku: kto je daje, czego wymaga i co dostajesz.",
  "20 gingerbread men": "20 piernikowych ludzików",
- "Father Underwell is limited to Christmas time": "Father Underwell jest tylko w okresie Bożego Narodzenia"
+ "Father Underwell is limited to Christmas time": "Father Underwell jest tylko w okresie Bożego Narodzenia",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "Przemalowuje twoją postać. Stoi przy wejściu na most do biblioteki.",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "Wybierz męskie lub żeńskie ciało i kolor każdej części, na przykład głowy, rąk i tułowia.",
+ "Drag the portrait to turn it and see the result before you paint it.": "Przeciągnij portret, aby go obrócić i zobaczyć efekt przed malowaniem.",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel, menu, które otwiera się po rozmowie z nim."
 }

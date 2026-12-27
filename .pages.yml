@@ -188,6 +188,11 @@ content:
     list:
       min: 3
       max: 3
+  - name: at
+    label: Position on the map, if different from the coordinates
+    type: number
+    list:
+      max: 2
   - name: rough
     label: Approximate coordinates
     type: boolean
@@ -227,6 +232,21 @@ content:
     label: Thanks to
     type: string
     list: true
+  - name: shots
+    label: More pictures
+    type: object
+    list: true
+    fields:
+    - name: img
+      label: Picture
+      type: image
+      required: true
+      options:
+        media: pictures
+    - name: text
+      label: Caption
+      type: text
+      required: true
 - name: places
   label: Places
   type: collection

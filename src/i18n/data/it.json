@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Vende reliquie, lanterne e congegni come scale, un falò e una pistola per teleferica.",
  "Guides your first descent and gives jobs.": "Guida la tua prima discesa e assegna lavori.",
  "Reads your blood and sets the race trials.": "Legge il tuo sangue e assegna le prove di razza.",
- "Changes your body, helmet and colours. Stands by the bridge.": "Cambia corpo, elmetto e colori. Sta vicino al ponte.",
  "Part of a story about five lost miners. Stands by the bridge.": "Parte di una storia su cinque minatori scomparsi. Sta vicino al ponte.",
  "Keeps the tribute.": "Custodisce il tributo.",
  "Trades gingerbread men for winter items during the event.": "Scambia omini di pan di zenzero con oggetti invernali durante l'evento.",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "Finisce con una rinascita: in quel salvataggio perdi quasi tutto tranne reliquie, oggetti comprati con Robux e valute speciali.",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "Tutte le missioni note finora, passo per passo: chi le dà, cosa chiedono e cosa ottieni.",
  "20 gingerbread men": "20 omini di pan di zenzero",
- "Father Underwell is limited to Christmas time": "Father Underwell c'è solo nel periodo di Natale"
+ "Father Underwell is limited to Christmas time": "Father Underwell c'è solo nel periodo di Natale",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "Ridipinge il tuo personaggio. Sta all'ingresso del ponte che porta alla biblioteca.",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "Scegli un corpo maschile o femminile e un colore per ogni parte, come testa, braccia e busto.",
+ "Drag the portrait to turn it and see the result before you paint it.": "Trascina il ritratto per girarlo e vedere il risultato prima di dipingere.",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel, il menu che si apre quando gli parli."
 }

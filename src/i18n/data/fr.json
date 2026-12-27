@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Vend des reliques, des lanternes et des gadgets : échelles, feu de camp, pistolet à tyrolienne.",
  "Guides your first descent and gives jobs.": "Guide votre première descente et donne des missions.",
  "Reads your blood and sets the race trials.": "Lit votre sang et fixe les épreuves de race.",
- "Changes your body, helmet and colours. Stands by the bridge.": "Change votre corps, votre casque et vos couleurs. Se tient près du pont.",
  "Part of a story about five lost miners. Stands by the bridge.": "Lié à une histoire de cinq mineurs disparus. Se tient près du pont.",
  "Keeps the tribute.": "Garde le tribut.",
  "Trades gingerbread men for winter items during the event.": "Échange des bonshommes de pain d'épices contre des objets d'hiver pendant l'événement.",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "Elle finit par une renaissance : vous perdez presque tout sur cette sauvegarde, sauf les reliques, les objets achetés en Robux et les monnaies spéciales.",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "Toutes les quêtes connues à ce jour, étape par étape : qui la donne, ce qu'elle demande et ce que vous gagnez.",
  "20 gingerbread men": "20 bonshommes de pain d'épices",
- "Father Underwell is limited to Christmas time": "Father Underwell n'est là qu'à Noël"
+ "Father Underwell is limited to Christmas time": "Father Underwell n'est là qu'à Noël",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "Il repeint votre personnage. Il se tient à l'entrée du pont qui mène à la bibliothèque.",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "Choisissez un corps masculin ou féminin et une couleur pour chaque partie, comme la tête, les bras et le torse.",
+ "Drag the portrait to turn it and see the result before you paint it.": "Faites glisser le portrait pour le tourner et voir le résultat avant de peindre.",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel, le menu qui s'ouvre quand vous lui parlez."
 }

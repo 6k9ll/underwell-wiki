@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Продаёт реликвии, фонари и приспособления: лестницы, костёр, зиплайн-пистолет.",
  "Guides your first descent and gives jobs.": "Ведёт ваш первый спуск и даёт работу.",
  "Reads your blood and sets the race trials.": "Читает вашу кровь и назначает испытания расы.",
- "Changes your body, helmet and colours. Stands by the bridge.": "Меняет тело, шлем и цвета. Стоит у моста.",
  "Part of a story about five lost miners. Stands by the bridge.": "Часть истории о пяти пропавших шахтёрах. Стоит у моста.",
  "Keeps the tribute.": "Хранит дань.",
  "Trades gingerbread men for winter items during the event.": "Во время события меняет пряничных человечков на зимние вещи.",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "Заканчивается перерождением: в этом сохранении пропадёт почти всё, кроме реликвий, покупок за Robux и особых валют.",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "Все известные задания шаг за шагом: кто даёт, что требуется и что вы получите.",
  "20 gingerbread men": "20 пряничных человечков",
- "Father Underwell is limited to Christmas time": "Father Underwell бывает только на Рождество"
+ "Father Underwell is limited to Christmas time": "Father Underwell бывает только на Рождество",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "Перекрашивает вашего персонажа. Стоит у входа на мост к библиотеке.",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "Выберите мужское или женское тело и цвет каждой части: головы, рук, туловища и других.",
+ "Drag the portrait to turn it and see the result before you paint it.": "Потяните портрет, чтобы повернуть его и увидеть результат до покраски.",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel — меню, которое открывается при разговоре с ним."
 }

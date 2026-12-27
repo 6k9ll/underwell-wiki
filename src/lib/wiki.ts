@@ -119,8 +119,8 @@ export const MAPS = {
   underwell: { img: scene('underwell'), w: 480, h: 1020, spot: ([x, d]: number[]) => [(x / 480) * 100, (d / 1020) * 100] },
 };
 export const placeSpot = (p?: Place) => p?.data.at && MAPS[p.data.half].spot(p.data.at);
-// People stand on their own coordinates, or with the place they belong to.
-export const npcSpot = (n: Npc) => (n.data.half === 'sunwell' && n.data.xyz ? MAPS.sunwell.spot([n.data.xyz[0], n.data.xyz[2]]) : placeSpot(places.find((p) => p.id === n.data.place)));
+// People stand where `at` says, on their own coordinates, or with the place they belong to.
+export const npcSpot = (n: Npc) => (n.data.at ? MAPS[n.data.half].spot(n.data.at) : n.data.half === 'sunwell' && n.data.xyz ? MAPS.sunwell.spot([n.data.xyz[0], n.data.xyz[2]]) : placeSpot(places.find((p) => p.id === n.data.place)));
 export const placeDepth = (p: Place, lang: Lang) => (p.data.depth ? depthText({ from: p.data.depth[0], to: p.data.depth[1] }, lang) : ui[lang].noDepth);
 export const oresIn = (p: Place) => ores.filter((o) => p.data.zone && o.data.zones.includes(p.data.zone));
 

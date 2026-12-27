@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Verkauft Relikte, Laternen und Geräte wie Leitern, ein Lagerfeuer und eine Seilrutschenpistole.",
  "Guides your first descent and gives jobs.": "Führt dich beim ersten Abstieg und vergibt Aufträge.",
  "Reads your blood and sets the race trials.": "Liest dein Blut und stellt die Volksprüfungen.",
- "Changes your body, helmet and colours. Stands by the bridge.": "Ändert Körper, Helm und Farben. Steht an der Brücke.",
  "Part of a story about five lost miners. Stands by the bridge.": "Teil einer Geschichte über fünf verschollene Bergleute. Steht an der Brücke.",
  "Keeps the tribute.": "Bewahrt den Tribut auf.",
  "Trades gingerbread men for winter items during the event.": "Tauscht während des Events Lebkuchenmänner gegen Wintersachen.",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "Sie endet in einer Wiedergeburt: Du verlierst in diesem Spielstand fast alles außer Relikten, mit Robux Gekauftem und besonderen Währungen.",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "Alle bisher bekannten Quests, Schritt für Schritt: wer sie gibt, was sie verlangt und was du bekommst.",
  "20 gingerbread men": "20 Lebkuchenmänner",
- "Father Underwell is limited to Christmas time": "Father Underwell ist nur zur Weihnachtszeit da"
+ "Father Underwell is limited to Christmas time": "Father Underwell ist nur zur Weihnachtszeit da",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "Er bemalt deine Figur neu. Er steht am Eingang der Brücke zur Bibliothek.",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "Wähle einen männlichen oder weiblichen Körper und eine Farbe für jeden Teil, etwa Kopf, Arme und Oberkörper.",
+ "Drag the portrait to turn it and see the result before you paint it.": "Zieh am Porträt, um es zu drehen und das Ergebnis vor dem Bemalen zu sehen.",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel, das Menü, das sich öffnet, wenn du mit ihm sprichst."
 }

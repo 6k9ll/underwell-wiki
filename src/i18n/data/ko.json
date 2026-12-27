@@ -261,7 +261,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "유물, 랜턴, 그리고 사다리, 모닥불, 집라인 건 같은 도구를 팝니다.",
  "Guides your first descent and gives jobs.": "첫 하강을 안내하고 일감을 줍니다.",
  "Reads your blood and sets the race trials.": "피를 읽고 종족 시련을 냅니다.",
- "Changes your body, helmet and colours. Stands by the bridge.": "몸, 헬멧, 색을 바꿔 줍니다. 다리 옆에 있습니다.",
  "Part of a story about five lost miners. Stands by the bridge.": "실종된 광부 다섯 명 이야기에 얽혀 있습니다. 다리 옆에 있습니다.",
  "Keeps the tribute.": "공물을 지킵니다.",
  "Trades gingerbread men for winter items during the event.": "이벤트 동안 진저브레드맨을 겨울 아이템으로 바꿔 줍니다.",
@@ -635,5 +634,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "환생으로 끝납니다. 유물, Robux로 산 물건, 특수 화폐를 빼고 그 저장 데이터의 거의 모든 것을 잃습니다.",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "지금까지 알려진 모든 퀘스트를 단계별로 정리했습니다. 누가 주는지, 무엇을 요구하는지, 무엇을 얻는지 알 수 있습니다.",
  "20 gingerbread men": "진저브레드맨 20개",
- "Father Underwell is limited to Christmas time": "Father Underwell은 크리스마스 기간에만 있습니다"
+ "Father Underwell is limited to Christmas time": "Father Underwell은 크리스마스 기간에만 있습니다",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "캐릭터를 다시 칠해 줍니다. 도서관으로 가는 다리 입구에 서 있습니다.",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "남성 또는 여성 몸을 고르고 머리, 팔, 몸통 등 부위마다 색을 정하세요.",
+ "Drag the portrait to turn it and see the result before you paint it.": "초상화를 끌어 돌리면 칠하기 전에 결과를 볼 수 있습니다.",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel, 말을 걸면 열리는 메뉴입니다."
 }

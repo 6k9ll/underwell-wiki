@@ -38,6 +38,7 @@ const more = sections.find((s) => s.id === n.page);
       {n.tips.length > 0 && <Fragment><h2>{t.goodToKnow}</h2><ul>{n.tips.map((x) => <li>{tr(x, lang)}</li>)}</ul></Fragment>}
       {jobs.length > 0 && <Fragment><h2>{t.jobsBy}</h2><Quests list={jobs} lang={lang} /></Fragment>}
       <p class="grow"><a class="btn quiet" href={editor(lang, 'quests', `&npc=${npc.id}`)}>{t.eAddQuest}</a></p>
+      {n.shots.map((s) => <figure class="shot-out"><a href={s.img} target="_blank" rel="noopener"><img src={s.img} alt={tr(s.text, lang)} loading="lazy" /></a><figcaption>{tr(s.text, lang)}</figcaption></figure>)}
       {n.sells.length > 0 && <h2>{t.sells}</h2>}
       {n.sells.map((k) => <Fragment>{n.sells.length > 1 && <h3 class="kind">{kinds[k] ?? pick(sections.find((s) => s.id === 'relics')!.data.name, lang)}</h3>}<Gear kind={k} lang={lang} /></Fragment>)}
       {levels.length > 0 && <Fragment><h2>{t.byLevel}</h2><ol class="ladder-lv">{levels.map((u) => <li><b>{u.data.level}</b>{tr(u.data.what, lang)}</li>)}</ol></Fragment>}

@@ -171,7 +171,6 @@
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Yadigâr, fener ve merdiven, kamp ateşi, zipline tabancası gibi araçlar satar.",
  "Guides your first descent and gives jobs.": "İlk inişinde yol gösterir ve iş verir.",
  "Reads your blood and sets the race trials.": "Kanını okur ve ırk sınavlarını verir.",
- "Changes your body, helmet and colours. Stands by the bridge.": "Bedenini, kaskını ve renklerini değiştirir. Köprünün yanında durur.",
  "Part of a story about five lost miners. Stands by the bridge.": "Beş kayıp madencinin hikâyesinin parçası. Köprünün yanında durur.",
  "Keeps the tribute.": "Haracı saklar.",
  "Trades gingerbread men for winter items during the event.": "Etkinlikte zencefilli kurabiye adamları kış eşyalarıyla takas eder.",
@@ -633,5 +632,9 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies.": "Yeniden doğuşla biter: o kayıtta kalıntılar, Robux ile alınanlar ve özel para birimleri dışında neredeyse her şeyi kaybedersin.",
  "Every quest known so far, step by step: who gives it, what it asks for and what you get.": "Şimdiye kadar bilinen tüm görevler, adım adım: kim verir, ne ister ve ne kazanırsın.",
  "20 gingerbread men": "20 zencefilli kurabiye adam",
- "Father Underwell is limited to Christmas time": "Father Underwell yalnızca Noel zamanında bulunur"
+ "Father Underwell is limited to Christmas time": "Father Underwell yalnızca Noel zamanında bulunur",
+ "Repaints your character. He stands at the entrance of the bridge to the library.": "Karakterini yeniden boyar. Kütüphaneye giden köprünün girişinde durur.",
+ "Choose a male or female body and a colour for each part, such as the head, arms and torso.": "Erkek veya kadın gövdesi ve baş, kollar, gövde gibi her parça için bir renk seç.",
+ "Drag the portrait to turn it and see the result before you paint it.": "Boyamadan önce sonucu görmek için portreyi sürükleyip çevir.",
+ "The Quill Knight's Easel, the menu that opens when you talk to him.": "The Quill Knight's Easel, onunla konuşunca açılan menü."
 }
