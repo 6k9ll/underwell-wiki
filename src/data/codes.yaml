@@ -1,4 +1,5 @@
 # Redeemable codes. Set active to false when they expire.
+- { id: COAL, active: true, reward: { en: "6 coal" } }
 - { id: 1KLIKES, active: true, reward: { en: "5 race rerolls", es: "5 cambios de raza", pt: "5 trocas de raça", tr: "5 ırk yenileme" } }
 - { id: WINTEREVENT, active: true, reward: { en: "10 gingerbread men, until 4 January", es: "10 hombres de jengibre, hasta el 4 de enero", pt: "10 bonecos de gengibre, até 4 de janeiro", tr: "10 zencefilli kurabiye adam, 4 Ocak'a kadar" } }
 - { id: RELEASE, active: true, reward: { en: "1 race reroll", es: "1 cambio de raza", pt: "1 troca de raça", tr: "1 ırk yenileme" } }
