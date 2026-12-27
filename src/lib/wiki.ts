@@ -55,7 +55,10 @@ type Ore = (typeof ores)[number]['data'];
 // German nouns keep their capital letter.
 export const low = (s: string, lang: Lang) => (lang === 'de' ? s : s.toLocaleLowerCase(lang));
 const cap = (s: string, lang: Lang) => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
-export const depthText = (d: Ore['depth'], lang: Lang) => (d.to ? `${d.from}–${d.to}` : fill(ui[lang].deeper, { a: d.from }));
+// Depths are stored as positive numbers and shown below zero, as in the game: -70 → -170.
+export const below = (n: number) => (n > 0 ? `-${n}` : '0');
+export const depthShort = (d: Ore['depth']) => (d.to ? `${below(d.from)} → ${below(d.to)}` : `${below(d.from)} ↓`);
+export const depthText = (d: Ore['depth'], lang: Lang) => (d.to ? depthShort(d) : fill(ui[lang].deeper, { a: below(d.from) }));
 export const breaks = (o: Ore, lang: Lang) =>
   o.breaksWith ? fill(ui[lang].pickOr, { a: low(item(o.breaksWith[0], lang), lang), b: low(item(o.breaksWith[1], lang), lang) }) : ui[lang].anyPick;
 export const oreId = (material: string) => ores.find((o) => o.data.material === material)?.id;

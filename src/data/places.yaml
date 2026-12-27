@@ -1,5 +1,5 @@
 # Every place in the two halves of the world. Each one gets its own page and a pin on its map.
-# at: Sunwell = [x, z] in game units. Underwell = [0-480 across the drawing, depth]. Leave it out if nobody knows where it is.
+# at: Sunwell = [x, z] in game units. Underwell = [0-480 across the drawing, depth]. Depths are written without the minus sign here; the pages add it. Leave it out if nobody knows where it is.
 # rough: true = the pin is approximate (drawn dashed). left: true = its label goes on the left. xyz: coordinates from the game's screen.
 # zone: id in terms.yaml, to list its ores (and to name it, when there is no name). beasts: ids from creatures.yaml.
 # img: public/img/<img>.webp. tips: short list, optional. players: true = from player guides.
@@ -14,12 +14,12 @@
 - { id: storage, half: sunwell, order: 8, name: "Storage chest", at: [14, 52], rough: true, img: art/storage, text: "Keeps up to 500 items safe while you dig. It stands beside Hook's shop.", tips: ["Items and pickaxes have their own tabs.", "Deposit all empties your whole pack in one go."] }
 
 - { id: first-cave, half: underwell, order: 1, zone: first-cave, depth: [0, 300], at: [392, 58], rough: true, img: wiki/cave, text: "Where every miner starts: coal, copper and tin near the top, gold and platinum at the bottom." }
-- { id: geodes, half: underwell, order: 2, zone: geodes, depth: [92], at: [442, 118], rough: true, text: "Hollow rocks lined with ice, from depth 92." }
+- { id: geodes, half: underwell, order: 2, zone: geodes, depth: [92], at: [442, 118], rough: true, text: "Hollow rocks lined with ice, from depth -92." }
 - { id: lush-caves, half: underwell, order: 3, zone: lush-caves, at: [362, 148], rough: true, img: scenes/forest, beasts: [trap-plant, tree-bug, moss-viper], text: "A green cave around the great tree. Trap plants wait among the moss." }
 - { id: red-band, half: underwell, order: 4, zone: red-band-crystals, name: "Red band", depth: [300, 380], at: [405, 336], beasts: [crystal-worm], text: "The red rock between the first and second caves. Bloodworms crawl through it." }
 - { id: worms-nest, half: underwell, order: 5, zone: worms-nest, depth: [300, 380], at: [272, 338], rough: true, left: true, beasts: [crystal-worm], text: "The furthest room of the red band. Follow the bloodworms' walkways and look for white crystal on dark stone.", tips: ["When the floor cracks, move."] }
 - { id: second-cave, half: underwell, order: 6, zone: second-cave, depth: [380, 600], at: [404, 405], rough: true, text: "Harder rock with opal, diamond and emerald." }
-- { id: great-canyon, half: underwell, order: 7, zone: great-canyon, depth: [380, 500], at: [390, 462], rough: true, players: true, beasts: [canyon-worm, burrow-hands], text: "A huge open space where the canyon worm circles. A doorway here leads to the gloom keep.", tips: ["The easiest way in is to dig straight down beside the elevator. Slow down at 430: growling means the worm is close."] }
+- { id: great-canyon, half: underwell, order: 7, zone: great-canyon, depth: [380, 500], at: [390, 462], rough: true, players: true, beasts: [canyon-worm, burrow-hands], text: "A huge open space where the canyon worm circles. A doorway here leads to the gloom keep.", tips: ["The easiest way in is to dig straight down beside the elevator. Slow down at -430: growling means the worm is close."] }
 - id: gloom-keep
   half: underwell
   order: 8

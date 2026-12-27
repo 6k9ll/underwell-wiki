@@ -4,7 +4,7 @@
 import Coords from './Coords.astro';
 import Faces from './Faces.astro';
 import { ui, tr, type Lang } from '../i18n/ui';
-import { MAPS, places as allPlaces, npcs, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName } from '../lib/wiki';
+import { MAPS, places as allPlaces, npcs, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName, below } from '../lib/wiki';
 const { half, lang } = Astro.props as { half: 'sunwell' | 'underwell'; lang: Lang };
 const t = ui[lang];
 const map = MAPS[half];
@@ -37,7 +37,7 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
   <div class="map" id="map">
    <div class="canvas" id="canvas">
     <img class="px" src={map.img} alt="" width={map.w} height={map.h} />
-    {deep && [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map((d) => <span class="mark" style={`top:${(d / map.h) * 100}%`}>{d}</span>)}
+    {deep && [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map((d) => <span class="mark" style={`top:${(d / map.h) * 100}%`}>{below(d)}</span>)}
     {deep && <Fragment><div class="gloom" id="gloom" aria-hidden="true"></div><div class="shaft" aria-hidden="true"><i id="lift"><b>0</b></i></div></Fragment>}
     {veins.map(({ o, spot }) => <a class="vein" href={link(lang, `ores/${o.id}`)} style={at(spot)} title={oreName(o.data, lang)}><img src={cut(o.id)} alt={oreName(o.data, lang)} loading="lazy" /></a>)}
     {placed.map((p) => {

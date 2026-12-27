@@ -1,7 +1,7 @@
 ---
 // The home page goes down the well: one layer per tier of ore.
 import { ui, type Lang } from '../i18n/ui';
-import { ores, creatures, item, low, pick, link, fill, cut, tint, oreName, MAX_DEPTH } from '../lib/wiki';
+import { ores, creatures, item, low, pick, link, fill, cut, tint, oreName, below, MAX_DEPTH } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 // Creatures appear only where their depth is known.
@@ -19,7 +19,7 @@ const layers = starts.map((from) => {
   {layers.map((l, i) => (
     <section class={`layer l${i}`} data-depth={l.from}>
       <header>
-        <b>{l.from}</b>
+        <b>{below(l.from)}</b>
         <p>{l.need ? fill(t.needsPick, { a: l.need[0], b: l.need[1] }) : t.anyPickHere}</p>
       </header>
       <ul class="blocks">

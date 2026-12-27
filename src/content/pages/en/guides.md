@@ -1,7 +1,7 @@
 1. Mine coal, copper and tin near the top.
 2. Ride the elevator up before the lantern runs out.
 3. Smelt the metal, forge a copper or tin pickaxe and sell what is left to Stonetaker.
-4. Go below depth 70 for iron, lead and zinc.
+4. Go below depth -70 for iron, lead and zinc.
 
 ## Controls
 

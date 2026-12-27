@@ -1,7 +1,7 @@
 ---
 import Page from '../../../layouts/Page.astro';
 import { ui, type Lang } from '../../../i18n/ui';
-import { langPaths, link, ores, pick, term, sections, cut, tint, item, low, fill } from '../../../lib/wiki';
+import { langPaths, link, ores, pick, term, sections, cut, tint, item, low, fill, below, depthShort } from '../../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
@@ -12,7 +12,7 @@ const solid = ores.filter((o) => o.data.kind !== 'ground');
 const layers = [...new Set(solid.map((o) => o.data.depth.from))].map((from) => {
   const own = solid.filter((o) => o.data.depth.from === from);
   const need = own.find((o) => o.data.breaksWith)?.data.breaksWith?.map((m) => low(item(m, lang), lang));
-  return { title: `${t.depth} ${from}`, note: need ? fill(t.needsPick, { a: need[0], b: need[1] }) : t.anyPickHere, own };
+  return { title: `${t.depth} ${below(from)}`, note: need ? fill(t.needsPick, { a: need[0], b: need[1] }) : t.anyPickHere, own };
 });
 layers.push({ title: t.ground, note: '', own: ores.filter((o) => o.data.kind === 'ground') });
 const cols = [['name', t.name], ['depth', t.depth], ['rarity', t.rarity], ['toughness', t.toughness], ['power', t.power], ['price', t.price]];
@@ -34,7 +34,7 @@ const cols = [['name', t.name], ['depth', t.depth], ['rarity', t.rarity], ['toug
     <ul class="tiles">
     {l.own.map(({ id, data: o }) => (
       <li data-from={o.depth.from} data-to={o.depth.to ?? 9999} data-kind={o.kind} data-name={pick(o.name, lang)} data-id={`ores/${id}`}>
-        <a href={link(lang, `ores/${id}`)} class={`r-${o.rarity ?? "none"}`} style={`--c:${tint(id)}`}><img src={cut(id)} alt="" decoding="async" /><b>{pick(o.name, lang)}</b><small>{o.depth.from}{o.depth.to ? `–${o.depth.to}` : '+'}</small></a>
+        <a href={link(lang, `ores/${id}`)} class={`r-${o.rarity ?? "none"}`} style={`--c:${tint(id)}`}><img src={cut(id)} alt="" decoding="async" /><b>{pick(o.name, lang)}</b><small>{depthShort(o.depth)}</small></a>
       </li>
     ))}
     </ul>
@@ -46,7 +46,7 @@ const cols = [['name', t.name], ['depth', t.depth], ['rarity', t.rarity], ['toug
       {list.map(({ id, data: o }) => (
         <tr data-from={o.depth.from} data-to={o.depth.to ?? 9999} data-id={`ores/${id}`} data-kind={o.kind} data-name={pick(o.name, lang)} data-depth={o.depth.from} data-rarity={rank.indexOf(o.rarity ?? '')} data-toughness={o.toughness ?? -1} data-power={o.head?.power ?? -1} data-price={o.price ?? -1}>
           <td><a href={link(lang, `ores/${id}`)}><img src={cut(id)} alt="" loading="lazy" />{pick(o.name, lang)}</a></td>
-          <td data-l={t.depth}>{o.depth.from}{o.depth.to ? `–${o.depth.to}` : '+'}</td>
+          <td data-l={t.depth}>{depthShort(o.depth)}</td>
           <td data-l={t.rarity} class={`r-${o.rarity ?? "none"}`}>{o.rarity && term(o.rarity, lang)}</td>
           <td data-l={t.toughness}>{o.toughness}</td>
           <td data-l={t.power}>{o.head?.power}</td>

@@ -68,7 +68,7 @@
       cart.style.transform = `translate3d(0,${v}px,0)`; rope.style.transform = `scaleY(${(v + 6) / track.clientHeight})`; pulley.style.transform = `rotate(${v * 2}deg)`;
       lamps.forEach((l) => l.classList.toggle('lit', +l.dataset.at * run <= v + 6));
     }), hold ? 0.4 : 0.2);
-    const d = descent() ?? shaft(), out = $('depth-out'), text = d === undefined ? '' : String(Math.round(d / 5) * 5); if (out.textContent !== text) out.textContent = text;
+    const d = descent() ?? shaft(), out = $('depth-out'), text = d === undefined ? '' : String(-Math.round(d / 5) * 5); if (out.textContent !== text) out.textContent = text;
   }
   const drive = (y) => { const b = $('track').getBoundingClientRect(), c = $('cart').offsetHeight; scrollTo({ top: Math.max(0, Math.min(1, (y - b.top - c / 2) / (b.height - c))) * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }); };
   // Depth at the middle of the screen on the home page
@@ -93,7 +93,7 @@
     const world = $('world'), lift = $('lift'); if (!lift) return;
     const map = world.querySelector('.map').getBoundingClientRect(), max = +world.dataset.depthMax, at = Math.max(0, Math.min(1, (innerHeight * 0.5 - map.top) / map.height));
     const label = lift.firstElementChild, scale = map.height / max, gloom = $('gloom');
-    ease('lift', Math.min(at * max, 604) * scale, mover(lift, (v) => { lift.style.transform = `translate3d(0,${v}px,0)`; const n = String(Math.round(v / scale / 5) * 5); if (label.textContent !== n) label.textContent = n; }), 0.14);
+    ease('lift', Math.min(at * max, 604) * scale, mover(lift, (v) => { lift.style.transform = `translate3d(0,${v}px,0)`; const n = String(-Math.round(v / scale / 5) * 5); if (label.textContent !== n) label.textContent = n; }), 0.14);
     ease('gloom', (at - 0.5) * map.height, mover(gloom, (v) => (gloom.style.transform = `translate3d(0,${v}px,0)`)), 0.14);
     if (map.top > innerHeight || map.bottom < 0) return;
     if (Math.abs(scrollY - picked) > 160) {
@@ -198,7 +198,7 @@
   let kind = '';
   function filter() {
     const q = norm($('f-text').value.trim()), d = +$('f-depth').value; let n = 0;
-    $('f-out').textContent = d < 0 ? $('f-out').dataset.any : d;
+    const shown = d < 0 ? $('f-out').dataset.any : String(-d); $('f-out').textContent = shown; $('f-depth').setAttribute('aria-valuetext', shown);
     for (const el of all('#grid [data-from], #table [data-from]')) {
       const ok = (!kind || el.dataset.kind === kind) && norm(el.dataset.name).includes(q) && (d < 0 || (+el.dataset.from <= d && d <= +el.dataset.to));
       el.hidden = !ok; n += ok;
