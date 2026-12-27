@@ -1,0 +1,13 @@
+order: 9
+name: Corin
+half: sunwell
+xyz:
+  - -90
+  - 1808
+  - -26
+rough: true
+left: true
+img: /img/wiki/corin.webp
+text: Part of a story about five lost miners. He stands beside Rusk's bench.
+tips:
+  - You only see him in town after you rescue him in a quest.

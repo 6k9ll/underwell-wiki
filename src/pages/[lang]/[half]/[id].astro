@@ -4,6 +4,7 @@ import Page from '../../../layouts/Page.astro';
 import Pager from '../../../components/Pager.astro';
 import Coords from '../../../components/Coords.astro';
 import Mini from '../../../components/Mini.astro';
+import By from '../../../components/By.astro';
 import Faces from '../../../components/Faces.astro';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
 import { places, npcs, report, link, cut, placeName, placeDepth, oresIn, oreName } from '../../../lib/wiki';
@@ -16,7 +17,7 @@ const people = npcs.filter((n) => n.data.place === place.id);
 const missing = [!p.xyz && t.coords, p.half === 'underwell' && !p.depth && t.depth, !p.img && t.picture].filter(Boolean);
 const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id, data: { name: placeName(x, lang) } }));
 ---
-<Page lang={lang} title={placeName(place, lang)} path={`${p.half}/${place.id}`} picture="place" description={tr(p.text, lang)} backdrop={p.img && `/img/${p.img}.webp`}>
+<Page lang={lang} title={placeName(place, lang)} path={`${p.half}/${place.id}`} picture="place" description={tr(p.text, lang)} backdrop={p.img}>
   <div class="entry">
     <div class="card">
       <Mini place={place} lang={lang} small />
@@ -32,6 +33,7 @@ const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id
         <ul class="mini">{oresIn(place).map((o) => <li><a href={link(lang, `ores/${o.id}`)}><img src={cut(o.id)} alt="" loading="lazy" />{oreName(o.data, lang)}</a></li>)}</ul>
       </Fragment>}
       {missing.length > 0 && <aside class="missing"><h2>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, `${p.half}/${place.id}`))}>{t.report}</a></aside>}
+      <By list={p.by} lang={lang} />
       {p.players && <p class="note">{t.fromPlayers}</p>}
     </div>
   </div>

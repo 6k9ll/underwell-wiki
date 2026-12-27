@@ -1,0 +1,28 @@
+order: 29
+kind: ore
+name: Platinum ore
+material: platinum
+depth:
+  from: 200
+  to: 299
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - silver
+  - cobalt
+rarity: rare
+toughness: 400
+xp: 32
+drops:
+  item: raw-platinum
+  qty: "1"
+refine:
+  by: smelt
+  into: platinum-ingot
+  needs: 2
+head:
+  tier: 7
+  power: 50
+handle: 1.1
+price: 34

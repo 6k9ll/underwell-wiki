@@ -1,0 +1,7 @@
+order: 2
+name: Trap plant
+zones:
+  - lush-caves
+effect: traps
+about: An ambusher with two forms. One lies flat on the ground and passes for moss; the other hangs from the ceiling and lowers a tongue.
+survive: If it grabs you, click, tap or press space quickly to break loose. It is stunned for a while afterwards. Destroying the block it grows from kills it.

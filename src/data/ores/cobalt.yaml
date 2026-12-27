@@ -1,0 +1,28 @@
+order: 25
+kind: ore
+name: Cobalt ore
+material: cobalt
+depth:
+  from: 130
+  to: 230
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - iron
+  - zinc
+rarity: rare
+toughness: 290
+xp: 28
+drops:
+  item: raw-cobalt
+  qty: 1-2
+refine:
+  by: smelt
+  into: cobalt-ingot
+  needs: 2
+head:
+  tier: 6
+  power: 42
+handle: 1.09
+price: 24

@@ -1,0 +1,28 @@
+order: 23
+kind: ore
+name: Zinc ore
+material: zinc
+depth:
+  from: 70
+  to: 170
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - copper
+  - tin
+rarity: uncommon
+toughness: 170
+xp: 17
+drops:
+  item: raw-zinc
+  qty: 1-2
+refine:
+  by: smelt
+  into: zinc-ingot
+  needs: 2
+head:
+  tier: 3
+  power: 27
+handle: 1.05
+price: 11

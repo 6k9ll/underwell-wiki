@@ -1,0 +1,9 @@
+order: 18
+kind: schematic
+name: Reaper
+rarity: legendary
+price: 8000
+level: 19
+img: /img/gear/reaper.webp
+damage: 20
+extra: 2

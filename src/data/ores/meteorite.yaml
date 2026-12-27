@@ -1,0 +1,29 @@
+order: 45
+kind: ore
+name: Meteorite ore
+material: meteorite
+depth:
+  from: 600
+  to: 820
+zones:
+  - third-cave
+  - deep-reaches
+form: pockets
+breaksWith:
+  - opal
+  - emerald
+rarity: legendary
+toughness: 1600
+xp: 180
+drops:
+  item: meteorite-fragment
+  qty: "1"
+refine:
+  by: smelt
+  into: meteoric-iron
+  needs: 2
+head:
+  tier: 10
+  power: 100
+handle: 1.18
+price: 200

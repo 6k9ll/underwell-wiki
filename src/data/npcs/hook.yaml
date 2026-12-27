@@ -1,0 +1,10 @@
+order: 4
+name: Hook
+half: sunwell
+place: hook-shop
+img: /img/wiki/hook.webp
+sells:
+  - pack
+  - schematic
+  - drill
+text: Sells packs, pickaxe schematics and drills. He hangs upside down by the forge.

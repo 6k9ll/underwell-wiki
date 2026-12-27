@@ -1,0 +1,28 @@
+order: 24
+kind: ore
+name: Nickel ore
+material: nickel
+depth:
+  from: 130
+  to: 230
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - iron
+  - zinc
+rarity: uncommon
+toughness: 260
+xp: 22
+drops:
+  item: raw-nickel
+  qty: 1-2
+refine:
+  by: smelt
+  into: nickel-ingot
+  needs: 2
+head:
+  tier: 5
+  power: 36
+handle: 1.07
+price: 18

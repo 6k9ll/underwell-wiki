@@ -1,0 +1,9 @@
+order: 2
+name: Clear the nest
+npc: rusk
+asks: 5 nest pearls
+coins: 700
+xp: 900
+tips:
+  - Once you accept, the worms attack three to four times as often in the nest.
+  - Pearls bitten out of your pack do not count.

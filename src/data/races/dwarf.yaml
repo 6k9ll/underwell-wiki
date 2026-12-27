@@ -1,0 +1,17 @@
+order: 6
+name: Dwarf
+rarity: rare
+odds: 6.7%
+use: always on
+gives:
+  - 20% faster on foot
+  - Half the size, lands lighter and treads quieter
+costs:
+  - 8 less pack space
+tiers:
+  - +25% speed, carries a little more
+  - +30% speed, carries more
+  - +36% speed, carries almost a full pack
+  - "Pathfinder: those who follow closely walk 6% faster and quieter"
+source: game
+icon: /img/icons/race-dwarf.webp

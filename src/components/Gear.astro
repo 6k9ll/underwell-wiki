@@ -24,7 +24,7 @@ const box = kind.endsWith('box');
   <ul class:list={['gear', { plain: !list.some((g) => g.data.img) }]}>
     {list.map(({ data: g }) => (
       <li class={`q-${g.rarity}`}>
-        {g.img && <img src={`/img/gear/${g.img}.webp`} alt="" loading="lazy" />}
+        {g.img && <img src={g.img} alt="" loading="lazy" />}
         <b>{g.name}</b>
         {main(g) && <Fragment><span>{main(g)}</span><i class="meter" style={`--v:${((g.carry ?? g.damage)! / top) * 100}%`}></i></Fragment>}
         {g.extra && <span>{fill(t.extra, { n: g.extra })}</span>}

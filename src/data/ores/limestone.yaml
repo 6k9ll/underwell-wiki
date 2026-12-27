@@ -1,0 +1,19 @@
+order: 10
+kind: ground
+name: Limestone
+depth:
+  from: 0
+zones:
+  - limestone
+  - valley
+  - halls
+rarity: soft
+toughness: 40
+xp: 4
+drops:
+  item: cobblestone
+  qty: 1-2
+head:
+  tier: 1
+  power: 22
+price: 2

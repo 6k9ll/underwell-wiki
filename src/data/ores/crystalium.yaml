@@ -1,0 +1,29 @@
+order: 40
+kind: gem
+name: Crystalium
+material: crystalium
+depth:
+  from: 380
+  to: 820
+zones:
+  - second-cave
+  - third-cave
+form: pockets
+breaksWith:
+  - topaz
+  - ruby
+rarity: very-rare
+toughness: 700
+xp: 95
+drops:
+  item: crystalium-shard
+  qty: "1"
+refine:
+  by: cut
+  into: cut-crystalium
+  needs: 2
+head:
+  tier: 9
+  power: 70
+handle: 1.2
+price: 125

@@ -1,0 +1,13 @@
+order: 2
+name: Quartermaster
+half: sunwell
+place: harbour
+xyz:
+  - -88
+  - 1808
+  - 51
+img: /img/wiki/quartermaster.webp
+sells:
+  - hold
+levels: Trading ship
+text: "Runs the trading ship: gives orders, keeps the ship's book and sells from the hold for trade coins."

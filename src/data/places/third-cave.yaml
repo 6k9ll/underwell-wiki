@@ -1,0 +1,12 @@
+half: underwell
+order: 9
+zone: third-cave
+depth:
+  - 600
+  - 820
+at:
+  - 402
+  - 658
+rough: true
+img: /img/scenes/glow-cavern.webp
+text: Deep, hard rock with mithril, adamantite and meteorite.

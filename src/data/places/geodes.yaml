@@ -1,0 +1,10 @@
+half: underwell
+order: 2
+zone: geodes
+depth:
+  - 92
+at:
+  - 442
+  - 118
+rough: true
+text: Hollow rocks lined with ice, from depth -92.

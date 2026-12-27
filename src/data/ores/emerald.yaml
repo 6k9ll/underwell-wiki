@@ -1,0 +1,29 @@
+order: 41
+kind: gem
+name: Emerald ore
+material: emerald
+depth:
+  from: 380
+  to: 820
+zones:
+  - second-cave
+  - third-cave
+form: pockets
+breaksWith:
+  - topaz
+  - ruby
+rarity: very-rare
+toughness: 750
+xp: 100
+drops:
+  item: emerald
+  qty: "1"
+refine:
+  by: cut
+  into: cut-emerald
+  needs: 1
+head:
+  tier: 9
+  power: 70
+handle: 1.19
+price: 120

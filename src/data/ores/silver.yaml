@@ -1,0 +1,28 @@
+order: 26
+kind: ore
+name: Silver ore
+material: silver
+depth:
+  from: 130
+  to: 230
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - iron
+  - zinc
+rarity: rare
+toughness: 320
+xp: 30
+drops:
+  item: raw-silver
+  qty: 1-2
+refine:
+  by: smelt
+  into: silver-ingot
+  needs: 2
+head:
+  tier: 6
+  power: 43
+handle: 1.08
+price: 27

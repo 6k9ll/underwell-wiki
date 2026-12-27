@@ -1,0 +1,7 @@
+order: 60
+kind: helmet
+name: Redband lamp helmet
+rarity: uncommon
+price: 1200
+level: 5
+note: Only changes the light

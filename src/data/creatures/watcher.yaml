@@ -1,0 +1,5 @@
+order: 10
+name: The Watcher
+effect: half-health
+about: Visible only to you. It waits at the edge of your view and gets closer whenever you look elsewhere.
+survive: Low sanity summons it. Stare at it or walk towards it and it will normally go. Recover beside a light. At great depth, getting caught takes half your health.

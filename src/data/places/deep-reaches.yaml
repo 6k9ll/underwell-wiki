@@ -1,0 +1,11 @@
+half: underwell
+order: 10
+zone: deep-reaches
+depth:
+  - 600
+  - 820
+at:
+  - 332
+  - 740
+rough: true
+text: The bottom of the known mine, where voidstone hides in small pockets.

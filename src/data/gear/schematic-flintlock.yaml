@@ -1,0 +1,9 @@
+order: 13
+kind: schematic
+name: Flintlock
+rarity: uncommon
+price: 1200
+level: 6
+img: /img/gear/flintlock.webp
+damage: 10
+extra: 1

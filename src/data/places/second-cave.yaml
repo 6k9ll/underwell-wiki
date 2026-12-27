@@ -1,0 +1,11 @@
+half: underwell
+order: 6
+zone: second-cave
+depth:
+  - 380
+  - 600
+at:
+  - 404
+  - 405
+rough: true
+text: Harder rock with opal, diamond and emerald.

@@ -1,0 +1,7 @@
+order: 7
+name: The Dweller
+zones:
+  - gloom-keep
+effect: hunts
+about: It roams the gloom keep, a place built by people who dug too far. It calls three times, and the hunt starts after the third.
+survive: It tracks you by sight and sound. A torch only delays it. Break its line of sight or close yourself in a safe room and ignore the knocking. Change rooms each time.

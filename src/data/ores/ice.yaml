@@ -1,0 +1,17 @@
+order: 15
+kind: ground
+name: Ice
+depth:
+  from: 92
+zones:
+  - geodes
+rarity: soft
+toughness: 60
+xp: 8
+drops:
+  item: ice
+  qty: "1"
+head:
+  tier: 1
+  power: 19
+price: 2

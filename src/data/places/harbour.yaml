@@ -1,0 +1,11 @@
+half: sunwell
+order: 3
+name: Harbour
+at:
+  - -158
+  - -10
+rough: true
+img: /img/scenes/harbour.webp
+text: The trading ship docks here. Its board shows the cargo on board, what it pays and the time left to sail.
+tips:
+  - The ship sails when the well caves in. If you are away, your share waits for you.

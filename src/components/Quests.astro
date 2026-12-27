@@ -1,0 +1,15 @@
+---
+// Quest cards: what it asks for, what it pays and how many steps are written down.
+import { ui, tr, type Lang } from '../i18n/ui';
+import { link, fill, pays, type Quest } from '../lib/wiki';
+const { list, lang } = Astro.props as { list: Quest[]; lang: Lang };
+const t = ui[lang];
+---
+<ul class="orders">
+  {list.map((q) => (
+    <li>
+      <h3><a href={link(lang, `quests/${q.id}`)}>{tr(q.data.name, lang)}</a></h3>
+      <dl><dt>{t.asks}</dt><dd>{tr(q.data.asks, lang)}</dd>{pays(q, lang) && <Fragment><dt>{t.pays}</dt><dd>{pays(q, lang)}</dd></Fragment>}<dt>{t.fSteps}</dt><dd>{q.data.steps.length || t.eNoSteps}</dd></dl>
+    </li>
+  ))}
+</ul>

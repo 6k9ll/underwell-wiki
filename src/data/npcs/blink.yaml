@@ -1,0 +1,12 @@
+order: 16
+name: Blink
+half: underwell
+place: red-band
+rough: true
+players: true
+levels: Blink
+page: quests
+text: Starts the eye cultists quest above the blood caves.
+tips:
+  - He appears at random and can move at any time. Leave a radio beacon beside him.
+  - "At a big tree, dig outward behind it and look back: you can see through walls that have not loaded."

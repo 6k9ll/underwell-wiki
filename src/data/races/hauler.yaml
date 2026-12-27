@@ -1,0 +1,16 @@
+order: 2
+name: Hauler
+rarity: uncommon
+odds: 15.4%
+use: always on
+gives:
+  - +10 pack space in leg pouches
+costs:
+  - Walks 8% slower
+tiers:
+  - Pouches hold 15, a little less slow
+  - Pouches hold 21, barely slowed
+  - Pouches hold 28, no longer slowed
+  - "Pack mule: others can load ore into your pouches and get it back on the surface"
+source: game
+icon: /img/icons/race-hauler.webp

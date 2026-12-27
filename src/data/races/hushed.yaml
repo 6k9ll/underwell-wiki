@@ -1,0 +1,17 @@
+order: 5
+name: Hushed
+rarity: rare
+odds: 8.7%
+use: always on
+gives:
+  - Sanity drains half as fast
+  - Underground sounds are muffled
+costs:
+  - None
+tiers:
+  - Sanity drains 58% slower
+  - 66% slower
+  - Four times slower, and the last of it can never be taken
+  - "Quiet company: minds near you slip 15% slower"
+source: game
+icon: /img/icons/race-hushed.webp

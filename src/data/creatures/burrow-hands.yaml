@@ -1,0 +1,7 @@
+order: 6
+name: Burrow hands
+zones:
+  - great-canyon
+effect: slams
+about: They sprout along the canyon worm's tunnel, mostly near the best ore. If they pull back into the rock, the worm is on its way.
+survive: Swing your pickaxe right before a hand slams down to push it back; swing too soon and it fails. They attack faster when your sanity is low.

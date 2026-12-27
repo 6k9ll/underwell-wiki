@@ -1,0 +1,28 @@
+order: 27
+kind: ore
+name: Titanium ore
+material: titanium
+depth:
+  from: 200
+  to: 299
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - silver
+  - cobalt
+rarity: rare
+toughness: 480
+xp: 42
+drops:
+  item: raw-titanium
+  qty: 1-2
+refine:
+  by: smelt
+  into: titanium-ingot
+  needs: 2
+head:
+  tier: 7
+  power: 48
+handle: 1.15
+price: 32

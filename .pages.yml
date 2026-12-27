@@ -1,0 +1,759 @@
+# Owner panel on https://app.pagescms.org: what can be edited and how each form looks.
+# "merge" keeps the keys of an entry that are not listed here.
+media:
+- name: pictures
+  label: Pictures
+  input: public/img
+  output: /img
+  categories:
+  - image
+- name: icons
+  label: Icons
+  input: public/img/icons
+  output: /img/icons
+  categories:
+  - image
+settings:
+  content:
+    merge: true
+content:
+- name: codes
+  label: Codes (the file name is the code)
+  type: collection
+  path: src/data/codes
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: reward
+    fields:
+    - reward
+    - active
+    default:
+      sort: reward
+      order: asc
+  fields:
+  - name: reward
+    label: What it gives
+    type: text
+    required: true
+  - name: active
+    label: It still works
+    type: boolean
+    default: true
+- name: quests
+  label: Quests
+  type: collection
+  path: src/data/quests
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    - npc
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: order
+    label: Order
+    type: number
+    description: Position in the lists. Leave it empty to put it last.
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: npc
+    label: Given by
+    type: reference
+    required: true
+    options:
+      collection: npcs
+      value: '{basename}'
+      label: '{primary}'
+  - name: with
+    label: Continues with
+    type: reference
+    options:
+      collection: npcs
+      value: '{basename}'
+      label: '{primary}'
+      multiple: true
+  - name: asks
+    label: What it asks for
+    type: text
+    required: true
+  - name: needs
+    label: Needed first
+    type: text
+  - name: level
+    label: Level
+    type: number
+  - name: coins
+    label: Coins
+    type: number
+  - name: xp
+    label: Experience
+    type: number
+  - name: reward
+    label: Other rewards
+    type: string
+  - name: steps
+    label: Steps
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.text}'
+    fields:
+    - name: text
+      label: What to do
+      type: text
+      required: true
+    - name: img
+      label: Screenshot
+      type: image
+      options:
+        media: pictures
+    - name: xyz
+      label: Coordinates (x, y, z)
+      type: number
+      list:
+        min: 3
+        max: 3
+    - name: tip
+      label: Tip
+      type: text
+  - name: tips
+    label: Good to know
+    type: text
+    list: true
+  - name: players
+    label: From player guides
+    type: boolean
+  - name: by
+    label: Thanks to
+    type: string
+    list: true
+- name: npcs
+  label: NPCs
+  type: collection
+  path: src/data/npcs
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    - half
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: order
+    label: Order
+    type: number
+    description: Position in the lists. Leave it empty to put it last.
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: half
+    label: World
+    type: select
+    options:
+      values:
+      - sunwell
+      - underwell
+    required: true
+  - name: place
+    label: Place
+    type: reference
+    options:
+      collection: places
+      value: '{basename}'
+      label: '{basename}'
+  - name: xyz
+    label: Coordinates (x, y, z)
+    type: number
+    list:
+      min: 3
+      max: 3
+  - name: rough
+    label: Approximate coordinates
+    type: boolean
+  - name: left
+    label: Label on the left of the map pin
+    type: boolean
+  - name: visitor
+    label: Comes and goes
+    type: boolean
+  - name: img
+    label: Portrait
+    type: image
+    options:
+      media: pictures
+  - name: text
+    label: Description
+    type: text
+    required: true
+  - name: tips
+    label: Good to know
+    type: text
+    list: true
+  - name: sells
+    label: Sells (kinds of gear)
+    type: string
+    list: true
+  - name: levels
+    label: Name used in level unlocks
+    type: string
+  - name: page
+    label: Page with more information
+    type: string
+  - name: players
+    label: From player guides
+    type: boolean
+  - name: by
+    label: Thanks to
+    type: string
+    list: true
+- name: places
+  label: Places
+  type: collection
+  path: src/data/places
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    - half
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: order
+    label: Order
+    type: number
+    description: Position in the lists. Leave it empty to put it last.
+  - name: name
+    label: Name
+    type: string
+  - name: half
+    label: World
+    type: select
+    options:
+      values:
+      - sunwell
+      - underwell
+    required: true
+  - name: zone
+    label: Zone
+    type: reference
+    options:
+      collection: terms
+      value: '{basename}'
+      label: '{primary}'
+  - name: depth
+    label: Depth, from and to (without the minus sign)
+    type: number
+    list:
+      max: 2
+  - name: at
+    label: Position on the map
+    type: number
+    list:
+      max: 2
+  - name: xyz
+    label: Coordinates (x, y, z)
+    type: number
+    list:
+      min: 3
+      max: 3
+  - name: rough
+    label: Approximate
+    type: boolean
+  - name: left
+    label: Label on the left of the map pin
+    type: boolean
+  - name: img
+    label: Picture
+    type: image
+    options:
+      media: pictures
+  - name: text
+    label: Description
+    type: text
+    required: true
+  - name: tips
+    label: Good to know
+    type: text
+    list: true
+  - name: beasts
+    label: Creatures
+    type: reference
+    options:
+      collection: creatures
+      value: '{basename}'
+      label: '{primary}'
+      multiple: true
+  - name: players
+    label: From player guides
+    type: boolean
+  - name: by
+    label: Thanks to
+    type: string
+    list: true
+- name: creatures
+  label: Creatures
+  type: collection
+  path: src/data/creatures
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: order
+    label: Order
+    type: number
+    description: Position in the lists. Leave it empty to put it last.
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: zones
+    label: Zones
+    type: reference
+    options:
+      collection: terms
+      value: '{basename}'
+      label: '{primary}'
+      multiple: true
+  - name: effect
+    label: Effect
+    type: reference
+    options:
+      collection: terms
+      value: '{basename}'
+      label: '{primary}'
+  - name: img
+    label: Picture
+    type: image
+    options:
+      media: pictures
+  - name: about
+    label: What it is like
+    type: text
+    required: true
+  - name: survive
+    label: How to survive
+    type: text
+    required: true
+  - name: by
+    label: Thanks to
+    type: string
+    list: true
+- name: ores
+  label: Ores and blocks
+  type: collection
+  path: src/data/ores
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    - kind
+    - rarity
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: order
+    label: Order
+    type: number
+    description: Position in the lists. Leave it empty to put it last.
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: kind
+    label: Kind
+    type: select
+    options:
+      values:
+      - ore
+      - gem
+      - ground
+      - unknown
+    required: true
+  - name: depth
+    label: Depth (without the minus sign)
+    type: object
+    required: true
+    fields:
+    - name: from
+      label: From
+      type: number
+      required: true
+    - name: to
+      label: To
+      type: number
+  - name: zones
+    label: Zones
+    type: reference
+    options:
+      collection: terms
+      value: '{basename}'
+      label: '{primary}'
+      multiple: true
+  - name: rarity
+    label: Rarity
+    type: select
+    options:
+      values:
+      - common
+      - uncommon
+      - rare
+      - epic
+      - legendary
+      - mythic
+      - secret
+  - name: toughness
+    label: Toughness
+    type: number
+  - name: xp
+    label: Experience
+    type: number
+  - name: price
+    label: Sells for
+    type: number
+  - name: img
+    label: Picture
+    type: image
+    options:
+      media: pictures
+  - name: by
+    label: Thanks to
+    type: string
+    list: true
+- name: gear
+  label: Gear and relics
+  type: collection
+  path: src/data/gear
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    - kind
+    - rarity
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: order
+    label: Order
+    type: number
+    description: Position in the lists. Leave it empty to put it last.
+  - name: kind
+    label: Kind
+    type: select
+    options:
+      values:
+      - pack
+      - schematic
+      - drill
+      - pickbox
+      - packbox
+      - relic
+      - card
+      - helmet
+      - alter
+      - hold
+    required: true
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: rarity
+    label: Rarity
+    type: select
+    options:
+      values:
+      - common
+      - uncommon
+      - rare
+      - epic
+      - legendary
+      - mythic
+      - secret
+    required: true
+  - name: price
+    label: Price in coins
+    type: number
+  - name: trade
+    label: Price in trade coins
+    type: number
+  - name: level
+    label: Level needed
+    type: number
+  - name: carry
+    label: Pack space
+    type: number
+  - name: damage
+    label: Extra damage %
+    type: number
+  - name: extra
+    label: Extra ore to forge
+    type: number
+  - name: chance
+    label: Chance in a box %
+    type: number
+  - name: note
+    label: Note
+    type: text
+  - name: from
+    label: Comes from
+    type: string
+  - name: img
+    label: Picture
+    type: image
+    options:
+      media: pictures
+- name: races
+  label: Races
+  type: collection
+  path: src/data/races
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    - rarity
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: order
+    label: Order
+    type: number
+    description: Position in the lists. Leave it empty to put it last.
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: rarity
+    label: Rarity
+    type: select
+    options:
+      values:
+      - common
+      - uncommon
+      - rare
+      - epic
+      - legendary
+      - mythic
+      - secret
+    required: true
+  - name: odds
+    label: Chance
+    type: string
+    required: true
+  - name: use
+    label: When it works
+    type: string
+    required: true
+  - name: gives
+    label: What it gives
+    type: text
+    list: true
+  - name: costs
+    label: What it costs
+    type: text
+    list: true
+  - name: tiers
+    label: Upgrades
+    type: text
+    list: true
+  - name: source
+    label: Source
+    type: select
+    options:
+      values:
+      - game
+      - players
+    required: true
+  - name: icon
+    label: Icon
+    type: image
+    options:
+      media: icons
+- name: sections
+  label: Menu and icons
+  type: collection
+  path: src/data/sections
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: order
+    label: Order
+    type: number
+    description: Position in the lists. Leave it empty to put it last.
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: group
+    label: Group
+    type: select
+    options:
+      values:
+      - world
+      - gear
+      - progress
+      - news
+    required: true
+  - name: status
+    label: Status
+    type: select
+    options:
+      values:
+      - ready
+      - partial
+      - empty
+    required: true
+  - name: icon
+    label: Icon
+    type: image
+    options:
+      media: icons
+  - name: scene
+    label: Picture at the top
+    type: image
+    options:
+      media: pictures
+- name: unlocks
+  label: Level unlocks
+  type: collection
+  path: src/data/unlocks
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: what
+    fields:
+    - what
+    default:
+      sort: what
+      order: asc
+  fields:
+  - name: level
+    label: Level
+    type: number
+    required: true
+  - name: who
+    label: Who
+    type: string
+    required: true
+  - name: what
+    label: What it unlocks
+    type: text
+    required: true
+- name: items
+  label: Items
+  type: collection
+  path: src/data/items
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+- name: terms
+  label: Glossary
+  type: collection
+  path: src/data/terms
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+- name: texts
+  label: Page texts
+  type: collection
+  path: src/content/pages/en
+  format: raw
+  filename: '{primary}.md'
+  subfolders: false
+  operations:
+    create: false
+    rename: false
+    delete: false

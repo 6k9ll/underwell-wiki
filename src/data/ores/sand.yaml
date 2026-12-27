@@ -1,0 +1,15 @@
+order: 13
+kind: ground
+name: Sand
+depth:
+  from: 50
+  to: 70
+zones:
+  - first-cave
+rarity: soft
+toughness: 20
+xp: 3
+drops:
+  item: sand
+  qty: 1-2
+price: 1

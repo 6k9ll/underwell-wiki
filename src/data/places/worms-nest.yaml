@@ -1,0 +1,16 @@
+half: underwell
+order: 5
+zone: worms-nest
+depth:
+  - 300
+  - 380
+at:
+  - 272
+  - 338
+rough: true
+left: true
+beasts:
+  - crystal-worm
+text: The furthest room of the red band. Follow the bloodworms' walkways and look for white crystal on dark stone.
+tips:
+  - When the floor cracks, move.

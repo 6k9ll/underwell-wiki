@@ -1,0 +1,9 @@
+order: 19
+kind: schematic
+name: Flintforged
+rarity: legendary
+price: 12000
+level: 23
+img: /img/gear/flintforged.webp
+damage: 22
+extra: 2

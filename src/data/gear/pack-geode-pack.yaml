@@ -1,0 +1,8 @@
+order: 7
+kind: pack
+name: Geode pack
+rarity: epic
+price: 7000
+level: 17
+img: /img/gear/geode-pack.webp
+carry: 128

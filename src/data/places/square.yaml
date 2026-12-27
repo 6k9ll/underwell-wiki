@@ -1,0 +1,9 @@
+half: sunwell
+order: 5
+name: Town square
+at:
+  - -22
+  - 32
+rough: true
+img: /img/art/sunwell.webp
+text: The middle of town, with the Christmas tree during the winter event.

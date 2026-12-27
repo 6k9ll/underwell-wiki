@@ -1,0 +1,15 @@
+order: 1
+name: Maestro
+half: sunwell
+place: elevator
+xyz:
+  - 34
+  - 1808
+  - -20
+rough: true
+img: /img/wiki/maestro.webp
+levels: Maestro
+page: jobs
+text: Guides your first descent and gives jobs.
+tips:
+  - Two jobs at a time, replaced every half hour

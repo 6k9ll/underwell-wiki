@@ -1,0 +1,23 @@
+order: 3
+name: The eye cultists
+npc: blink
+with:
+  - hush
+players: true
+asks: Four rounds of ore and depth, down to -600
+level: 20
+reward: The gate and the Many-Eyed race
+steps:
+  - text: Talk to Blink at level 20 or higher. He appears at random above the blood caves and can move away between steps. A radio beacon helps you get back to him.
+  - text: Bring 6 gold and reach depth -320.
+  - text: Reach depth -420 and find diamond and emerald.
+  - text: Find sapphire, moonstone, topaz, ruby and amethyst.
+  - text: Forge a pickaxe, reach depth -600, and find opal, moonstone and sunstone.
+  - text: Then find Hush in the canyon worm's area.
+  - text: Stay in the dark below depth -380 for two minutes.
+  - text: Mine 6 eyestones. He gives you a relic that helps you find them.
+  - text: Drain sanity by standing near other people, or alone in the dark.
+  - text: Reach depth -1000.
+  - text: You are taken to a gate. Walking through it is safe. Entering the well behind it triggers the rebirth.
+tips:
+  - "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies."

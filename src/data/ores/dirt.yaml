@@ -1,0 +1,15 @@
+order: 12
+kind: ground
+name: Dirt
+depth:
+  from: 0
+  to: 40
+zones:
+  - near-top
+rarity: soft
+toughness: 30
+xp: 2
+drops:
+  item: dirt
+  qty: 1-2
+price: 1

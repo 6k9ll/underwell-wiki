@@ -1,0 +1,6 @@
+order: 1
+name: First sailing
+npc: quartermaster
+asks: Have cargo on board when the ship sails
+xp: 250
+reward: 10 trade coins, 20 cargo

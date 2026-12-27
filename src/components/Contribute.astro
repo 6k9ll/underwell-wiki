@@ -1,12 +1,17 @@
 ---
-// Form to send information without an account. It posts to api/report.js; if that fails it offers GitHub with the same text.
+// What to add (each opens its form in contribute/edit.astro) and a short message for anything else. The message posts to api/report.js; if that fails it offers GitHub with the same text.
 import { ui, type Lang } from '../i18n/ui';
-import { REPO } from '../lib/wiki';
+import { REPO, editor, icon } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
+const adds = [['quests', t.aQuest, 'quests'], ['npcs', t.aNpc, 'npcs'], ['places', t.aPlace, 'underwell'], ['creatures', t.aCreature, 'creatures'], ['ores', t.aOre, 'ores'], ['codes', t.aCode, 'codes']];
 const kinds = [['missing', t.kMissing], ['wrong', t.kWrong], ['words', t.kWords], ['other', t.kOther]];
 ---
-<p class="intro-line">{t.cLead}</p>
+<p class="intro-line">{t.eLead}</p>
+<h2>{t.eAddWhat}</h2>
+<ul class="adds">{adds.map(([k, l, i]) => <li><a href={editor(lang, k)}><img src={icon(i)} alt="" width="44" height="44" /><b>{l}</b></a></li>)}</ul>
+<h2>{t.eTell}</h2>
+<p>{t.eTellHelp}</p>
 <form class="send" id="send" data-repo={REPO} data-short={t.cShort} data-fail={t.cFail} data-lang={lang}>
   <label class="wide"><span>{t.cPage}</span><input name="page" value={`/${lang}/`} required maxlength="120" pattern="/[A-Za-z0-9_\\/\\-]*" /></label>
   <fieldset class="wide"><legend>{t.cKind}</legend><div class="picks">{kinds.map(([k, l], i) => <label><input type="radio" name="kind" value={k} checked={i === 0} /><span>{l}</span></label>)}</div></fieldset>

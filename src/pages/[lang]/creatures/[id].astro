@@ -13,7 +13,7 @@ const t = ui[lang];
 const name = pick(c.name, lang);
 const homes = places.filter((p) => p.data.beasts.includes(beast.id));
 ---
-<Page lang={lang} title={name} path={`creatures/${beast.id}`} picture="cut" description={pick(c.about, lang)} sub={lang !== 'en' ? fill(t.inGame, { n: c.name.en }) : undefined}>
+<Page lang={lang} title={name} path={`creatures/${beast.id}`} picture="cut" description={pick(c.about, lang)} sub={lang !== 'en' ? fill(t.inGame, { n: c.name }) : undefined}>
   <div class="entry">
     <div class="card">
       <div class="light"><img src={cut(beast.id)} alt={name} /></div>

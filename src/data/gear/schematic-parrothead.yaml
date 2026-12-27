@@ -1,0 +1,7 @@
+order: 10
+kind: schematic
+name: Parrothead
+rarity: common
+price: 300
+img: /img/gear/parrothead.webp
+damage: 4

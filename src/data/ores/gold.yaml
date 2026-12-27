@@ -1,0 +1,28 @@
+order: 28
+kind: ore
+name: Gold ore
+material: gold
+depth:
+  from: 200
+  to: 299
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - silver
+  - cobalt
+rarity: rare
+toughness: 430
+xp: 33
+drops:
+  item: raw-gold
+  qty: 1-2
+refine:
+  by: smelt
+  into: gold-ingot
+  needs: 2
+head:
+  tier: 7
+  power: 56
+handle: 1.06
+price: 30

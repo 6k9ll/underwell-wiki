@@ -1,0 +1,17 @@
+order: 9
+kind: ground
+name: Bloodrock
+depth:
+  from: 0
+zones:
+  - red-band
+rarity: soft
+toughness: 70
+xp: 6
+drops:
+  item: cobblestone
+  qty: 1-2
+head:
+  tier: 1
+  power: 22
+price: 2

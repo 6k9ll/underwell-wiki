@@ -1,0 +1,19 @@
+order: 11
+name: Many-Eyed
+rarity: secret
+odds: quest only
+use: T escapes when all eyes are open
+gives:
+  - Two of 12 eyes open when you drive off a hunter or get hurt below
+  - "All open: sanity fills, slips 1.2 times slower, +20% mining damage, and you see creatures through walls"
+  - Escape to a hollow of your own with your pack
+costs:
+  - The eyes close after the escape
+  - An eye only opens the hard way
+tiers:
+  - Eyes rest half as long
+  - Sees further through rock
+  - Sanity slips 1.4 times slower
+  - "Open their eyes: mark a creature for people near you for 15 seconds"
+source: players
+icon: /img/icons/race-many-eyed.webp

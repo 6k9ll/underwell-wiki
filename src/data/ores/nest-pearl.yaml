@@ -1,0 +1,19 @@
+order: 35
+kind: gem
+name: Nest pearl
+material: nest-pearl
+depth:
+  from: 300
+  to: 380
+zones:
+  - worms-nest
+breaksWith:
+  - gold
+  - titanium
+rarity: legendary
+toughness: 480
+xp: 60
+drops:
+  item: nest-pearl
+  qty: 1-2
+price: 110

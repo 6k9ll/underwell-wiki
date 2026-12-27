@@ -1,0 +1,15 @@
+order: 14
+kind: ground
+name: Mud
+depth:
+  from: 64
+  to: 150
+zones:
+  - first-cave
+rarity: soft
+toughness: 25
+xp: 2
+drops:
+  item: mud
+  qty: 1-2
+price: 1

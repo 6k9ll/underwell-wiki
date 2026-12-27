@@ -1,0 +1,6 @@
+order: 6
+group: gear
+status: ready
+scene: /img/scenes/forge.webp
+name: Pickaxes
+icon: /img/icons/pickaxes.webp

@@ -1,0 +1,19 @@
+order: 9
+name: Gnawer
+rarity: legendary
+odds: 0.51%
+use: T opens your gut
+gives:
+  - Eats rock and ore
+  - Rock turns into coins
+  - Metal hardens the body for a while and gems steady the mind
+costs:
+  - A full gut has to empty first
+  - What you eat is not sold
+tiers:
+  - Digests 25% faster
+  - 50% faster
+  - Twice as fast, and a full gut takes one more ore or gem
+  - "Share the meal: gives health and a steadier mind to the digger beside you"
+source: game
+icon: /img/icons/race-gnawer.webp

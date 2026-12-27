@@ -1,0 +1,28 @@
+order: 43
+kind: ore
+name: Mithril ore
+material: mithril
+depth:
+  from: 600
+  to: 820
+zones:
+  - third-cave
+form: pockets
+breaksWith:
+  - opal
+  - emerald
+rarity: legendary
+toughness: 900
+xp: 120
+drops:
+  item: mithril
+  qty: "1"
+refine:
+  by: smelt
+  into: mithril-ingot
+  needs: 2
+head:
+  tier: 9
+  power: 75
+handle: 1.25
+price: 170

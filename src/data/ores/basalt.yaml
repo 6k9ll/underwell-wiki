@@ -1,0 +1,17 @@
+order: 11
+kind: ground
+name: Basalt
+depth:
+  from: 0
+zones:
+  - halls
+rarity: soft
+toughness: 80
+xp: 8
+drops:
+  item: cobblestone
+  qty: 1-3
+head:
+  tier: 1
+  power: 22
+price: 2

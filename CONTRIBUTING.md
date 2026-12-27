@@ -3,21 +3,10 @@
 You can help in any language.
 
 ## Without an account
-Open **Contribute** on the wiki, or press "Send info or a fix" on any page. What you send becomes a public issue here, and it is checked before it goes on the wiki.
+Press **Edit this page** on any quest, NPC, place, creature or ore, or open **Contribute** to add something new. A quest can have as many steps as you need, each with its screenshot, coordinates and tip. What you send becomes a public proposal here and is checked before it goes on the wiki.
 
 ## With a GitHub account
-Press "Edit this page on GitHub" at the bottom of a page, change the file and propose the change. It is published only after it is approved.
-
-| What | File |
-|---|---|
-| A character: coordinates, jobs, shop | `src/data/npcs.yaml` |
-| A place | `src/data/places.yaml` |
-| An ore, a creature, a race | `src/data/ores.yaml`, `creatures.yaml`, `races.yaml` |
-| Codes | `src/data/codes.yaml` |
-| The text of a page | `src/content/pages/en/<page>.md` |
-| A translation | `src/i18n/data/<language>.json` |
-
-For example, this adds coordinates to a character: `xyz: [-88, 1808, 51]`. Add `rough: true` if they are approximate.
+Press "Edit this page on GitHub" at the bottom of a page, change the file and propose the change. Every entry is one file: `src/data/<collection>/<id>.yaml`. The text of each section is in `src/content/pages/en/` and the translations are in `src/i18n/data/<language>.json`.
 
 ## Please
 - Send only what you have seen in the game, or say where it comes from.

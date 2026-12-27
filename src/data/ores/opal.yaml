@@ -1,0 +1,29 @@
+order: 37
+kind: gem
+name: Opal ore
+material: opal
+depth:
+  from: 380
+  to: 820
+zones:
+  - second-cave
+  - third-cave
+form: pockets
+breaksWith:
+  - topaz
+  - ruby
+rarity: very-rare
+toughness: 600
+xp: 52
+drops:
+  item: opal
+  qty: "1"
+refine:
+  by: cut
+  into: cut-opal
+  needs: 1
+head:
+  tier: 8
+  power: 58
+handle: 1.16
+price: 70

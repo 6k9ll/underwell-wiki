@@ -1,0 +1,28 @@
+order: 21
+kind: ore
+name: Iron ore
+material: iron
+depth:
+  from: 70
+  to: 170
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - copper
+  - tin
+rarity: common
+toughness: 160
+xp: 16
+drops:
+  item: raw-iron
+  qty: 1-2
+refine:
+  by: smelt
+  into: iron-ingot
+  needs: 2
+head:
+  tier: 3
+  power: 32
+handle: 1.06
+price: 11

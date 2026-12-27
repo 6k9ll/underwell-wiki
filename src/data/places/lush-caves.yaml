@@ -1,0 +1,13 @@
+half: underwell
+order: 3
+zone: lush-caves
+at:
+  - 362
+  - 148
+rough: true
+img: /img/scenes/forest.webp
+beasts:
+  - trap-plant
+  - tree-bug
+  - moss-viper
+text: A green cave around the great tree. Trap plants wait among the moss.

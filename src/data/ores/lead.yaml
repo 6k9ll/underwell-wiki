@@ -1,0 +1,28 @@
+order: 22
+kind: ore
+name: Lead ore
+material: lead
+depth:
+  from: 70
+  to: 170
+zones:
+  - first-cave
+form: veins
+breaksWith:
+  - copper
+  - tin
+rarity: uncommon
+toughness: 220
+xp: 21
+drops:
+  item: raw-lead
+  qty: 1-2
+refine:
+  by: smelt
+  into: lead-ingot
+  needs: 2
+head:
+  tier: 3
+  power: 28
+handle: 1.02
+price: 14

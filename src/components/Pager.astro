@@ -4,7 +4,7 @@ import { pick, link } from '../lib/wiki';
 const { lang, list, id, base } = Astro.props as { lang: Lang; list: any[]; id: string; base: string };
 const i = list.findIndex((x) => x.id === id);
 const [prev, next] = [list[i - 1], list[i + 1]];
-const name = (x: any) => (typeof x.data.name === 'string' ? x.data.name : pick(x.data.name, lang));
+const name = (x: any) => (['ores', 'creatures', 'quests'].includes(base) ? pick(x.data.name, lang) : x.data.name);
 ---
 <nav class="pager">
   {prev && <a rel="prev" href={link(lang, `${base}/${prev.id}`)}><small>{ui[lang].prev}</small>{name(prev)}</a>}

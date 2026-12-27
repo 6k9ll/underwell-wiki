@@ -1,0 +1,17 @@
+order: 4
+kind: ground
+name: Granite
+depth:
+  from: 0
+zones:
+  - granite
+rarity: soft
+toughness: 75
+xp: 7
+drops:
+  item: cobblestone
+  qty: 1-3
+head:
+  tier: 1
+  power: 22
+price: 2

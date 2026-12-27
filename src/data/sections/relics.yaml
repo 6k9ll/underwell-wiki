@@ -1,0 +1,6 @@
+order: 10
+group: gear
+status: ready
+scene: /img/scenes/library.webp
+name: Relics
+icon: /img/icons/relics.webp

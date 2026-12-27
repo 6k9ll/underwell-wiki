@@ -1,0 +1,25 @@
+---
+// Add or fix an entry: ?type=quests (&id=the-eclipse to edit, &npc=duke to start a quest for Duke). Drawn by src/lib/editor.ts.
+import Page from '../../../layouts/Page.astro';
+import { ui, type Lang } from '../../../i18n/ui';
+import { langPaths, npcs, places, placeName, sections, pick } from '../../../lib/wiki';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const names = { quests: t.aQuest, npcs: t.aNpc, places: t.aPlace, creatures: t.aCreature, ores: t.aOre, codes: t.aCode };
+const options = {
+  npcs: npcs.map((n) => [n.id, n.data.name]),
+  places: places.map((p) => [p.id, placeName(p, lang)]),
+  worlds: ['sunwell', 'underwell'].map((id) => [id, pick(sections.find((s) => s.id === id)!.data.name, lang)]),
+  kinds: (['ore', 'gem', 'ground', 'unknown'] as const).map((k) => [k, t[k]]),
+  rarities: (['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret'] as const).map((k) => [k, t[`q-${k}`]]),
+};
+const words = Object.fromEntries(Object.entries(t).filter(([k]) => /^[efac][A-Z]/.test(k) || ['coords', 'world', 'depth', 'portrait', 'picture', 'survive', 'type', 'rarity', 'toughness', 'xp', 'price', 'reward', 'fromPlayers', 'goodToKnow'].includes(k)));
+---
+<Page lang={lang} title={t.eTitle} path="contribute/edit" hidden wide>
+  <p class="intro-line">{t.eLead}</p>
+  <div id="editor" data-lang={lang}></div>
+  <noscript><p>{t.eFailed}</p></noscript>
+  <script is:inline type="application/json" id="editor-data" set:html={JSON.stringify({ names, options, t: words }).replace(/</g, '\\u003c')}></script>
+</Page>
+<script>import '../../../lib/editor';</script>

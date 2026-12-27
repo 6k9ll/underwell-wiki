@@ -1,0 +1,29 @@
+order: 38
+kind: gem
+name: Diamond ore
+material: diamond
+depth:
+  from: 380
+  to: 820
+zones:
+  - second-cave
+  - third-cave
+form: pockets
+breaksWith:
+  - topaz
+  - ruby
+rarity: very-rare
+toughness: 950
+xp: 120
+drops:
+  item: diamond
+  qty: "1"
+refine:
+  by: cut
+  into: cut-diamond
+  needs: 1
+head:
+  tier: 9
+  power: 64
+handle: 1.18
+price: 150

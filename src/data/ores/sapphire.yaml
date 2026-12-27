@@ -1,0 +1,29 @@
+order: 33
+kind: gem
+name: Sapphire ore
+material: sapphire
+depth:
+  from: 270
+  to: 400
+zones:
+  - first-cave
+  - second-cave
+form: pockets
+breaksWith:
+  - gold
+  - titanium
+rarity: very-rare
+toughness: 550
+xp: 48
+drops:
+  item: sapphire
+  qty: "1"
+refine:
+  by: cut
+  into: cut-sapphire
+  needs: 1
+head:
+  tier: 8
+  power: 56
+handle: 1.15
+price: 48

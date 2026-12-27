@@ -1,0 +1,7 @@
+---
+// People who sent the information, when they asked for a credit.
+import { ui, type Lang } from '../i18n/ui';
+import { fill } from '../lib/wiki';
+const { list, lang } = Astro.props as { list: string[]; lang: Lang };
+---
+{list.length > 0 && <p class="note">{fill(ui[lang].eBy, { n: list.join(', ') })}</p>}

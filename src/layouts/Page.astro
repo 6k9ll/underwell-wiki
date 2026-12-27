@@ -2,13 +2,13 @@
 // Inner pages: scene header, article and the "on this page" list (filled in by public/wiki.js).
 import Base from './Base.astro';
 import { ui, type Lang } from '../i18n/ui';
-import { sections, pick, link, icon, scene, pixel } from '../lib/wiki';
-interface Props { lang: Lang; title: string; path: string; description?: string; accent?: string; picture?: string; backdrop?: string; sub?: string; wide?: boolean; full?: string }
+import { sections, pick, link, icon, pixel, formOf, report } from '../lib/wiki';
+interface Props { lang: Lang; title: string; path: string; description?: string; accent?: string; picture?: string; backdrop?: string; sub?: string; wide?: boolean; hidden?: boolean; full?: string }
 const { lang, title, path, picture, backdrop, sub, wide } = Astro.props;
 const t = ui[lang];
 const top = path.split('/')[0];
 const section = sections.find((s) => s.id === top)!;
-const cover = backdrop ?? scene(section.data.scene);
+const cover = backdrop ?? section.data.scene;
 const inner = path.includes('/');
 ---
 <Base {...Astro.props}>
@@ -18,6 +18,7 @@ const inner = path.includes('/');
       <div>
         <nav class="crumbs"><a href={link(lang)}>{t.home}</a><span>{t[section.data.group]}</span>{inner && <a href={link(lang, top)}>{pick(section.data.name, lang)}</a>}</nav>
         <h1>{!picture && <img src={icon(top)} alt="" width="60" height="60" />}{title}</h1>
+        {formOf(path) && <a class="btn quiet edit" href={report(link(lang, path))}>{t.eEdit}</a>}
         {sub && <p class="sub">{sub}</p>}
       </div>
     </header>

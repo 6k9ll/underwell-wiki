@@ -1,0 +1,9 @@
+order: 16
+kind: schematic
+name: Crystal Core
+rarity: epic
+price: 3800
+level: 13
+img: /img/gear/crystal-core.webp
+damage: 16
+extra: 1

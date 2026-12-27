@@ -1,0 +1,29 @@
+order: 42
+kind: gem
+name: Obsidian ore
+material: obsidian
+depth:
+  from: 380
+  to: 820
+zones:
+  - second-cave
+  - third-cave
+form: pockets
+breaksWith:
+  - topaz
+  - ruby
+rarity: legendary
+toughness: 1000
+xp: 110
+drops:
+  item: obsidian
+  qty: 1-2
+refine:
+  by: cut
+  into: polished-obsidian
+  needs: 1
+head:
+  tier: 7
+  power: 65
+handle: 1.11
+price: 60

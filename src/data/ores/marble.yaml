@@ -1,0 +1,18 @@
+order: 6
+kind: ground
+name: Marble
+depth:
+  from: 0
+zones:
+  - limestone
+  - halls
+rarity: soft
+toughness: 60
+xp: 6
+drops:
+  item: cobblestone
+  qty: 1-2
+head:
+  tier: 1
+  power: 22
+price: 2

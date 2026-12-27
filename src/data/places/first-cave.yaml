@@ -1,0 +1,12 @@
+half: underwell
+order: 1
+zone: first-cave
+depth:
+  - 0
+  - 300
+at:
+  - 392
+  - 58
+rough: true
+img: /img/wiki/cave.webp
+text: "Where every miner starts: coal, copper and tin near the top, gold and platinum at the bottom."

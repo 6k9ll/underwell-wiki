@@ -1,0 +1,7 @@
+order: 2
+kind: pack
+name: Roper's pack
+rarity: common
+price: 300
+img: /img/gear/ropers-pack.webp
+carry: 48

@@ -1,0 +1,29 @@
+order: 30
+kind: gem
+name: Topaz ore
+material: topaz
+depth:
+  from: 270
+  to: 400
+zones:
+  - first-cave
+  - second-cave
+form: pockets
+breaksWith:
+  - gold
+  - titanium
+rarity: rare
+toughness: 480
+xp: 42
+drops:
+  item: topaz
+  qty: "1"
+refine:
+  by: cut
+  into: cut-topaz
+  needs: 1
+head:
+  tier: 8
+  power: 52
+handle: 1.13
+price: 40

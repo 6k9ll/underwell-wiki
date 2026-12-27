@@ -1,0 +1,18 @@
+order: 3
+name: Emberheart
+rarity: uncommon
+odds: 13.8%
+use: F to feed it
+gives:
+  - A lamp in the chest, so both hands stay free
+  - 15% brighter than a carried lantern
+costs:
+  - Cannot carry a lantern
+  - Still burns coal
+tiers:
+  - Chest lamp 25% brighter
+  - 35% brighter, sanity drains 5% slower
+  - 50% brighter, sanity drains 10% slower
+  - "Hearth: lanterns near you burn 15% less and minds recover a little in your light"
+source: game
+icon: /img/icons/race-emberheart.webp

@@ -1,0 +1,6 @@
+order: 4
+group: world
+status: ready
+scene: /img/scenes/forest.webp
+name: Creatures
+icon: /img/icons/creatures.webp

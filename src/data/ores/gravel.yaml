@@ -1,0 +1,14 @@
+order: 5
+kind: ground
+name: Gravel
+depth:
+  from: 0
+zones:
+  - granite
+rarity: soft
+toughness: 35
+xp: 3
+drops:
+  item: gravel
+  qty: 1-2
+price: 1

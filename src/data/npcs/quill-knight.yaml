@@ -1,0 +1,11 @@
+order: 8
+name: Quill Knight
+half: sunwell
+place: bridge
+xyz:
+  - -81
+  - 1808
+  - -41
+rough: true
+img: /img/wiki/quill-knight.webp
+text: Changes your body, helmet and colours. Stands by the bridge.

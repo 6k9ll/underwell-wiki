@@ -1,0 +1,29 @@
+order: 31
+kind: gem
+name: Amethyst ore
+material: amethyst
+depth:
+  from: 270
+  to: 400
+zones:
+  - first-cave
+  - second-cave
+form: pockets
+breaksWith:
+  - gold
+  - titanium
+rarity: rare
+toughness: 500
+xp: 43
+drops:
+  item: amethyst
+  qty: "1"
+refine:
+  by: cut
+  into: cut-amethyst
+  needs: 1
+head:
+  tier: 8
+  power: 53
+handle: 1.13
+price: 42

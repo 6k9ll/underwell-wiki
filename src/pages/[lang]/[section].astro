@@ -6,9 +6,10 @@ import Gear from '../../components/Gear.astro';
 import Race from '../../components/Race.astro';
 import Planner from '../../components/Planner.astro';
 import Contribute from '../../components/Contribute.astro';
+import Quests from '../../components/Quests.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, langs, type Lang } from '../../i18n/ui';
-import { sections, ores, races, raceIcon, item, pick, link, cut, tint, report, fill, CHECKED, GAME, GROUP, DISCORD } from '../../lib/wiki';
+import { sections, ores, races, raceIcon, item, pick, link, cut, tint, report, fill, editor, quests, npcs, face, faceKind, CHECKED, GAME, GROUP, DISCORD } from '../../lib/wiki';
 export const getStaticPaths = () => langs.flatMap((lang) => sections.filter((s) => !['ores', 'creatures', 'npcs', 'sunwell', 'underwell'].includes(s.id)).map((s) => ({ params: { lang, section: s.id }, props: { s } })));
 const lang = Astro.params.lang as Lang;
 const { s } = Astro.props;
@@ -29,9 +30,15 @@ const heads = ores.filter((o) => o.data.head && o.data.material).sort((a, b) => 
 const power = Math.max(...heads.map((o) => o.data.head!.power));
 ---
 <Page lang={lang} title={s.id === 'codes' ? t.codesTitle : pick(s.data.name, lang)} path={s.id} wide={s.id === 'races'} {...seo}>
-  {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} /></Fragment>}
+  {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} /><p class="grow"><a class="btn quiet" href={editor(lang, 'codes')}>{t.eAddCode}</a></p></Fragment>}
   {s.id === 'credits' && <ul class="links"><li><a href={GROUP}><b>PICKHELM</b><span>{t.group}</span></a></li><li><a href={GAME}><b>Underwell</b><span>{t.play}</span></a></li><li><a href={DISCORD}><b>Discord</b><span>{t.discord}</span></a></li></ul>}
   {Content && <div class={`prose p-${s.id}`}><Content /></div>}
+  {s.id === 'quests' && (
+    <Fragment>
+      {npcs.filter((n) => quests.some((q) => q.data.npc === n.id)).map((n) => <section class="giver"><h2><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span>{n.data.name}</h2><Quests list={quests.filter((q) => q.data.npc === n.id)} lang={lang} /></section>)}
+      <p class="grow"><a class="btn" href={editor(lang, 'quests')}>{t.eAddQuest}</a></p>
+    </Fragment>
+  )}
   {s.id === 'credits' && <p><a class="btn" href={report(link(lang, s.id))}>{t.report}</a></p>}
   {s.id === 'pickaxes' && (
     <Fragment>

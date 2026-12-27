@@ -1,0 +1,9 @@
+order: 14
+kind: schematic
+name: Champion's
+rarity: rare
+price: 1800
+level: 8
+img: /img/gear/champions.webp
+damage: 12
+extra: 1

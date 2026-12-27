@@ -21,7 +21,7 @@ function low(s: string) { return lang === 'de' ? s : s.toLocaleLowerCase(lang); 
   <ul class="gear best">
     {kinds.map((k) => hook.filter((g) => g.data.kind === k).map(({ data: g }) => (
       <li class={`q-${g.rarity}`} data-best={k} data-level={g.level ?? 1} hidden>
-        <img src={`/img/gear/${g.img}.webp`} alt="" /><small>{t[k]}</small><b>{g.name}</b>
+        <img src={g.img} alt="" /><small>{t[k]}</small><b>{g.name}</b>
         <span>{g.carry ? fill(t.carries, { n: g.carry }) : g.damage ? fill(t.damage, { n: g.damage }) : tr(g.note ?? '', lang)}</span>
       </li>
     )))}

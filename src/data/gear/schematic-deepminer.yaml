@@ -1,0 +1,9 @@
+order: 15
+kind: schematic
+name: Deepminer
+rarity: rare
+price: 2600
+level: 10
+img: /img/gear/deepminer.webp
+damage: 14
+extra: 1

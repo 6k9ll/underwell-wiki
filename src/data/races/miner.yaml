@@ -1,0 +1,17 @@
+order: 1
+name: Miner
+rarity: common
+odds: 42.0%
+use: always on
+gives:
+  - Works with every tool, lantern and pack
+  - Now and then a vein gives one extra ore
+costs:
+  - No special power
+tiers:
+  - +5% XP from everything
+  - +10% XP, +5% mining damage
+  - +15% XP, +10% mining damage, +5 pack space
+  - "Shift call: people digging near you share a little of your lucky strike"
+source: game
+icon: /img/icons/race-miner.webp

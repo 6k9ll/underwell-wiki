@@ -1,0 +1,16 @@
+order: 12
+name: Eclipseborn
+rarity: secret
+odds: eclipse quill
+use: always on
+gives:
+  - Glows, so it needs no lantern or fuel
+  - Sanity slips at 15% of the usual pace, and half as fast for people within 24 studs
+  - "Day: +25% mining damage"
+  - "Night: sees in the dark, carries 5% more, and half the time hunters pass by"
+costs:
+  - Cannot carry a lantern or wear a helmet
+  - Each half of the gift sleeps while the other is awake
+tiers: []
+source: players
+icon: /img/icons/race-eclipseborn.webp

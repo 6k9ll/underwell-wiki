@@ -1,0 +1,12 @@
+half: underwell
+order: 11
+name: The gate
+depth:
+  - 1000
+at:
+  - 380
+  - 978
+rough: true
+players: true
+img: /img/art/gate.webp
+text: The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.

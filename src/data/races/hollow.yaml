@@ -1,0 +1,20 @@
+order: 10
+name: Hollow
+rarity: legendary
+odds: 0.10%
+use: T to shadow step, once awakened
+gives:
+  - Sees without light below
+  - Sanity holds in the dark
+  - A red lantern wards off light while it is fed
+costs:
+  - Light drains sanity and brings the hands
+  - Daylight slowly wears on it
+  - Its red light hurts the sanity of others nearby
+tiers:
+  - Daylight wears slower, two steps of 16 studs
+  - Slower still, three steps in a row and further
+  - Daylight barely touches it, steps reach 32 studs
+  - "Shade: your ward stops hurting those near you, and the hands are slower to come"
+source: game
+icon: /img/icons/race-hollow.webp

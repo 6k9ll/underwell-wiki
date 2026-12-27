@@ -1,0 +1,7 @@
+order: 11
+kind: schematic
+name: Strongarm
+rarity: uncommon
+price: 500
+img: /img/gear/strongarm.webp
+damage: 6

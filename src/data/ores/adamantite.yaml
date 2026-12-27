@@ -1,0 +1,28 @@
+order: 44
+kind: ore
+name: Adamantite ore
+material: adamantite
+depth:
+  from: 600
+  to: 820
+zones:
+  - third-cave
+form: pockets
+breaksWith:
+  - opal
+  - emerald
+rarity: legendary
+toughness: 1800
+xp: 150
+drops:
+  item: adamantite
+  qty: "1"
+refine:
+  by: smelt
+  into: adamantite-ingot
+  needs: 2
+head:
+  tier: 10
+  power: 90
+handle: 1.22
+price: 220

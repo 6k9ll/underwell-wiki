@@ -1,0 +1,17 @@
+order: 2
+kind: ground
+name: Gloomstone
+depth:
+  from: 0
+zones:
+  - gloom-keep
+rarity: soft
+toughness: 2400
+xp: 12
+drops:
+  item: cobblestone
+  qty: "1"
+head:
+  tier: 1
+  power: 22
+price: 2

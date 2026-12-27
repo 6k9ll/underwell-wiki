@@ -1,0 +1,13 @@
+half: underwell
+order: 4
+zone: red-band-crystals
+name: Red band
+depth:
+  - 300
+  - 380
+at:
+  - 405
+  - 336
+beasts:
+  - crystal-worm
+text: The red rock between the first and second caves. Bloodworms crawl through it.

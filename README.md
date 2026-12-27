@@ -8,42 +8,38 @@ Unofficial fan wiki, built with [Astro](https://astro.build).
 3. It opens at `http://localhost:4321`. Saved changes show up right away.
 
 ## Where things live
+Every entry is one file, `src/data/<collection>/<id>.yaml`, and its name is part of the page's address. Delete the file and the entry is gone.
+
 | To change | Edit |
 |---|---|
-| Ores and blocks | `src/data/ores.yaml` |
-| Creatures | `src/data/creatures.yaml` |
-| Codes | `src/data/codes.yaml` |
-| Races | `src/data/races.yaml` |
-| Packs, schematics, drills, relics, boxes | `src/data/gear.yaml` |
-| Level unlocks | `src/data/unlocks.yaml` |
-| Item names | `src/data/items.yaml` |
-| Zones, rarities, effects | `src/data/terms.yaml` |
-| Menu sections, their scene and picture | `src/data/sections.yaml` |
+| Quests and their steps | `src/data/quests/` |
+| People | `src/data/npcs/` |
+| Places, their pin and their coordinates | `src/data/places/` |
+| Ores and blocks, creatures, races | `src/data/ores/`, `creatures/`, `races/` |
+| Codes (the file name is the code) | `src/data/codes/` |
+| Packs, schematics, drills, relics, boxes | `src/data/gear/` |
+| Level unlocks | `src/data/unlocks/` |
+| Item names; zones, rarities and effects | `src/data/items/`, `src/data/terms/` |
+| Menu: names, icons and top pictures | `src/data/sections/` |
 | Text of each section (English) | `src/content/pages/en/<section>.md` |
 | Translations of texts and data | `src/i18n/data/<language>.json` |
-| People: what they do, sell and ask for, coordinates | `src/data/npcs.yaml` |
-| Places, their pin and their coordinates | `src/data/places.yaml` |
 | Interface text | `src/i18n/<language>.json` |
+| Pictures | `public/img/`: `wiki/` portraits, `wiki/sent/` sent by players, `art/`, `scenes/`, `icons/`, `cut/` cut-outs without background |
 | The two maps | `public/img/scenes/plan.webp` (Sunwell), `public/img/scenes/underwell.webp` |
-| Portraits | `public/img/wiki/` |
-| Full pictures of the game | `public/img/art/` (written as `art/<name>`) |
-| Background scenes and icons | `public/img/scenes/`, `public/img/icons/` |
-| Ore and creature cut-outs (no background) | `public/img/cut/` |
 | Colour of each ore, creature and section | `src/data/colors.json` |
-| Colours and layout | `src/styles/wiki.css` |
-| Interactive parts | `public/wiki.js` |
+| Colours and layout; interactive parts | `src/styles/wiki.css`, `public/wiki.js` |
+| Fields of the public editor | `src/lib/forms.js` (used by the form and by `api/propose.js`) |
+| Fields of the owner panel | `.pages.yml` |
 
-## Add an ore
-Copy an entry in `ores.yaml`, change its `id` and data, and save the picture as `public/img/cut/<id>.webp`, without a background. Add its colour to `colors.json`. It appears in the list, the descent, the search and every language. New items or zones also need a name in `items.yaml` or `terms.yaml`.
+`npm run check` finds missing pictures and says what has no translation yet (`-- --list` shows each text).
 
-## Add a person or a place
-Each entry in `npcs.yaml` and `places.yaml` becomes a page, a card and a pin. Only `id`, `order`, `name`, `half` and `text` are needed. Whatever is missing shows as `?` or "Not recorded yet", so you can fill it in later:
-
-- `xyz: [-88, 1808, 51]` are the coordinates from the game's screen. In Sunwell the pin moves there by itself. Add `rough: true` when they are approximate.
-- `place: harbour` puts the person in a place from `places.yaml`.
-- `img: rusk` is a square portrait in `public/img/wiki/rusk.webp`.
-- `jobs`, `sells`, `levels` and `tips` fill the sections of the page.
-- `at` in `places.yaml` puts a place on its map: `[x, z]` in Sunwell, `[position across the drawing, depth]` in Underwell. One pixel of the drawing is one unit of the game.
+## Notes on some fields
+- Pictures are written as an address: `/img/wiki/duke.webp`. Without one, ores and creatures use `public/img/cut/<id>.webp`.
+- `xyz: [-88, 1808, 51]` are the coordinates from the game's screen. In Sunwell the pin moves there by itself. `rough: true` means approximate.
+- Depths are written without the minus sign; the pages add it.
+- `at` puts a place on its map: `[x, z]` in Sunwell, `[position across the drawing, depth]` in Underwell. One pixel of the drawing is one unit of the game.
+- `left: true` puts the label on the left of the pin. `visitor: true` means that person comes and goes. `players: true` shows "From player guides". `by` is the list of people to thank.
+- `sells` lists kinds from `gear`, or `from:<name>` for relics that come from someone. `levels` is the name used in `unlocks`.
 
 ## Add an update
 Add it at the top of `src/content/pages/en/updates.md`.
@@ -62,9 +58,11 @@ The countdown date is `data-until` in `src/pages/[lang]/index.astro`.
 The site is built with `npm run build` into `dist`. Any static host works: import this repository and it is rebuilt after every push. Set your address in `astro.config.mjs`.
 
 ## Contributions
-- `/contribute/` has a form that needs no account. `api/report.js` turns each message into an issue with the label `info`.
-- It needs `REPORT_TOKEN` in Vercel (Settings, Environment Variables): a fine-grained GitHub token limited to this repository, with Issues set to read and write and nothing else. Never put it in a file. Until it is set, the form offers GitHub with the text filled in.
-- Every page also links to its file on GitHub. Proposed changes are built by `.github/workflows/check.yml` and wait for your approval.
+- **Editor for everyone** (`/contribute/edit/`): quests with steps and screenshots, NPCs, places, creatures, ores and codes, with no account. `api/propose.js` checks what arrives, saves the pictures again as WebP and opens a pull request. **Merge** publishes it and **Close** discards it.
+- **Short message** (`/contribute/`): `api/report.js` opens an issue with the label `info`.
+- Both need `REPORT_TOKEN` in Vercel (Settings, Environment Variables): a fine-grained GitHub token limited to this repository, with Contents, Issues and Pull requests set to read and write. Never put it in a file. Until it is set, the editor keeps the draft on the reader's device.
+- **Owner panel**: [Pages CMS](https://app.pagescms.org) with `.pages.yml`. It saves straight to `main`, so invite only people you trust.
+- `.github/workflows/check.yml` builds every proposal before you accept it. If a build fails, the last good version stays online.
 
 ## Search engines
 - After checking the codes, change `CHECKED` in `src/lib/wiki.ts` to that day. The month in the title of the codes page and the date in its text come from there. Update `codesDate` in `src/i18n/*.json` too.

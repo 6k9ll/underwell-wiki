@@ -1,0 +1,18 @@
+order: 8
+name: Sunforged
+rarity: epic
+odds: 1.0%
+use: T picks a boost
+gives:
+  - Panels charge a battery in daylight
+  - "Spend it on one boost: speed, damage, jump or carry"
+costs:
+  - A boost needs a full battery
+  - No charge at night or underground
+tiers:
+  - Charges 30% faster
+  - 60% faster
+  - Twice as fast, and runs two boosts at once
+  - "Jump start: put fuel in the lantern of the digger beside you"
+source: game
+icon: /img/icons/race-sunforged.webp

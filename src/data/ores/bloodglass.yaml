@@ -1,0 +1,19 @@
+order: 36
+kind: gem
+name: Bloodglass
+material: bloodglass
+depth:
+  from: 300
+  to: 380
+zones:
+  - red-band-crystals
+breaksWith:
+  - gold
+  - titanium
+rarity: legendary
+toughness: 380
+xp: 35
+drops:
+  item: bloodglass
+  qty: 1-2
+price: 55

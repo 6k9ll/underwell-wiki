@@ -1,0 +1,29 @@
+order: 32
+kind: gem
+name: Ruby ore
+material: ruby
+depth:
+  from: 270
+  to: 400
+zones:
+  - first-cave
+  - second-cave
+form: pockets
+breaksWith:
+  - gold
+  - titanium
+rarity: rare
+toughness: 520
+xp: 45
+drops:
+  item: ruby
+  qty: "1"
+refine:
+  by: cut
+  into: cut-ruby
+  needs: 1
+head:
+  tier: 8
+  power: 55
+handle: 1.14
+price: 46

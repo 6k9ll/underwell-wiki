@@ -1,0 +1,6 @@
+order: 20.5
+group: news
+status: ready
+scene: /img/scenes/forge.webp
+name: Contribute
+icon: /img/icons/contribute.webp

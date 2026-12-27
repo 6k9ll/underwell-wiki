@@ -1,0 +1,17 @@
+order: 7
+name: Weaver
+rarity: epic
+odds: not shown
+use: T unfolds the legs
+gives:
+  - Four legs make you 25% faster and taller
+  - Walks on walls and ceilings
+costs:
+  - The legs burn 2 lantern fuel every second
+tiers:
+  - Legs burn 15% less fuel
+  - 30% less fuel
+  - Half the fuel, and they hold 8 seconds after it runs out
+  - "Silk line: lay a short line that anyone can climb"
+source: game
+icon: /img/icons/race-weaver.webp

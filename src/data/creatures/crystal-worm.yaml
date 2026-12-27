@@ -1,0 +1,7 @@
+order: 4
+name: Crystal worm
+zones:
+  - red-band
+effect: spills
+about: Known to miners as the bloodworm. It ignores you until someone breaks bloodglass.
+survive: "After the shriek, cracks show where it will surface: move off them. A bite makes ore fall out of your pack. It stops chasing once you leave the red band."

@@ -17,7 +17,7 @@ const near = ores.filter((x) => x.id !== ore.id && x.data.kind !== 'unknown' && 
 const tile = (id: string, label: string) => ({ id, label });
 const needs = (o.breaksWith ?? []).map((m) => tile(oreId(m)!, item(m, lang)));
 ---
-<Page lang={lang} title={name} path={`ores/${ore.id}`} accent={tint(ore.id)} picture="cut" sub={lang !== 'en' && o.kind !== 'unknown' ? fill(t.inGame, { n: o.name.en }) : undefined}>
+<Page lang={lang} title={name} path={`ores/${ore.id}`} accent={tint(ore.id)} picture="cut" sub={lang !== 'en' && o.kind !== 'unknown' ? fill(t.inGame, { n: o.name }) : undefined}>
   <div class="entry">
     <div class={`card r-${o.rarity ?? "none"}`}>
       <div class="light"><img src={cut(ore.id)} alt={name} /></div>

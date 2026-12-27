@@ -1,0 +1,17 @@
+order: 3
+kind: ground
+name: Shale
+depth:
+  from: 0
+zones:
+  - valley
+rarity: soft
+toughness: 45
+xp: 4
+drops:
+  item: cobblestone
+  qty: 1-2
+head:
+  tier: 1
+  power: 22
+price: 2

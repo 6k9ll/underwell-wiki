@@ -4,7 +4,7 @@
 import Coords from './Coords.astro';
 import Faces from './Faces.astro';
 import { ui, tr, type Lang } from '../i18n/ui';
-import { MAPS, places as allPlaces, npcs, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName, below } from '../lib/wiki';
+import { MAPS, pixel, places as allPlaces, npcs, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName, below } from '../lib/wiki';
 const { half, lang } = Astro.props as { half: 'sunwell' | 'underwell'; lang: Lang };
 const t = ui[lang];
 const map = MAPS[half];
@@ -64,7 +64,7 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
     <button class="shut" data-close aria-label={t.close}>×</button>
     {places.filter((p) => p.data.at).map((p, i) => (
       <article data-info={p.id} hidden={deep ? i > 0 : p.id !== 'elevator'}>
-        {p.data.img && <img class:list={['shot', { px: p.data.img.startsWith('scenes/') }]} src={`/img/${p.data.img}.webp`} alt="" loading="lazy" />}
+        {p.data.img && <img class:list={['shot', { px: pixel(p.data.img) }]} src={p.data.img} alt="" loading="lazy" />}
         <h3>{placeName(p, lang)}</h3>
         {deep ? <p class="dim">{p.data.depth && `${t.depth}: `}{placeDepth(p, lang)}</p> : <Coords xyz={p.data.xyz} lang={lang} />}
         <p>{tr(p.data.text, lang)}</p>

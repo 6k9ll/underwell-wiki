@@ -1,0 +1,17 @@
+order: 17
+kind: ground
+name: Stone
+depth:
+  from: 0
+zones:
+  - everywhere
+rarity: everywhere
+toughness: 50
+xp: 5
+drops:
+  item: cobblestone
+  qty: 1-3
+head:
+  tier: 1
+  power: 22
+price: 2

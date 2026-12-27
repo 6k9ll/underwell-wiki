@@ -1,0 +1,17 @@
+order: 4
+name: Owl-eye
+rarity: uncommon
+odds: 11.8%
+use: T opens the eye
+gives:
+  - Sees in the dark for 20 seconds
+costs:
+  - The eye then rests for 60 seconds
+  - Seeing is not light, so the dark still comes for you
+tiers:
+  - Open 28 s, rests 52 s
+  - Open 36 s, rests 44 s
+  - Open 45 s, rests 35 s, sees further
+  - "Shared sight: people nearby see a little too"
+source: game
+icon: /img/icons/race-owl-eye.webp

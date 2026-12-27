@@ -1,0 +1,30 @@
+order: 34
+kind: gem
+name: Sunstone ore
+material: sunstone
+depth:
+  from: 270
+  to: 600
+zones:
+  - first-cave
+  - third-cave
+form: pockets
+breaksWith:
+  - gold
+  - titanium
+rarity: very-rare
+toughness: 600
+xp: 85
+drops:
+  item: sunstone
+  qty: "1"
+refine:
+  by: cut
+  into: cut-sunstone
+  needs: 1
+head:
+  tier: 9
+  power: 60
+handle: 1.17
+fuel: 450
+price: 70

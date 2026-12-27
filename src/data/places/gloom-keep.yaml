@@ -1,0 +1,20 @@
+half: underwell
+order: 8
+zone: gloom-keep
+depth:
+  - 500
+  - 600
+at:
+  - 404
+  - 545
+players: true
+beasts:
+  - dweller
+  - mimics
+text: Three floors of corridors built by people who dug too far. The Dweller attacks about every three and a half minutes.
+tips:
+  - The lights flicker and it screams twice before an attack. Be in a safe room by the second warning.
+  - "Only open the door to this knock: three, pause, three, pause, three."
+  - Each floor hides a seal. Break all three for a chest with up to five items.
+  - Activate the four cursed pillars on the first floor for a chance at the Aquahook schematic.
+  - "The elevator is near the third maze. If you hit gloomstone you cannot mine, you are on its roof: dig five blocks lower."

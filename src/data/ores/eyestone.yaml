@@ -1,0 +1,17 @@
+order: 16
+kind: ground
+name: Eyestone
+depth:
+  from: 380
+  to: 820
+zones:
+  - lower-caves
+breaksWith:
+  - gold
+  - titanium
+rarity: soft
+toughness: 520
+xp: 70
+drops:
+  item: eyestone
+  qty: "1"

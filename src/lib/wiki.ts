@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import { ui, langs, tr, type Lang } from '../i18n/ui';
 import colors from '../data/colors.json';
@@ -10,28 +11,34 @@ export const CHECKED = '2026-12-27';
 export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
 export const REPO = 'https://github.com/6k9ll/underwell-wiki';
-// The form on /contribute/, with the page filled in.
-export const report = (path: string) => `/${path.split('/')[1]}/contribute/?page=${path}`;
+// Entries that have their own form on /contribute/edit/ (see forms.js).
+export const formOf = (path: string) => {
+  const [top, id] = path.split('/'), type = ({ sunwell: 'places', underwell: 'places' } as Record<string, string>)[top] ?? top;
+  return ['quests', 'npcs', 'places', 'creatures', 'ores'].includes(type) && id ? { type, id } : undefined;
+};
+export const editor = (lang: Lang, type: string, more = '') => `/${lang}/contribute/edit/?type=${type}${more}`;
+// Where "send info or a fix" goes: the entry's form, or the short message with the page filled in.
+export const report = (path: string) => {
+  const [, lang, ...rest] = path.split('/'), f = formOf(rest.join('/'));
+  return f ? editor(lang as Lang, f.type, `&id=${f.id}`) : `/${lang}/contribute/?page=${path}#send`;
+};
 // The file behind each page, to edit it on GitHub.
 export const source = (path: string) => {
-  const [top, id] = path.split('/');
-  const data: Record<string, string> = { npcs: 'npcs', ores: 'ores', creatures: 'creatures', races: 'races', codes: 'codes', sunwell: 'places', underwell: 'places' };
-  const file = data[top] && (id || top !== 'races') ? `src/data/${data[top]}.yaml` : top && top !== 'contribute' ? `src/content/pages/en/${top}.md` : 'CONTRIBUTING.md';
-  return `${REPO}/${file === 'CONTRIBUTING.md' ? 'blob' : 'edit'}/main/${file}`;
+  const [top, id] = path.split('/'), type = formOf(path)?.type ?? (top === 'races' && id ? 'races' : '');
+  if (type) return `${REPO}/edit/main/src/data/${type}/${id}.yaml`;
+  return top === 'codes' ? `${REPO}/tree/main/src/data/codes` : top && !['contribute', 'npcs', 'ores', 'creatures', 'sunwell', 'underwell'].includes(top) ? `${REPO}/edit/main/src/content/pages/en/${top}.md` : `${REPO}/blob/main/CONTRIBUTING.md`;
 };
-type Text = Record<string, string | undefined>;
-
-export const pick = (t: Text, lang: Lang) => t[lang] ?? tr(t.en ?? '', lang);
+export const pick = tr;
 export const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
 export const link = (lang: Lang, path = '') => `/${lang}/${path ? path + '/' : ''}`;
 export const langPaths = () => langs.map((lang) => ({ params: { lang } }));
 
-const byId = (list: { id: string; data: { name: Text } }[]) => new Map(list.map((x) => [x.id, x.data.name]));
+const byId = (list: { id: string; data: { name: string } }[]) => new Map(list.map((x) => [x.id, x.data.name]));
 const items = byId(await getCollection('items'));
 const terms = byId(await getCollection('terms'));
-const label = (map: Map<string, Text>, id: string, lang: Lang) => {
+const label = (map: Map<string, string>, id: string, lang: Lang) => {
   const t = map.get(id);
-  if (!t) throw new Error(`Missing "${id}" in src/data (items.yaml or terms.yaml)`);
+  if (!t) throw new Error(`Missing "${id}" in src/data/items or src/data/terms`);
   return pick(t, lang);
 };
 export const item = (id: string, lang: Lang) => label(items, id, lang);
@@ -44,8 +51,12 @@ export const creatures = (await getCollection('creatures')).sort((a, b) => a.dat
 export const sections = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
 export const groups = ['world', 'gear', 'progress', 'news'] as const;
 export const tint = (id: string) => (colors as Record<string, string>)[id] ?? '#f0dcae';
-export const cut = (id: string) => `/img/cut/${id}.webp`;
-export const icon = (id: string) => `/img/icons/${id}.webp`;
+export const icon = (id: string) => sections.find((s) => s.id === id)?.data.icon ?? `/img/icons/${id}.webp`;
+// Cut-out of an ore or a creature: its own picture, or img/cut/<id>.webp, or the "unknown" icon.
+export const cut = (id: string) => {
+  const own = ores.find((o) => o.id === id)?.data.img ?? creatures.find((c) => c.id === id)?.data.img;
+  return own ?? (existsSync(`public/img/cut/${id}.webp`) ? `/img/cut/${id}.webp` : icon('unknown'));
+};
 // Pixel art lives in img/scenes and full pictures in img/art (written as art/<name>).
 export const scene = (id: string) => (id.startsWith('art/') ? `/img/${id}.webp` : `/img/scenes/${id}.webp`);
 export const pixel = (src: string) => src.includes('/scenes/');
@@ -70,7 +81,7 @@ export const overlaps = (a: Ore, b: Ore) => a.depth.from <= (b.depth.to ?? MAX_D
 
 export const races = (await getCollection('races')).sort((a, b) => a.data.order - b.data.order);
 export const gear = (await getCollection('gear')).sort((a, b) => a.data.order - b.data.order);
-export const raceIcon = (r: (typeof races)[number]) => icon(`race-${r.id}`);
+export const raceIcon = (r: (typeof races)[number]) => r.data.icon;
 
 export function stats(o: Ore, lang: Lang): [string, string][] {
   const t = ui[lang];
@@ -99,8 +110,8 @@ export type Place = (typeof places)[number];
 export type Npc = (typeof npcs)[number];
 export const placeName = (p: Place, lang: Lang) => (p.data.name ? tr(p.data.name, lang) : term(p.data.zone!, lang));
 export const placeLink = (p: Place, lang: Lang) => link(lang, `${p.data.half}/${p.id}`);
-export const face = (n: Npc) => (n.data.img === 'trader' ? cut('trader') : n.data.img ? `/img/wiki/${n.data.img}.webp` : icon('unknown'));
-export const faceKind = (n: Npc) => (n.data.img === 'trader' ? 'whole' : n.data.img ? 'photo' : 'blank');
+export const face = (n: Npc) => n.data.img ?? icon('unknown');
+export const faceKind = (n: Npc) => (n.data.img?.includes('/cut/') ? 'whole' : n.data.img ? 'photo' : 'blank');
 
 // The two maps. Pins are placed in % of the drawing.
 export const MAPS = {
@@ -112,3 +123,8 @@ export const placeSpot = (p?: Place) => p?.data.at && MAPS[p.data.half].spot(p.d
 export const npcSpot = (n: Npc) => (n.data.half === 'sunwell' && n.data.xyz ? MAPS.sunwell.spot([n.data.xyz[0], n.data.xyz[2]]) : placeSpot(places.find((p) => p.id === n.data.place)));
 export const placeDepth = (p: Place, lang: Lang) => (p.data.depth ? depthText({ from: p.data.depth[0], to: p.data.depth[1] }, lang) : ui[lang].noDepth);
 export const oresIn = (p: Place) => ores.filter((o) => p.data.zone && o.data.zones.includes(p.data.zone));
+
+export const quests = (await getCollection('quests')).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+export type Quest = (typeof quests)[number];
+export const questsOf = (npc: string) => quests.filter((q) => q.data.npc === npc || q.data.with.includes(npc));
+export const pays = (q: Quest, lang: Lang) => [q.data.coins && fill(ui[lang].coins, { n: q.data.coins }), q.data.xp && `${q.data.xp} XP`, q.data.reward && tr(q.data.reward, lang)].filter(Boolean).join(', ');
