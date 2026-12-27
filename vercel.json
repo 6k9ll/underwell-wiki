@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/:lang/npcs/guitarist/", "destination": "/:lang/npcs/gloomsong/", "permanent": true }
+  ]
+}
