@@ -20,6 +20,7 @@ const facts = {
 };
 const top = path.split('/')[0];
 const here = sections.find((s) => s.id === top);
+const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -48,16 +49,17 @@ const here = sections.find((s) => s.id === top);
     <ClientRouter />
   </head>
   <body>
-    <div class={`site in-${here?.data.group ?? 'home'}`} style={`--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`}>
+    <div class={`site in-${here?.data.group ?? 'home'}`} style={glow}>
       <aside class="rail" id="rail">
         <a class="brand" href={link(lang)}><img src={icon('logo')} alt="" width="44" height="44" />Underwell Wiki</a>
         <nav aria-label={t.contents}>
+          <span class="shaft-l" aria-hidden="true"><i class="rope" id="rope"></i></span><i class="pulley" id="pulley" aria-hidden="true"></i>
           {groups.map((g) => (
             <section>
               <h2>{t[g]}</h2>
               <ul>
                 {sections.filter((s) => s.data.group === g).map((s) => (
-                  <li><a href={link(lang, s.id)} aria-current={path === s.id ? 'page' : top === s.id ? 'true' : undefined} style={`--c:${tint(`icon:${s.id}`)}`}><img src={icon(s.id)} alt="" width="22" height="22" />{pick(s.data.name, lang)}</a>
+                  <li><a href={link(lang, s.id)} aria-current={path === s.id ? 'page' : top === s.id ? 'true' : undefined} style={`--c:${tint(`icon:${s.id}`)}`}><img src={icon(s.id)} alt="" width="26" height="26" />{pick(s.data.name, lang)}</a>
                     {top === s.id && places.some((p) => p.data.half === s.id) && (
                       <ul class="stops">{places.filter((p) => p.data.half === s.id).map((p) => <li><a href={placeLink(p, lang)} aria-current={path === `${s.id}/${p.id}` ? 'page' : undefined}>{placeName(p, lang)}</a></li>)}</ul>
                     )}
@@ -104,7 +106,7 @@ const here = sections.find((s) => s.id === top);
         </footer>
       </div>
     </div>
-    <div class="track" id="track" title={t.cart} aria-hidden="true"><i class="run"></i><span class="cart" id="cart"><b id="depth-out"></b></span></div>
+    <div class="track" id="track" style={glow} aria-hidden="true"><span class="shaft-r"><i class="rope" id="line"></i></span><i class="pulley" id="wheel"></i><span id="stops"></span><span class="cart" id="cart" title={t.cart}><i class="bail"></i><i class="load"></i><i class="body"></i><i class="w"></i><i class="w two"></i><b id="depth-out"></b></span></div>
     <dialog id="search" aria-label={t.search}>
       <input id="q" type="search" autocomplete="off" placeholder={t.searchHint} aria-label={t.search} data-lang={lang} />
       <ul id="results" data-none={t.noResults}></ul>
