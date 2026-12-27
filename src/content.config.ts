@@ -70,7 +70,7 @@ const npcs = defineCollection({
     at: z.tuple([z.number(), z.number()]).optional(), shots: z.array(z.object({ img: z.string(), text })).default([]),
     // also: other places where the same person stands. talk: what they answer, summed up in our own words.
     also: z.array(z.object({ place: z.string(), xyz, rough: flag })).default([]), talk: z.array(z.object({ ask: text, says: text })).default([]),
-    sells: z.array(z.string()).default([]), levels: z.string().optional(), page: z.string().optional(),
+    sells: z.array(z.string()).default([]), shop: z.boolean().default(false), levels: z.string().optional(), page: z.string().optional(),
   }),
 });
 const quests = defineCollection({

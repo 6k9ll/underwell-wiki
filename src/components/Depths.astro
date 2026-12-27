@@ -1,0 +1,34 @@
+---
+// "What is at your depth?": the minecart rides along the rails and the panel shows what can be mined there.
+import { ui, type Lang } from '../i18n/ui';
+import { ores, creatures, places, item, low, pick, link, fill, cut, tint, oreName, below, placeName, placeLink, breaks, MAX_DEPTH } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const START = 270;
+const solid = ores.filter((o) => o.data.kind !== 'ground').sort((a, b) => b.data.depth.from - a.data.depth.from || (b.data.price ?? 0) - (a.data.price ?? 0));
+const starts = [...new Set(solid.map((o) => o.data.depth.from))].sort((a, b) => a - b);
+const inside = (from: number, to: number | undefined) => from <= START && START <= (to ?? 9999);
+const areas = places.filter((p) => p.data.half === 'underwell' && p.data.depth);
+const beasts = creatures.flatMap((c) => { const own = areas.filter((p) => p.data.beasts.includes(c.id)).map((p) => p.data.depth!); return own.length ? [{ c, depth: [Math.min(...own.map((d) => d[0])), Math.max(...own.map((d) => d[1] ?? 9999))] }] : []; });
+const tier = Math.max(...starts.filter((s) => s <= START));
+---
+<section class="depths" id="depths" data-tier={starts.indexOf(tier)}>
+  <div class="intro"><h2>{t.hTitle}</h2><p>{t.hHelp}</p></div>
+  <div class="rails">
+    <output id="d-out" for="d-in">{below(START)}</output>
+    <input id="d-in" type="range" min="0" max={MAX_DEPTH} step="10" value={START} aria-label={t.depth} />
+    <div class="jumps">{starts.map((s) => <button data-jump={s} aria-pressed={s === tier ? 'true' : 'false'}>{below(s)}</button>)}</div>
+  </div>
+  <dl class="glance">
+    <div><dt>{t.hPick}</dt><dd>{starts.map((s) => { const o = solid.find((x) => x.data.depth.from === s && x.data.breaksWith); return <span data-tier={s} hidden={s !== tier}>{o ? fill(t.pickOr, { a: item(o.data.breaksWith![0], lang), b: low(item(o.data.breaksWith![1], lang), lang) }) : t.anyPick}</span>; })}</dd></div>
+    <div data-has="area"><dt>{t.area}</dt><dd class="list">{areas.map((p) => <a href={placeLink(p, lang)} data-from={p.data.depth![0]} data-to={(p.data.depth![1] ?? 9999) - 1} hidden={!inside(p.data.depth![0], (p.data.depth![1] ?? 9999) - 1)}>{placeName(p, lang)}</a>)}</dd></div>
+    <div data-has="beast"><dt>{t.whoHere}</dt><dd class="list">{beasts.map(({ c, depth }) => <a href={link(lang, `creatures/${c.id}`)} data-from={depth[0]} data-to={depth[1] - 1} hidden={!inside(depth[0], depth[1] - 1)}>{pick(c.data.name, lang)}</a>)}</dd></div>
+  </dl>
+  <ul class="tiles">
+    {solid.filter((o) => o.data.kind !== 'unknown').map((o) => (
+      <li data-from={o.data.depth.from} data-to={o.data.depth.to ?? 9999} hidden={!inside(o.data.depth.from, o.data.depth.to)}>
+        <a href={link(lang, `ores/${o.id}`)} class={`r-${o.data.rarity ?? 'none'}`} style={`--c:${tint(o.id)}`}><img src={cut(o.id)} alt="" loading="lazy" /><b>{oreName(o.data, lang)}</b><small>{o.data.price ? fill(t.coins, { n: o.data.price }) : breaks(o.data, lang)}</small></a>
+      </li>
+    ))}
+  </ul>
+</section>

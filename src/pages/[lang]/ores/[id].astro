@@ -1,9 +1,10 @@
 ---
 import Page from '../../../layouts/Page.astro';
 import Pager from '../../../components/Pager.astro';
+import Glance from '../../../components/Glance.astro';
 import Found from '../../../components/Found.astro';
 import { ui, langs, type Lang } from '../../../i18n/ui';
-import { ores, pick, stats, fill, term, item, link, cut, tint, opens, oreId, oreName, overlaps, places, placeName, placeLink, below, MAX_DEPTH } from '../../../lib/wiki';
+import { ores, pick, stats, depthText, breaks, fill, term, item, link, cut, tint, opens, oreId, oreName, overlaps, places, placeName, placeLink, below, MAX_DEPTH } from '../../../lib/wiki';
 export const getStaticPaths = () => langs.flatMap((lang) => ores.map((ore) => ({ params: { lang, id: ore.id }, props: { ore } })));
 const lang = Astro.params.lang as Lang;
 const { ore } = Astro.props;
@@ -14,10 +15,19 @@ const { from, to = MAX_DEPTH } = o.depth;
 const next = opens(o.material);
 const homes = places.filter((p) => p.data.zone && o.zones.includes(p.data.zone));
 const near = ores.filter((x) => x.id !== ore.id && x.data.kind !== 'unknown' && x.data.kind !== 'ground' && overlaps(x.data, o)).slice(0, 12);
+const cap = (s: string) => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
+// Shown in the row under the title, so not again in the table.
+const rest = stats(o, lang).filter(([k]) => ![t.depth, t.foundIn, t.breaksWith, t.price, t.rarity].includes(k));
 const tile = (id: string, label: string) => ({ id, label });
 const needs = (o.breaksWith ?? []).map((m) => tile(oreId(m)!, item(m, lang)));
 ---
 <Page lang={lang} title={name} path={`ores/${ore.id}`} accent={tint(ore.id)} picture="cut" sub={lang !== 'en' && o.kind !== 'unknown' ? fill(t.inGame, { n: o.name }) : undefined}>
+  <Glance lang={lang} facts={[
+    { label: t.depth, value: depthText(o.depth, lang) },
+    o.kind !== 'unknown' && { label: t.breaksWith, value: cap(breaks(o, lang)) },
+    { label: t.foundIn, links: homes.map((p) => [placeLink(p, lang), placeName(p, lang)]), value: o.zones.map((z) => term(z, lang)).join(', ') },
+    { label: t.price, value: o.price && fill(t.coins, { n: o.price }) },
+  ]} />
   <div class="entry">
     <div class={`card r-${o.rarity ?? "none"}`}>
       <div class="light"><img src={cut(ore.id)} alt={name} /></div>
@@ -26,15 +36,14 @@ const needs = (o.breaksWith ?? []).map((m) => tile(oreId(m)!, item(m, lang)));
       {o.kind !== 'unknown' && <Found lang={lang} id={`ores/${ore.id}`} />}
     </div>
     <div>
-      {o.kind === 'unknown' ? <p>{fill(t.mystery, { n: from })}</p> : <dl class="stats">{stats(o, lang).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+      {o.kind === 'unknown' ? <p>{fill(t.mystery, { n: from })}</p> : <dl class="stats sheet">{rest.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
       {(needs.length > 0 || o.refine || next.length > 0) && (
         <div class="chain">
-          <div><h2>{t.needsFirst}</h2>{needs.length ? <ul>{needs.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" />{n.label}</a></li>)}</ul> : <p>{t.anyPick}</p>}</div>
-          {o.refine && <div class="mid"><h2>{t.becomes}</h2><p><img src={cut(ore.id)} alt="" />{item(o.refine.into, lang)}</p></div>}
-          {next.length > 0 && <div><h2>{t.opens}</h2><ul>{next.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" />{oreName(n.data, lang)}</a></li>)}</ul></div>}
+          <div><h2 data-skip>{t.needsFirst}</h2>{needs.length ? <ul>{needs.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" />{n.label}</a></li>)}</ul> : <p>{t.anyPick}</p>}</div>
+          {o.refine && <div class="mid"><h2 data-skip>{t.becomes}</h2><p><img src={cut(ore.id)} alt="" />{item(o.refine.into, lang)}</p></div>}
+          {next.length > 0 && <div><h2 data-skip>{t.opens}</h2><ul>{next.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" />{oreName(n.data, lang)}</a></li>)}</ul></div>}
         </div>
       )}
-      {homes.length > 0 && <Fragment><h2>{t.foundIn}</h2><ul class="chips">{homes.map((p) => <li><a href={placeLink(p, lang)}>{placeName(p, lang)}</a></li>)}</ul></Fragment>}
       {o.kind !== 'ground' && near.length > 0 && <Fragment><h2>{t.sameDepth}</h2><ul class="mini">{near.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" loading="lazy" />{oreName(n.data, lang)}</a></li>)}</ul></Fragment>}
     </div>
   </div>

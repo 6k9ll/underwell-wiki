@@ -1,15 +1,21 @@
 ---
-// Quest cards: what it asks for, what it pays and how many steps are written down.
+// Quest cards: the whole card opens the quest. What it asks for, what it pays and how many steps are written down.
 import { ui, tr, type Lang } from '../i18n/ui';
-import { link, fill, pays, type Quest } from '../lib/wiki';
-const { list, lang } = Astro.props as { list: Quest[]; lang: Lang };
+import { link, fill, npcs, face, faceKind, type Quest } from '../lib/wiki';
+// giver: shows who gives each quest.
+const { list, lang, giver } = Astro.props as { list: Quest[]; lang: Lang; giver?: boolean };
+const from = (q: Quest) => (giver ? npcs.find((n) => n.id === q.data.npc) : undefined);
 const t = ui[lang];
+const pay = ({ data: q }: Quest) => [q.coins && fill(t.coins, { n: q.coins }), q.xp && `${q.xp} XP`, q.reward && tr(q.reward, lang)].filter(Boolean) as string[];
 ---
 <ul class="orders">
-  {list.map((q) => (
-    <li>
-      <h3><a href={link(lang, `quests/${q.id}`)}>{tr(q.data.name, lang)}</a></h3>
-      <dl><dt>{t.asks}</dt><dd>{tr(q.data.asks, lang)}</dd>{pays(q, lang) && <Fragment><dt>{t.pays}</dt><dd>{pays(q, lang)}</dd></Fragment>}<dt>{t.fSteps}</dt><dd>{q.data.steps.length || t.eNoSteps}</dd></dl>
-    </li>
-  ))}
+  {list.map((q) => { const n = from(q); return (
+    <li><a href={link(lang, `quests/${q.id}`)}>
+      {n && <span class="by"><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span>{n.data.name}</span>}
+      <h3>{tr(q.data.name, lang)}</h3>
+      <p>{tr(q.data.asks, lang)}</p>
+      <span class="pay">{pay(q).map((x) => <b>{x}</b>)}</span>
+      <small>{q.data.steps.length ? fill(t.nSteps, { n: q.data.steps.length }) : t.eNoSteps}</small>
+    </a></li>
+  ); })}
 </ul>

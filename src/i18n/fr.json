@@ -69,8 +69,6 @@
   "grid": "Grille",
   "menu": "Menu",
   "onPage": "Sur cette page",
-  "descend": "La descente",
-  "descendHelp": "Descendez dans le puits. Chaque couche montre ce qu'on peut y miner et ce qu'il faut pour le casser.",
   "anyPickHere": "N'importe quelle pioche convient ici",
   "needsPick": "Pioche requise : {a}, {b} ou mieux",
   "bestiaryHelp": "Choisissez une créature et rencontrez-la avant qu'elle ne vous rencontre.",
@@ -279,5 +277,17 @@
   "rPick": "Choisissez des reliques pour voir une paire. Vous pouvez en porter deux.",
   "rName": "Relique",
   "rEffect": "Ce qu'elle fait",
-  "rFrom": "D'où elle vient"
+  "rFrom": "D'où elle vient",
+  "hTitle": "Qu’y a-t-il à votre profondeur ?",
+  "hHelp": "Faites glisser le wagonnet pour voir ce que vous pouvez y miner et avec quelle pioche.",
+  "area": "Zone",
+  "hPick": "Pioche pour tout casser ici",
+  "givesQuests": "Donne des quêtes",
+  "sellsThings": "Vend des objets",
+  "copyXyz": "Copier les coordonnées",
+  "shown": "Affichés : {n}",
+  "popular": "Populaire",
+  "recent": "Récent",
+  "offers": "Propose",
+  "nSteps": "Étapes rédigées : {n}"
 }

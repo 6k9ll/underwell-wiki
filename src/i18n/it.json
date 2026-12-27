@@ -69,8 +69,6 @@
   "grid": "Griglia",
   "menu": "Menu",
   "onPage": "In questa pagina",
-  "descend": "La discesa",
-  "descendHelp": "Scendi nel pozzo. Ogni strato mostra cosa puoi scavare e cosa ti serve per romperlo.",
   "anyPickHere": "Qui va bene qualsiasi piccone",
   "needsPick": "Piccone necessario: {a}, {b} o migliore",
   "bestiaryHelp": "Scegli una creatura e conoscila prima che lei conosca te.",
@@ -279,5 +277,17 @@
   "rPick": "Scegli le reliquie dalla collezione per vedere una coppia. Puoi portarne due.",
   "rName": "Reliquia",
   "rEffect": "Cosa fa",
-  "rFrom": "Da dove viene"
+  "rFrom": "Da dove viene",
+  "hTitle": "Cosa c’è alla tua profondità?",
+  "hHelp": "Trascina il carrello per vedere cosa puoi estrarre lì e con quale piccone.",
+  "area": "Zona",
+  "hPick": "Piccone per rompere tutto qui",
+  "givesQuests": "Assegna missioni",
+  "sellsThings": "Vende oggetti",
+  "copyXyz": "Copia le coordinate",
+  "shown": "Mostrati: {n}",
+  "popular": "Più cercati",
+  "recent": "Recenti",
+  "offers": "Offre",
+  "nSteps": "Passaggi scritti: {n}"
 }

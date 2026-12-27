@@ -69,8 +69,6 @@
   "grid": "Siatka",
   "menu": "Menu",
   "onPage": "Na tej stronie",
-  "descend": "Zejście",
-  "descendHelp": "Przewijaj w dół studni. Każda warstwa pokazuje, co można tam wykopać i czego do tego trzeba.",
   "anyPickHere": "Tu wystarczy każdy kilof",
   "needsPick": "Potrzebny kilof: {a}, {b} lub lepszy",
   "bestiaryHelp": "Wybierz stworzenie i poznaj je, zanim ono pozna ciebie.",
@@ -279,5 +277,17 @@
   "rPick": "Wybierz relikty z kolekcji, aby zobaczyć parę. Możesz nosić dwa.",
   "rName": "Relikt",
   "rEffect": "Co robi",
-  "rFrom": "Skąd pochodzi"
+  "rFrom": "Skąd pochodzi",
+  "hTitle": "Co jest na twojej głębokości?",
+  "hHelp": "Przeciągnij wagonik, aby zobaczyć, co można tam wydobyć i jakim kilofem.",
+  "area": "Obszar",
+  "hPick": "Kilof na wszystko tutaj",
+  "givesQuests": "Daje zadania",
+  "sellsThings": "Sprzedaje rzeczy",
+  "copyXyz": "Kopiuj współrzędne",
+  "shown": "Wyświetlane: {n}",
+  "popular": "Popularne",
+  "recent": "Ostatnie",
+  "offers": "Oferuje",
+  "nSteps": "Opisane kroki: {n}"
 }

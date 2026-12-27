@@ -10,6 +10,7 @@ rough: true
 left: true
 img: /img/wiki/duke.webp
 levels: Duke
+shop: true
 page: lanterns
 text: Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.
 at:

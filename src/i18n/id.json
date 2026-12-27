@@ -69,8 +69,6 @@
   "grid": "Kisi",
   "menu": "Menu",
   "onPage": "Di halaman ini",
-  "descend": "Penurunan",
-  "descendHelp": "Gulir turun ke dalam sumur. Setiap lapisan menunjukkan apa yang bisa digali dan apa yang kamu perlukan.",
   "anyPickHere": "Beliung apa pun bisa dipakai di sini",
   "needsPick": "Beliung yang perlu: {a}, {b} atau lebih baik",
   "bestiaryHelp": "Pilih makhluk dan kenali dia sebelum dia mengenalmu.",
@@ -279,5 +277,17 @@
   "rPick": "Pilih relik dari koleksi untuk melihat pasangannya. Kamu bisa memakai dua.",
   "rName": "Relik",
   "rEffect": "Fungsinya",
-  "rFrom": "Asalnya"
+  "rFrom": "Asalnya",
+  "hTitle": "Apa yang ada di kedalamanmu?",
+  "hHelp": "Geser gerobak tambang untuk melihat apa yang bisa ditambang di sana dan beliung yang diperlukan.",
+  "area": "Area",
+  "hPick": "Beliung untuk semua di sini",
+  "givesQuests": "Memberi misi",
+  "sellsThings": "Menjual barang",
+  "copyXyz": "Salin koordinat",
+  "shown": "Ditampilkan: {n}",
+  "popular": "Populer",
+  "recent": "Terbaru",
+  "offers": "Menawarkan",
+  "nSteps": "Langkah tertulis: {n}"
 }

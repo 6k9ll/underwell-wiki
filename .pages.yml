@@ -229,6 +229,9 @@ content:
     label: Sells (kinds of gear)
     type: string
     list: true
+  - name: shop
+    label: Sells things not listed above
+    type: boolean
   - name: levels
     label: Name used in level unlocks
     type: string

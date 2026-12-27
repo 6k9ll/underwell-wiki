@@ -1,4 +1,4 @@
-// Search, lantern, minecart, descent, world map, creature viewer, races, level planner, collection, filters, codes and language.
+// Search, cards over links, page bar, lantern, minecart, depths, world map, creature viewer, races, level planner, collection, filters, codes and language.
 (() => {
   const $ = (id) => document.getElementById(id);
   const all = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -13,19 +13,127 @@
   /* Search */
   const cache = {};
   const load = (lang) => (cache[lang] ??= window.UW_INDEX ? Promise.resolve(window.UW_INDEX[lang]) : fetch(`/${lang}/search.json`).then((r) => r.json()));
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  // The found letters stand out. norm() can change the length of a word, so the original is compared letter by letter.
+  function marked(text, q) {
+    const out = document.createDocumentFragment(), flat = [...text].map(norm), at = q ? flat.join('').indexOf(q) : -1;
+    if (at < 0) { out.append(text); return out; }
+    let n = 0, a = -1, b = -1; flat.forEach((c, i) => { if (n <= at) a = i; n += c.length; if (b < 0 && n >= at + q.length) b = i + 1; });
+    const ch = [...text]; out.append(ch.slice(0, a).join(''), make('mark', '', ch.slice(a, b).join('')), ch.slice(b).join('')); return out;
+  }
+  const RECENT = 'uw-recent';
   async function search() {
     const input = $('q'), box = $('results'), q = norm(input.value.trim());
     const rows = await load(input.dataset.lang);
     if (norm(input.value.trim()) !== q) return;
-    const score = (r) => { const a = norm(r[0]), b = norm(r[1]); return a.startsWith(q) ? 0 : a.includes(q) ? 1 : b.includes(q) ? 2 : 9; };
-    const hits = rows.map((r) => [score(r), r]).filter((x) => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 8);
-    box.replaceChildren(...hits.map(([, r], i) => {
-      const li = document.createElement('li'), a = document.createElement('a'), img = new Image(), name = document.createElement('span'), s = document.createElement('small');
-      a.href = r[3]; a.className = i ? '' : 'on'; img.src = r[4]; img.alt = ''; if (r[4].includes('icons')) img.className = 'ico';
-      name.textContent = r[0]; s.textContent = r[2]; a.append(img, name, s); li.append(a); return li;
-    }));
-    if (!hits.length) { const li = document.createElement('li'); li.textContent = box.dataset.none; box.append(li); }
+    const score = (r) => {
+      const a = norm(r[0]), b = norm(r[1]);
+      if (a === q || b === q) return 0;
+      if (a.startsWith(q) || b.startsWith(q)) return 1;
+      if (` ${a}`.includes(` ${q}`)) return 2;
+      if (a.includes(q) || b.includes(q)) return 3;
+      return q.length > 2 && (norm(r[6] ?? '').includes(q) || norm((r[5] ?? []).join(' ')).includes(q)) ? 4 : 9;
+    };
+    let groups;
+    if (q) groups = [[null, rows.map((r) => [score(r), r]).filter((x) => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 12).map((x) => x[1])]];
+    else {
+      const get = (href) => rows.find((r) => r[3] === href), base = `/${input.dataset.lang}/`;
+      groups = [[box.dataset.recent, store.get(RECENT, []).map((x) => get(base + x)).filter(Boolean).slice(0, 4)], [box.dataset.popular, ['codes', 'ores', 'npcs', 'quests', 'races', 'guides'].map((x) => get(`${base}${x}/`))]];
+    }
+    let n = 0; box.replaceChildren(); box.scrollTop = 0;
+    for (const [title, list] of groups) {
+      if (title && list.length) box.append(make('li', 'label', title));
+      for (const r of list) {
+        const li = make('li'), a = make('a', n++ ? '' : 'on'), img = new Image(), main = make('span', 'hit'), name = make('b'), more = make('small', 'more');
+        a.href = r[3]; img.src = r[4]; img.alt = ''; if (r[4].includes('icons')) img.className = 'ico';
+        name.append(marked(r[0], q)); main.append(name);
+        const text = r[6] ?? '', at = q && score(r) === 4 ? norm(text).indexOf(q) : -1;
+        if (at >= 0) { const from = Math.max(0, text.lastIndexOf(' ', Math.max(0, at - 30))); more.append(marked((from ? '…' : '') + text.slice(from, at + 80).trim(), q)); }
+        else more.textContent = r[5]?.join(', ') || (q ? text.slice(0, 90) : '');
+        if (more.textContent) main.append(more);
+        a.append(img, main, make('small', 'kind', r[2])); li.append(a); box.append(li);
+      }
+    }
+    if (!n) box.append(make('li', 'none', box.dataset.none));
   }
+
+  /* A card with the facts opens over any link to an entry */
+  const path = (a) => (a.origin === location.origin ? a.pathname : '');
+  let peekTimer = 0, peeked = null;
+  function unpeek() { clearTimeout(peekTimer); peeked = null; $('peek')?.classList.remove('open'); }
+  function peek(a) {
+    if (a === peeked) return; unpeek();
+    if (!a || !/^\/[a-z]{2}\/(ores|npcs|creatures|quests|races|sunwell|underwell)\/[^/]+\/$/.test(path(a)) || path(a) === location.pathname || a.closest('.pin, .crew, .rail, .cast, .beasts, .places, .orders, .pager, .panel .btn, .minimap')) return;
+    peeked = a;
+    peekTimer = setTimeout(async () => {
+      const row = (await load(document.documentElement.lang)).find((r) => r[3] === path(a)), box = $('peek'); if (!row || peeked !== a || !a.isConnected) return;
+      const img = new Image(), body = make('div'), facts = make('ul'); img.src = row[4]; img.alt = ''; img.className = /\/(cut|icons|races)\//.test(row[4]) ? 'whole' : '';
+      row[5]?.forEach((f) => facts.append(make('li', '', f)));
+      body.append(make('b', '', row[0]), make('small', '', row[2]), facts); if (row[6]) body.append(make('p', '', row[6].length > 130 ? `${row[6].slice(0, 127).replace(/\s+\S*$/, '')}…` : row[6]));
+      box.replaceChildren(img, body);
+      const r = a.getClientRects()[0], w = box.offsetWidth, h = box.offsetHeight, up = r.bottom + h + 14 > innerHeight && r.top > h + 14;
+      box.style.left = `${Math.max(10, Math.min(innerWidth - w - 10, r.left))}px`; box.style.top = `${up ? r.top - h - 8 : r.bottom + 8}px`; box.classList.add('open');
+    }, 180);
+  }
+  if (matchMedia('(hover: hover)').matches) document.addEventListener('pointerover', (e) => peek(e.target.closest?.('main a[href]')));
+  document.addEventListener('focusin', (e) => { if (e.target.matches?.('main a[href]:focus-visible')) peek(e.target); });
+  document.addEventListener('focusout', unpeek); addEventListener('scroll', unpeek, { passive: true });
+
+  /* The first time a text names something with its own page, the name becomes a link to it */
+  async function weave() {
+    const article = $('article'); if (!article?.querySelector('.prose, .race, .key')) return;
+    const lang = document.documentElement.lang, rows = await load(lang); if (!article.isConnected) return;
+    const strict = /\/(npcs|races)\//, names = new Map();
+    for (const r of rows) {
+      if (!/\/(ores|npcs|creatures|races|sunwell|underwell)\/[^/]+\/$/.test(r[3]) || r[3] === location.pathname) continue;
+      for (const n of [r[0], r[7]]) if (n?.length > 1) { const k = strict.test(r[3]) ? n : n.toLowerCase(); if (!names.has(k)) names.set(k, r[3]); }
+    }
+    const esc = [...names.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), wide = /ja|zh|ko/.test(lang);
+    const re = new RegExp(wide ? `(${esc.join('|')})` : `(?<![\\p{L}\\p{N}])(${esc.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+    const used = new Set(all('a[href]', article).map(path));
+    const walk = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, (n) => (n.parentElement.closest('a, button, h1, h2, h3, h4, summary, label, dt, .glance, .missing, .note, form, .best, .relics, .odds, .gear') || !n.parentElement.closest('.prose, .race, .key') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
+    const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+    for (const node of nodes) {
+      const text = node.data, out = []; let last = 0;
+      for (const m of text.matchAll(re)) {
+        const href = names.get(m[0]) ?? names.get(m[0].toLowerCase()); if (!href || used.has(href) || (strict.test(href) && !names.has(m[0]))) continue;
+        used.add(href); const a = make('a', 'in', m[0]); a.href = href; out.push(text.slice(last, m.index), a); last = m.index + m[0].length;
+      }
+      if (out.length) node.replaceWith(...out, text.slice(last));
+    }
+  }
+
+  /* Short message at the bottom */
+  let toastTimer;
+  function toast(text) { const b = $('toast'); b.textContent = text; b.classList.add('open'); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove('open'), 1800); }
+
+  /* The parts of the page: the bar marks the one being read and hides those filtered out */
+  let parts = [];
+  function measure() {
+    const bar = $('tabs'); parts = []; if (!bar) return;
+    for (const a of all('a', bar)) { const h = document.getElementById(decodeURIComponent(a.hash.slice(1))), on = Boolean(h?.getClientRects().length); a.parentElement.hidden = !on; if (on) parts.push([a, h]); }
+    bar.hidden = parts.length < 2; mark();
+  }
+  function mark() {
+    if (!parts.length) return;
+    const end = scrollY + innerHeight > document.documentElement.scrollHeight - 4;
+    let now = null; for (const [a, h] of parts) if (h.getBoundingClientRect().top < 170 || (end && h.getBoundingClientRect().top < innerHeight)) now = a;
+    if (now?.getAttribute('aria-current')) return;
+    parts.forEach(([a]) => a.removeAttribute('aria-current')); if (!now) return;
+    now.setAttribute('aria-current', 'true'); const ul = now.closest('ul'); ul.scrollTo({ left: now.offsetLeft - ul.clientWidth / 2 + now.offsetWidth / 2, behavior: calm.matches ? 'instant' : 'smooth' });
+  }
+
+  /* What is at your depth */
+  function depth(d) {
+    const box = $('depths'), input = $('d-in'); if (!box) return;
+    if (d !== undefined) input.value = d; d = +input.value;
+    const text = d ? `-${d}` : '0'; $('d-out').textContent = text; input.setAttribute('aria-valuetext', text);
+    all('[data-from]', box).forEach((el) => (el.hidden = !(+el.dataset.from <= d && d <= +el.dataset.to)));
+    const jumps = all('[data-jump]', box), tier = jumps.filter((b) => +b.dataset.jump <= d).at(-1); jumps.forEach((b) => b.setAttribute('aria-pressed', b === tier));
+    box.dataset.tier = jumps.indexOf(tier); all('[data-tier]', box).forEach((el) => (el.hidden = el.dataset.tier !== tier.dataset.jump));
+    all('[data-has]', box).forEach((el) => (el.hidden = !el.querySelector('[data-from]:not([hidden])')));
+  }
+
   const openSearch = () => { const d = $('search'); if (!d.open) { d.showModal(); $('q').value = ''; search(); } };
 
   /* Everything that moves eases towards its target in one loop, which stops when nothing is left to move */
@@ -68,24 +176,9 @@
       cart.style.transform = `translate3d(0,${v}px,0)`; rope.style.transform = `scaleY(${(v + 6) / track.clientHeight})`; pulley.style.transform = `rotate(${v * 2}deg)`;
       lamps.forEach((l) => l.classList.toggle('lit', +l.dataset.at * run <= v + 6));
     }), hold ? 0.4 : 0.2);
-    const d = descent() ?? shaft(), out = $('depth-out'), text = d === undefined ? '' : String(-Math.round(d / 5) * 5); if (out.textContent !== text) out.textContent = text;
+    const d = shaft(), out = $('depth-out'), text = d === undefined ? '' : String(-Math.round(d / 5) * 5); if (out.textContent !== text) out.textContent = text;
   }
   const drive = (y) => { const b = $('track').getBoundingClientRect(), c = $('cart').offsetHeight; scrollTo({ top: Math.max(0, Math.min(1, (y - b.top - c / 2) / (b.height - c))) * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }); };
-  // Depth at the middle of the screen on the home page
-  function descent() {
-    const box = $('descent'); if (!box) return;
-    const layers = all('[data-depth]', box), max = +box.dataset.max, eye = innerHeight * 0.55;
-    const tops = layers.map((l) => l.getBoundingClientRect().top), end = box.getBoundingClientRect().bottom;
-    if (tops[0] > eye || end < 0) return;
-    let n = 0;
-    tops.forEach((y, i) => {
-      if (y > eye) return;
-      const from = +layers[i].dataset.depth, to = i + 1 < layers.length ? +layers[i + 1].dataset.depth : max, h = (tops[i + 1] ?? end) - y;
-      n = from + (to - from) * Math.min(1, (eye - y) / h);
-    });
-    return n;
-  }
-
   /* World map: the elevator goes down with you and the panel names the place you pass */
   let picked = 0;
   const inform = (id) => { all('#panel [data-info]').forEach((a) => (a.hidden = a.dataset.info !== id)); all('[data-pin]').forEach((a) => a.classList.toggle('on', a.dataset.pin === id)); };
@@ -149,7 +242,7 @@
     const box = $('stops'), track = $('track'), max = document.documentElement.scrollHeight - innerHeight; if (!box) return;
     let prev = -1; const list = [];
     for (const h of max < 200 ? [] : all('main h2')) {
-      const r = h.getBoundingClientRect(); if (!r.height || h.closest('.panel, .missing, .onpage, .lost')) continue;
+      const r = h.getBoundingClientRect(); if (!r.height || h.closest('.panel, .missing, .tabs, .lost')) continue;
       const at = Math.min(1, Math.max(0, (r.top + scrollY - 90) / max)); if (at - prev < 0.05 || at > 0.985) continue;
       prev = at; const b = document.createElement('button'); b.className = 'stop'; b.tabIndex = -1; b.dataset.at = at; b.dataset.label = h.textContent; b.style.top = `calc(${at} * (100% - 24 * var(--u)) + 8 * var(--u))`; list.push(b);
     }
@@ -188,13 +281,6 @@
     out.textContent = at ? `${fill(out.dataset.tpl, { n: at })}: ${next.filter((r) => r.dataset.unlock === at).map((r) => `${r.querySelector('em').textContent} (${r.querySelector('span').textContent})`).join(', ')}` : out.dataset.none;
   }
 
-  /* On this page */
-  function contents() {
-    const nav = $('onpage'), heads = all('#article h2'); if (!nav || heads.length < 2) return;
-    nav.hidden = false;
-    nav.querySelector('ul').replaceChildren(...heads.map((h) => { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = h.textContent; b.onclick = () => glide(h.getBoundingClientRect().top + scrollY - 88); li.append(b); return li; }));
-  }
-
   /* Collection */
   const KEY = 'uw-found';
   function found() {
@@ -207,31 +293,31 @@
     });
   }
 
-  /* Ore list */
+  /* Lists of ores, people and creatures: by name, by button and by depth */
   let kind = '';
   function filter() {
-    const q = norm($('f-text').value.trim()), d = +$('f-depth').value; let n = 0;
-    const shown = d < 0 ? $('f-out').dataset.any : String(-d); $('f-out').textContent = shown; $('f-depth').setAttribute('aria-valuetext', shown);
-    for (const el of all('#grid [data-from], #table [data-from]')) {
-      const ok = (!kind || el.dataset.kind === kind) && norm(el.dataset.name).includes(q) && (d < 0 || (+el.dataset.from <= d && d <= +el.dataset.to));
+    const q = norm($('f-text').value.trim()), slider = $('f-depth'), d = slider ? +slider.value : -5; let n = 0;
+    if (slider) { const shown = d < 0 ? $('f-out').dataset.any : String(-d); $('f-out').textContent = shown; slider.setAttribute('aria-valuetext', shown); }
+    for (const el of all('#grid [data-name], #table [data-name]')) {
+      const ok = (!kind || (el.dataset.kind ?? '').split(' ').includes(kind)) && norm(el.dataset.name).includes(q) && (d < 0 || (+el.dataset.from <= d && d <= +el.dataset.to));
       el.hidden = !ok; n += ok;
     }
-    all('.tier').forEach((s) => (s.hidden = !s.querySelector('li:not([hidden])')));
-    $('f-none').hidden = n > 0;
+    all('[data-group]').forEach((s) => (s.hidden = !s.querySelector('li:not([hidden])')));
+    $('f-none').hidden = n > 0; measure(); stops();
   }
   function sort(th) {
     const key = th.dataset.key, table = th.closest('table'), body = table.tBodies[0];
-    const first = key === 'name' || key === 'depth' ? 'ascending' : 'descending';
+    const first = ['name', 'place', 'depth'].includes(key) ? 'ascending' : 'descending';
     const now = th.getAttribute('aria-sort'), dir = !now ? first : now === 'ascending' ? 'descending' : 'ascending';
     all('th', table).forEach((x) => x.removeAttribute('aria-sort')); th.setAttribute('aria-sort', dir);
     const v = (tr) => tr.dataset[key], s = dir === 'ascending' ? 1 : -1;
-    body.append(...[...body.rows].sort((a, b) => s * (key === 'name' ? v(a).localeCompare(v(b), document.documentElement.lang) : v(a) - v(b))));
+    body.append(...[...body.rows].sort((a, b) => s * (isNaN(v(a)) ? v(a).localeCompare(v(b), document.documentElement.lang) : v(a) - v(b))));
   }
   const press = (btn) => all('button', btn.parentElement).forEach((b) => b.setAttribute('aria-pressed', b === btn));
   function view(v) {
-    if (!$('grid')) return;
+    if (!$('grid') || !$('table')) return;
     $('grid').hidden = v === 'table'; $('table').hidden = v !== 'table';
-    press(document.querySelector(`[data-view=${v}]`)); store.set('uw-view', v);
+    press(document.querySelector(`[data-view=${v}]`)); store.set('uw-view', v); measure(); stops();
   }
 
   /* Event countdown */
@@ -247,7 +333,7 @@
     if (e.target.id === 'q') search();
     if (e.target.id === 'f-text' || e.target.id === 'f-depth') filter();
     if (e.target.id === 'lvl') level();
-    if (e.target.id === 'p-text') { const q = norm(e.target.value.trim()); all('.cast li').forEach((li) => (li.hidden = !norm(li.dataset.name).includes(q))); all('.cast-group').forEach((g) => (g.hidden = !g.querySelector('li:not([hidden])'))); }
+    if (e.target.id === 'd-in') depth();
   });
   document.addEventListener('keydown', (e) => {
     const typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
@@ -256,8 +342,9 @@
       const links = all('#results a'), i = links.findIndex((a) => a.className === 'on'); if (!links.length) return;
       e.preventDefault();
       if (e.key === 'Enter') return links[i].click();
-      links[i].className = ''; links[(i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].className = 'on';
+      links[i].className = ''; const next = links[(i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length]; next.className = 'on'; next.scrollIntoView({ block: 'nearest' });
     }
+    if (e.key === 'Escape') unpeek();
     if (e.key === 'Escape') document.body.classList.remove('nav-open');
   });
   document.addEventListener('pointerdown', (e) => { if (e.target.closest?.('#map.zoomed') && !e.target.closest('.zoom') && !e.button) drag = { id: e.pointerId, px: e.clientX, py: e.clientY, x: view3.x, y: view3.y }; });
@@ -266,7 +353,7 @@
     const stop = e.target.closest('.stop'); if (stop) return glide(+stop.dataset.at * (document.documentElement.scrollHeight - innerHeight));
     hold = true; t.classList.add('held'); t.setPointerCapture(e.pointerId); drive(e.clientY); });
   for (const up of ['pointerup', 'pointercancel']) document.addEventListener(up, () => { hold = false; $('track')?.classList.remove('held'); if (drag?.on) { $('map')?.classList.remove('held'); dragged = performance.now(); } drag = null; });
-  addEventListener('resize', () => { stops(); place(view3, false); });
+  addEventListener('resize', () => { stops(); measure(); place(view3, false); });
   document.addEventListener('pointermove', (e) => {
     if (hold) return drive(e.clientY);
     if (drag) {
@@ -274,10 +361,8 @@
       if (!drag.on) { drag.on = true; $('map').setPointerCapture(drag.id); $('map').classList.add('held'); }
       return place({ z: view3.z, x: drag.x + dx, y: drag.y + dy }, false);
     }
-    const box = e.target.closest?.('#descent'), torch = $('torch'); if (!box || calm.matches) return;
-    const b = box.getBoundingClientRect(); torch.style.transform = `translate3d(${e.clientX - b.left}px,${e.clientY - b.top}px,0)`; torch.style.opacity = 1;
   });
-  let tick; addEventListener('scroll', () => (tick ||= requestAnimationFrame(() => { tick = 0; ride(); })), { passive: true });
+  let tick; addEventListener('scroll', () => (tick ||= requestAnimationFrame(() => { tick = 0; ride(); mark(); })), { passive: true });
   document.addEventListener('click', async (e) => {
     let el0;
     const on = (sel) => e.target.closest(sel);
@@ -296,6 +381,9 @@
     if (on('[data-again]')) { $('sent').hidden = true; $('send').hidden = false; opened = Date.now(); $('send').details.focus(); }
     if (on('[data-close]')) $('panel').classList.remove('open');
     if ((el = on('[data-layer]'))) { const off = el.getAttribute('aria-pressed') === 'true'; el.setAttribute('aria-pressed', !off); $('world').classList.toggle(`no-${el.dataset.layer}`, off); }
+    if ((el = on('[data-jump]'))) depth(+el.dataset.jump);
+    if ((el = on('#tabs a')) && !e.ctrlKey && !e.metaKey) { const h = document.getElementById(decodeURIComponent(el.hash.slice(1))); if (h) { e.preventDefault(); history.replaceState(history.state, '', el.hash); glide(h.getBoundingClientRect().top + scrollY - 128); } }
+    if ((el = on('#results a'))) { const k = el.pathname.split('/').slice(2).join('/'); store.set(RECENT, [k, ...store.get(RECENT, []).filter((x) => x !== k)].slice(0, 6)); $('search').close(); }
     if ((el = on('[data-beast]'))) choose(el, '[data-beast]', '.stage article');
     if ((el = on('[data-relic]'))) wear(el);
     if ((el = on('[data-race]'))) choose(el, '[data-race]', '[data-panel]');
@@ -303,7 +391,7 @@
     if ((el = on('[data-view]'))) view(el.dataset.view);
     if ((el = on('.seg [data-kind]'))) { kind = el.dataset.kind; press(el); filter(); }
     if ((el = on('[data-found]'))) { const s = new Set(store.get(KEY, [])), k = el.dataset.found; s.has(k) ? s.delete(k) : s.add(k); store.set(KEY, [...s]); found(); }
-    if ((el = on('[data-copy]'))) try { await navigator.clipboard.writeText(el.dataset.copy); el.textContent = el.dataset.done; } catch { getSelection().selectAllChildren(el.parentElement.querySelector('code')); }
+    if ((el = on('[data-copy]'))) try { await navigator.clipboard.writeText(el.dataset.copy); if (el.dataset.toast) toast(`${el.dataset.toast}: ${el.dataset.copy}`); else { el.dataset.label ??= el.textContent; el.textContent = el.dataset.done; el.classList.add('done'); setTimeout(() => { el.textContent = el.dataset.label; el.classList.remove('done'); }, 1800); } } catch { getSelection().selectAllChildren(el.parentElement.querySelector('code') ?? el); }
   });
 
   /* Contribute form */
@@ -329,7 +417,7 @@
 
   function start() {
     kind = ''; document.body.classList.remove('nav-open');
-    form(); found(); count(); level(); contents(); picked = -1e4; moving.clear(); view3 = { z: 1, x: 0, y: 0 }; ride(); lantern(); town();
+    form(); found(); count(); level(); measure(); mark(); depth(); weave(); picked = -1e4; moving.clear(); view3 = { z: 1, x: 0, y: 0 }; ride(); lantern(); town();
     view(store.get('uw-view', 'grid') === 'table' ? 'table' : 'grid');
     const now = document.querySelector('.rail [aria-current=page]') ?? document.querySelector('.rail [aria-current]'); if (now) { const r = $('rail'); r.scrollTop = window.UW_RAIL ?? store.get('uw-rail', 0); const b = now.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight - 40) r.scrollTop += b.top - innerHeight / 2; }
     openPin(); stops(); setTimeout(stops, 900);

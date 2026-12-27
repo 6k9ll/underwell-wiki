@@ -2,9 +2,10 @@
 import Page from '../../../layouts/Page.astro';
 import Pager from '../../../components/Pager.astro';
 import Mini from '../../../components/Mini.astro';
+import Glance from '../../../components/Glance.astro';
 import Found from '../../../components/Found.astro';
 import { ui, langs, type Lang } from '../../../i18n/ui';
-import { creatures, pick, term, cut, fill, places, placeName, placeLink } from '../../../lib/wiki';
+import { creatures, pick, placeDepth, term, cut, fill, places, placeName, placeLink } from '../../../lib/wiki';
 export const getStaticPaths = () => langs.flatMap((lang) => creatures.map((beast) => ({ params: { lang, id: beast.id }, props: { beast } })));
 const lang = Astro.params.lang as Lang;
 const { beast } = Astro.props;
@@ -14,20 +15,20 @@ const name = pick(c.name, lang);
 const homes = places.filter((p) => p.data.beasts.includes(beast.id));
 ---
 <Page lang={lang} title={name} path={`creatures/${beast.id}`} picture="cut" description={pick(c.about, lang)} sub={lang !== 'en' ? fill(t.inGame, { n: c.name }) : undefined}>
+  <Glance lang={lang} facts={[
+    { label: t.effect, value: c.effect && term(c.effect, lang) },
+    { label: t.foundIn, links: homes.map((p) => [placeLink(p, lang), placeName(p, lang)]), value: c.zones.map((z) => term(z, lang)).join(', ') || '?' },
+    { label: t.depth, value: homes[0]?.data.depth && placeDepth(homes[0], lang) },
+  ]} />
   <div class="entry">
     <div class="card">
       <div class="light"><img src={cut(beast.id)} alt={name} /></div>
-      <dl class="stats">
-        {c.effect && <div><dt>{t.effect}</dt><dd>{term(c.effect, lang)}</dd></div>}
-        {c.zones.length > 0 && <div><dt>{t.foundIn}</dt><dd>{c.zones.map((z) => term(z, lang)).join(', ')}</dd></div>}
-      </dl>
+      {homes[0]?.data.at && <Mini place={homes[0]} lang={lang} small />}
       <Found lang={lang} id={`creatures/${beast.id}`} />
     </div>
     <div class="prose">
       <p class="lead">{pick(c.about, lang)}</p>
-      <h2>{t.survive}</h2>
-      <p>{pick(c.survive, lang)}</p>
-      {homes.length > 0 && <Fragment><h2>{t.where}</h2>{homes[0].data.at && <Mini place={homes[0]} lang={lang} />}<ul class="chips">{homes.map((p) => <li><a href={placeLink(p, lang)}>{placeName(p, lang)}</a></li>)}</ul></Fragment>}
+      <div class="key"><h2>{t.survive}</h2><p>{pick(c.survive, lang)}</p></div>
     </div>
   </div>
   <Pager lang={lang} list={creatures} id={beast.id} base="creatures" />

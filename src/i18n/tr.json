@@ -69,8 +69,6 @@
   "grid": "Izgara",
   "menu": "Menü",
   "onPage": "Bu sayfada",
-  "descend": "İniş",
-  "descendHelp": "Kuyudan aşağı kaydır. Her katman orada ne kazabileceğini ve kırmak için neye ihtiyacın olduğunu gösterir.",
   "anyPickHere": "Burada her kazma işe yarar",
   "needsPick": "Gereken kazma: {a}, {b} veya daha iyisi",
   "bestiaryHelp": "Bir yaratık seç; o seninle tanışmadan sen onunla tanış.",
@@ -279,5 +277,17 @@
   "rPick": "Bir çiftin nasıl durduğunu görmek için koleksiyondan seç. İki tane takabilirsin.",
   "rName": "Kalıntı",
   "rEffect": "Ne yapar",
-  "rFrom": "Nereden gelir"
+  "rFrom": "Nereden gelir",
+  "hTitle": "Bulunduğun derinlikte ne var?",
+  "hHelp": "Orada ne kazabileceğini ve hangi kazmanın kırdığını görmek için vagonu sürükle.",
+  "area": "Bölge",
+  "hPick": "Buradaki her şey için kazma",
+  "givesQuests": "Görev verir",
+  "sellsThings": "Eşya satar",
+  "copyXyz": "Koordinatları kopyala",
+  "shown": "Gösterilen: {n}",
+  "popular": "Popüler",
+  "recent": "Son bakılanlar",
+  "offers": "Sunar",
+  "nSteps": "Yazılan adım: {n}"
 }

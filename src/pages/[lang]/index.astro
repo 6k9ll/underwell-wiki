@@ -1,11 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Descent from '../../components/Descent.astro';
+import Depths from '../../components/Depths.astro';
 import Bestiary from '../../components/Bestiary.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, type Lang } from '../../i18n/ui';
-import { langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, GAME, GROUP } from '../../lib/wiki';
+import { npcs, face, langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, GAME, GROUP } from '../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
@@ -13,7 +13,7 @@ const pages = await getCollection('pages');
 const news = pages.find((p) => p.id === `${lang}/updates`)!;
 const [, version, date, body] = news.body!.match(/## (.+)\n(.+)\n((?:- .+\n?)+)/)!;
 const name = (id: string) => pick(sections.find((s) => s.id === id)!.data.name, lang);
-const quick = [['ores', cut('ruby')], ['creatures', cut('tree-bug')], ['races', icon('races')], ['pickaxes', icon('pickaxes')], ['guides', cut('trader')], ['quests', icon('quests')]];
+const quick = [['guides', cut('trader')], ['ores', cut('ruby')], ['npcs', face(npcs.find((n) => n.id === 'maestro')!)], ['quests', icon('quests')], ['creatures', cut('tree-bug')], ['races', icon('races')], ['pickaxes', icon('pickaxes')], ['relics', icon('relics')]];
 ---
 <Base lang={lang}>
   <main class="home">
@@ -47,6 +47,7 @@ const quick = [['ores', cut('ruby')], ['creatures', cut('tree-bug')], ['races', 
         <span class="count" data-until="2027-01-01T00:00:00Z" data-days={t.days} data-hours={t.hours} data-over={t.eventOver}><span>{t.eventEnds}</span><b></b></span>
       </a>
     </section>
+    <Depths lang={lang} />
     <section class="halves">
       <div class="intro"><h2>{t.halves}</h2><p>{t.halvesHelp}</p></div>
       {(['sunwell', 'underwell'] as const).map((h) => (
@@ -56,7 +57,6 @@ const quick = [['ores', cut('ruby')], ['creatures', cut('tree-bug')], ['races', 
         </a>
       ))}
     </section>
-    <Descent lang={lang} />
     <Bestiary lang={lang} />
     <section class="makers">
       <img class="px" src={scene('forge')} alt="" loading="lazy" />

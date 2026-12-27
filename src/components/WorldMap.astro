@@ -39,7 +39,7 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
     <img class="px" src={map.img} alt="" width={map.w} height={map.h} />
     {deep && [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map((d) => <span class="mark" style={`top:${(d / map.h) * 100}%`}>{below(d)}</span>)}
     {deep && <Fragment><div class="gloom" id="gloom" aria-hidden="true"></div><div class="shaft" aria-hidden="true"><i id="lift"><b>0</b></i></div></Fragment>}
-    {veins.map(({ o, spot }) => <a class="vein" href={link(lang, `ores/${o.id}`)} style={at(spot)} title={oreName(o.data, lang)}><img src={cut(o.id)} alt={oreName(o.data, lang)} loading="lazy" /></a>)}
+    {veins.map(({ o, spot }) => <a class="vein" href={link(lang, `ores/${o.id}`)} style={at(spot)}><img src={cut(o.id)} alt={oreName(o.data, lang)} loading="lazy" /></a>)}
     {placed.map((p) => {
       const crew = of(p.id).filter((n) => !own(n));
       return (
@@ -84,5 +84,5 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
       </article>
     ))}
   </aside>
-  {lost.length > 0 && <div class="lost"><h2>{t.notPlaced}</h2><ul class="chips">{lost.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul></div>}
+  {lost.length > 0 && <div class="lost"><h2 data-skip>{t.notPlaced}</h2><ul class="chips">{lost.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul></div>}
 </div>

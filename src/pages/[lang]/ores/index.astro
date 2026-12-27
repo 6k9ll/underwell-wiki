@@ -12,9 +12,9 @@ const solid = ores.filter((o) => o.data.kind !== 'ground');
 const layers = [...new Set(solid.map((o) => o.data.depth.from))].map((from) => {
   const own = solid.filter((o) => o.data.depth.from === from);
   const need = own.find((o) => o.data.breaksWith)?.data.breaksWith?.map((m) => low(item(m, lang), lang));
-  return { title: `${t.depth} ${below(from)}`, note: need ? fill(t.needsPick, { a: need[0], b: need[1] }) : t.anyPickHere, own };
+  return { short: below(from), title: `${t.depth} ${below(from)}`, note: need ? fill(t.needsPick, { a: need[0], b: need[1] }) : t.anyPickHere, own };
 });
-layers.push({ title: t.ground, note: '', own: ores.filter((o) => o.data.kind === 'ground') });
+layers.push({ short: t.ground, title: t.ground, note: '', own: ores.filter((o) => o.data.kind === 'ground') });
 const cols = [['name', t.name], ['depth', t.depth], ['rarity', t.rarity], ['toughness', t.toughness], ['power', t.power], ['price', t.price]];
 ---
 <Page lang={lang} title={title} path="ores" wide>
@@ -29,8 +29,8 @@ const cols = [['name', t.name], ['depth', t.depth], ['rarity', t.rarity], ['toug
   <div class="at"><label for="f-depth">{t.showsAt}</label><input id="f-depth" type="range" min="-5" max="820" step="5" value="-5" /><output id="f-out" data-any={t.anyDepth}>{t.anyDepth}</output></div>
   <p class="tally" data-tally="ores" data-total={ores.length} data-tpl={t.foundOf}></p>
   <div id="grid">
-   {layers.map((l) => <section class="tier">
-    <header><h2>{l.title}</h2><p>{l.note}</p></header>
+   {layers.map((l) => <section class="tier" data-group>
+    <header><h2 data-tab={l.short}>{l.title}</h2><p>{l.note}</p></header>
     <ul class="tiles">
     {l.own.map(({ id, data: o }) => (
       <li data-from={o.depth.from} data-to={o.depth.to ?? 9999} data-kind={o.kind} data-name={pick(o.name, lang)} data-id={`ores/${id}`}>

@@ -69,8 +69,6 @@
   "grid": "Raster",
   "menu": "Menü",
   "onPage": "Auf dieser Seite",
-  "descend": "Der Abstieg",
-  "descendHelp": "Scrolle den Brunnen hinab. Jede Schicht zeigt, was du dort abbauen kannst und was du dafür brauchst.",
   "anyPickHere": "Hier reicht jede Spitzhacke",
   "needsPick": "Nötige Spitzhacke: {a}, {b} oder besser",
   "bestiaryHelp": "Wähle eine Kreatur und lerne sie kennen, bevor sie dich kennenlernt.",
@@ -279,5 +277,17 @@
   "rPick": "Wähle Relikte aus der Sammlung, um ein Paar zu sehen. Du kannst zwei tragen.",
   "rName": "Relikt",
   "rEffect": "Was es tut",
-  "rFrom": "Woher es kommt"
+  "rFrom": "Woher es kommt",
+  "hTitle": "Was gibt es in deiner Tiefe?",
+  "hHelp": "Zieh die Lore, um zu sehen, was du dort abbauen kannst und welche Spitzhacke es bricht.",
+  "area": "Gebiet",
+  "hPick": "Spitzhacke für alles hier",
+  "givesQuests": "Gibt Quests",
+  "sellsThings": "Verkauft etwas",
+  "copyXyz": "Koordinaten kopieren",
+  "shown": "Angezeigt: {n}",
+  "popular": "Beliebt",
+  "recent": "Zuletzt",
+  "offers": "Bietet",
+  "nSteps": "Beschriebene Schritte: {n}"
 }

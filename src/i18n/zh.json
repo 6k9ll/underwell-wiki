@@ -69,8 +69,6 @@
   "grid": "网格",
   "menu": "菜单",
   "onPage": "本页内容",
-  "descend": "下井",
-  "descendHelp": "沿着井往下滚动。每一层都会告诉你能挖到什么、需要什么镐。",
   "anyPickHere": "这里用任何镐都行",
   "needsPick": "所需镐：{a}、{b}或更好",
   "bestiaryHelp": "在它找上你之前，先挑一只认识一下。",
@@ -279,5 +277,17 @@
   "rPick": "从收藏中选择遗物，查看搭配效果。最多可佩戴两件。",
   "rName": "遗物",
   "rEffect": "效果",
-  "rFrom": "来源"
+  "rFrom": "来源",
+  "hTitle": "你所在的深度有什么？",
+  "hHelp": "拖动矿车，查看那里能挖到什么以及需要哪种镐。",
+  "area": "区域",
+  "hPick": "能挖开这里一切的镐",
+  "givesQuests": "提供任务",
+  "sellsThings": "出售物品",
+  "copyXyz": "复制坐标",
+  "shown": "显示 {n} 项",
+  "popular": "热门",
+  "recent": "最近查看",
+  "offers": "提供",
+  "nSteps": "已记录步骤：{n}"
 }

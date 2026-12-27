@@ -10,7 +10,7 @@ import Quests from '../../components/Quests.astro';
 import Relics from '../../components/Relics.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, langs, tr, type Lang } from '../../i18n/ui';
-import { sections, ores, races, raceIcon, item, pick, link, cut, tint, report, fill, editor, quests, npcs, face, faceKind, CHECKED, GAME, GROUP, DISCORD } from '../../lib/wiki';
+import { sections, ores, races, raceIcon, item, pick, link, cut, tint, report, fill, editor, quests, CHECKED, GAME, GROUP, DISCORD } from '../../lib/wiki';
 export const getStaticPaths = () => langs.flatMap((lang) => sections.filter((s) => !['ores', 'creatures', 'npcs', 'sunwell', 'underwell'].includes(s.id)).map((s) => ({ params: { lang, section: s.id }, props: { s } })));
 const lang = Astro.params.lang as Lang;
 const { s } = Astro.props;
@@ -37,7 +37,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {Content && s.id !== 'races' && <div class={`prose p-${s.id}`}><Content /></div>}
   {s.id === 'quests' && (
     <Fragment>
-      {npcs.filter((n) => quests.some((q) => q.data.npc === n.id)).map((n) => <section class="giver"><h2><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span>{n.data.name}</h2><Quests list={quests.filter((q) => q.data.npc === n.id)} lang={lang} /></section>)}
+      <Quests list={quests} lang={lang} giver />
       <p class="grow"><a class="btn" href={editor(lang, 'quests')}>{t.eAddQuest}</a></p>
     </Fragment>
   )}

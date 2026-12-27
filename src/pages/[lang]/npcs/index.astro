@@ -1,24 +1,51 @@
 ---
-// Everyone, as a wall of portraits. Each portrait opens that person's page.
+// Everyone, as cards or as a table with their coordinates. The buttons narrow the list down.
 import Page from '../../../layouts/Page.astro';
-import Coords from '../../../components/Coords.astro';
 import { ui, type Lang } from '../../../i18n/ui';
-import { langPaths, sections, npcs, places, pick, link, face, faceKind, placeName } from '../../../lib/wiki';
+import { langPaths, sections, npcs, places, pick, link, face, faceKind, placeName, placeLink, questsOf } from '../../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
-const groups = [[t.town, npcs.filter((n) => n.data.half === 'sunwell' && !n.data.visitor)], [t.visitor, npcs.filter((n) => n.data.half === 'sunwell' && n.data.visitor)], [t.cave, npcs.filter((n) => n.data.half === 'underwell')]] as const;
+const all = npcs.map((n) => {
+  const quests = questsOf(n.id).length > 0, sells = n.data.sells.length > 0 || n.data.shop;
+  const home = places.find((p) => p.id === n.data.place);
+  return { ...n, home, where: home ? placeName(home, lang) : t.notPlaced, tags: [quests && 'quests', sells && 'sells'].filter(Boolean).join(' '), offers: [quests && t.givesQuests, sells && t.sellsThings].filter(Boolean) as string[] };
+});
+const groups = [[t.town, all.filter((n) => n.data.half === 'sunwell' && !n.data.visitor)], [t.visitor, all.filter((n) => n.data.half === 'sunwell' && n.data.visitor)], [t.cave, all.filter((n) => n.data.half === 'underwell')]] as const;
+const words = (n: (typeof all)[number]) => `${n.data.name} ${n.where}`;
 ---
 <Page lang={lang} title={pick(sections.find((s) => s.id === 'npcs')!.data.name, lang)} path="npcs" wide>
-  <div class="filters"><input id="p-text" type="search" placeholder={t.filter} aria-label={t.filter} autocomplete="off" /></div>
-  {groups.map(([title, list]) => (
-    <section class="cast-group">
-      <h2>{title}</h2>
-      <ul class="cast">
-        {list.map((n) => { const home = places.find((p) => p.id === n.data.place); return (
-          <li data-name={n.data.name}><a href={link(lang, `npcs/${n.id}`)}><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span><b>{n.data.name}</b><small>{home ? placeName(home, lang) : t.notPlaced}</small><Coords xyz={n.data.xyz} rough={n.data.rough} lang={lang} /></a></li>
-        ); })}
-      </ul>
-    </section>
-  ))}
+  <div class="filters">
+    <input id="f-text" type="search" placeholder={t.filter} aria-label={t.filter} autocomplete="off" />
+    <div class="seg" role="group" aria-label={t.offers}>
+      <button data-kind="" aria-pressed="true">{t.all}</button><button data-kind="quests" aria-pressed="false">{t.givesQuests}</button><button data-kind="sells" aria-pressed="false">{t.sellsThings}</button>
+    </div>
+    <div class="seg" role="group"><button data-view="grid" aria-pressed="true">{t.grid}</button><button data-view="table" aria-pressed="false">{t.coords}</button></div>
+  </div>
+  <div id="grid">
+    {groups.map(([title, list]) => (
+      <section class="cast-group" data-group>
+        <h2>{title}</h2>
+        <ul class="cast">
+          {list.map((n) => (
+            <li data-name={words(n)} data-kind={n.tags}><a href={link(lang, `npcs/${n.id}`)}><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span><b>{n.data.name}</b><small>{n.where}</small>{n.offers.length > 0 && <em>{n.offers.join(', ')}</em>}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <table class="index" id="table" hidden>
+    <thead><tr><th data-key="name"><button>{t.name}</button></th><th data-key="place"><button>{t.fPlace}</button></th><th class="plain">{t.coords}</th><th class="plain">{t.offers}</th></tr></thead>
+    <tbody>
+      {all.map((n) => (
+        <tr data-name={words(n)} data-kind={n.tags} data-place={n.where}>
+          <td><a href={link(lang, `npcs/${n.id}`)}><img src={face(n)} alt="" loading="lazy" />{n.data.name}</a></td>
+          <td data-l={t.fPlace}>{n.home ? <a href={placeLink(n.home, lang)}>{n.where}</a> : n.where}</td>
+          <td data-l={t.coords}>{n.data.xyz ? <button class="copy-xyz" data-copy={n.data.xyz.join(' ')} data-toast={t.copied} title={t.copyXyz}>{n.data.xyz.map((v, i) => <span class={'xyz'[i]}><small>{'xyz'[i]}</small>{v}</span>)}<i aria-hidden="true"></i></button> : '?'}</td>
+          <td data-l={t.offers}>{n.offers.join(', ')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="note" id="f-none" hidden>{t.noResults}</p>
 </Page>

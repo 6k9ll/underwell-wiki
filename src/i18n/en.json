@@ -69,8 +69,6 @@
   "grid": "Grid",
   "menu": "Menu",
   "onPage": "On this page",
-  "descend": "The descent",
-  "descendHelp": "Scroll down the well. Each layer shows what you can dig there and what you need to break it.",
   "anyPickHere": "Any pickaxe works here",
   "needsPick": "Pick needed: {a}, {b} or better",
   "bestiaryHelp": "Pick a creature to meet it before it meets you.",
@@ -279,5 +277,17 @@
   "rPick": "Pick relics from the collection to see how a pair looks. You can wear two.",
   "rName": "Relic",
   "rEffect": "What it does",
-  "rFrom": "Where it comes from"
+  "rFrom": "Where it comes from",
+  "hTitle": "What is at your depth?",
+  "hHelp": "Drag the minecart to see what you can mine there and which pickaxe breaks it.",
+  "area": "Area",
+  "hPick": "Pick for everything here",
+  "givesQuests": "Gives quests",
+  "sellsThings": "Sells things",
+  "copyXyz": "Copy coordinates",
+  "shown": "Showing {n}",
+  "popular": "Popular",
+  "recent": "Recent",
+  "offers": "Offers",
+  "nSteps": "Steps written: {n}"
 }

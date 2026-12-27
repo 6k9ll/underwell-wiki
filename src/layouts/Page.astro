@@ -1,5 +1,5 @@
 ---
-// Inner pages: scene header, article and the "on this page" list (filled in by public/wiki.js).
+// Inner pages: scene header, a bar with the parts of the page that stays in sight, and the article.
 import Base from './Base.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { sections, pick, link, icon, pixel, formOf, report } from '../lib/wiki';
@@ -10,6 +10,16 @@ const top = path.split('/')[0];
 const section = sections.find((s) => s.id === top)!;
 const cover = backdrop ?? section.data.scene;
 const inner = path.includes('/');
+// Every h2 gets an address and a place in the bar. data-skip leaves one out, data-tab gives it a shorter name.
+const tabs: [string, string][] = [];
+const html = (await Astro.slots.render('default')).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (whole, attrs: string, body: string) => {
+  if (/data-skip/.test(attrs)) return whole;
+  const text = body.replace(/<[^>]+>/g, '').trim();
+  let id = attrs.match(/\bid="([^"]+)"/)?.[1] ?? (text.toLowerCase().replace(/&[^;]+;/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'part');
+  if (tabs.some(([x]) => x === id)) id += `-${tabs.length}`;
+  tabs.push([id, attrs.match(/data-tab="([^"]+)"/)?.[1] ?? text]);
+  return `<h2${attrs.replace(/\s*\bid="[^"]+"/, '')} id="${id}">${body}</h2>`;
+});
 ---
 <Base {...Astro.props}>
   <main>
@@ -17,14 +27,14 @@ const inner = path.includes('/');
       {cover.includes('/forest.') ? <picture><source media="(prefers-reduced-motion: reduce)" srcset={cover} /><img class="px" src="/img/art/forest-live.webp" alt="" /></picture> : <img class:list={{ px: pixel(cover) }} src={cover} alt="" fetchpriority="high" />}
       <div>
         <nav class="crumbs"><a href={link(lang)}>{t.home}</a><span>{t[section.data.group]}</span>{inner && <a href={link(lang, top)}>{pick(section.data.name, lang)}</a>}</nav>
-        <h1>{!picture && <img src={icon(top)} alt="" width="60" height="60" />}{title}</h1>
-        {formOf(path) && <a class="btn quiet edit" href={report(link(lang, path))}>{t.eEdit}</a>}
+        <h1>{!picture && <img src={icon(top)} alt="" width="52" height="52" />}{title}</h1>
         {sub && <p class="sub">{sub}</p>}
+        {formOf(path) && <a class="edit" href={report(link(lang, path))}>{t.eEdit}</a>}
       </div>
     </header>
+    {tabs.length > 2 && <nav class="tabs" id="tabs" aria-label={t.onPage}><ul>{tabs.map(([id, text]) => <li><a href={`#${id}`} set:html={text} /></li>)}</ul></nav>}
     <div class:list={['cols', { wide: wide || inner }]}>
-      <article id="article"><slot /></article>
-      {!wide && !inner && <nav class="onpage" id="onpage" aria-label={t.onPage} hidden><h2>{t.onPage}</h2><ul></ul></nav>}
+      <article id="article" set:html={html} />
     </div>
   </main>
 </Base>

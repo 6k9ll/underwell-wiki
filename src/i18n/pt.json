@@ -69,8 +69,6 @@
   "grid": "Grade",
   "menu": "Menu",
   "onPage": "Nesta página",
-  "descend": "A descida",
-  "descendHelp": "Desça pelo poço. Cada camada mostra o que você pode minerar ali e o que precisa para quebrar.",
   "anyPickHere": "Qualquer picareta serve aqui",
   "needsPick": "Picareta necessária: {a}, {b} ou melhor",
   "bestiaryHelp": "Escolha uma criatura e conheça-a antes que ela conheça você.",
@@ -279,5 +277,17 @@
   "rPick": "Escolha relíquias da coleção para ver como fica o par. Você pode usar duas.",
   "rName": "Relíquia",
   "rEffect": "O que faz",
-  "rFrom": "De onde vem"
+  "rFrom": "De onde vem",
+  "hTitle": "O que há na sua profundidade?",
+  "hHelp": "Arraste o carrinho para ver o que dá para minerar ali e com qual picareta quebra.",
+  "area": "Área",
+  "hPick": "Picareta para tudo aqui",
+  "givesQuests": "Dá missões",
+  "sellsThings": "Vende coisas",
+  "copyXyz": "Copiar coordenadas",
+  "shown": "Mostrando {n}",
+  "popular": "Mais buscados",
+  "recent": "Recentes",
+  "offers": "Oferece",
+  "nSteps": "Passos escritos: {n}"
 }

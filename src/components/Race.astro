@@ -18,7 +18,7 @@ const ranks = [t.awakened, t.tempered, t.ascended, t.bonded];
     <p class="note">{r.source === 'game' ? t.fromGame : t.fromPlayers}</p>
   </div>
   <div>
-    {href && <h2><a href={href}>{r.name}</a></h2>}
+    {href && <h2 data-skip><a href={href}>{r.name}</a></h2>}
     <h3>{t.gives}</h3>
     <ul class="pros">{r.gives.map((x) => <li>{tr(x, lang)}</li>)}</ul>
     <h3>{t.costs}</h3>

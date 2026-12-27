@@ -112,8 +112,10 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
     <div class="track" id="track" style={glow} aria-hidden="true"><i class="cable"></i><i class="cable done" id="line"></i><i class="pulley" id="wheel"></i><span id="stops"></span><span class="cart" id="cart" title={t.cart}><i class="bail"></i><i class="load"></i><i class="body"></i><i class="w"></i><i class="w two"></i><b id="depth-out"></b></span></div>
     <dialog id="search" aria-label={t.search}>
       <input id="q" type="search" autocomplete="off" placeholder={t.searchHint} aria-label={t.search} data-lang={lang} />
-      <ul id="results" data-none={t.noResults}></ul>
+      <ul id="results" data-none={t.noResults} data-popular={t.popular} data-recent={t.recent}></ul>
     </dialog>
+    <div id="peek" aria-hidden="true"></div>
+    <div id="toast" role="status"></div>
     <Analytics />
   </body>
 </html>

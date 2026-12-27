@@ -4,13 +4,20 @@ import { ui, type Lang } from '../../../i18n/ui';
 import { langPaths, link, creatures, pick, term, sections, cut } from '../../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
+const t = ui[lang];
 const title = pick(sections.find((s) => s.id === 'creatures')!.data.name, lang);
+const zones = [...new Set(creatures.flatMap((c) => c.data.zones))];
 ---
 <Page lang={lang} title={title} path="creatures" wide>
-  <p class="tally" data-tally="creatures" data-total={creatures.length} data-tpl={ui[lang].foundOf}></p>
-  <ul class="beasts">
+  <div class="filters">
+    <input id="f-text" type="search" placeholder={t.filter} aria-label={t.filter} autocomplete="off" />
+    <div class="seg" role="group" aria-label={t.foundIn}><button data-kind="" aria-pressed="true">{t.all}</button>{zones.map((z) => <button data-kind={z} aria-pressed="false">{term(z, lang)}</button>)}</div>
+  </div>
+  <p class="tally" data-tally="creatures" data-total={creatures.length} data-tpl={t.foundOf}></p>
+  <ul class="beasts" id="grid">
     {creatures.map(({ id, data: c }) => (
-      <li data-id={`creatures/${id}`}><a href={link(lang, `creatures/${id}`)}><span class="light"><img src={cut(id)} alt="" loading="lazy" /></span><b>{pick(c.name, lang)}</b>{c.effect && <small>{term(c.effect, lang)}</small>}</a></li>
+      <li data-id={`creatures/${id}`} data-name={pick(c.name, lang)} data-kind={c.zones.join(' ')}><a href={link(lang, `creatures/${id}`)}><span class="light"><img src={cut(id)} alt="" loading="lazy" /></span><b>{pick(c.name, lang)}</b>{c.effect && <em>{term(c.effect, lang)}</em>}{c.zones.length > 0 && <small>{c.zones.map((z) => term(z, lang)).join(', ')}</small>}</a></li>
     ))}
   </ul>
+  <p class="note" id="f-none" hidden>{t.noResults}</p>
 </Page>

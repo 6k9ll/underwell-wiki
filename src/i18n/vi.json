@@ -69,8 +69,6 @@
   "grid": "Lưới",
   "menu": "Menu",
   "onPage": "Trên trang này",
-  "descend": "Xuống giếng",
-  "descendHelp": "Cuộn xuống giếng. Mỗi tầng cho biết bạn đào được gì ở đó và cần gì để phá.",
   "anyPickHere": "Ở đây cuốc nào cũng được",
   "needsPick": "Cuốc cần có: {a}, {b} hoặc tốt hơn",
   "bestiaryHelp": "Chọn một sinh vật và gặp nó trước khi nó gặp bạn.",
@@ -279,5 +277,17 @@
   "rPick": "Chọn di vật trong bộ sưu tập để xem một cặp. Bạn có thể đeo hai món.",
   "rName": "Di vật",
   "rEffect": "Tác dụng",
-  "rFrom": "Nguồn gốc"
+  "rFrom": "Nguồn gốc",
+  "hTitle": "Có gì ở độ sâu của bạn?",
+  "hHelp": "Kéo xe goòng để xem bạn có thể đào gì ở đó và cần cuốc nào.",
+  "area": "Khu vực",
+  "hPick": "Cuốc phá được mọi thứ ở đây",
+  "givesQuests": "Giao nhiệm vụ",
+  "sellsThings": "Bán đồ",
+  "copyXyz": "Sao chép tọa độ",
+  "shown": "Đang hiện: {n}",
+  "popular": "Phổ biến",
+  "recent": "Gần đây",
+  "offers": "Cung cấp",
+  "nSteps": "Số bước đã ghi: {n}"
 }

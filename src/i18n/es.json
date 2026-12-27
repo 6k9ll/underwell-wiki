@@ -69,8 +69,6 @@
   "grid": "Cuadrícula",
   "menu": "Menú",
   "onPage": "En esta página",
-  "descend": "El descenso",
-  "descendHelp": "Baja por el pozo. Cada capa muestra qué puedes picar allí y qué necesitas para romperlo.",
   "anyPickHere": "Aquí sirve cualquier pico",
   "needsPick": "Pico necesario: {a}, {b} o mejor",
   "bestiaryHelp": "Elige una criatura y conócela antes de que ella te conozca a ti.",
@@ -279,5 +277,17 @@
   "rPick": "Elige reliquias de la colección para ver cómo queda la pareja. Puedes llevar dos.",
   "rName": "Reliquia",
   "rEffect": "Qué hace",
-  "rFrom": "De dónde sale"
+  "rFrom": "De dónde sale",
+  "hTitle": "¿Qué hay a tu profundidad?",
+  "hHelp": "Arrastra la vagoneta para ver qué puedes picar allí y con qué pico se rompe.",
+  "area": "Zona",
+  "hPick": "Pico para romperlo todo aquí",
+  "givesQuests": "Da misiones",
+  "sellsThings": "Vende cosas",
+  "copyXyz": "Copiar coordenadas",
+  "shown": "Mostrando {n}",
+  "popular": "Lo más buscado",
+  "recent": "Reciente",
+  "offers": "Ofrece",
+  "nSteps": "Pasos escritos: {n}"
 }
