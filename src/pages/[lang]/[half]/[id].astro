@@ -31,7 +31,7 @@ const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id
         <h2>{t.ore}</h2>
         <ul class="mini">{oresIn(place).map((o) => <li><a href={link(lang, `ores/${o.id}`)}><img src={cut(o.id)} alt="" loading="lazy" />{oreName(o.data, lang)}</a></li>)}</ul>
       </Fragment>}
-      {missing.length > 0 && <aside class="missing"><h2>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, `${p.half}/${place.id}`))} target="_blank" rel="noopener">{t.report}</a></aside>}
+      {missing.length > 0 && <aside class="missing"><h2>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, `${p.half}/${place.id}`))}>{t.report}</a></aside>}
       {p.players && <p class="note">{t.fromPlayers}</p>}
     </div>
   </div>

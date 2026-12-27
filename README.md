@@ -61,8 +61,10 @@ The countdown date is `data-until` in `src/pages/[lang]/index.astro`.
 ## Publish
 The site is built with `npm run build` into `dist`. Any static host works: import this repository and it is rebuilt after every push. Set your address in `astro.config.mjs`.
 
-## Reports from readers
-Every page links to the form in `.github/ISSUE_TEMPLATE/info.yml`. The repository address is `REPO` in `src/lib/wiki.ts`.
+## Contributions
+- `/contribute/` has a form that needs no account. `api/report.js` turns each message into an issue with the label `info`.
+- It needs `REPORT_TOKEN` in Vercel (Settings, Environment Variables): a fine-grained GitHub token limited to this repository, with Issues set to read and write and nothing else. Never put it in a file. Until it is set, the form offers GitHub with the text filled in.
+- Every page also links to its file on GitHub. Proposed changes are built by `.github/workflows/check.yml` and wait for your approval.
 
 ## Search engines
 - After checking the codes, change `CHECKED` in `src/lib/wiki.ts` to that day. The month in the title of the codes page and the date in its text come from there. Update `codesDate` in `src/i18n/*.json` too.

@@ -6,7 +6,7 @@ import '@fontsource/merriweather/400.css';
 import '@fontsource/merriweather/700.css';
 import '../styles/wiki.css';
 import { ui, languages, langs, type Lang } from '../i18n/ui';
-import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
+import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, source, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
 interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean; full?: string }
 const { lang, title, path = '', description, accent, missing, full } = Astro.props;
 const t = ui[lang];
@@ -99,7 +99,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
             </nav>
             <nav aria-label={t.wiki}>
               <h2>{t.wiki}</h2>
-              <a href={report(link(lang, path))} target="_blank" rel="noopener">{t.report}</a><a href={link(lang, 'credits')}>{pick(sections.find((x) => x.id === 'credits')!.data.name, lang)}</a><a href={link(lang, 'updates')}>{pick(sections.find((x) => x.id === 'updates')!.data.name, lang)}</a>
+              <a href={report(link(lang, path))}>{t.report}</a><a href={source(path)} target="_blank" rel="noopener">{t.editPage}</a><a href={link(lang, 'credits')}>{pick(sections.find((x) => x.id === 'credits')!.data.name, lang)}</a><a href={link(lang, 'updates')}>{pick(sections.find((x) => x.id === 'updates')!.data.name, lang)}</a>
             </nav>
           </div>
         </footer>

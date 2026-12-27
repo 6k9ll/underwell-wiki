@@ -5,6 +5,7 @@ import Page from '../../layouts/Page.astro';
 import Gear from '../../components/Gear.astro';
 import Race from '../../components/Race.astro';
 import Planner from '../../components/Planner.astro';
+import Contribute from '../../components/Contribute.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, langs, type Lang } from '../../i18n/ui';
 import { sections, ores, races, raceIcon, item, pick, link, cut, tint, report, fill, CHECKED, GAME, GROUP, DISCORD } from '../../lib/wiki';
@@ -23,7 +24,7 @@ const place = lang === 'en' ? 'en-GB' : lang;
 const active = (await getCollection('codes')).filter((c) => c.data.active).length;
 const seo = s.id === 'codes'
   ? { full: fill(t.seoCodes, { m: new Intl.DateTimeFormat(place, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(day) }), description: fill(t.seoCodesDesc, { n: active, d: new Intl.DateTimeFormat(place, { dateStyle: 'long', timeZone: 'UTC' }).format(day) }) }
-  : { description: summary };
+  : { description: s.id === 'contribute' ? t.cLead : summary };
 const heads = ores.filter((o) => o.data.head && o.data.material).sort((a, b) => b.data.head!.power - a.data.head!.power);
 const power = Math.max(...heads.map((o) => o.data.head!.power));
 ---
@@ -31,7 +32,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} /></Fragment>}
   {s.id === 'credits' && <ul class="links"><li><a href={GROUP}><b>PICKHELM</b><span>{t.group}</span></a></li><li><a href={GAME}><b>Underwell</b><span>{t.play}</span></a></li><li><a href={DISCORD}><b>Discord</b><span>{t.discord}</span></a></li></ul>}
   {Content && <div class={`prose p-${s.id}`}><Content /></div>}
-  {s.id === 'credits' && <p><a class="btn" href={report(link(lang, s.id))} target="_blank" rel="noopener">{t.report}</a></p>}
+  {s.id === 'credits' && <p><a class="btn" href={report(link(lang, s.id))}>{t.report}</a></p>}
   {s.id === 'pickaxes' && (
     <Fragment>
       <h2>{t.schematics}</h2><Gear kind="schematic" lang={lang} />
@@ -60,5 +61,6 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
       <h2>{t.cards}</h2><Gear kind="card" lang={lang} />
     </Fragment>
   )}
+  {s.id === 'contribute' && <Contribute lang={lang} />}
   {s.id === 'jobs' && <Planner lang={lang} />}
 </Page>

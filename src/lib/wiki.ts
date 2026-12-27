@@ -10,8 +10,15 @@ export const CHECKED = '2026-12-27';
 export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
 export const REPO = 'https://github.com/6k9ll/underwell-wiki';
-// Opens the form in .github/ISSUE_TEMPLATE/info.yml with the page filled in.
-export const report = (path: string) => `${REPO}/issues/new?template=info.yml&page=${encodeURIComponent(path)}`;
+// The form on /contribute/, with the page filled in.
+export const report = (path: string) => `/${path.split('/')[1]}/contribute/?page=${path}`;
+// The file behind each page, to edit it on GitHub.
+export const source = (path: string) => {
+  const [top, id] = path.split('/');
+  const data: Record<string, string> = { npcs: 'npcs', ores: 'ores', creatures: 'creatures', races: 'races', codes: 'codes', sunwell: 'places', underwell: 'places' };
+  const file = data[top] && (id || top !== 'races') ? `src/data/${data[top]}.yaml` : top && top !== 'contribute' ? `src/content/pages/en/${top}.md` : 'CONTRIBUTING.md';
+  return `${REPO}/${file === 'CONTRIBUTING.md' ? 'blob' : 'edit'}/main/${file}`;
+};
 type Text = Record<string, string | undefined>;
 
 export const pick = (t: Text, lang: Lang) => t[lang] ?? tr(t.en ?? '', lang);

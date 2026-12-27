@@ -1,0 +1,25 @@
+---
+// Form to send information without an account. It posts to api/report.js; if that fails it offers GitHub with the same text.
+import { ui, type Lang } from '../i18n/ui';
+import { REPO } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const kinds = [['missing', t.kMissing], ['wrong', t.kWrong], ['words', t.kWords], ['other', t.kOther]];
+---
+<p class="intro-line">{t.cLead}</p>
+<form class="send" id="send" data-repo={REPO} data-short={t.cShort} data-fail={t.cFail} data-lang={lang}>
+  <label class="wide"><span>{t.cPage}</span><input name="page" value={`/${lang}/`} required maxlength="120" pattern="/[A-Za-z0-9_\\/\\-]*" /></label>
+  <fieldset class="wide"><legend>{t.cKind}</legend><div class="picks">{kinds.map(([k, l], i) => <label><input type="radio" name="kind" value={k} checked={i === 0} /><span>{l}</span></label>)}</div></fieldset>
+  <label class="wide"><span>{t.cDetails}</span><textarea name="details" rows="6" required minlength="10" maxlength="3000" placeholder={t.cHint}></textarea></label>
+  <fieldset><legend>{t.coords} <em>{t.cOptional}</em></legend><div class="xyz">{['x', 'y', 'z'].map((k) => <label class={k}><b>{k}</b><input name={k} inputmode="text" pattern="-?[0-9]{1,5}" maxlength="6" aria-label={k} /></label>)}</div></fieldset>
+  <label><span>{t.cNick} <em>{t.cOptional}</em></span><input name="nick" maxlength="40" autocomplete="off" /></label>
+  <label class="wide"><span>{t.cLink} <em>{t.cOptional}</em></span><input name="link" type="url" maxlength="300" placeholder="https://" pattern="https://.*" /></label>
+  <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <p class="note wide">{t.cPublic}</p>
+  <p class="wide acts"><button class="btn" type="submit" data-busy={t.cSending}>{t.cSend}</button><a class="btn quiet" id="send-github" href={`${REPO}/issues/new?template=info.yml`} target="_blank" rel="noopener" hidden>{t.cGithub}</a></p>
+  <p class="wide status" id="send-status" role="status"></p>
+</form>
+<div class="sent" id="sent" hidden tabindex="-1"><p>{t.cThanks}</p><button class="btn quiet" data-again>{t.cMore}</button></div>
+<h2>{t.cBigger}</h2>
+<p>{t.cEdit}</p>
+<p><a class="btn quiet" href={`${REPO}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener">{t.cGuide}</a></p>

@@ -39,7 +39,7 @@ const more = sections.find((s) => s.id === n.page);
       {levels.length > 0 && <Fragment><h2>{t.byLevel}</h2><ol class="ladder-lv">{levels.map((u) => <li><b>{u.data.level}</b>{tr(u.data.what, lang)}</li>)}</ol></Fragment>}
       {npcSpot(npc) && <Fragment><h2>{t.where}</h2><Mini npc={npc} lang={lang} /></Fragment>}
       {more && <p><a class="btn quiet" href={link(lang, more.id)}>{fill(t.readMore, { n: pick(more.data.name, lang) })}</a></p>}
-      {missing.length > 0 && <aside class="missing"><h2>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, `npcs/${npc.id}`))} target="_blank" rel="noopener">{t.report}</a></aside>}
+      {missing.length > 0 && <aside class="missing"><h2>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, `npcs/${npc.id}`))}>{t.report}</a></aside>}
       {n.players && <p class="note">{t.fromPlayers}</p>}
     </div>
   </div>

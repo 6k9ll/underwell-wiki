@@ -280,6 +280,7 @@
       if (!open) { e.preventDefault(); picked = scrollY; inform(id); fly(el); $('panel').classList.add('open'); }
     }
     if ((el = on('[data-zoom]'))) zoom(+el.dataset.zoom);
+    if (on('[data-again]')) { $('sent').hidden = true; $('send').hidden = false; opened = Date.now(); $('send').details.focus(); }
     if (on('[data-close]')) $('panel').classList.remove('open');
     if ((el = on('[data-layer]'))) { const off = el.getAttribute('aria-pressed') === 'true'; el.setAttribute('aria-pressed', !off); $('world').classList.toggle(`no-${el.dataset.layer}`, off); }
     if ((el = on('[data-beast]'))) choose(el, '[data-beast]', '.stage article');
@@ -291,9 +292,30 @@
     if ((el = on('[data-copy]'))) try { await navigator.clipboard.writeText(el.dataset.copy); el.textContent = el.dataset.done; } catch { getSelection().selectAllChildren(el.parentElement.querySelector('code')); }
   });
 
+  /* Contribute form */
+  let opened = 0;
+  function form() {
+    const f = $('send'); if (!f) return; opened = Date.now();
+    const page = new URLSearchParams(location.search).get('page'); if (page && /^\/[\w\-/]*$/.test(page)) f.page.value = page;
+  }
+  async function send(f) {
+    const status = $('send-status'), btn = f.querySelector('[type=submit]'), d = Object.fromEntries(new FormData(f)), label = btn.textContent;
+    if (d.details.trim().length < 10) { status.textContent = f.dataset.short; return f.details.focus(); }
+    btn.disabled = true; btn.textContent = btn.dataset.busy; status.textContent = '';
+    let ok = false;
+    try { ok = (await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, seconds: (Date.now() - opened) / 1e3 }) })).ok; } catch {}
+    btn.disabled = false; btn.textContent = label;
+    if (ok) { f.hidden = true; $('sent').hidden = false; f.reset(); return $('sent').focus(); }
+    const spot = ['x', 'y', 'z'].some((k) => d[k]) ? ['x', 'y', 'z'].map((k) => `${k} ${d[k] || '?'}`).join(', ') : '', a = $('send-github');
+    const kinds = { missing: 'Missing information', wrong: 'Something is wrong', words: 'Translation', other: 'Something else' };
+    a.href = `${f.dataset.repo}/issues/new?${new URLSearchParams({ template: 'info.yml', page: d.page, kind: kinds[d.kind], coords: spot, details: [d.details, d.link].filter(Boolean).join('\n\n').slice(0, 4000) })}`;
+    a.hidden = false; status.textContent = f.dataset.fail; a.focus();
+  }
+  document.addEventListener('submit', (e) => { if (e.target.id === 'send') { e.preventDefault(); send(e.target); } });
+
   function start() {
     kind = ''; document.body.classList.remove('nav-open');
-    found(); count(); level(); contents(); picked = -1e4; moving.clear(); view3 = { z: 1, x: 0, y: 0 }; ride(); lantern(); town();
+    form(); found(); count(); level(); contents(); picked = -1e4; moving.clear(); view3 = { z: 1, x: 0, y: 0 }; ride(); lantern(); town();
     view(store.get('uw-view', 'grid') === 'table' ? 'table' : 'grid');
     const now = document.querySelector('.rail [aria-current=page]') ?? document.querySelector('.rail [aria-current]'); if (now) { const r = $('rail'); r.scrollTop = window.UW_RAIL ?? store.get('uw-rail', 0); const b = now.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight - 40) r.scrollTop += b.top - innerHeight / 2; }
     openPin(); stops(); setTimeout(stops, 900);
