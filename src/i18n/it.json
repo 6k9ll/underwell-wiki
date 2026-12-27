@@ -266,5 +266,12 @@
   "fActive": "Funziona ancora",
   "talk": "Cosa racconta",
   "codesOld": "Codici scaduti",
-  "codeOff": "Non funziona più"
+  "codeOff": "Non funziona più",
+  "rTier": "Grado {n}",
+  "rTrial": "Prova",
+  "rNone": "Questa prova non è ancora descritta.",
+  "rAdd": "Aggiungila",
+  "rTable": "Tutti i gradi a colpo d'occhio",
+  "fRace": "Razza che migliora",
+  "fTier": "Grado che dà, da 1 a 4"
 }

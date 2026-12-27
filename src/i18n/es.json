@@ -266,5 +266,12 @@
   "fActive": "Sigue funcionando",
   "talk": "Qué te cuenta",
   "codesOld": "Códigos caducados",
-  "codeOff": "Ya no funciona"
+  "codeOff": "Ya no funciona",
+  "rTier": "Nivel {n}",
+  "rTrial": "Prueba",
+  "rNone": "Esta prueba aún no está escrita.",
+  "rAdd": "Añadirla",
+  "rTable": "Todos los niveles de un vistazo",
+  "fRace": "Raza que mejora",
+  "fTier": "Nivel que da, del 1 al 4"
 }

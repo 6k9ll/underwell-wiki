@@ -1,6 +1,10 @@
 order: 6
 name: Yonca
 half: sunwell
+place: camp
+img: /img/wiki/yonca.webp
 levels: Yonca
 page: races
-text: Reads your blood and sets the race trials.
+text: Reads your blood and gives the trials that raise the tier of your race. He sits by the fire in his camp, beside the workshop.
+tips:
+- The game may also show his name as Clover or alfalfa.

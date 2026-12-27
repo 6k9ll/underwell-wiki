@@ -266,5 +266,12 @@
   "fActive": "Ainda funciona",
   "talk": "O que ele conta",
   "codesOld": "Códigos expirados",
-  "codeOff": "Não funciona mais"
+  "codeOff": "Não funciona mais",
+  "rTier": "Nível {n}",
+  "rTrial": "Prova",
+  "rNone": "Esta prova ainda não foi escrita.",
+  "rAdd": "Adicionar",
+  "rTable": "Todos os níveis de relance",
+  "fRace": "Raça que melhora",
+  "fTier": "Nível que dá, de 1 a 4"
 }

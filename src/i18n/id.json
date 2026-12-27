@@ -266,5 +266,12 @@
   "fActive": "Masih berfungsi",
   "talk": "Yang ia ceritakan",
   "codesOld": "Kode kedaluwarsa",
-  "codeOff": "Sudah tidak berlaku"
+  "codeOff": "Sudah tidak berlaku",
+  "rTier": "Tingkat {n}",
+  "rTrial": "Ujian",
+  "rNone": "Ujian ini belum ditulis.",
+  "rAdd": "Tambahkan",
+  "rTable": "Semua tingkat sekilas",
+  "fRace": "Ras yang naik",
+  "fTier": "Tingkat yang diberikan, 1 sampai 4"
 }

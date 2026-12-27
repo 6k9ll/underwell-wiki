@@ -266,5 +266,12 @@
   "fActive": "Il marche encore",
   "talk": "Ce qu'il raconte",
   "codesOld": "Codes expirés",
-  "codeOff": "Ne marche plus"
+  "codeOff": "Ne marche plus",
+  "rTier": "Palier {n}",
+  "rTrial": "Épreuve",
+  "rNone": "Cette épreuve n'est pas encore décrite.",
+  "rAdd": "L'ajouter",
+  "rTable": "Tous les paliers d'un coup d'œil",
+  "fRace": "Race améliorée",
+  "fTier": "Palier obtenu, de 1 à 4"
 }

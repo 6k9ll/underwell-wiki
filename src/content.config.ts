@@ -78,6 +78,8 @@ const quests = defineCollection({
   schema: z.object({
     order, name: text, npc: z.string(), with: z.array(z.string()).default([]), asks: text, needs: text.optional(), level: z.number().optional(),
     coins: z.number().optional(), xp: z.number().optional(), reward: text.optional(), players: flag, tips, by,
+    // Race trials: the race they raise and the tier they give (1 awakened, 2 tempered, 3 ascended, 4 bonded).
+    race: z.string().optional(), tier: z.number().min(1).max(4).optional(),
     steps: z.array(z.object({ text, img, xyz, tip: text.optional() })).default([]),
   }),
 });

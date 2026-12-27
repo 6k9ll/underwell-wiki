@@ -266,5 +266,12 @@
   "fActive": "Hâlâ çalışıyor",
   "talk": "Sana ne anlatır",
   "codesOld": "Süresi dolan kodlar",
-  "codeOff": "Artık çalışmıyor"
+  "codeOff": "Artık çalışmıyor",
+  "rTier": "Kademe {n}",
+  "rTrial": "Sınav",
+  "rNone": "Bu sınav henüz yazılmadı.",
+  "rAdd": "Ekle",
+  "rTable": "Tüm kademelere bakış",
+  "fRace": "Yükselttiği ırk",
+  "fTier": "Verdiği kademe, 1-4"
 }

@@ -1,0 +1,9 @@
+order: 5
+name: Black glass
+npc: yonca
+race: weaver
+tier: 2
+asks: Mine 25 obsidian
+needs: The Weaver race
+xp: 600
+reward: Your race becomes tempered

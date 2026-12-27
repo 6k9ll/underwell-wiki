@@ -266,5 +266,12 @@
   "fActive": "It still works",
   "talk": "What they tell you",
   "codesOld": "Expired codes",
-  "codeOff": "No longer works"
+  "codeOff": "No longer works",
+  "rTier": "Tier {n}",
+  "rTrial": "Trial",
+  "rNone": "This trial is not written down yet.",
+  "rAdd": "Add it",
+  "rTable": "Every tier at a glance",
+  "fRace": "Race it raises",
+  "fTier": "Tier it gives, from 1 to 4"
 }

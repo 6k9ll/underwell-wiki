@@ -266,5 +266,12 @@
   "fActive": "Er funktioniert noch",
   "talk": "Was er erzählt",
   "codesOld": "Abgelaufene Codes",
-  "codeOff": "Geht nicht mehr"
+  "codeOff": "Geht nicht mehr",
+  "rTier": "Stufe {n}",
+  "rTrial": "Prüfung",
+  "rNone": "Diese Prüfung ist noch nicht beschrieben.",
+  "rAdd": "Hinzufügen",
+  "rTable": "Alle Stufen im Überblick",
+  "fRace": "Verbessertes Volk",
+  "fTier": "Erreichte Stufe, 1 bis 4"
 }

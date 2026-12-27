@@ -266,5 +266,12 @@
   "fActive": "仍然有效",
   "talk": "会告诉你什么",
   "codesOld": "已过期的兑换码",
-  "codeOff": "已失效"
+  "codeOff": "已失效",
+  "rTier": "第 {n} 阶",
+  "rTrial": "试炼",
+  "rNone": "此试炼尚未记录。",
+  "rAdd": "添加",
+  "rTable": "各阶级一览",
+  "fRace": "提升的种族",
+  "fTier": "获得的阶级（1 至 4）"
 }

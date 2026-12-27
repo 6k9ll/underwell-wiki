@@ -129,4 +129,4 @@ export const oresIn = (p: Place) => ores.filter((o) => p.data.zone && o.data.zon
 export const quests = (await getCollection('quests')).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 export type Quest = (typeof quests)[number];
 export const questsOf = (npc: string) => quests.filter((q) => q.data.npc === npc || q.data.with.includes(npc));
-export const pays = (q: Quest, lang: Lang) => [q.data.coins && fill(ui[lang].coins, { n: q.data.coins }), q.data.xp && `${q.data.xp} XP`, q.data.reward && tr(q.data.reward, lang)].filter(Boolean).join(', ');
+export const pays = (q: Quest, lang: Lang) => [q.data.coins && fill(ui[lang].coins, { n: q.data.coins }), q.data.xp && `${q.data.xp} XP`, q.data.reward && tr(q.data.reward, lang)].filter(Boolean).join(' · ');

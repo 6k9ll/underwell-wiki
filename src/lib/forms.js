@@ -14,6 +14,7 @@ export const FORMS = {
     { key: 'asks', kind: 'line', label: 'fAsks', required: true, max: 200 },
     { key: 'needs', kind: 'line', label: 'fNeeds', max: 200 }, count('level', 'fLevel', 999),
     count('coins', 'fCoins'), count('xp', 'xp'), { key: 'reward', kind: 'line', label: 'fReward', max: 160 },
+    { key: 'race', kind: 'pick', label: 'fRace', from: 'races' }, count('tier', 'fTier', 4),
     { key: 'steps', kind: 'steps', label: 'fSteps', items: 40, max: 700 }, tips,
   ],
   npcs: [name, world, { key: 'place', kind: 'pick', label: 'fPlace', from: 'places' }, xyz, rough, { key: 'img', kind: 'image', label: 'portrait', square: true }, about('text', 'fText'), tips],

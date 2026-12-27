@@ -266,5 +266,12 @@
   "fActive": "Nadal działa",
   "talk": "Co opowiada",
   "codesOld": "Wygasłe kody",
-  "codeOff": "Już nie działa"
+  "codeOff": "Już nie działa",
+  "rTier": "Stopień {n}",
+  "rTrial": "Próba",
+  "rNone": "Ta próba nie jest jeszcze opisana.",
+  "rAdd": "Dodaj ją",
+  "rTable": "Wszystkie stopnie w skrócie",
+  "fRace": "Ulepszana rasa",
+  "fTier": "Stopień, od 1 do 4"
 }

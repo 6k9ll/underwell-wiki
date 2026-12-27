@@ -141,6 +141,16 @@ content:
     label: Thanks to
     type: string
     list: true
+  - name: race
+    label: 'Race trial: race it raises'
+    type: reference
+    options:
+      collection: races
+      value: '{basename}'
+      label: '{primary}'
+  - name: tier
+    label: 'Race trial: tier it gives (1 to 4)'
+    type: number
 - name: npcs
   label: NPCs
   type: collection

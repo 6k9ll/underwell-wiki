@@ -1,6 +1,7 @@
 ---
+// A race: what it gives and costs, and each tier with the trial that gives it (quests with `race` and `tier`).
 import { ui, tr, type Lang } from '../i18n/ui';
-import { raceIcon, races } from '../lib/wiki';
+import { raceIcon, races, quests, editor, fill, link as to } from '../lib/wiki';
 const { race, lang, link: href } = Astro.props as { race: (typeof races)[number]; lang: Lang; link?: string };
 const t = ui[lang];
 const r = race.data;
@@ -23,6 +24,9 @@ const ranks = [t.awakened, t.tempered, t.ascended, t.bonded];
     <h3>{t.costs}</h3>
     <ul class="cons">{r.costs.map((x) => <li>{tr(x, lang)}</li>)}</ul>
     <h3>{t.tiers}</h3>
-    {r.tiers.length ? <ol class="ladder">{r.tiers.map((x, i) => <li><b>{ranks[i]}</b><span>{tr(x, lang)}</span></li>)}</ol> : <p>{t.noTiers}</p>}
+    {r.tiers.length ? <ol class="tiers">{r.tiers.map((x, i) => {
+      const trial = quests.find((q) => q.data.race === race.id && q.data.tier === i + 1);
+      return <li><small>{fill(t.rTier, { n: i + 1 })}</small><b>{ranks[i]}</b><p>{tr(x, lang)}</p><p class="trial"><em>{t.rTrial}</em> {trial ? <a href={to(lang, `quests/${trial.id}`)}>{tr(trial.data.name, lang)}: {tr(trial.data.asks, lang)}</a> : <Fragment>{t.rNone}{' '}<a href={editor(lang, 'quests', '&npc=yonca')}>{t.rAdd}</a></Fragment>}</p></li>;
+    })}</ol> : <p>{t.noTiers}</p>}
   </div>
 </div>

@@ -8,7 +8,7 @@ import Planner from '../../components/Planner.astro';
 import Contribute from '../../components/Contribute.astro';
 import Quests from '../../components/Quests.astro';
 import Codes from '../../components/Codes.astro';
-import { ui, langs, type Lang } from '../../i18n/ui';
+import { ui, langs, tr, type Lang } from '../../i18n/ui';
 import { sections, ores, races, raceIcon, item, pick, link, cut, tint, report, fill, editor, quests, npcs, face, faceKind, CHECKED, GAME, GROUP, DISCORD } from '../../lib/wiki';
 export const getStaticPaths = () => langs.flatMap((lang) => sections.filter((s) => !['ores', 'creatures', 'npcs', 'sunwell', 'underwell'].includes(s.id)).map((s) => ({ params: { lang, section: s.id }, props: { s } })));
 const lang = Astro.params.lang as Lang;
@@ -32,7 +32,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
 <Page lang={lang} title={s.id === 'codes' ? t.codesTitle : pick(s.data.name, lang)} path={s.id} wide={s.id === 'races'} {...seo}>
   {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} expired /><p class="grow"><a class="btn quiet" href={editor(lang, 'codes')}>{t.eAddCode}</a></p></Fragment>}
   {s.id === 'credits' && <ul class="links"><li><a href={GROUP}><b>PICKHELM</b><span>{t.group}</span></a></li><li><a href={GAME}><b>Underwell</b><span>{t.play}</span></a></li><li><a href={DISCORD}><b>Discord</b><span>{t.discord}</span></a></li></ul>}
-  {Content && <div class={`prose p-${s.id}`}><Content /></div>}
+  {Content && s.id !== 'races' && <div class={`prose p-${s.id}`}><Content /></div>}
   {s.id === 'quests' && (
     <Fragment>
       {npcs.filter((n) => quests.some((q) => q.data.npc === n.id)).map((n) => <section class="giver"><h2><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span>{n.data.name}</h2><Quests list={quests.filter((q) => q.data.npc === n.id)} lang={lang} /></section>)}
@@ -57,6 +57,16 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
       </ul>
       {races.map((r, i) => <div data-panel={r.id} hidden={i > 0}><Race race={r} lang={lang} link={link(lang, `races/${r.id}`)} /></div>)}
     </div>
+  )}
+  {s.id === 'races' && Content && (
+    <Fragment>
+      <div class="prose p-races"><Content /></div>
+      <h2>{t.rTable}</h2>
+      <div class="scroll"><table class="tier-table">
+        <thead><tr><th>{pick(s.data.name, lang)}</th>{[t.awakened, t.tempered, t.ascended, t.bonded].map((x) => <th>{x}</th>)}</tr></thead>
+        <tbody>{races.filter((r) => r.data.tiers.length).map((r) => <tr><th><a class="mat" href={link(lang, `races/${r.id}`)}><img src={raceIcon(r)} alt="" loading="lazy" />{r.data.name}</a></th>{r.data.tiers.map((x) => <td>{tr(x, lang)}</td>)}</tr>)}</tbody>
+      </table></div>
+    </Fragment>
   )}
   {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
