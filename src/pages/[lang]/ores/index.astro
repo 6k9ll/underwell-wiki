@@ -34,7 +34,7 @@ const cols = [['name', t.name], ['depth', t.depth], ['rarity', t.rarity], ['toug
     <ul class="tiles">
     {l.own.map(({ id, data: o }) => (
       <li data-from={o.depth.from} data-to={o.depth.to ?? 9999} data-kind={o.kind} data-name={pick(o.name, lang)} data-id={`ores/${id}`}>
-        <a href={link(lang, `ores/${id}`)} class={`r-${o.rarity ?? "none"}`} style={`--c:${tint(id)}`}><img src={cut(id)} alt="" loading="lazy" /><b>{pick(o.name, lang)}</b><small>{o.depth.from}{o.depth.to ? `–${o.depth.to}` : '+'}</small></a>
+        <a href={link(lang, `ores/${id}`)} class={`r-${o.rarity ?? "none"}`} style={`--c:${tint(id)}`}><img src={cut(id)} alt="" decoding="async" /><b>{pick(o.name, lang)}</b><small>{o.depth.from}{o.depth.to ? `–${o.depth.to}` : '+'}</small></a>
       </li>
     ))}
     </ul>
