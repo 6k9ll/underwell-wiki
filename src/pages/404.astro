@@ -1,0 +1,14 @@
+---
+// Shown for any address that does not exist.
+import Base from '../layouts/Base.astro';
+import { link, scene } from '../lib/wiki';
+---
+<Base lang="en" title="Page not found" missing>
+  <main>
+    <header class="head">
+      <img class="px" src={scene('glow-cavern')} alt="" />
+      <div><h1>Page not found</h1><p class="sub">There is nothing at this address. Search the wiki or start again from the home page.</p></div>
+    </header>
+    <div class="cols"><p><a class="btn" href={link('en')}>Go to the home page</a></p></div>
+  </main>
+</Base>

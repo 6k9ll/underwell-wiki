@@ -6,8 +6,8 @@ import '@fontsource/merriweather/700.css';
 import '../styles/wiki.css';
 import { ui, languages, langs, type Lang } from '../i18n/ui';
 import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, GAME, DISCORD } from '../lib/wiki';
-interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string }
-const { lang, title, path = '', description, accent } = Astro.props;
+interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean }
+const { lang, title, path = '', description, accent, missing } = Astro.props;
 const t = ui[lang];
 const top = path.split('/')[0];
 const here = sections.find((s) => s.id === top);
@@ -21,7 +21,18 @@ const here = sections.find((s) => s.id === top);
     <meta name="description" content={description ?? t.lead} />
     <meta name="theme-color" content="#0e1519" />
     <link rel="icon" href={icon('logo')} type="image/webp" />
-    {Astro.site && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(link(l, path), Astro.site)} />)}
+    {Astro.site && !missing && <Fragment>
+      <link rel="canonical" href={new URL(link(lang, path), Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL(link('en', path), Astro.site)} />
+    </Fragment>}
+    {missing && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Underwell Wiki" />
+    <meta property="og:title" content={title ?? 'Underwell Wiki'} />
+    <meta property="og:description" content={description ?? t.lead} />
+    <meta property="og:image" content={new URL('/img/share.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {Astro.site && !missing && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(link(l, path), Astro.site)} />)}
     <script is:inline defer src="/wiki.js"></script>
     <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
   </head>
