@@ -32,7 +32,8 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
     <meta name="description" content={about} />
     {GOOGLE && <meta name="google-site-verification" content={GOOGLE} />}
     <meta name="theme-color" content="#0e1519" />
-    <link rel="icon" href={icon('logo')} type="image/webp" />
+    <link rel="icon" href="/img/icons/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icons/favicon.png" />
     {Astro.site && !missing && <Fragment>
       <link rel="canonical" href={new URL(link(lang, path), Astro.site)} />
       <link rel="alternate" hreflang="x-default" href={new URL(link('en', path), Astro.site)} />
@@ -52,7 +53,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
   <body>
     <div class={`site in-${here?.data.group ?? 'home'}`} style={glow}>
       <aside class="rail" id="rail">
-        <a class="brand" href={link(lang)}><img src={icon('logo')} alt="" width="44" height="44" />Underwell Wiki</a>
+        <a class="brand" href={link(lang)}><img src="/img/icons/wordmark.webp" alt="Underwell" width="740" height="168" /><span>Wiki</span></a>
         <nav aria-label={t.contents}>
           {groups.map((g) => (
             <section>
@@ -74,7 +75,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
       <div class="page">
         <header class="strip">
           <button class="burger" data-menu aria-label={t.menu} aria-controls="rail"><i></i></button>
-          <a class="brand small" href={link(lang)}><img src={icon('logo')} alt="" width="32" height="32" />Underwell</a>
+          <a class="brand small" href={link(lang)}><img src="/img/icons/wordmark.webp" alt="Underwell" width="740" height="168" /><span>Wiki</span></a>
           <button class="find" data-search aria-label={t.search}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>{t.search}</span><kbd>/</kbd></button>
           <a class="play" href={GAME}>{t.play}</a>
           <button class="lang" popovertarget="langs" aria-label={`${t.language}: ${languages[lang]}`}>
@@ -90,7 +91,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
         <footer>
           <div class="foot">
             <div>
-              <a class="brand" href={link(lang)}><img src={icon('logo')} alt="" width="36" height="36" />Underwell Wiki</a>
+              <a class="brand" href={link(lang)}><img src="/img/icons/wordmark.webp" alt="Underwell" width="740" height="168" /><span>Wiki</span></a>
               <p>{t.legal}</p>
               <p>{t.source}</p>
             </div>
