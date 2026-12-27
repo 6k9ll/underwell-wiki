@@ -625,7 +625,6 @@ content:
       - legendary
       - mythic
       - secret
-    required: true
   - name: price
     label: Price in coins
     type: number
@@ -658,6 +657,9 @@ content:
     type: image
     options:
       media: pictures
+  - name: color
+    label: 'Colour of its name in the game (relics), such as #ffbe4a'
+    type: string
 - name: races
   label: Races
   type: collection

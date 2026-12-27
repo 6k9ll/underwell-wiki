@@ -33,6 +33,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
 <Page lang={lang} title={s.id === 'codes' ? t.codesTitle : pick(s.data.name, lang)} path={s.id} wide={s.id === 'races'} {...seo}>
   {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} expired /><p class="grow"><a class="btn quiet" href={editor(lang, 'codes')}>{t.eAddCode}</a></p></Fragment>}
   {s.id === 'credits' && <ul class="links"><li><a href={GROUP}><b>PICKHELM</b><span>{t.group}</span></a></li><li><a href={GAME}><b>Underwell</b><span>{t.play}</span></a></li><li><a href={DISCORD}><b>Discord</b><span>{t.discord}</span></a></li></ul>}
+  {s.id === 'relics' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><Relics lang={lang} /></Fragment>}
   {Content && s.id !== 'races' && <div class={`prose p-${s.id}`}><Content /></div>}
   {s.id === 'quests' && (
     <Fragment>
@@ -71,7 +72,6 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   )}
   {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
-  {s.id === 'relics' && <Fragment><h2>{t.relicsKnown}</h2><Relics lang={lang} /></Fragment>}
   {s.id === 'shop' && (
     <Fragment>
       <h2>{t.pickBox}</h2><div class="box"><img src="/img/gear/pickaxe-box.webp" alt="" /><Gear kind="pickbox" lang={lang} /></div>

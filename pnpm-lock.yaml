@@ -8,12 +8,15 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/exo-2':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/fondamento':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/merriweather':
-        specifier: ^6.0.1
-        version: 6.0.1
+      '@fontsource/titillium-web':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1
@@ -223,11 +226,14 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
+  '@fontsource/exo-2@6.0.1':
+    resolution: {integrity: sha512-ttGnMNyDNMYUyRumGA0oaFDgA7qTeF4GaeAhN3Fy8XrgtVxUsd82tS41XleRcl6T+XF9RTmCCPLuH45CwTFG3Q==}
+
   '@fontsource/fondamento@6.0.0':
     resolution: {integrity: sha512-9l6T3bgZLFxrElYyC/ehVUncM7u90zvccjwoH/XIRpFWOpQczMZFd8RqXllCe9L5lgjW+5pLa88AWDBeAHyCfg==}
 
-  '@fontsource/merriweather@6.0.1':
-    resolution: {integrity: sha512-NNy0s7H9wHWsoNu3ZopXPMY27wBMJsBQkg6+9zrZD5n0OYOGuQd/FLdKIFv7SPcOsDdqswgXfVZa0wEv2WHgXg==}
+  '@fontsource/titillium-web@6.0.0':
+    resolution: {integrity: sha512-EHDOl9J8uAlW/T7W9QtAMQcFEdsTMg83H162uB4wNBEMz598S2MoFOrlsn6dmW7cGr/loaD+xBm0lOK+cH9lDw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1588,9 +1594,11 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
+  '@fontsource/exo-2@6.0.1': {}
+
   '@fontsource/fondamento@6.0.0': {}
 
-  '@fontsource/merriweather@6.0.1': {}
+  '@fontsource/titillium-web@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 

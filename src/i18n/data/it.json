@@ -229,7 +229,6 @@
  "+4% chance of double ore": "+4% di probabilità di minerale doppio",
  "+10% slower sanity loss": "La sanità cala il 10% più piano",
  "+10 items your duck carries": "La tua anatra porta 10 oggetti in più",
- "+15% pack space. J shows ore through rock and costs sanity": "+15% di spazio. J mostra il minerale attraverso la roccia e costa sanità",
  "Each ore has a 50% chance to stay with you when you die": "Ogni minerale ha il 50% di probabilità di restare con te alla morte",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "Un piccolo sole ti fa luce senza lanterna. La sanità resta al 50%",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K assorbe ombre; dopo tre, bevi per più danno di scavo. La sanità resta al 10%",
@@ -695,5 +694,8 @@
  "Bonded": "Legata",
  "Rings before the creature of the gloom keep roars": "Suona prima che la creatura della fortezza tetra ruggisca",
  "Gloomsong's quests": "Missioni di Gloomsong",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Completare tutte le sue missioni dà la Warden's Bell."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Completare tutte le sue missioni dà la Warden's Bell.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "+15% di spazio. J mostra il minerale attraverso la roccia per 15 secondi e costa sanità",
+ "Unidentified relic": "Reliquia non identificata",
+ "Number 13 in the collection. Its name and effect are still missing.": "La numero 13 della collezione. Mancano ancora nome ed effetto."
 }

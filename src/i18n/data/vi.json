@@ -229,7 +229,6 @@
  "+4% chance of double ore": "+4% cơ hội được quặng gấp đôi",
  "+10% slower sanity loss": "Tỉnh táo giảm chậm hơn 10%",
  "+10 items your duck carries": "Vịt của bạn mang thêm 10 món",
- "+15% pack space. J shows ore through rock and costs sanity": "+15% chỗ ba lô. J cho thấy quặng xuyên đá và tốn tỉnh táo",
  "Each ore has a 50% chance to stay with you when you die": "Mỗi quặng có 50% cơ hội ở lại với bạn khi chết",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "Mặt trời nhỏ soi đường không cần đèn. Tỉnh táo giữ ở 50%",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K hút bóng ma; sau ba lần, uống để tăng sát thương đào. Tỉnh táo giữ ở 10%",
@@ -695,5 +694,8 @@
  "Bonded": "Gắn kết",
  "Rings before the creature of the gloom keep roars": "Reo trước khi sinh vật của pháo đài u ám gầm",
  "Gloomsong's quests": "Nhiệm vụ của Gloomsong",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Hoàn thành mọi nhiệm vụ của anh ta để nhận Warden's Bell."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Hoàn thành mọi nhiệm vụ của anh ta để nhận Warden's Bell.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "+15% chỗ chứa. J hiện quặng xuyên đá trong 15 giây và tốn tỉnh táo",
+ "Unidentified relic": "Di vật chưa xác định",
+ "Number 13 in the collection. Its name and effect are still missing.": "Món thứ 13 trong bộ sưu tập. Chưa rõ tên và tác dụng."
 }

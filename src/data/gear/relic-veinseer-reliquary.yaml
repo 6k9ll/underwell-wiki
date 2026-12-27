@@ -3,4 +3,6 @@ kind: relic
 name: Veinseer reliquary
 rarity: epic
 from: The Eclipsed
-note: +15% pack space. J shows ore through rock and costs sanity
+note: +15% pack space. J shows ore through rock for 15 seconds and costs sanity
+color: '#de79ff'
+img: /img/gear/relic-veinseer-reliquary.webp

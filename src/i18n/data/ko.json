@@ -229,7 +229,6 @@
  "+4% chance of double ore": "광석 두 배 확률 +4%",
  "+10% slower sanity loss": "정신력 감소 10% 느림",
  "+10 items your duck carries": "오리가 10개를 더 나름",
- "+15% pack space. J shows ore through rock and costs sanity": "가방 용량 +15%. J로 바위 너머 광석을 보며 정신력을 씀",
  "Each ore has a 50% chance to stay with you when you die": "죽을 때 광석마다 50% 확률로 남음",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "작은 태양이 랜턴 없이 길을 비춤. 정신력은 50%로 고정",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K로 그림자를 빨아들이고, 셋을 모아 마시면 채굴 피해 증가. 정신력은 10%로 고정",
@@ -695,5 +694,8 @@
  "Bonded": "결속",
  "Rings before the creature of the gloom keep roars": "음침한 요새의 생물이 포효하기 전에 울림",
  "Gloomsong's quests": "Gloomsong의 퀘스트",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** 퀘스트를 모두 끝내면 Warden's Bell을 줍니다."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** 퀘스트를 모두 끝내면 Warden's Bell을 줍니다.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "가방 공간 +15%. J를 누르면 15초 동안 바위 너머 광석이 보이고 정신력이 소모됨",
+ "Unidentified relic": "확인되지 않은 유물",
+ "Number 13 in the collection. Its name and effect are still missing.": "컬렉션의 13번째 유물입니다. 이름과 효과는 아직 모릅니다."
 }

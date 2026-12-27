@@ -4,3 +4,5 @@ name: Wraithbone wand
 rarity: rare
 from: The Eclipsed
 note: +5% mining damage
+color: '#7baaff'
+img: /img/gear/relic-wraithbone-wand.webp

@@ -229,7 +229,6 @@
  "+4% chance of double ore": "双倍矿石几率 +4%",
  "+10% slower sanity loss": "理智下降慢10%",
  "+10 items your duck carries": "鸭子多带10件物品",
- "+15% pack space. J shows ore through rock and costs sanity": "背包 +15%。按J可透过岩石看见矿石，消耗理智",
  "Each ore has a 50% chance to stay with you when you die": "死亡时每个矿石有50%几率留在身上",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "小太阳为你照路，无需提灯。理智固定在50%",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "按K吸入暗影；满三个后饮下可增加采矿伤害。理智固定在10%",
@@ -695,5 +694,8 @@
  "Bonded": "羁绊",
  "Rings before the creature of the gloom keep roars": "在幽暗要塞的生物咆哮前响起",
  "Gloomsong's quests": "Gloomsong 的任务",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong。** 完成他的所有任务可获得 Warden's Bell。"
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong。** 完成他的所有任务可获得 Warden's Bell。",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "背包空间 +15%。按 J 可在 15 秒内透过岩石看到矿石，消耗理智",
+ "Unidentified relic": "未识别的遗物",
+ "Number 13 in the collection. Its name and effect are still missing.": "收藏中的第 13 件。名称和效果尚不清楚。"
 }

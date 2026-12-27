@@ -1,6 +1,8 @@
 order: 41
 kind: relic
-name: Fire beetle
+name: Ember scarab
 rarity: common
 from: The Eclipsed
 note: +5% selling prices
+color: '#e8614b'
+img: /img/gear/relic-ember-scarab.webp

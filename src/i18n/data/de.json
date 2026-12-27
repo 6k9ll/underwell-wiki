@@ -229,7 +229,6 @@
  "+4% chance of double ore": "+4 % Chance auf doppeltes Erz",
  "+10% slower sanity loss": "Verstand sinkt 10 % langsamer",
  "+10 items your duck carries": "Deine Ente trägt 10 Gegenstände mehr",
- "+15% pack space. J shows ore through rock and costs sanity": "+15 % Platz. J zeigt Erz durch Fels und kostet Verstand",
  "Each ore has a 50% chance to stay with you when you die": "Jedes Erz bleibt beim Tod mit 50 % Chance bei dir",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "Eine kleine Sonne leuchtet dir ohne Laterne. Verstand bleibt bei 50 %",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K saugt Schatten ein; nach drei trink für mehr Abbauschaden. Verstand bleibt bei 10 %",
@@ -695,5 +694,8 @@
  "Bonded": "Verbunden",
  "Rings before the creature of the gloom keep roars": "Läutet, bevor die Kreatur der Düsterfeste brüllt",
  "Gloomsong's quests": "Gloomsongs Quests",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Wer alle seine Quests erfüllt, erhält die Warden's Bell."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Wer alle seine Quests erfüllt, erhält die Warden's Bell.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "+15 % Platz. J zeigt 15 Sekunden lang Erz durch den Fels und kostet Verstand",
+ "Unidentified relic": "Unbekanntes Relikt",
+ "Number 13 in the collection. Its name and effect are still missing.": "Nummer 13 der Sammlung. Name und Wirkung fehlen noch."
 }

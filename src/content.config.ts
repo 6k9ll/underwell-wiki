@@ -45,7 +45,7 @@ const races = defineCollection({
 const gear = defineCollection({
   loader: from('gear'),
   schema: z.object({
-    order, kind: z.enum(['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'alter', 'hold']), name: z.string(), rarity,
+    order, kind: z.enum(['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'alter', 'hold']), name: z.string(), rarity: rarity.optional(), color: z.string().optional(),
     carry: z.number().optional(), damage: z.number().optional(), extra: z.number().optional(), chance: z.number().optional(),
     note: z.string().optional(), from: z.string().optional(), price: z.number().optional(), trade: z.number().optional(), level: z.number().optional(), img,
   }),

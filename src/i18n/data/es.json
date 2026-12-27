@@ -117,7 +117,6 @@
  "+4% chance of double ore": "+4% de probabilidad de mineral doble",
  "+10% slower sanity loss": "La cordura baja un 10% más lento",
  "+10 items your duck carries": "Tu pato lleva 10 objetos más",
- "+15% pack space. J shows ore through rock and costs sanity": "+15% de espacio. J muestra mineral a través de la roca y cuesta cordura",
  "Each ore has a 50% chance to stay with you when you die": "Cada mineral tiene un 50% de probabilidad de quedarse contigo al morir",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "Un pequeño sol ilumina tu camino sin linterna. La cordura se queda en el 50%",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K absorbe sombras; tras tres, bebe para ganar daño de minería. La cordura se queda en el 10%",
@@ -693,5 +692,8 @@
  "Bonded": "Vinculada",
  "Rings before the creature of the gloom keep roars": "Suena antes de que ruja la criatura de la fortaleza lúgubre",
  "Gloomsong's quests": "Misiones de Gloomsong",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Completar todas sus misiones da la Warden's Bell."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Completar todas sus misiones da la Warden's Bell.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "+15% de espacio. J muestra mineral a través de la roca durante 15 segundos y cuesta cordura",
+ "Unidentified relic": "Reliquia sin identificar",
+ "Number 13 in the collection. Its name and effect are still missing.": "La número 13 de la colección. Aún faltan su nombre y su efecto."
 }

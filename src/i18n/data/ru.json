@@ -229,7 +229,6 @@
  "+4% chance of double ore": "+4% шанс двойной руды",
  "+10% slower sanity loss": "Рассудок падает на 10% медленнее",
  "+10 items your duck carries": "Утка несёт на 10 предметов больше",
- "+15% pack space. J shows ore through rock and costs sanity": "+15% места. J показывает руду сквозь породу и стоит рассудка",
  "Each ore has a 50% chance to stay with you when you die": "Каждая руда с шансом 50% останется с вами после смерти",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "Маленькое солнце светит вам без фонаря. Рассудок держится на 50%",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K втягивает тени; после трёх выпейте ради урона добычи. Рассудок держится на 10%",
@@ -695,5 +694,8 @@
  "Bonded": "Связанная",
  "Rings before the creature of the gloom keep roars": "Звенит перед рёвом существа мрачной крепости",
  "Gloomsong's quests": "Задания Gloomsong",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** За все его задания дают Warden's Bell."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** За все его задания дают Warden's Bell.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "+15% места. J на 15 секунд показывает руду сквозь камень и тратит рассудок",
+ "Unidentified relic": "Неопознанная реликвия",
+ "Number 13 in the collection. Its name and effect are still missing.": "Номер 13 в коллекции. Название и действие пока неизвестны."
 }

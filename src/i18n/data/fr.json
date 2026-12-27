@@ -229,7 +229,6 @@
  "+4% chance of double ore": "+4 % de chances de minerai double",
  "+10% slower sanity loss": "Raison 10 % moins vite perdue",
  "+10 items your duck carries": "Votre canard porte 10 objets de plus",
- "+15% pack space. J shows ore through rock and costs sanity": "+15 % de place. J montre le minerai à travers la roche et coûte de la raison",
  "Each ore has a 50% chance to stay with you when you die": "Chaque minerai a 50 % de chances de rester avec vous à la mort",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "Un petit soleil éclaire votre chemin sans lanterne. Raison bloquée à 50 %",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K absorbe des ombres ; après trois, buvez pour plus de dégâts de minage. Raison bloquée à 10 %",
@@ -695,5 +694,8 @@
  "Bonded": "Liée",
  "Rings before the creature of the gloom keep roars": "Sonne avant que la créature du donjon lugubre rugisse",
  "Gloomsong's quests": "Quêtes de Gloomsong",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Finir toutes ses quêtes donne la Warden's Bell."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Finir toutes ses quêtes donne la Warden's Bell.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "+15 % de place. J montre le minerai à travers la roche pendant 15 secondes et coûte de la raison",
+ "Unidentified relic": "Relique non identifiée",
+ "Number 13 in the collection. Its name and effect are still missing.": "La numéro 13 de la collection. Son nom et son effet manquent encore."
 }

@@ -168,8 +168,8 @@
     const next = worn.includes(id) ? worn.filter((w) => w !== id) : [...worn, id].slice(-2);
     slots.forEach((s, i) => {
       const b = next[i] && document.querySelector(`[data-relic="${next[i]}"]`);
-      s.dataset.slot = next[i] ?? ''; s.className = b ? b.className.replace('none', '').trim() : 'q-common empty';
-      s.firstElementChild.classList.toggle('none', !b || b.classList.contains('none')); s.querySelector('img').src = b ? b.querySelector('img').src : '/img/icons/relic-unknown.webp'; s.querySelector('b').textContent = b ? b.querySelector('b').textContent : '\u2013';
+      s.dataset.slot = next[i] ?? ''; s.classList.toggle('empty', !b); s.style.cssText = b ? b.style.cssText : '--q:#aab3b9';
+      s.firstElementChild.classList.toggle('none', !b || b.classList.contains('none')); s.querySelector('img').src = b ? b.querySelector('img').src : '/img/icons/relic-unknown.webp';
     });
     all('[data-relic]').forEach((b) => b.setAttribute('aria-pressed', next.includes(b.dataset.relic)));
     all('[data-about]').forEach((a) => { a.hidden = !next.includes(a.dataset.about); a.style.order = next.indexOf(a.dataset.about); });

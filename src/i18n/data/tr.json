@@ -139,7 +139,6 @@
  "+4% chance of double ore": "+%4 çift cevher olasılığı",
  "+10% slower sanity loss": "Akıl sağlığı %10 daha yavaş düşer",
  "+10 items your duck carries": "Ördeğin 10 eşya daha taşır",
- "+15% pack space. J shows ore through rock and costs sanity": "+%15 çanta alanı. J cevheri kayanın ardından gösterir ve akıl sağlığı harcar",
  "Each ore has a 50% chance to stay with you when you die": "Öldüğünde her cevher %50 olasılıkla sende kalır",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "Küçük bir güneş fenersiz yolunu aydınlatır. Akıl sağlığı %50'de kalır",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K gölgeleri çeker; üçten sonra ek kazma hasarı için iç. Akıl sağlığı %10'da kalır",
@@ -693,5 +692,8 @@
  "Bonded": "Bağlanmış",
  "Rings before the creature of the gloom keep roars": "Kasvet kalesinin yaratığı kükremeden önce çalar",
  "Gloomsong's quests": "Gloomsong'un görevleri",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Tüm görevlerini bitirmek Warden's Bell'i verir."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Tüm görevlerini bitirmek Warden's Bell'i verir.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "+%15 çanta alanı. J, 15 saniye boyunca kayanın içindeki cevheri gösterir ve akıl sağlığı harcar",
+ "Unidentified relic": "Tanımlanmamış kalıntı",
+ "Number 13 in the collection. Its name and effect are still missing.": "Koleksiyonun 13 numarası. Adı ve etkisi henüz bilinmiyor."
 }

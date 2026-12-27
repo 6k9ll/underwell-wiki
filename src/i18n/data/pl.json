@@ -229,7 +229,6 @@
  "+4% chance of double ore": "+4% szansy na podwójną rudę",
  "+10% slower sanity loss": "Poczytalność spada 10% wolniej",
  "+10 items your duck carries": "Twoja kaczka niesie 10 przedmiotów więcej",
- "+15% pack space. J shows ore through rock and costs sanity": "+15% miejsca. J pokazuje rudę przez skałę i kosztuje poczytalność",
  "Each ore has a 50% chance to stay with you when you die": "Każda ruda ma 50% szans zostać z tobą po śmierci",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "Małe słońce oświetla drogę bez latarni. Poczytalność stoi na 50%",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "K wciąga cienie; po trzech wypij, by zwiększyć obrażenia kopania. Poczytalność stoi na 10%",
@@ -695,5 +694,8 @@
  "Bonded": "Związana",
  "Rings before the creature of the gloom keep roars": "Dzwoni, zanim zaryczy stworzenie z mrocznej twierdzy",
  "Gloomsong's quests": "Zadania Gloomsonga",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Ukończenie wszystkich jego zadań daje Warden's Bell."
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong.** Ukończenie wszystkich jego zadań daje Warden's Bell.",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "+15% miejsca. J pokazuje rudę przez skałę przez 15 sekund i kosztuje poczytalność",
+ "Unidentified relic": "Nierozpoznany relikt",
+ "Number 13 in the collection. Its name and effect are still missing.": "Numer 13 w kolekcji. Brakuje jeszcze nazwy i działania."
 }

@@ -4,3 +4,5 @@ name: Astral orrery
 rarity: rare
 from: The Eclipsed
 note: +4% chance of double ore
+color: '#52c6ff'
+img: /img/gear/relic-astral-orrery.webp

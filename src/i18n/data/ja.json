@@ -229,7 +229,6 @@
  "+4% chance of double ore": "鉱石が2倍になる確率 +4%",
  "+10% slower sanity loss": "正気度の減りが10%遅い",
  "+10 items your duck carries": "アヒルが10個多く運べる",
- "+15% pack space. J shows ore through rock and costs sanity": "容量 +15%。Jで岩越しに鉱石が見え、正気度を消費",
  "Each ore has a 50% chance to stay with you when you die": "死亡時、各鉱石が50%の確率で手元に残る",
  "A small sun lights your way with no lantern. Sanity stays at 50%": "小さな太陽がランタンなしで照らす。正気度は50%で固定",
  "K draws in shades; after three, drink for extra mining damage. Sanity stays at 10%": "Kでシェードを吸い込み、3体後に飲むと採掘ダメージ増加。正気度は10%で固定",
@@ -695,5 +694,8 @@
  "Bonded": "結合",
  "Rings before the creature of the gloom keep roars": "陰鬱の砦の生き物が咆哮する前に鳴る",
  "Gloomsong's quests": "Gloomsongのクエスト",
- "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong。** すべてのクエストを終えるとWarden's Bellがもらえます。"
+ "**Gloomsong.** Finishing all his quests gives the Warden's Bell.": "**Gloomsong。** すべてのクエストを終えるとWarden's Bellがもらえます。",
+ "+15% pack space. J shows ore through rock for 15 seconds and costs sanity": "容量 +15%。Jで15秒間、岩越しに鉱石が見え、正気度を消費",
+ "Unidentified relic": "未確認のレリック",
+ "Number 13 in the collection. Its name and effect are still missing.": "コレクションの13番目です。名前と効果はまだわかっていません。"
 }

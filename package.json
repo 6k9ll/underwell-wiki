@@ -11,8 +11,9 @@
     "check": "node scripts/check.mjs"
   },
   "dependencies": {
+    "@fontsource/exo-2": "^6.0.1",
     "@fontsource/fondamento": "^6.0.0",
-    "@fontsource/merriweather": "^6.0.1",
+    "@fontsource/titillium-web": "^6.0.0",
     "@vercel/analytics": "^2.0.1",
     "astro": "^7.5.3",
     "sharp": "^0.35.6",

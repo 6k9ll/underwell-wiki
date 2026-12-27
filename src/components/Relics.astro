@@ -6,36 +6,31 @@ import { gear, fill } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const list = gear.filter((g) => g.data.kind === 'relic');
-// The ones with a picture open the panel, as an example of a pair
-const first = list.filter((g) => g.data.img).slice(-2);
+// The pair worn when the page opens
+const first = ['relic-sun-stone', 'relic-veinseer-reliquary'].map((id) => list.find((g) => g.id === id)).filter((g) => g !== undefined);
+const tone = (g?: (typeof list)[number]) => `--q:${g?.data.color ?? '#aab3b9'}`;
 const shot = (g: (typeof list)[number]) => g.data.img ?? '/img/icons/relic-unknown.webp';
 ---
 <div class="relics" id="relics">
   <div class="worn">
     <h3>{t.rActive}</h3>
-    <ul>
-      {[0, 1].map((i) => <li class={`q-${first[i]?.data.rarity ?? 'common'}`} data-slot={first[i]?.id ?? ''}>
-        <span class:list={{ none: !first[i]?.data.img }}><img src={first[i] ? shot(first[i]) : '/img/icons/relic-unknown.webp'} alt="" width="220" height="220" /></span>
-        <b>{first[i]?.data.name ?? '–'}</b>
-      </li>)}
-    </ul>
+    <ul>{[0, 1].map((i) => <li style={tone(first[i])} data-slot={first[i]?.id ?? ''}><span class:list={{ none: !first[i]?.data.img }}><img src={first[i] ? shot(first[i]) : '/img/icons/relic-unknown.webp'} alt="" width="116" height="116" /></span></li>)}</ul>
     <div class="about" aria-live="polite">
-      {list.map(({ id, data: g }) => <article class={`q-${g.rarity}`} data-about={id} style={`order:${first.findIndex((x) => x.id === id)}`} hidden={!first.some((x) => x.id === id)}>
-        <h4>{g.name} <small>{t[`q-${g.rarity}`]}</small></h4>
-        {g.note && <p>{tr(g.note, lang)}</p>}
-        <small>{g.from && fill(t.from, { n: tr(g.from, lang) })}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>
+      {list.map((g) => <article style={`${tone(g)};order:${first.indexOf(g)}`} data-about={g.id} hidden={!first.includes(g)}>
+        <h4>{tr(g.data.name, lang)}</h4>
+        {g.data.note && <p>{tr(g.data.note, lang)}</p>}
+        <small>{[g.data.from && fill(t.from, { n: tr(g.data.from, lang) }), g.data.level && fill(t.level, { n: g.data.level })].filter(Boolean).join('. ')}</small>
       </article>)}
     </div>
     <p class="note">{t.rPick}</p>
   </div>
   <div class="owned">
     <h3>{t.rAll}</h3>
-    <ul>
-      {list.map((g) => <li><button class:list={[`q-${g.data.rarity}`, { none: !g.data.img }]} data-relic={g.id} aria-pressed={first.includes(g) ? 'true' : 'false'} title={g.data.name}><span><img src={shot(g)} alt="" loading="lazy" width="110" height="110" /></span><b>{g.data.name}</b></button></li>)}
-    </ul>
+    <ul>{list.map((g) => <li><button style={tone(g)} class:list={{ none: !g.data.img }} data-relic={g.id} aria-pressed={first.includes(g) ? 'true' : 'false'}><span><img src={shot(g)} alt="" width="116" height="116" /></span><b>{tr(g.data.name, lang)}</b></button></li>)}</ul>
   </div>
 </div>
-<div class="scroll"><table class="tier-table relic-table">
-  <thead><tr><th>{t.rName}</th><th>{t.rEffect}</th><th>{t.rFrom}</th></tr></thead>
-  <tbody>{list.map(({ data: g }) => <tr class={`q-${g.rarity}`}><th>{g.name}</th><td>{g.note && tr(g.note, lang)}</td><td>{g.from && tr(g.from, lang)}</td></tr>)}</tbody>
+<h2>{t.rEffect}</h2>
+<div class="scroll"><table class="relic-table">
+  <thead><tr><th colspan="2">{t.rName}</th><th>{t.rEffect}</th><th>{t.rFrom}</th></tr></thead>
+  <tbody>{list.map((g) => <tr><td class="thumb"><img class:list={{ none: !g.data.img }} src={shot(g)} alt="" loading="lazy" width="44" height="44" /></td><th>{tr(g.data.name, lang)}</th><td>{g.data.note && tr(g.data.note, lang)}</td><td>{g.data.from && tr(g.data.from, lang)}</td></tr>)}</tbody>
 </table></div>
