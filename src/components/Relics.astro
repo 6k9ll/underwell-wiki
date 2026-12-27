@@ -1,0 +1,41 @@
+---
+// Relics laid out like the character panel of the game: two active slots, the collection and what the two worn ones do.
+// public/wiki.js moves the relics in and out of the two slots.
+import { ui, tr, type Lang } from '../i18n/ui';
+import { gear, fill } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const list = gear.filter((g) => g.data.kind === 'relic');
+// The ones with a picture open the panel, as an example of a pair
+const first = list.filter((g) => g.data.img).slice(-2);
+const shot = (g: (typeof list)[number]) => g.data.img ?? '/img/icons/relic-unknown.webp';
+---
+<div class="relics" id="relics">
+  <div class="worn">
+    <h3>{t.rActive}</h3>
+    <ul>
+      {[0, 1].map((i) => <li class={`q-${first[i]?.data.rarity ?? 'common'}`} data-slot={first[i]?.id ?? ''}>
+        <span class:list={{ none: !first[i]?.data.img }}><img src={first[i] ? shot(first[i]) : '/img/icons/relic-unknown.webp'} alt="" width="220" height="220" /></span>
+        <b>{first[i]?.data.name ?? '–'}</b>
+      </li>)}
+    </ul>
+    <div class="about" aria-live="polite">
+      {list.map(({ id, data: g }) => <article class={`q-${g.rarity}`} data-about={id} style={`order:${first.findIndex((x) => x.id === id)}`} hidden={!first.some((x) => x.id === id)}>
+        <h4>{g.name} <small>{t[`q-${g.rarity}`]}</small></h4>
+        {g.note && <p>{tr(g.note, lang)}</p>}
+        <small>{g.from && fill(t.from, { n: tr(g.from, lang) })}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>
+      </article>)}
+    </div>
+    <p class="note">{t.rPick}</p>
+  </div>
+  <div class="owned">
+    <h3>{t.rAll}</h3>
+    <ul>
+      {list.map((g) => <li><button class:list={[`q-${g.data.rarity}`, { none: !g.data.img }]} data-relic={g.id} aria-pressed={first.includes(g) ? 'true' : 'false'} title={g.data.name}><span><img src={shot(g)} alt="" loading="lazy" width="110" height="110" /></span><b>{g.data.name}</b></button></li>)}
+    </ul>
+  </div>
+</div>
+<div class="scroll"><table class="tier-table relic-table">
+  <thead><tr><th>{t.rName}</th><th>{t.rEffect}</th><th>{t.rFrom}</th></tr></thead>
+  <tbody>{list.map(({ data: g }) => <tr class={`q-${g.rarity}`}><th>{g.name}</th><td>{g.note && tr(g.note, lang)}</td><td>{g.from && tr(g.from, lang)}</td></tr>)}</tbody>
+</table></div>

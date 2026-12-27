@@ -273,5 +273,11 @@
   "rAdd": "L'ajouter",
   "rTable": "Tous les paliers d'un coup d'œil",
   "fRace": "Race améliorée",
-  "fTier": "Palier obtenu, de 1 à 4"
+  "fTier": "Palier obtenu, de 1 à 4",
+  "rActive": "Reliques actives",
+  "rAll": "Collection",
+  "rPick": "Choisissez des reliques pour voir une paire. Vous pouvez en porter deux.",
+  "rName": "Relique",
+  "rEffect": "Ce qu'elle fait",
+  "rFrom": "D'où elle vient"
 }

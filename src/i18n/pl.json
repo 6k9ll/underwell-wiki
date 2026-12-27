@@ -273,5 +273,11 @@
   "rAdd": "Dodaj ją",
   "rTable": "Wszystkie stopnie w skrócie",
   "fRace": "Ulepszana rasa",
-  "fTier": "Stopień, od 1 do 4"
+  "fTier": "Stopień, od 1 do 4",
+  "rActive": "Aktywne relikty",
+  "rAll": "Kolekcja",
+  "rPick": "Wybierz relikty z kolekcji, aby zobaczyć parę. Możesz nosić dwa.",
+  "rName": "Relikt",
+  "rEffect": "Co robi",
+  "rFrom": "Skąd pochodzi"
 }

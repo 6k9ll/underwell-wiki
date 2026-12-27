@@ -7,6 +7,7 @@ import Race from '../../components/Race.astro';
 import Planner from '../../components/Planner.astro';
 import Contribute from '../../components/Contribute.astro';
 import Quests from '../../components/Quests.astro';
+import Relics from '../../components/Relics.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, langs, tr, type Lang } from '../../i18n/ui';
 import { sections, ores, races, raceIcon, item, pick, link, cut, tint, report, fill, editor, quests, npcs, face, faceKind, CHECKED, GAME, GROUP, DISCORD } from '../../lib/wiki';
@@ -70,7 +71,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   )}
   {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
-  {s.id === 'relics' && <Fragment><h2>{t.relicsKnown}</h2><Gear kind="relic" lang={lang} /></Fragment>}
+  {s.id === 'relics' && <Fragment><h2>{t.relicsKnown}</h2><Relics lang={lang} /></Fragment>}
   {s.id === 'shop' && (
     <Fragment>
       <h2>{t.pickBox}</h2><div class="box"><img src="/img/gear/pickaxe-box.webp" alt="" /><Gear kind="pickbox" lang={lang} /></div>

@@ -273,5 +273,11 @@
   "rAdd": "Thêm vào",
   "rTable": "Toàn bộ các bậc",
   "fRace": "Tộc được nâng",
-  "fTier": "Bậc nhận được, từ 1 đến 4"
+  "fTier": "Bậc nhận được, từ 1 đến 4",
+  "rActive": "Di vật đang dùng",
+  "rAll": "Bộ sưu tập",
+  "rPick": "Chọn di vật trong bộ sưu tập để xem một cặp. Bạn có thể đeo hai món.",
+  "rName": "Di vật",
+  "rEffect": "Tác dụng",
+  "rFrom": "Nguồn gốc"
 }

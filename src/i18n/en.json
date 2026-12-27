@@ -273,5 +273,11 @@
   "rAdd": "Add it",
   "rTable": "Every tier at a glance",
   "fRace": "Race it raises",
-  "fTier": "Tier it gives, from 1 to 4"
+  "fTier": "Tier it gives, from 1 to 4",
+  "rActive": "Active relics",
+  "rAll": "Collection",
+  "rPick": "Pick relics from the collection to see how a pair looks. You can wear two.",
+  "rName": "Relic",
+  "rEffect": "What it does",
+  "rFrom": "Where it comes from"
 }

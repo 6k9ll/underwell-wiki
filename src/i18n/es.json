@@ -273,5 +273,11 @@
   "rAdd": "Añadirla",
   "rTable": "Todos los niveles de un vistazo",
   "fRace": "Raza que mejora",
-  "fTier": "Nivel que da, del 1 al 4"
+  "fTier": "Nivel que da, del 1 al 4",
+  "rActive": "Reliquias activas",
+  "rAll": "Colección",
+  "rPick": "Elige reliquias de la colección para ver cómo queda la pareja. Puedes llevar dos.",
+  "rName": "Reliquia",
+  "rEffect": "Qué hace",
+  "rFrom": "De dónde sale"
 }

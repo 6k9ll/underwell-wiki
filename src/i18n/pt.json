@@ -273,5 +273,11 @@
   "rAdd": "Adicionar",
   "rTable": "Todos os níveis de relance",
   "fRace": "Raça que melhora",
-  "fTier": "Nível que dá, de 1 a 4"
+  "fTier": "Nível que dá, de 1 a 4",
+  "rActive": "Relíquias ativas",
+  "rAll": "Coleção",
+  "rPick": "Escolha relíquias da coleção para ver como fica o par. Você pode usar duas.",
+  "rName": "Relíquia",
+  "rEffect": "O que faz",
+  "rFrom": "De onde vem"
 }

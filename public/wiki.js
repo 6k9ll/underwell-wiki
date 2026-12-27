@@ -162,6 +162,19 @@
     all(panels).forEach((p) => (p.hidden = (p.dataset.panel ?? p.id.replace('beast-', '')) !== (btn.dataset.race ?? btn.dataset.beast)));
   }
 
+  /* Relics: picking one wears it, two at most; picking a worn one takes it off */
+  function wear(btn) {
+    const id = btn.dataset.relic, slots = all('#relics [data-slot]'), worn = slots.map((s) => s.dataset.slot).filter(Boolean);
+    const next = worn.includes(id) ? worn.filter((w) => w !== id) : [...worn, id].slice(-2);
+    slots.forEach((s, i) => {
+      const b = next[i] && document.querySelector(`[data-relic="${next[i]}"]`);
+      s.dataset.slot = next[i] ?? ''; s.className = b ? b.className.replace('none', '').trim() : 'q-common empty';
+      s.firstElementChild.classList.toggle('none', !b || b.classList.contains('none')); s.querySelector('img').src = b ? b.querySelector('img').src : '/img/icons/relic-unknown.webp'; s.querySelector('b').textContent = b ? b.querySelector('b').textContent : '\u2013';
+    });
+    all('[data-relic]').forEach((b) => b.setAttribute('aria-pressed', next.includes(b.dataset.relic)));
+    all('[data-about]').forEach((a) => { a.hidden = !next.includes(a.dataset.about); a.style.order = next.indexOf(a.dataset.about); });
+  }
+
   /* Level planner */
   function level() {
     const input = $('lvl'); if (!input) return;
@@ -284,6 +297,7 @@
     if (on('[data-close]')) $('panel').classList.remove('open');
     if ((el = on('[data-layer]'))) { const off = el.getAttribute('aria-pressed') === 'true'; el.setAttribute('aria-pressed', !off); $('world').classList.toggle(`no-${el.dataset.layer}`, off); }
     if ((el = on('[data-beast]'))) choose(el, '[data-beast]', '.stage article');
+    if ((el = on('[data-relic]'))) wear(el);
     if ((el = on('[data-race]'))) choose(el, '[data-race]', '[data-panel]');
     if ((el = on('th[data-key]'))) sort(el);
     if ((el = on('[data-view]'))) view(el.dataset.view);

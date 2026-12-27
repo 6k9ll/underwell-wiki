@@ -273,5 +273,11 @@
   "rAdd": "Hinzufügen",
   "rTable": "Alle Stufen im Überblick",
   "fRace": "Verbessertes Volk",
-  "fTier": "Erreichte Stufe, 1 bis 4"
+  "fTier": "Erreichte Stufe, 1 bis 4",
+  "rActive": "Aktive Relikte",
+  "rAll": "Sammlung",
+  "rPick": "Wähle Relikte aus der Sammlung, um ein Paar zu sehen. Du kannst zwei tragen.",
+  "rName": "Relikt",
+  "rEffect": "Was es tut",
+  "rFrom": "Woher es kommt"
 }

@@ -273,5 +273,11 @@
   "rAdd": "Ekle",
   "rTable": "Tüm kademelere bakış",
   "fRace": "Yükselttiği ırk",
-  "fTier": "Verdiği kademe, 1-4"
+  "fTier": "Verdiği kademe, 1-4",
+  "rActive": "Etkin kalıntılar",
+  "rAll": "Koleksiyon",
+  "rPick": "Bir çiftin nasıl durduğunu görmek için koleksiyondan seç. İki tane takabilirsin.",
+  "rName": "Kalıntı",
+  "rEffect": "Ne yapar",
+  "rFrom": "Nereden gelir"
 }

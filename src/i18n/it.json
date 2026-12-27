@@ -273,5 +273,11 @@
   "rAdd": "Aggiungila",
   "rTable": "Tutti i gradi a colpo d'occhio",
   "fRace": "Razza che migliora",
-  "fTier": "Grado che dà, da 1 a 4"
+  "fTier": "Grado che dà, da 1 a 4",
+  "rActive": "Reliquie attive",
+  "rAll": "Collezione",
+  "rPick": "Scegli le reliquie dalla collezione per vedere una coppia. Puoi portarne due.",
+  "rName": "Reliquia",
+  "rEffect": "Cosa fa",
+  "rFrom": "Da dove viene"
 }

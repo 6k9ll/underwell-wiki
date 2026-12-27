@@ -273,5 +273,11 @@
   "rAdd": "Tambahkan",
   "rTable": "Semua tingkat sekilas",
   "fRace": "Ras yang naik",
-  "fTier": "Tingkat yang diberikan, 1 sampai 4"
+  "fTier": "Tingkat yang diberikan, 1 sampai 4",
+  "rActive": "Relik aktif",
+  "rAll": "Koleksi",
+  "rPick": "Pilih relik dari koleksi untuk melihat pasangannya. Kamu bisa memakai dua.",
+  "rName": "Relik",
+  "rEffect": "Fungsinya",
+  "rFrom": "Asalnya"
 }
