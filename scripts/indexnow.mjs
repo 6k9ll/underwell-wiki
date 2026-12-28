@@ -13,6 +13,12 @@ const wanted = args.flatMap((f) => {
 });
 const urlList = args.includes('--all') ? all : all.filter((u) => wanted.some((w) => new URL(u).pathname.slice(3) === w));
 if (!urlList.length) { console.log('No page to send'); process.exit(); }
-const res = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: new URL(SITE).host, key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList }) });
-console.log(`${urlList.length} pages sent, answer ${res.status} ${await res.text()}`);
-if (!res.ok) process.exit(1);
+// The first time, the site has to be checked before pages are taken: wait and try again.
+for (let turn = 1; ; turn++) {
+  const res = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: new URL(SITE).host, key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList }) });
+  const text = await res.text();
+  console.log(`${urlList.length} pages sent, answer ${res.status} ${text}`);
+  if (res.ok) break;
+  if (turn === 6 || !text.includes('SiteVerificationNotCompleted')) process.exit(1);
+  await new Promise((done) => setTimeout(done, 120000));
+}
