@@ -298,9 +298,9 @@
   "noPeople": "Pierwsze imiona pojawią się tu wkrótce.",
   "addYours": "Dodaj informację",
   "cRoblox": "Link do profilu Roblox lub nazwa użytkownika",
-  "teamTitle": "Zespół wiki",
-  "teamHelp": "Gracze, którzy dbają o wiki i sprawdzają zgłoszenia.",
-  "started": "Rozpoczął wiki",
+  "teamTitle": "Współpracownicy",
+  "teamHelp": "Gracze, którzy pomagają tworzyć wiki i o nią dbać.",
+  "started": "Od kogo zaczęła się ta wiki",
   "joinHelp": "Pomaga wszystko, co wiesz, nawet drobiazgi. Konto nie jest potrzebne.",
   "latestChanges": "Ostatnie zmiany",
   "authors": "Kto to napisał",
@@ -311,5 +311,6 @@
   "cMe": "Twoja nazwa na liście twórców",
   "cMeHelp": "Pojawia się na stronie, którą poprawisz, i na liście twórców.",
   "cShow": "Inna nazwa do wyświetlenia",
-  "cNoProfile": "Nie znaleziono tego profilu Roblox. Sprawdź link lub nazwę."
+  "cNoProfile": "Nie znaleziono tego profilu Roblox. Sprawdź link lub nazwę.",
+  "startedHelp": "Dba o nią z pomocą wszystkich wymienionych niżej."
 }

@@ -10,17 +10,20 @@ const total = community.reduce((n, p) => n + p.n, 0);
 // Shares say little with one or two people, so they start with the third.
 const share = (n: number) => (community.length > 2 ? new Intl.NumberFormat(lang, { style: 'percent' }).format(n / total) : '');
 const day = (d: Date) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(d);
+// Whoever started the wiki has a place of their own, apart from the collaborators.
+const groups = [[t.started, '', team.filter((m) => m.data.started), true], [t.teamTitle, t.teamHelp, team.filter((m) => !m.data.started), false]] as const;
 const latest = changes.flatMap((c) => { const to = page(c.entry, lang); return to ? [{ c, to }] : []; }).slice(0, 8);
 ---
-<h2>{t.teamTitle}</h2>
-<p>{t.teamHelp}</p>
-<ul class="crowd">
-  {team.map(({ id, data: m }) => (
+{groups.map(([title, help, list, first]) => list.length > 0 && <Fragment>
+<h2>{title}</h2>
+{help && <p>{help}</p>}
+<ul class:list={['crowd', { first }]}>
+  {list.map(({ id, data: m }) => (
     <li>
       <Avatar person={member(id)} size={64} />
       <div>
       <b>{m.name}</b>
-      {m.started && <small>{t.started}</small>}
+      {m.started && <small>{t.startedHelp}</small>}
       {(m.roblox || m.discord || m.github) && <p>
         {m.roblox && <a href={`https://www.roblox.com/users/${m.roblox}/profile`}>Roblox</a>}
         {m.discord && <button data-copy={m.discord} data-toast={t.copied} title={m.discord}>Discord</button>}
@@ -30,6 +33,7 @@ const latest = changes.flatMap((c) => { const to = page(c.entry, lang); return t
     </li>
   ))}
 </ul>
+</Fragment>)}
 <h2>{t.peopleTitle}</h2>
 <p>{t.peopleHelp}</p>
 {community.length > 0 && <ul class="crowd">

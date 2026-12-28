@@ -298,9 +298,9 @@
   "noPeople": "İlk isimler yakında burada görünecek.",
   "addYours": "Bilgi ekle",
   "cRoblox": "Roblox profil bağlantısı veya kullanıcı adı",
-  "teamTitle": "Wiki ekibi",
-  "teamHelp": "Wikiye bakan ve gelenleri kontrol eden oyuncular.",
-  "started": "Wikiyi başlattı",
+  "teamTitle": "İş birliği yapanlar",
+  "teamHelp": "Wikinin hazırlanmasına ve bakımına yardım eden oyuncular.",
+  "started": "Bu wikiyi başlatan",
   "joinHelp": "Ne kadar küçük olursa olsun bildiğin her şey yardımcı olur. Hesap gerekmez.",
   "latestChanges": "Son değişiklikler",
   "authors": "Bunu kim yazdı",
@@ -311,5 +311,6 @@
   "cMe": "Emeği geçenlerde adın",
   "cMeHelp": "Geliştirdiğin sayfada ve emeği geçenler sayfasında görünür.",
   "cShow": "Gösterilecek başka bir ad",
-  "cNoProfile": "Bu Roblox profili bulunamadı. Bağlantıyı veya adı kontrol et."
+  "cNoProfile": "Bu Roblox profili bulunamadı. Bağlantıyı veya adı kontrol et.",
+  "startedHelp": "Aşağıdaki herkesin yardımıyla wikiye bakıyor."
 }

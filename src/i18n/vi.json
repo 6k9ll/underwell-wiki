@@ -298,9 +298,9 @@
   "noPeople": "Những cái tên đầu tiên sẽ sớm xuất hiện ở đây.",
   "addYours": "Thêm thông tin",
   "cRoblox": "Liên kết hồ sơ Roblox hoặc tên người dùng",
-  "teamTitle": "Nhóm wiki",
-  "teamHelp": "Những người chơi chăm sóc wiki và kiểm tra nội dung gửi đến.",
-  "started": "Người khởi đầu wiki",
+  "teamTitle": "Cộng tác viên",
+  "teamHelp": "Những người chơi giúp xây dựng và chăm sóc wiki.",
+  "started": "Người khởi đầu wiki này",
   "joinHelp": "Mọi điều bạn biết đều có ích, dù nhỏ. Không cần tài khoản.",
   "latestChanges": "Thay đổi mới nhất",
   "authors": "Ai đã viết trang này",
@@ -311,5 +311,6 @@
   "cMe": "Tên bạn trong phần ghi công",
   "cMeHelp": "Hiện trên trang bạn cải thiện và trong phần ghi công.",
   "cShow": "Tên khác để hiển thị",
-  "cNoProfile": "Không tìm thấy hồ sơ Roblox đó. Hãy kiểm tra liên kết hoặc tên."
+  "cNoProfile": "Không tìm thấy hồ sơ Roblox đó. Hãy kiểm tra liên kết hoặc tên.",
+  "startedHelp": "Chăm sóc wiki với sự giúp đỡ của mọi người bên dưới."
 }

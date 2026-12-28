@@ -298,9 +298,9 @@
   "noPeople": "第一批名字很快会出现在这里。",
   "addYours": "添加信息",
   "cRoblox": "Roblox 个人资料链接或用户名",
-  "teamTitle": "维基团队",
-  "teamHelp": "维护本维基并审核投稿的玩家。",
-  "started": "发起了本维基",
+  "teamTitle": "协作者",
+  "teamHelp": "帮助建设和维护本维基的玩家。",
+  "started": "发起本维基的人",
   "joinHelp": "你知道的任何信息都有帮助，再小也行。无需账号。",
   "latestChanges": "最近修改",
   "authors": "谁写了这一页",
@@ -311,5 +311,6 @@
   "cMe": "你在致谢中的名字",
   "cMeHelp": "会显示在你改进的页面和致谢页面上。",
   "cShow": "要显示的其他名字",
-  "cNoProfile": "未找到该 Roblox 个人资料。请检查链接或名字。"
+  "cNoProfile": "未找到该 Roblox 个人资料。请检查链接或名字。",
+  "startedHelp": "在下方所有人的帮助下维护本维基。"
 }

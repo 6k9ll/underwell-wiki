@@ -298,8 +298,8 @@
   "noPeople": "Nama-nama pertama akan segera muncul di sini.",
   "addYours": "Tambah informasi",
   "cRoblox": "Tautan profil Roblox atau nama pengguna",
-  "teamTitle": "Tim wiki",
-  "teamHelp": "Pemain yang merawat wiki dan memeriksa kiriman.",
+  "teamTitle": "Kolaborator",
+  "teamHelp": "Pemain yang membantu membangun dan merawat wiki.",
   "started": "Memulai wiki ini",
   "joinHelp": "Apa pun yang kamu tahu membantu, sekecil apa pun. Tidak perlu akun.",
   "latestChanges": "Perubahan terbaru",
@@ -311,5 +311,6 @@
   "cMe": "Namamu di kredit",
   "cMeHelp": "Muncul di halaman yang kamu perbaiki dan di halaman kredit.",
   "cShow": "Nama lain untuk ditampilkan",
-  "cNoProfile": "Profil Roblox itu tidak ditemukan. Periksa tautan atau namanya."
+  "cNoProfile": "Profil Roblox itu tidak ditemukan. Periksa tautan atau namanya.",
+  "startedHelp": "Merawatnya dengan bantuan semua orang di bawah."
 }
