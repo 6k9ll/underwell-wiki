@@ -26,7 +26,7 @@ const latest = changes.flatMap((c) => { const to = page(c.entry, lang); return t
         <div>
           <b>{m.name}</b>
           {m.started && <small>{t.startedHelp}</small>}
-          {m.discord && <button class="copy-tag" data-copy={m.discord} data-toast={t.copied} title={`${t.copy}: Discord`}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" role="img" aria-label="Discord"><path d="M4 4h16v12h-6l-4 4v-4H4zM8 9v2h2V9zm6 0v2h2V9z" fill-rule="evenodd" /></svg>{m.discord}<i aria-hidden="true"></i></button>}
+          {m.discord && <button class="copy-tag" data-copy={m.discord} data-toast={t.copied} title={`${t.copy}: ${m.discord}`} aria-label={`${t.copy}: Discord ${m.discord}`}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 4h16v12h-6l-4 4v-4H4zM8 9v2h2V9zm6 0v2h2V9z" fill-rule="evenodd" /></svg>{m.discord.toLowerCase() === m.name.toLowerCase() ? 'Discord' : m.discord}<i aria-hidden="true"></i></button>}
         </div>
       </li>
     ))}
