@@ -87,7 +87,7 @@ const unlocks = defineCollection({ loader: from('unlocks'), schema: z.object({ l
 // One file per accepted change, added by api/propose.js. roblox: number of the profile.
 const contributions = defineCollection({ loader: from('contributions'), schema: z.object({ name: z.string(), roblox: z.number().optional(), entry: z.string(), did: z.enum(['add', 'edit']).default('edit'), date: z.coerce.date() }) });
 // The people who run the wiki. started: who began it.
-const team = defineCollection({ loader: from('team'), schema: z.object({ order, name: z.string(), roblox: z.number().optional(), discord: z.string().optional(), github: z.string().optional(), started: flag }) });
+const team = defineCollection({ loader: from('team'), schema: z.object({ order, name: z.string(), roblox: z.number().optional(), discord: z.string().optional(), started: flag }) });
 const pages = defineCollection({ loader: pagesLoader(['en', 'es', 'pt', 'tr', 'fr', 'de', 'it', 'pl', 'ru', 'id', 'vi', 'ja', 'ko', 'zh']), schema: z.object({}) });
 
 export const collections = { ores, creatures, sections, items, terms, codes, races, gear, places, npcs, quests, unlocks, contributions, team, pages };

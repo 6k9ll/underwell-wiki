@@ -929,9 +929,6 @@ content:
   - name: discord
     label: Discord user name
     type: string
-  - name: github
-    label: GitHub user name
-    type: string
   - name: started
     label: Started the wiki
     type: boolean

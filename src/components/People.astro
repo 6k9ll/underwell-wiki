@@ -24,11 +24,7 @@ const latest = changes.flatMap((c) => { const to = page(c.entry, lang); return t
       <div>
       <b>{m.name}</b>
       {m.started && <small>{t.startedHelp}</small>}
-      {(m.roblox || m.discord || m.github) && <p>
-        {m.roblox && <a href={`https://www.roblox.com/users/${m.roblox}/profile`}>Roblox</a>}
-        {m.discord && <button data-copy={m.discord} data-toast={t.copied} title={m.discord}>Discord</button>}
-        {m.github && <a href={`https://github.com/${m.github}`}>GitHub</a>}
-      </p>}
+      {m.discord && <button class="copy-tag" data-copy={m.discord} data-toast={t.copied} title={t.copy}>Discord: {m.discord}<i aria-hidden="true"></i></button>}
       </div>
     </li>
   ))}
@@ -41,7 +37,7 @@ const latest = changes.flatMap((c) => { const to = page(c.entry, lang); return t
     <li>
       <Avatar person={p} size={64} />
       <div>
-      {p.id ? <a href={`https://www.roblox.com/users/${p.id}/profile`}><b>{p.name}</b></a> : <b>{p.name}</b>}
+      <b>{p.name}</b>
       <small>{fill(t.nChanges, { n: p.n })}</small>
       {share(p.n) && <span class="share" style={`--w:${(p.n / total) * 100}%`}>{share(p.n)}</span>}
       </div>
