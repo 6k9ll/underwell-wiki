@@ -12,20 +12,21 @@ const share = (n: number) => (community.length > 2 ? new Intl.NumberFormat(lang,
 const day = (d: Date) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(d);
 // Whoever started the wiki has a place of their own, apart from the collaborators.
 const groups = [[t.started, '', team.filter((m) => m.data.started), true], [t.teamTitle, t.teamHelp, team.filter((m) => !m.data.started), false]] as const;
+const COVERS = ['forge', 'library', 'lush-caves', 'harbour', 'glow-cavern', 'market', 'forest', 'elevator'];
 const latest = changes.flatMap((c) => { const to = page(c.entry, lang); return to ? [{ c, to }] : []; }).slice(0, 8);
 ---
 {groups.map(([title, help, list, first]) => list.length > 0 && <Fragment>
   <h2>{title}</h2>
   {help && <p>{help}</p>}
-  <ul class:list={['lit', { first }]}>
-    {list.map(({ id, data: m }) => (
+  <ul class:list={['cards', { first }]}>
+    {list.map(({ id, data: m }, i) => (
       <li>
-        <i class="hang" aria-hidden="true"></i>
-        <Avatar person={member(id)} size={first ? 128 : 104} />
+        <img class="cover px" src={first ? '/img/scenes/sunwell-night.webp' : `/img/scenes/${COVERS[i % COVERS.length]}.webp`} alt="" loading="lazy" />
+        <Avatar person={member(id)} size={first ? 96 : 84} />
         <div>
           <b>{m.name}</b>
           {m.started && <small>{t.startedHelp}</small>}
-          {m.discord && <button class="copy-tag" data-copy={m.discord} data-toast={t.copied} title={`${t.copy}: Discord`}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" role="img" aria-label="Discord"><path d="M4 4h16v12h-6l-4 4v-4H4zM8 9v2h2V9zm6 0v2h2V9z" fill-rule="evenodd" /></svg>{m.discord}<i aria-hidden="true"></i></button>}
+          {m.discord && <button class="copy-tag" data-copy={m.discord} data-toast={t.copied} title={`${t.copy}: Discord`}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" role="img" aria-label="Discord"><path d="M4 4h16v12h-6l-4 4v-4H4zM8 9v2h2V9zm6 0v2h2V9z" fill-rule="evenodd" /></svg>{m.discord}<i aria-hidden="true"></i></button>}
         </div>
       </li>
     ))}

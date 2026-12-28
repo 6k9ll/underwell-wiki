@@ -38,7 +38,8 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} expired /><p class="grow"><a class="btn quiet" href={editor(lang, 'codes')}>{t.eAddCode}</a></p></Fragment>}
   {s.id === 'credits' && (
     <section class="makers-of">
-      <img src="/img/art/sunwell.webp" alt="" />
+      <img class="cover" src="/img/art/pickhelm.webp" alt="" width="1440" height="456" />
+      <img class="logo" src="/img/art/pickhelm-logo.webp" alt="" />
       <div>
         <b>PICKHELM</b>
         <p set:html={credits[0]} />
