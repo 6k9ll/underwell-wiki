@@ -399,7 +399,26 @@
   function form() {
     const f = $('send'); if (!f) return; opened = Date.now();
     const page = new URLSearchParams(location.search).get('page'); if (page && /^\/[\w\-/]*$/.test(page)) f.page.value = page;
+    try { f.roblox.value = localStorage.getItem('uw-roblox') ?? ''; f.nick.value = localStorage.getItem('uw-nick') ?? ''; } catch {}
+    who = undefined; meet(f, 0);
   }
+  // Name and picture for the credits, looked up while the profile is written
+  let who, meetTimer = 0;
+  function greet(f) {
+    const box = $('meet'), name = f.nick.value.trim() || who?.name; box.replaceChildren(); if (who === null) return box.append(make('span', '', box.dataset.none)); if (!name) return;
+    const face = make('span', 'avatar', who?.picture ? undefined : [...name][0].toUpperCase()), text = make('span'); face.style.setProperty('--f', '44px');
+    if (who?.picture) { const img = new Image(); img.src = who.picture; img.alt = ''; face.append(img); }
+    text.append(make('b', '', name), make('small', '', who?.name ? `@${who.name}` : '')); box.append(face, text);
+  }
+  function meet(f, ms = 500) {
+    clearTimeout(meetTimer); const profile = f.roblox.value.trim(); who = undefined; greet(f); if (profile.length < 3) return;
+    meetTimer = setTimeout(async () => {
+      let res, ans; try { res = await fetch('/api/roblox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile }) }); ans = await res.json(); } catch {}
+      if (!f.isConnected || f.roblox.value.trim() !== profile) return;
+      who = res?.ok ? ans : res && [400, 404].includes(res.status) ? null : undefined; greet(f);
+    }, ms);
+  }
+  document.addEventListener('input', (e) => { const f = e.target.form; if (f?.id !== 'send') return; if (e.target.name === 'roblox') meet(f); if (e.target.name === 'nick') greet(f); });
   async function send(f) {
     const status = $('send-status'), btn = f.querySelector('[type=submit]'), d = Object.fromEntries(new FormData(f)), label = btn.textContent;
     if (d.details.trim().length < 10) { status.textContent = f.dataset.short; return f.details.focus(); }
@@ -407,7 +426,7 @@
     let ok = false;
     try { ok = (await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, seconds: (Date.now() - opened) / 1e3 }) })).ok; } catch {}
     btn.disabled = false; btn.textContent = label;
-    if (ok) { f.hidden = true; $('sent').hidden = false; f.reset(); return $('sent').focus(); }
+    if (ok) { try { localStorage.setItem('uw-roblox', d.roblox); localStorage.setItem('uw-nick', d.nick); } catch {} f.hidden = true; $('sent').hidden = false; f.reset(); return $('sent').focus(); }
     const spot = ['x', 'y', 'z'].some((k) => d[k]) ? ['x', 'y', 'z'].map((k) => `${k} ${d[k] || '?'}`).join(', ') : '', a = $('send-github');
     const kinds = { missing: 'Missing information', wrong: 'Something is wrong', words: 'Translation', other: 'Something else' };
     a.href = `${f.dataset.repo}/issues/new?${new URLSearchParams({ template: 'info.yml', page: d.page, kind: kinds[d.kind], coords: spot, details: [d.details, d.link].filter(Boolean).join('\n\n').slice(0, 4000) })}`;

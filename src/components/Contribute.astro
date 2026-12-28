@@ -17,8 +17,16 @@ const kinds = [['missing', t.kMissing], ['wrong', t.kWrong], ['words', t.kWords]
   <fieldset class="wide"><legend>{t.cKind}</legend><div class="picks">{kinds.map(([k, l], i) => <label><input type="radio" name="kind" value={k} checked={i === 0} /><span>{l}</span></label>)}</div></fieldset>
   <label class="wide"><span>{t.cDetails}</span><textarea name="details" rows="6" required minlength="10" maxlength="3000" placeholder={t.cHint}></textarea></label>
   <fieldset><legend>{t.coords} <em>{t.cOptional}</em></legend><div class="xyz">{['x', 'y', 'z'].map((k) => <label class={k}><b>{k}</b><input name={k} inputmode="text" pattern="-?[0-9]{1,5}" maxlength="6" aria-label={k} /></label>)}</div></fieldset>
-  <label><span>{t.cNick} <em>{t.cOptional}</em></span><input name="nick" maxlength="40" autocomplete="off" /></label>
   <label class="wide"><span>{t.cLink} <em>{t.cOptional}</em></span><input name="link" type="url" maxlength="300" placeholder="https://" pattern="https://.*" /></label>
+  <fieldset class="wide me">
+    <legend>{t.cMe} <em>{t.cOptional}</em></legend>
+    <p>{t.cMeHelp}</p>
+    <div class="two">
+      <label><span>{t.cRoblox}</span><input name="roblox" maxlength="200" autocomplete="off" placeholder="https://www.roblox.com/users/…" /></label>
+      <label><span>{t.cShow}</span><input name="nick" maxlength="40" autocomplete="off" /></label>
+    </div>
+    <div class="meet" id="meet" role="status" data-none={t.cNoProfile}></div>
+  </fieldset>
   <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
   <p class="note wide">{t.cPublic}</p>
   <p class="wide acts"><button class="btn" type="submit" data-busy={t.cSending}>{t.cSend}</button><a class="btn quiet" id="send-github" href={`${REPO}/issues/new?template=info.yml`} target="_blank" rel="noopener" hidden>{t.cGithub}</a></p>
