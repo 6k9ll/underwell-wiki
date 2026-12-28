@@ -860,6 +860,35 @@ content:
     label: Name
     type: string
     required: true
+- name: contributions
+  label: Contributions (credits)
+  type: collection
+  path: src/data/contributions
+  format: yaml
+  filename: '{year}-{month}-{day}-{hour}{minute}{second}.yaml'
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    - entry
+    - date
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: name
+    label: Name shown in the credits
+    type: string
+    required: true
+  - name: entry
+    label: What they helped with, such as npcs/duke
+    type: string
+    required: true
+  - name: date
+    label: Date, such as 2026-12-28
+    type: string
+    required: true
 - name: texts
   label: Page texts
   type: collection

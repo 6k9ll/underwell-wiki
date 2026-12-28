@@ -291,5 +291,12 @@
   "offers": "提供",
   "nSteps": "已记录步骤：{n}",
   "whatTitle": "Underwell 是什么？",
-  "whatText": "Underwell 是 PICKHELM 在 Roblox 上制作的洞穴采矿游戏。你住在井上方的小镇 Sunwell，乘升降机下到地下挖矿、锻造更好的镐，并前往更深处。越往深处，矿石越好，生物也越危险。本维基收录地图、矿石、NPC、种族、任务和有效兑换码，任何人都可以参与补充。"
+  "whatText": "Underwell 是 PICKHELM 在 Roblox 上制作的洞穴采矿游戏。你住在井上方的小镇 Sunwell，乘升降机下到地下挖矿、锻造更好的镐，并前往更深处。越往深处，矿石越好，生物也越危险。本维基收录地图、矿石、NPC、种族、任务和有效兑换码，任何人都可以参与补充。",
+  "creatorTitle": "本维基的创建者",
+  "creatorRole": "创建并维护本维基",
+  "peopleTitle": "贡献者",
+  "peopleHelp": "每个被采纳的修改计一次，百分比是其占总数的份额。提交时填写昵称即可显示在这里。",
+  "nChanges": "已采纳修改：{n}",
+  "noPeople": "还没有人。你可以成为第一个。",
+  "addYours": "添加信息"
 }

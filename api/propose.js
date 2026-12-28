@@ -70,6 +70,10 @@ export async function POST(request) {
       tree.push({ path, mode: '100644', type: 'blob', content: before ? doc.toString({ lineWidth: 0 }) : stringify(doc.toJS(), { lineWidth: 0 }) });
     }
 
+    // Counted on the credits page once the proposal is merged.
+    const now = new Date();
+    if (nick && !remove) tree.push({ path: `src/data/contributions/${now.toISOString().slice(0, 10)}-${now.getTime().toString(36)}.yaml`, mode: '100644', type: 'blob', content: stringify({ name: nick, entry: `${d.type}/${id}`, date: now.toISOString().slice(0, 10) }) });
+
     const verb = remove ? 'Remove' : old ? 'Edit' : 'Add', title = `${verb} ${d.type}: ${id}`;
     const base = await github(`git/commits/${main}`);
     const made = await github('git/trees', { base_tree: base.tree.sha, tree });

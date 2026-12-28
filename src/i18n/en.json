@@ -291,5 +291,12 @@
   "offers": "Offers",
   "nSteps": "Steps written: {n}",
   "whatTitle": "What is Underwell?",
-  "whatText": "Underwell is a cave mining game on Roblox made by PICKHELM. You live in Sunwell, a small town above the well, and take the elevator down to dig for ore, forge better pickaxes and reach greater depths. The deeper you go, the better the ore and the more dangerous the creatures. This wiki has maps, ores, NPCs, races, quests and working codes, and anyone can add to it."
+  "whatText": "Underwell is a cave mining game on Roblox made by PICKHELM. You live in Sunwell, a small town above the well, and take the elevator down to dig for ore, forge better pickaxes and reach greater depths. The deeper you go, the better the ore and the more dangerous the creatures. This wiki has maps, ores, NPCs, races, quests and working codes, and anyone can add to it.",
+  "creatorTitle": "Creator of this wiki",
+  "creatorRole": "Created this wiki and looks after it",
+  "peopleTitle": "Contributors",
+  "peopleHelp": "Each accepted change counts once, and the percentage is the share of all of them. Add a nickname when you send yours to appear here.",
+  "nChanges": "Accepted changes: {n}",
+  "noPeople": "Nobody yet. You can be the first.",
+  "addYours": "Add information"
 }

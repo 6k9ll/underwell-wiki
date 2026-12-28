@@ -158,7 +158,7 @@ async function open() {
     const body = h('form', { class: 'send editor', novalidate: true, onsubmit: async (e: Event) => { e.preventDefault(); const out = changes(); if (!out) return; if (!(await fit(out))) return say(t.eBig); post({ data: out, note: extra.note }, body.querySelector('[type=submit]')!); } },
       form.map(field),
       h('label', { class: 'wide' }, h('span', {}, t.eNote, h('em', {}, ` ${t.cOptional}`)), h('textarea', { rows: '2', maxlength: '1000', value: extra.note, oninput: (e: any) => { extra.note = e.target.value; save(); } })),
-      type !== 'codes' && h('label', {}, h('span', {}, t.cNick, h('em', {}, ` ${t.cOptional}`)), h('input', { maxlength: '40', autocomplete: 'off', value: extra.nick, oninput: (e: any) => { extra.nick = e.target.value; save(); } })),
+      h('label', {}, h('span', {}, t.cNick, h('em', {}, ` ${t.cOptional}`)), h('input', { maxlength: '40', autocomplete: 'off', value: extra.nick, oninput: (e: any) => { extra.nick = e.target.value; save(); } })),
       h('label', { class: 'trap', 'aria-hidden': 'true' }, 'Website', h('input', { name: 'website', tabindex: '-1', autocomplete: 'off' })),
       h('p', { class: 'note wide' }, t.cPublic),
       h('div', { class: 'wide acts bar' }, h('button', { type: 'submit', class: 'btn' }, t.cSend), h('button', { type: 'button', class: 'btn quiet', onclick: () => { const out = changes(); if (!out) return; say(''); show.replaceChildren(preview(out), h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn', onclick: () => { show.hidden = true; body.hidden = false; } }, t.eBack))); show.hidden = false; body.hidden = true; show.scrollIntoView({ block: 'start' }); scrollBy(0, -90); } }, t.ePreview), status)) as HTMLFormElement;

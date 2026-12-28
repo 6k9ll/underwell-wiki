@@ -291,5 +291,12 @@
   "offers": "Offre",
   "nSteps": "Passaggi scritti: {n}",
   "whatTitle": "Che cos’è Underwell?",
-  "whatText": "Underwell è un gioco di estrazione nelle grotte su Roblox creato da PICKHELM. Vivi a Sunwell, una cittadina sopra il pozzo, e scendi in ascensore per estrarre minerali, forgiare picconi migliori e arrivare più in profondità. Più scendi, migliori sono i minerali e più pericolose le creature. Questa wiki raccoglie mappe, minerali, NPC, razze, missioni e codici attivi, e chiunque può contribuire."
+  "whatText": "Underwell è un gioco di estrazione nelle grotte su Roblox creato da PICKHELM. Vivi a Sunwell, una cittadina sopra il pozzo, e scendi in ascensore per estrarre minerali, forgiare picconi migliori e arrivare più in profondità. Più scendi, migliori sono i minerali e più pericolose le creature. Questa wiki raccoglie mappe, minerali, NPC, razze, missioni e codici attivi, e chiunque può contribuire.",
+  "creatorTitle": "Creatore di questa wiki",
+  "creatorRole": "Ha creato questa wiki e se ne occupa",
+  "peopleTitle": "Collaboratori",
+  "peopleHelp": "Ogni modifica accettata conta una volta, e la percentuale è la quota sul totale. Aggiungi un nickname quando invii la tua per apparire qui.",
+  "nChanges": "Modifiche accettate: {n}",
+  "noPeople": "Ancora nessuno. Puoi essere il primo.",
+  "addYours": "Aggiungi informazioni"
 }

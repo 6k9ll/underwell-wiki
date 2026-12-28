@@ -291,5 +291,12 @@
   "offers": "Menawarkan",
   "nSteps": "Langkah tertulis: {n}",
   "whatTitle": "Apa itu Underwell?",
-  "whatText": "Underwell adalah game menambang di gua di Roblox buatan PICKHELM. Kamu tinggal di Sunwell, kota kecil di atas sumur, lalu turun dengan lift untuk menambang bijih, menempa beliung yang lebih baik, dan mencapai kedalaman baru. Makin dalam, makin bagus bijihnya dan makin berbahaya makhluknya. Wiki ini berisi peta, bijih, NPC, ras, misi, dan kode aktif, dan siapa pun bisa ikut menambahkan."
+  "whatText": "Underwell adalah game menambang di gua di Roblox buatan PICKHELM. Kamu tinggal di Sunwell, kota kecil di atas sumur, lalu turun dengan lift untuk menambang bijih, menempa beliung yang lebih baik, dan mencapai kedalaman baru. Makin dalam, makin bagus bijihnya dan makin berbahaya makhluknya. Wiki ini berisi peta, bijih, NPC, ras, misi, dan kode aktif, dan siapa pun bisa ikut menambahkan.",
+  "creatorTitle": "Pembuat wiki ini",
+  "creatorRole": "Membuat dan merawat wiki ini",
+  "peopleTitle": "Kontributor",
+  "peopleHelp": "Setiap perubahan yang diterima dihitung sekali, dan persentasenya adalah bagian dari keseluruhan. Isi nama panggilan saat mengirim agar muncul di sini.",
+  "nChanges": "Perubahan diterima: {n}",
+  "noPeople": "Belum ada. Kamu bisa jadi yang pertama.",
+  "addYours": "Tambah informasi"
 }

@@ -291,5 +291,12 @@
   "offers": "Sunar",
   "nSteps": "Yazılan adım: {n}",
   "whatTitle": "Underwell nedir?",
-  "whatText": "Underwell, PICKHELM tarafından yapılan bir Roblox mağara madenciliği oyunudur. Kuyunun üstündeki küçük kasaba Sunwell’de yaşar, cevher kazmak, daha iyi kazmalar dövmek ve daha derine ulaşmak için asansörle inersin. Ne kadar derine inersen cevher o kadar iyi, yaratıklar o kadar tehlikeli olur. Bu wikide haritalar, cevherler, NPC’ler, ırklar, görevler ve çalışan kodlar var; herkes katkıda bulunabilir."
+  "whatText": "Underwell, PICKHELM tarafından yapılan bir Roblox mağara madenciliği oyunudur. Kuyunun üstündeki küçük kasaba Sunwell’de yaşar, cevher kazmak, daha iyi kazmalar dövmek ve daha derine ulaşmak için asansörle inersin. Ne kadar derine inersen cevher o kadar iyi, yaratıklar o kadar tehlikeli olur. Bu wikide haritalar, cevherler, NPC’ler, ırklar, görevler ve çalışan kodlar var; herkes katkıda bulunabilir.",
+  "creatorTitle": "Bu wikinin kurucusu",
+  "creatorRole": "Bu wikiyi kurdu ve bakımını yapıyor",
+  "peopleTitle": "Katkıda bulunanlar",
+  "peopleHelp": "Kabul edilen her değişiklik bir kez sayılır; yüzde, toplam içindeki paydır. Burada görünmek için gönderirken bir takma ad yaz.",
+  "nChanges": "Kabul edilen değişiklik: {n}",
+  "noPeople": "Henüz kimse yok. İlk sen olabilirsin.",
+  "addYours": "Bilgi ekle"
 }

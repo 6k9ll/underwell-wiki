@@ -291,5 +291,12 @@
   "offers": "Cung cấp",
   "nSteps": "Số bước đã ghi: {n}",
   "whatTitle": "Underwell là gì?",
-  "whatText": "Underwell là trò chơi đào mỏ trong hang động trên Roblox do PICKHELM tạo ra. Bạn sống ở Sunwell, thị trấn nhỏ phía trên giếng, và đi thang máy xuống để đào quặng, rèn cuốc tốt hơn và xuống sâu hơn. Càng xuống sâu, quặng càng tốt và sinh vật càng nguy hiểm. Wiki này có bản đồ, quặng, NPC, chủng tộc, nhiệm vụ và mã còn hiệu lực, và ai cũng có thể đóng góp."
+  "whatText": "Underwell là trò chơi đào mỏ trong hang động trên Roblox do PICKHELM tạo ra. Bạn sống ở Sunwell, thị trấn nhỏ phía trên giếng, và đi thang máy xuống để đào quặng, rèn cuốc tốt hơn và xuống sâu hơn. Càng xuống sâu, quặng càng tốt và sinh vật càng nguy hiểm. Wiki này có bản đồ, quặng, NPC, chủng tộc, nhiệm vụ và mã còn hiệu lực, và ai cũng có thể đóng góp.",
+  "creatorTitle": "Người tạo wiki này",
+  "creatorRole": "Đã tạo và chăm sóc wiki này",
+  "peopleTitle": "Người đóng góp",
+  "peopleHelp": "Mỗi thay đổi được chấp nhận tính một lần, phần trăm là tỷ lệ trên tổng số. Hãy điền biệt danh khi gửi để xuất hiện ở đây.",
+  "nChanges": "Thay đổi được chấp nhận: {n}",
+  "noPeople": "Chưa có ai. Bạn có thể là người đầu tiên.",
+  "addYours": "Thêm thông tin"
 }

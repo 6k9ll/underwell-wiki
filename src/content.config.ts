@@ -84,6 +84,8 @@ const quests = defineCollection({
   }),
 });
 const unlocks = defineCollection({ loader: from('unlocks'), schema: z.object({ level: z.number(), who: z.string(), what: z.string() }) });
+// One file per accepted change with a name on it. The credits page counts them.
+const contributions = defineCollection({ loader: from('contributions'), schema: z.object({ name: z.string(), entry: z.string(), date: z.string() }) });
 const pages = defineCollection({ loader: pagesLoader(['en', 'es', 'pt', 'tr', 'fr', 'de', 'it', 'pl', 'ru', 'id', 'vi', 'ja', 'ko', 'zh']), schema: z.object({}) });
 
-export const collections = { ores, creatures, sections, items, terms, codes, races, gear, places, npcs, quests, unlocks, pages };
+export const collections = { ores, creatures, sections, items, terms, codes, races, gear, places, npcs, quests, unlocks, contributions, pages };

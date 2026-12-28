@@ -1,0 +1,35 @@
+---
+// Who makes this wiki: its creator, and everyone whose changes were accepted, with their share of the total.
+// api/propose.js adds one file to src/data/contributions with each proposal, so merging it is what counts it.
+import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { OWNER, icon, fill, editor } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const people = new Map<string, { name: string; n: number }>();
+const mine = OWNER.name.toLowerCase();
+for (const { data } of (await getCollection('contributions')).sort((a, b) => a.data.date.localeCompare(b.data.date) || a.id.localeCompare(b.id))) {
+  const key = data.name.toLowerCase(); if (key === mine) continue;
+  const p = people.get(key) ?? { name: data.name, n: 0 }; p.n++; people.set(key, p);
+}
+const list = [...people.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+const total = list.reduce((n, p) => n + p.n, 0), top = list[0]?.n ?? 1;
+const share = (n: number) => new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 1 }).format(n / total);
+---
+<h2>{t.creatorTitle}</h2>
+<div class="creator">
+  <img src={icon('credits')} alt="" width="56" height="56" />
+  <p><b>{OWNER.name}</b><small>{t.creatorRole}</small></p>
+  <p class="acts">
+    {OWNER.discord && <button class="btn" data-copy={OWNER.discord} data-toast={t.copied}>Discord: {OWNER.discord}</button>}
+    <a class="btn quiet" href={OWNER.github}>GitHub</a>
+  </p>
+</div>
+<h2>{t.peopleTitle}</h2>
+<p>{t.peopleHelp}</p>
+{list.length > 0 ? (
+  <ol class="people">
+    {list.map((p) => <li style={`--w:${(p.n / top) * 100}%`}><b>{p.name}</b><span>{share(p.n)}</span><small>{fill(t.nChanges, { n: p.n })}</small></li>)}
+  </ol>
+) : <p class="note">{t.noPeople}</p>}
+<p><a class="btn" href={editor(lang, 'quests')}>{t.addYours}</a></p>

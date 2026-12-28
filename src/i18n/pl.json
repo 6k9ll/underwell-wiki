@@ -291,5 +291,12 @@
   "offers": "Oferuje",
   "nSteps": "Opisane kroki: {n}",
   "whatTitle": "Czym jest Underwell?",
-  "whatText": "Underwell to gra o górnictwie w jaskiniach na Robloxie, stworzona przez PICKHELM. Mieszkasz w Sunwell, miasteczku nad studnią, i zjeżdżasz windą, by wydobywać rudę, kuć lepsze kilofy i docierać głębiej. Im głębiej, tym lepsza ruda i groźniejsze stworzenia. Ta wiki zawiera mapy, rudy, NPC, rasy, zadania i działające kody, a współtworzyć ją może każdy."
+  "whatText": "Underwell to gra o górnictwie w jaskiniach na Robloxie, stworzona przez PICKHELM. Mieszkasz w Sunwell, miasteczku nad studnią, i zjeżdżasz windą, by wydobywać rudę, kuć lepsze kilofy i docierać głębiej. Im głębiej, tym lepsza ruda i groźniejsze stworzenia. Ta wiki zawiera mapy, rudy, NPC, rasy, zadania i działające kody, a współtworzyć ją może każdy.",
+  "creatorTitle": "Twórca tej wiki",
+  "creatorRole": "Stworzył tę wiki i o nią dba",
+  "peopleTitle": "Współtwórcy",
+  "peopleHelp": "Każda przyjęta zmiana liczy się raz, a procent to udział we wszystkich. Podaj pseudonim przy wysyłaniu, aby się tu pojawić.",
+  "nChanges": "Przyjęte zmiany: {n}",
+  "noPeople": "Jeszcze nikogo. Możesz być pierwszy.",
+  "addYours": "Dodaj informację"
 }

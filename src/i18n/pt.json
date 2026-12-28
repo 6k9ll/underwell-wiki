@@ -291,5 +291,12 @@
   "offers": "Oferece",
   "nSteps": "Passos escritos: {n}",
   "whatTitle": "O que é Underwell?",
-  "whatText": "Underwell é um jogo de mineração em cavernas no Roblox, feito pela PICKHELM. Você vive em Sunwell, uma cidadezinha acima do poço, e desce de elevador para minerar, forjar picaretas melhores e chegar mais fundo. Quanto mais fundo, melhor o minério e mais perigosas as criaturas. Esta wiki reúne mapas, minérios, NPCs, raças, missões e códigos ativos, e qualquer pessoa pode contribuir."
+  "whatText": "Underwell é um jogo de mineração em cavernas no Roblox, feito pela PICKHELM. Você vive em Sunwell, uma cidadezinha acima do poço, e desce de elevador para minerar, forjar picaretas melhores e chegar mais fundo. Quanto mais fundo, melhor o minério e mais perigosas as criaturas. Esta wiki reúne mapas, minérios, NPCs, raças, missões e códigos ativos, e qualquer pessoa pode contribuir.",
+  "creatorTitle": "Criador desta wiki",
+  "creatorRole": "Criou esta wiki e cuida dela",
+  "peopleTitle": "Colaboradores",
+  "peopleHelp": "Cada mudança aceita conta uma vez, e a porcentagem é a parte do total. Coloque um apelido ao enviar a sua para aparecer aqui.",
+  "nChanges": "Mudanças aceitas: {n}",
+  "noPeople": "Ninguém ainda. Você pode ser o primeiro.",
+  "addYours": "Adicionar informação"
 }

@@ -10,7 +10,7 @@ const walk = (v, key, type, file) => {
   } else if (Array.isArray(v)) v.forEach((x) => walk(x, key, type, file));
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!SKIP.has(k) || typeof x === 'string') walk(x, k, type, file);
 };
-for (const type of readdirSync('src/data', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) for (const f of readdirSync(`src/data/${type}`)) walk(parse(readFileSync(`src/data/${type}/${f}`, 'utf8')), '', type, `${type}/${f}`);
+for (const type of readdirSync('src/data', { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'contributions').map((d) => d.name)) for (const f of readdirSync(`src/data/${type}`)) walk(parse(readFileSync(`src/data/${type}/${f}`, 'utf8')), '', type, `${type}/${f}`);
 const en = Object.keys(JSON.parse(readFileSync('src/i18n/en.json')));
 for (const f of readdirSync('src/i18n/data')) {
   const dict = JSON.parse(readFileSync(`src/i18n/data/${f}`)), ui = JSON.parse(readFileSync(`src/i18n/${f}`));

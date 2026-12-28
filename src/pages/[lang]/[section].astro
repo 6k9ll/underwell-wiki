@@ -1,6 +1,7 @@
 ---
 // Every other section: Markdown text, plus data blocks where there are any.
 import { getCollection, render } from 'astro:content';
+import People from '../../components/People.astro';
 import Page from '../../layouts/Page.astro';
 import Gear from '../../components/Gear.astro';
 import Race from '../../components/Race.astro';
@@ -41,7 +42,8 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
       <p class="grow"><a class="btn" href={editor(lang, 'quests')}>{t.eAddQuest}</a></p>
     </Fragment>
   )}
-  {s.id === 'credits' && <p><a class="btn" href={report(link(lang, s.id))}>{t.report}</a></p>}
+  {s.id === 'credits' && <People lang={lang} />}
+  {s.id === 'credits' && <p class="grow"><a class="btn quiet" href={report(link(lang, s.id))}>{t.report}</a></p>}
   {s.id === 'pickaxes' && (
     <Fragment>
       <h2>{t.schematics}</h2><Gear kind="schematic" lang={lang} />

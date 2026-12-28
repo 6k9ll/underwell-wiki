@@ -291,5 +291,12 @@
   "offers": "Propose",
   "nSteps": "Étapes rédigées : {n}",
   "whatTitle": "Qu’est-ce qu’Underwell ?",
-  "whatText": "Underwell est un jeu de minage souterrain sur Roblox créé par PICKHELM. Vous vivez à Sunwell, une petite ville au-dessus du puits, et prenez l’ascenseur pour miner, forger de meilleures pioches et aller plus profond. Plus vous descendez, meilleur est le minerai et plus les créatures sont dangereuses. Ce wiki réunit cartes, minerais, PNJ, races, quêtes et codes actifs, et tout le monde peut y contribuer."
+  "whatText": "Underwell est un jeu de minage souterrain sur Roblox créé par PICKHELM. Vous vivez à Sunwell, une petite ville au-dessus du puits, et prenez l’ascenseur pour miner, forger de meilleures pioches et aller plus profond. Plus vous descendez, meilleur est le minerai et plus les créatures sont dangereuses. Ce wiki réunit cartes, minerais, PNJ, races, quêtes et codes actifs, et tout le monde peut y contribuer.",
+  "creatorTitle": "Créateur de ce wiki",
+  "creatorRole": "A créé ce wiki et s’en occupe",
+  "peopleTitle": "Contributeurs",
+  "peopleHelp": "Chaque modification acceptée compte une fois, et le pourcentage est la part du total. Ajoutez un pseudo à votre envoi pour apparaître ici.",
+  "nChanges": "Modifications acceptées : {n}",
+  "noPeople": "Personne pour l’instant. Vous pouvez être le premier.",
+  "addYours": "Ajouter une information"
 }
