@@ -13,16 +13,20 @@ import { sections, groups, pick, link, icon, tint, places, placeName, placeLink,
 interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean; hidden?: boolean; full?: string }
 const { lang, title, path = '', description, accent, missing, hidden, full } = Astro.props;
 const t = ui[lang];
-const head = full ?? (title ? `${title} | Underwell Wiki` : t.seoHome);
+const head = full ?? (title ? `${title} | Underwell Wiki (Roblox)` : t.seoHome);
 const about = description ?? t.seoHomeDesc;
 const share = new URL('/img/share.png', Astro.site);
-const facts = {
-  '@context': 'https://schema.org', '@type': 'WebPage', name: head, description: about, inLanguage: lang, url: new URL(link(lang, path), Astro.site),
-  isPartOf: { '@type': 'WebSite', name: 'Underwell Wiki', url: Astro.site },
-  about: { '@type': 'VideoGame', name: 'Underwell', gamePlatform: 'Roblox', url: GAME, author: { '@type': 'Organization', name: 'PICKHELM', url: GROUP } },
-};
 const top = path.split('/')[0];
 const here = sections.find((s) => s.id === top);
+const at = (p: string) => new URL(link(lang, p), Astro.site);
+const site = { '@type': 'WebSite', name: 'Underwell Wiki', alternateName: ['Underwell Roblox Wiki', 'Underwell Wiki (Roblox)'], url: at('') };
+const trail = [['Underwell Wiki', ''], here && [pick(here.data.name, lang), top], path.includes('/') && [title, path]].filter(Boolean) as [string, string][];
+const facts = {
+  '@context': 'https://schema.org', '@type': 'WebPage', name: head, description: about, inLanguage: lang, url: new URL(link(lang, path), Astro.site),
+  isPartOf: site,
+  ...(trail.length > 1 && { breadcrumb: { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: at(p) })) } }),
+  about: { '@type': 'VideoGame', name: 'Underwell', gamePlatform: 'Roblox', url: GAME, author: { '@type': 'Organization', name: 'PICKHELM', url: GROUP } },
+};
 const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
 ---
 <!doctype html>
@@ -49,6 +53,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
     <meta name="twitter:card" content="summary_large_image" />
     {Astro.site && !missing && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(link(l, path), Astro.site)} />)}
     {!missing && <script is:inline type="application/ld+json" set:html={JSON.stringify(facts)} />}
+    {!missing && !path && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...site, inLanguage: lang })} />}
     <script is:inline defer src="/wiki.js"></script>
     <ClientRouter />
   </head>

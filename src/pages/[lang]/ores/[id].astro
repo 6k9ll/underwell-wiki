@@ -20,8 +20,10 @@ const cap = (s: string) => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
 const rest = stats(o, lang).filter(([k]) => ![t.depth, t.foundIn, t.breaksWith, t.price, t.rarity].includes(k));
 const tile = (id: string, label: string) => ({ id, label });
 const needs = (o.breaksWith ?? []).map((m) => tile(oreId(m)!, item(m, lang)));
+// Search results show the facts of this ore, not a general sentence.
+const about = [`${pick(o.name, lang)}, Underwell (Roblox)`, `${t.depth}: ${depthText(o.depth, lang)}`, o.kind !== 'unknown' && `${t.breaksWith}: ${breaks(o, lang)}`, homes.length > 0 && `${t.foundIn}: ${homes.map((p) => placeName(p, lang)).join(', ')}`, o.price && `${t.price}: ${fill(t.coins, { n: o.price })}`].filter(Boolean).join('. ') + '.';
 ---
-<Page lang={lang} title={name} path={`ores/${ore.id}`} accent={tint(ore.id)} picture="cut" sub={lang !== 'en' && o.kind !== 'unknown' ? fill(t.inGame, { n: o.name }) : undefined}>
+<Page lang={lang} description={about} title={name} path={`ores/${ore.id}`} accent={tint(ore.id)} picture="cut" sub={lang !== 'en' && o.kind !== 'unknown' ? fill(t.inGame, { n: o.name }) : undefined}>
   <Glance lang={lang} facts={[
     { label: t.depth, value: depthText(o.depth, lang) },
     o.kind !== 'unknown' && { label: t.breaksWith, value: cap(breaks(o, lang)) },

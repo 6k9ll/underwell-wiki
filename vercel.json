@@ -1,6 +1,23 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "(?<lang>en|es|pt|tr|fr|de|it|pl|ru|id|vi|ja|ko|zh)"
+        }
+      ],
+      "destination": "/:lang/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
       "source": "/:lang/npcs/guitarist/",
       "destination": "/:lang/npcs/gloomsong/",
       "permanent": true

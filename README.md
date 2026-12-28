@@ -1,6 +1,10 @@
 # Underwell Wiki
 
-Unofficial fan wiki, built with [Astro](https://astro.build).
+**Read the wiki: [underwell-wiki.vercel.app](https://underwell-wiki.vercel.app/en/)**
+
+Unofficial fan wiki for [Underwell](https://underwell-wiki.vercel.app/en/), the cave mining game on Roblox, in 14 languages: [codes](https://underwell-wiki.vercel.app/en/codes/), [ores by depth](https://underwell-wiki.vercel.app/en/ores/), [maps](https://underwell-wiki.vercel.app/en/sunwell/), [NPCs](https://underwell-wiki.vercel.app/en/npcs/), [races](https://underwell-wiki.vercel.app/en/races/) and [quests](https://underwell-wiki.vercel.app/en/quests/).
+
+This repository holds its source, built with [Astro](https://astro.build).
 
 ## Run it on your computer
 1. Install [Node.js](https://nodejs.org) LTS (22.23.4 or newer).
@@ -72,3 +76,4 @@ Vercel Web Analytics counts visits (`<Analytics />` in `src/layouts/Base.astro`)
 - After checking the codes, change `CHECKED` in `src/lib/wiki.ts` to that day. The month in the title of the codes page and the date in its text come from there. Update `codesDate` in `src/i18n/*.json` too.
 - `sitemap.xml` and `robots.txt` are made on every build.
 - `GOOGLE` in `src/lib/wiki.ts` holds the Google Search Console code.
+- `scripts/indexnow.mjs` tells Bing and others which pages changed; it runs by itself after each change (`.github/workflows/indexnow.yml`).

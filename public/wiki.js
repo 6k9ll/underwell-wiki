@@ -367,7 +367,7 @@
     let el0;
     const on = (sel) => e.target.closest(sel);
     if (performance.now() - dragged < 60 && on('#map') && !on('.zoom')) return e.preventDefault();
-    if ((el0 = on('[data-lang]')?.dataset.lang)) try { localStorage.setItem('lang', el0); } catch {}
+    if ((el0 = on('[data-lang]')?.dataset.lang)) { try { localStorage.setItem('lang', el0); } catch {} document.cookie = `lang=${el0};path=/;max-age=31536000;samesite=lax`; }
     if (on('[data-menu]')) document.body.classList.toggle('nav-open');
     if (on('[data-search]')) openSearch();
     if (e.target.id === 'search') e.target.close();

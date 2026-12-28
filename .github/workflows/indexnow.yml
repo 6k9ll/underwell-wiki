@@ -1,0 +1,26 @@
+# After a change goes live, tells the search engines that listen (Bing and others) which pages are new.
+# Run it by hand from the Actions tab to send every page.
+name: Tell search engines
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/data/**', 'src/content/pages/en/**']
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Wait for the new version to be live
+        run: sleep 180
+      - name: Send
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then node scripts/indexnow.mjs --all
+          else git diff --name-only --diff-filter=d "$BEFORE" HEAD | xargs -r node scripts/indexnow.mjs; fi
