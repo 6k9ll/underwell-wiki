@@ -127,7 +127,7 @@ async function open() {
   document.querySelectorAll('.proof').forEach((x) => x.remove());
   let access: any = {};
   function prove() {
-    member = access.who ?? null; proof.classList.toggle('in', Boolean(member)); const lead = document.querySelector<HTMLElement>('.intro-line'); if (lead) lead.hidden = Boolean(member); fields.hidden = card.hidden = Boolean(member);
+    member = access.who ?? null; proof.classList.toggle('signed', Boolean(member)); const lead = document.querySelector<HTMLElement>('.intro-line'); if (lead) lead.hidden = Boolean(member); fields.hidden = card.hidden = Boolean(member);
     if (member) return proof.replaceChildren(h('p', { class: 'ok' }, t.tMe.replace('{n}', member.name)), h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn quiet', onclick: async () => { try { await fetch('/api/verify', { method: 'POST' }); } catch {} access.who = null; prove(); find(0); } }, t.tOut)));
     if (!access.discord) return proof.replaceChildren();
     const here = new URLSearchParams(query); here.delete('discord');
