@@ -58,6 +58,11 @@ const quick = [['guides', cut('trader')], ['ores', cut('ruby')], ['npcs', face(n
       ))}
     </section>
     <Bestiary lang={lang} />
+    <section class="what">
+      <h2>{t.whatTitle}</h2>
+      <p>{t.whatText}</p>
+      <p class="acts">{['guides', 'ores', 'races', 'codes'].map((id) => <a class="btn quiet" href={link(lang, id)}>{name(id)}</a>)}</p>
+    </section>
     <section class="makers">
       <img class="px" src={scene('forge')} alt="" loading="lazy" />
       <div><h2>{t.madeBy}</h2><p>{t.madeByText}</p><p class="acts"><a class="btn" href={GROUP}>{t.group}</a><a class="btn quiet" href={GAME}>{t.play}</a></p></div>

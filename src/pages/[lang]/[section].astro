@@ -19,7 +19,7 @@ const pages = await getCollection('pages');
 const entry = pages.find((p) => p.id === `${lang}/${s.id}`);
 const Content = entry && (await render(entry)).Content;
 // The first sentences of the page double as its description in search results.
-const plain = (entry?.body ?? '').split('\n').filter((l) => l && !/^(#|\||-|\d+\.)/.test(l)).join(' ').replace(/<[^>]+>|\*\*/g, '');
+const plain = (entry?.body ?? '').split('\n').filter((l) => l && !/^(#|\||-|!\[|\d+[. ])/.test(l)).join(' ').replace(/<[^>]+>|\*\*/g, '');
 const summary = plain.length > 170 ? `${plain.slice(0, 167).replace(/\s+\S*$/, '')}…` : plain || undefined;
 const day = new Date(CHECKED);
 const place = lang === 'en' ? 'en-GB' : lang;

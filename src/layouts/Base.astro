@@ -9,12 +9,14 @@ import '@fontsource/exo-2/400.css';
 import '@fontsource/exo-2/600.css';
 import '../styles/wiki.css';
 import { ui, languages, langs, type Lang } from '../i18n/ui';
+import { seo } from '../i18n/seo';
 import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, source, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
 interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean; hidden?: boolean; full?: string }
 const { lang, title, path = '', description, accent, missing, hidden, full } = Astro.props;
 const t = ui[lang];
-const head = full ?? (title ? `${title} | Underwell Wiki (Roblox)` : t.seoHome);
-const about = description ?? t.seoHomeDesc;
+const known = seo[lang]?.[path];
+const head = full ?? known?.[0] ?? (title ? `${title} | Underwell Wiki (Roblox)` : t.seoHome);
+const about = known?.[1] ?? description ?? t.seoHomeDesc;
 const share = new URL('/img/share.png', Astro.site);
 const top = path.split('/')[0];
 const here = sections.find((s) => s.id === top);

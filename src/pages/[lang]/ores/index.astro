@@ -17,7 +17,7 @@ const layers = [...new Set(solid.map((o) => o.data.depth.from))].map((from) => {
 layers.push({ short: t.ground, title: t.ground, note: '', own: ores.filter((o) => o.data.kind === 'ground') });
 const cols = [['name', t.name], ['depth', t.depth], ['rarity', t.rarity], ['toughness', t.toughness], ['power', t.power], ['price', t.price]];
 ---
-<Page lang={lang} title={title} path="ores" wide>
+<Page lang={lang} title={title} path="ores" description={`${title}, Underwell (Roblox): ${ores.filter((o) => o.data.price && o.data.kind !== 'ground').slice(0, 14).map((o) => pick(o.data.name, lang)).join(', ')}.`} wide>
   <div class="filters">
     <input id="f-text" type="search" placeholder={t.filter} aria-label={t.filter} />
     <div class="seg" role="group"><button data-view="grid" aria-pressed="true">{t.grid}</button><button data-view="table" aria-pressed="false">{t.table}</button></div>

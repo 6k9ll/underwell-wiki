@@ -14,7 +14,7 @@ const all = npcs.map((n) => {
 const groups = [[t.town, all.filter((n) => n.data.half === 'sunwell' && !n.data.visitor)], [t.visitor, all.filter((n) => n.data.half === 'sunwell' && n.data.visitor)], [t.cave, all.filter((n) => n.data.half === 'underwell')]] as const;
 const words = (n: (typeof all)[number]) => `${n.data.name} ${n.where}`;
 ---
-<Page lang={lang} title={pick(sections.find((s) => s.id === 'npcs')!.data.name, lang)} path="npcs" wide>
+<Page lang={lang} title={pick(sections.find((s) => s.id === 'npcs')!.data.name, lang)} path="npcs" description={`${t.coords}, Underwell (Roblox): ${npcs.map((n) => n.data.name).join(', ')}.`} wide>
   <div class="filters">
     <input id="f-text" type="search" placeholder={t.filter} aria-label={t.filter} autocomplete="off" />
     <div class="seg" role="group" aria-label={t.offers}>
