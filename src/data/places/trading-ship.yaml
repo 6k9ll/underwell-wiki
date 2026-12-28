@@ -1,4 +1,12 @@
-name: Trading Ship
 half: sunwell
-text: Quartermaster’s trading ship
-players: true
+order: 3
+name: Trading ship
+at:
+- -160
+- -6
+rough: true
+img: /img/scenes/harbour.webp
+text: It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.
+tips:
+- The ship sails when the well caves in. If you are away, your share waits for you.
+- 'The trading ship at the harbour also has orders: story jobs from level 8, and a weekly contract from level 25 that pays 40 trade coins.'
