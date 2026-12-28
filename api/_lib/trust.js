@@ -4,12 +4,12 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 export const TRUSTED = [
   { name: 'klaus', roblox: 361561708, discord: '579027164431646731' },
-  { name: 'Agent Bacon', roblox: 1153598036, discord: '' },
-  { name: 'epicxcake', roblox: 1862353906, discord: '' },
-  { name: 'Freaky Lev', roblox: 5395091734, discord: '' },
-  { name: 'lemonswiss', roblox: 303249422, discord: '' },
-  { name: 'lullaylunaa', roblox: 134941599, discord: '' },
-  { name: 'VagabondRusk', roblox: 8789782232, discord: '' },
+  { name: 'Agent Bacon', roblox: 1153598036, discord: '609718907829354508' },
+  { name: 'epicxcake', roblox: 1862353906, discord: '1032979956671717426' },
+  { name: 'Freaky Lev', roblox: 5395091734, discord: '715623579999272973' },
+  { name: 'lemonswiss', roblox: 303249422, discord: '655698225420042270' },
+  { name: 'lullaylunaa', roblox: 134941599, discord: '1019330285944447057' },
+  { name: 'VagabondRusk', roblox: 8789782232, discord: '1250597455792308256' },
 ];
 export const byDiscord = (id) => (/^\d{15,21}$/.test(id) ? TRUSTED.find((p) => p.discord === id) : undefined);
 
