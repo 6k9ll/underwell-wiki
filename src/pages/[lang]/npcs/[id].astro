@@ -25,7 +25,7 @@ const jobs = questsOf(npc.id);
 const missing = [!n.xyz && t.coords, !n.img && t.portrait, !jobs.length && t.jobsBy, !n.sells.length && t.sells].filter(Boolean);
 const more = sections.find((s) => s.id === n.page);
 ---
-<Page lang={lang} title={n.name} path={`npcs/${npc.id}`} picture="face" description={tr(n.text, lang)} backdrop={home?.data.img}>
+<Page lang={lang} title={n.name} path={`npcs/${npc.id}`} picture="face" shot={n.img} description={tr(n.text, lang)} backdrop={home?.data.img}>
   <Glance lang={lang} facts={[
     { label: t.foundIn, links: homes.map((p) => [placeLink(p, lang), placeName(p, lang)]), value: '?' },
     spots.length === 1 ? { label: t.coords, xyz: n.xyz, rough: n.rough, value: '?' } : undefined,

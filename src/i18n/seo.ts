@@ -14,6 +14,13 @@ export const seo: Partial<Record<Lang, Record<string, [string, string]>>> = {
     guides: ['Underwell beginner guide and controls', 'How to start in Underwell on Roblox: first steps, what to mine first, and every control for keyboard and controller.'],
     forge: ['Underwell forge guide: pickaxes, smelting and gems', 'How the forge works in Underwell on Roblox: the steps on the anvil, what each head needs, smelting ingots and cutting gems.'],
     events: ['Underwell winter event and circus', 'The Underwell winter event on Roblox: gingerbread men, Father Underwell, Sleigh Run and the advent calendar, plus Jinglejack\'s circus.'],
+    lanterns: ['Underwell lanterns and sanity guide', 'How light and sanity work in Underwell on Roblox: every lantern, its fuel and range, and what happens when your sanity drops.'],
+    backpacks: ['Underwell backpacks and storage: sizes and prices', 'Every backpack in Underwell on Roblox with its size, level and price, and how the storage chest in Sunwell works.'],
+    drill: ['Underwell drill: how to use it and its parts', 'How the drill works in Underwell on Roblox: controls, fuel, parts and what it can break.'],
+    jobs: ['Underwell jobs, levels and fast XP', 'How jobs and experience work in Underwell on Roblox: what Maestro pays, how to level up and what each level unlocks.'],
+    shop: ['Underwell shop: boxes, potions and passes', 'What the shop sells in Underwell on Roblox: boxes and their odds, potions and how long they last, and passes.'],
+    clans: ['Underwell clans: how they work', 'How clans work in Underwell on Roblox: size, how to open yours and what you share.'],
+    updates: ['Underwell update log', 'Every update of Underwell on Roblox in short, newest first.'],
   },
   es: {
     ores: ['Minerales de Underwell: profundidad, pico y precio', 'Todos los minerales y gemas de Underwell en Roblox: a qué profundidad aparece cada uno, con qué pico se rompe y por cuánto se vende.'],
@@ -28,5 +35,17 @@ export const seo: Partial<Record<Lang, Record<string, [string, string]>>> = {
     guides: ['Guía de Underwell para empezar y controles', 'Cómo empezar en Underwell en Roblox: primeros pasos, qué picar primero y todos los controles de teclado y mando.'],
     forge: ['Forja de Underwell: picos, fundición y gemas', 'Cómo funciona la forja de Underwell en Roblox: los pasos en el yunque, qué necesita cada cabeza, cómo fundir lingotes y tallar gemas.'],
     events: ['Evento de invierno y circo de Underwell', 'El evento de invierno de Underwell en Roblox: hombres de jengibre, Father Underwell, Sleigh Run y el calendario de adviento, además del circo de Jinglejack.'],
+    lanterns: ['Linternas y cordura en Underwell', 'Cómo funcionan la luz y la cordura en Underwell en Roblox: todas las linternas, su combustible y alcance, y qué pasa si baja la cordura.'],
+    backpacks: ['Mochilas y almacén de Underwell: tamaños y precios', 'Todas las mochilas de Underwell en Roblox con su tamaño, nivel y precio, y cómo funciona el cofre de Sunwell.'],
+    drill: ['Taladro de Underwell: cómo se usa y sus piezas', 'Cómo funciona el taladro de Underwell en Roblox: controles, combustible, piezas y qué puede romper.'],
+    jobs: ['Trabajos, niveles y experiencia en Underwell', 'Cómo funcionan los trabajos y la experiencia en Underwell en Roblox: qué paga Maestro, cómo subir de nivel y qué desbloquea cada uno.'],
+    shop: ['Tienda de Underwell: cajas, pociones y pases', 'Qué vende la tienda de Underwell en Roblox: cajas y sus probabilidades, pociones y cuánto duran, y pases.'],
+    clans: ['Clanes de Underwell: cómo funcionan', 'Cómo funcionan los clanes en Underwell en Roblox: tamaño, cómo abrir el tuyo y qué se comparte.'],
+    updates: ['Actualizaciones de Underwell', 'Todas las actualizaciones de Underwell en Roblox en breve, de la más nueva a la más antigua.'],
   },
+};
+// Titles of single entries, with what people want to know about them. {n} is the name.
+export const entry: Partial<Record<Lang, Record<string, string>>> = {
+  en: { ores: '{n} in Underwell: depth, pickaxe and price', npcs: '{n} in Underwell: location and what they do', creatures: '{n} in Underwell: how to survive it', races: '{n} race in Underwell: odds, buffs and tiers', quests: '{n}: Underwell quest steps and reward', sunwell: '{n}: Underwell map and who is there', underwell: '{n}: Underwell map, depth and ores' },
+  es: { ores: '{n} en Underwell: profundidad, pico y precio', npcs: '{n} en Underwell: dónde está y qué hace', creatures: '{n} en Underwell: cómo sobrevivir', races: 'Raza {n} de Underwell: probabilidad, mejoras y niveles', quests: '{n}: pasos y recompensa de la misión de Underwell', sunwell: '{n}: mapa de Underwell y quién hay', underwell: '{n}: mapa de Underwell, profundidad y minerales' },
 };

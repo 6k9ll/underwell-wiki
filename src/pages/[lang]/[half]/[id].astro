@@ -17,7 +17,7 @@ const people = standing.filter((n) => n.data.place === place.id);
 const missing = [!p.xyz && t.coords, p.half === 'underwell' && !p.depth && t.depth, !p.img && t.picture].filter(Boolean);
 const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id, data: { name: placeName(x, lang) } }));
 ---
-<Page lang={lang} title={placeName(place, lang)} path={`${p.half}/${place.id}`} picture="place" description={tr(p.text, lang)} backdrop={p.img}>
+<Page lang={lang} title={placeName(place, lang)} path={`${p.half}/${place.id}`} picture="place" shot={p.img} description={tr(p.text, lang)} backdrop={p.img}>
   <Glance lang={lang} facts={[
     { label: t.world, links: [[link(lang, p.half), pick(sections.find((s) => s.id === p.half)!.data.name, lang)]] },
     p.half === 'underwell' && { label: t.depth, value: placeDepth(place, lang) },

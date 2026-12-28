@@ -5,30 +5,20 @@
 
 ## Controls
 
-| Action | Key |
-|---|---|
-| Swing, heavy blow | Left, right mouse button |
-| Interact | E |
-| Pack | I |
-| Drop | Q |
-| Refuel lantern | F |
-| Refuel drill | R |
-| Character | C |
-| Race | G |
-| Ability | T |
-| Settings | M |
-
-|Controller binds|
-| Swing | RT |
-| Heavy Swing | LT |
-| Pack | Y or up on D-pad |
-| Back-out | B |
-| Drop item | Down on D-pad |
-| Pick up item | X |
-| Refuel lantern | Right on D-pad |
-| Character | While in the inventory menu, press RT |
-| Race | Y then RS |
-| Relic ability | Left on D-pad |
-| Race ability | B |
-| Settings are in the settings tab at the top left of your screen |
-| Open cursor | Select (the two box button next to your home button) |
+| Action | Keyboard | Controller |
+|---|---|---|
+| Swing | Left mouse button | RT |
+| Heavy blow | Right mouse button | LT |
+| Interact | E | |
+| Pick up an item | | X |
+| Pack | I | Y |
+| Back | | B |
+| Drop | Q | D-pad down |
+| Refuel lantern | F | D-pad right |
+| Refuel drill | R | |
+| Character | C | RT with the pack open |
+| Race | G | Y, then RS |
+| Race ability | T | B |
+| Relic ability | | D-pad left |
+| Settings | M | Settings tab, top left |
+| Open the cursor | | Select |

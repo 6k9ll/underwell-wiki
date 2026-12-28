@@ -3,7 +3,7 @@
 import Base from './Base.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { sections, pick, link, icon, pixel, formOf, report } from '../lib/wiki';
-interface Props { lang: Lang; title: string; path: string; description?: string; accent?: string; picture?: string; backdrop?: string; sub?: string; wide?: boolean; hidden?: boolean; full?: string }
+interface Props { lang: Lang; title: string; path: string; description?: string; accent?: string; picture?: string; shot?: string; backdrop?: string; sub?: string; wide?: boolean; hidden?: boolean; full?: string }
 const { lang, title, path, picture, backdrop, sub, wide } = Astro.props;
 const t = ui[lang];
 const top = path.split('/')[0];

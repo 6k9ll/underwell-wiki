@@ -15,7 +15,7 @@ const t = ui[lang];
 const name = pick(c.name, lang);
 const homes = places.filter((p) => p.data.beasts.includes(beast.id));
 ---
-<Page lang={lang} title={name} path={`creatures/${beast.id}`} picture="cut" description={pick(c.about, lang)} sub={lang !== 'en' ? fill(t.inGame, { n: c.name }) : undefined}>
+<Page lang={lang} title={name} path={`creatures/${beast.id}`} picture="cut" shot={cut(beast.id)} description={pick(c.about, lang)} sub={lang !== 'en' ? fill(t.inGame, { n: c.name }) : undefined}>
   <Glance lang={lang} facts={[
     { label: t.effect, value: c.effect && term(c.effect, lang) },
     { label: t.foundIn, links: homes.map((p) => [placeLink(p, lang), placeName(p, lang)]), value: c.zones.map((z) => term(z, lang)).join(', ') || '?' },

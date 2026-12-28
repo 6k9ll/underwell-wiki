@@ -9,15 +9,18 @@ import '@fontsource/exo-2/400.css';
 import '@fontsource/exo-2/600.css';
 import '../styles/wiki.css';
 import { ui, languages, langs, type Lang } from '../i18n/ui';
-import { seo } from '../i18n/seo';
+import { seo, entry } from '../i18n/seo';
 import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, source, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
 interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean; hidden?: boolean; full?: string }
 const { lang, title, path = '', description, accent, missing, hidden, full } = Astro.props;
 const t = ui[lang];
 const known = seo[lang]?.[path];
-const head = full ?? known?.[0] ?? (title ? `${title} | Underwell Wiki (Roblox)` : t.seoHome);
+const single = path.includes('/') && title ? entry[lang]?.[path.split('/')[0]]?.replace('{n}', title) : undefined;
+const head = full ?? known?.[0] ?? single ?? (title ? `${title} | Underwell Wiki (Roblox)` : t.seoHome);
 const about = known?.[1] ?? description ?? t.seoHomeDesc;
-const share = new URL('/img/share.png', Astro.site);
+// The entry's own picture when the link is shared in Discord and others; otherwise the picture of the wiki.
+const { shot } = Astro.props as { shot?: string };
+const share = new URL(shot ?? '/img/share.png', Astro.site);
 const top = path.split('/')[0];
 const here = sections.find((s) => s.id === top);
 const at = (p: string) => new URL(link(lang, p), Astro.site);
@@ -52,7 +55,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
     <meta property="og:title" content={head} />
     <meta property="og:description" content={about} />
     <meta property="og:image" content={share} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={shot ? "summary" : "summary_large_image"} />
     {Astro.site && !missing && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(link(l, path), Astro.site)} />)}
     {!missing && <script is:inline type="application/ld+json" set:html={JSON.stringify(facts)} />}
     {!missing && !path && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...site, inLanguage: lang })} />}

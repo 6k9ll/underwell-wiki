@@ -1,6 +1,7 @@
 order: 46
 kind: ore
 name: Voidstone ore
+material: voidstone
 depth:
   from: 600
   to: 820
@@ -12,17 +13,17 @@ breaksWith:
   - opal
   - emerald
 rarity: legendary
-toughness: 1600
-xp: 180
+toughness: 2500
+xp: 200
 drops:
-  item: meteorite-fragment
+  item: voidstone
   qty: "1"
 refine:
-  by: smelt
-  into: meteoric-iron
-  needs: 2
+  by: cut
+  into: polished-voidstone
+  needs: 1
 head:
   tier: 10
-  power: 100
-handle: 1.18
-price: 200
+  power: 95
+handle: 1.28
+price: 300
