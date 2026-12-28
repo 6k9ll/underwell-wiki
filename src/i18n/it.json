@@ -311,5 +311,15 @@
   "cMeHelp": "Appare nella pagina che migliori e nei crediti.",
   "cShow": "Altro nome da mostrare",
   "cNoProfile": "Profilo Roblox non trovato. Controlla il link o il nome.",
-  "startedHelp": "Se ne occupa con l’aiuto di tutti quelli qui sotto."
+  "startedHelp": "Se ne occupa con l’aiuto di tutti quelli qui sotto.",
+  "tMe": "Verificato come {n}. Le tue modifiche vengono pubblicate senza attese. La rimozione di una scheda viene comunque controllata prima.",
+  "tAsk": "Questo profilo è di un collaboratore. Se è il tuo, verificalo una volta e le tue modifiche saranno pubblicate senza attese.",
+  "tStart": "Verifica che sono io",
+  "tHow": "Incolla queste parole nella sezione Informazioni del tuo profilo Roblox, salva e premi Controlla. Poi puoi cancellarle.",
+  "tCheck": "Controlla",
+  "tOpen": "Apri il mio profilo",
+  "tNo": "Le parole non sono ancora nel tuo profilo. Salva, aspetta qualche secondo e riprova.",
+  "tOld": "Queste parole sono scadute. Ricomincia.",
+  "tOut": "Esci",
+  "tLive": "Pubblicato. Sarà sulla wiki tra circa due minuti."
 }

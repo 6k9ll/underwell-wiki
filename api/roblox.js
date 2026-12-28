@@ -1,4 +1,5 @@
 // Looks up the profile written in the form, so people see their name and picture before sending. Nothing is stored.
+import { trusted } from './_lib/trust.js';
 import { json, foreign, text } from './_lib/web.js';
 import { parse, users, faces } from '../src/lib/roblox.js';
 const recent = new Map(); // At most 30 lookups per address every ten minutes
@@ -11,6 +12,6 @@ export async function POST(request) {
   recent.set(from, [...times, now]); if (recent.size > 2000) recent.delete(recent.keys().next().value);
   try {
     const [user] = await users([who]); if (!user) return json(404, { error: 'gone' });
-    return json(200, { ...user, picture: (await faces([user.id]).catch(() => ({})))[user.id] });
+    return json(200, { ...user, trusted: trusted(user.id), picture: (await faces([user.id]).catch(() => ({})))[user.id] });
   } catch (e) { console.error(e.message); return json(502, { error: 'roblox' }); }
 }

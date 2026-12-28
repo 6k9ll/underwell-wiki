@@ -13,12 +13,12 @@ export function foreign(request) {
 // Bots fill in the hidden field or answer at once
 export const bot = (d) => Boolean(d?.website) || !(Number(d?.seconds) >= 3);
 
-// At most five messages per address every ten minutes. Kept in memory only: nothing about the sender is stored.
+// At most five messages per address every ten minutes (more for collaborators). Kept in memory only: nothing about the sender is stored.
 const recent = new Map();
-export function tooMany(request) {
+export function tooMany(request, most = 5) {
   const who = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown', now = Date.now();
   const times = (recent.get(who) ?? []).filter((t) => now - t < 6e5);
-  if (times.length >= 5) return true;
+  if (times.length >= most) return true;
   recent.set(who, [...times, now]);
   if (recent.size > 2000) recent.delete(recent.keys().next().value);
   return false;
@@ -32,5 +32,5 @@ export async function github(path, body, method = body ? 'POST' : 'GET') {
   });
   if (res.status === 404 && method === 'GET') return null;
   if (!res.ok) { console.error('GitHub answered', res.status, method, path.split('?')[0]); throw new Error('github'); }
-  return res.json();
+  return res.status === 204 ? null : res.json();
 }

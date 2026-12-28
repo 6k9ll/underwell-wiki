@@ -64,6 +64,7 @@ The site is built with `pnpm build` into `dist`. Any static host works: import t
 
 ## Contributions
 - **Editor for everyone** (`/contribute/edit/`): quests with steps and screenshots, NPCs, places, creatures, ores and codes, with no account. `api/propose.js` checks what arrives, saves the pictures again as WebP and opens a pull request. **Merge** publishes it and **Close** discards it.
+- **Trusted collaborators**: the people in `api/_lib/trust.js` verify their Roblox profile once in the editor, by pasting some words in its About section. Their changes are then merged at once; removing an entry still waits for the owner. Take someone out of that list to stop it.
 - **Credits**: a proposal with a name or a Roblox profile carries a small file in `src/data/contributions/`. Merging it shows that person on the page they changed and on the credits page. For help that came another way, add a file there by hand. The people who run the wiki are in `src/data/team/`. Pictures come from Roblox on each build (`src/lib/people.ts`).
 - **Short message** (`/contribute/`): `api/report.js` opens an issue with the label `info`.
 - Both need `REPORT_TOKEN` in Vercel (Settings, Environment Variables): a fine-grained GitHub token limited to this repository, with Contents, Issues and Pull requests set to read and write. Never put it in a file. Until it is set, the editor keeps the draft on the reader's device.

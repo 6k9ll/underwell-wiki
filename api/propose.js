@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { parseDocument, stringify } from 'yaml';
 import { FORMS, LIMITS, Wrong, clean, slug } from '../src/lib/forms.js';
+import { session } from './_lib/trust.js';
 import { parse, users } from '../src/lib/roblox.js';
 import { REPO, json, text, safe, quote, foreign, bot, tooMany, github } from './_lib/web.js';
 
@@ -38,13 +39,16 @@ export async function POST(request) {
   } catch (e) { if (e instanceof Wrong) return json(400, { error: e.why, field: e.key }); throw e; }
   if (!remove && !Object.keys(set).length) return json(400, { error: 'nothing' });
   // The profile gives the number that stays the same if the name changes. If Roblox does not answer, the written name is kept.
-  let roblox;
-  if (profile && !remove) {
-    const who = parse(profile); if (!who) return json(400, { error: 'profile' });
-    try { [roblox] = await users([who]); if (!roblox) return json(400, { error: 'profile' }); } catch (e) { console.error(e.message); }
-    nick ||= roblox?.name ?? who.name ?? '';
+  // A verified collaborator signs with their own profile, whatever the form says.
+  const who = session(request);
+  let roblox = who ?? undefined;
+  if (who) nick = who.name;
+  else if (profile && !remove) {
+    const written = parse(profile); if (!written) return json(400, { error: 'profile' });
+    try { [roblox] = await users([written]); if (!roblox) return json(400, { error: 'profile' }); } catch (e) { console.error(e.message); }
+    nick ||= roblox?.name ?? written.name ?? '';
   }
-  if (tooMany(request)) return json(429, { error: 'too-many' });
+  if (tooMany(request, who ? 40 : 5)) return json(429, { error: 'too-many' });
 
   try {
     if ((await github(`pulls?state=open&per_page=100`)).length >= WAITING) return json(429, { error: 'full' });
@@ -92,13 +96,20 @@ export async function POST(request) {
     const was = before ? parseDocument(before).toJS() : {};
     const body = [
       remove ? '**Asks to remove this entry.**' : ['| Field | Before | Proposed |', '|---|---|---|', ...Object.entries(set).filter(([k, v]) => v !== undefined || was[k] !== undefined).map(([k, v]) => `| ${k} | ${show(was[k])} | ${show(v)} |`)].join('\n'),
-      note && `**Note**\n${quote(note)}`, nick && `**Name for the credits:** ${safe(nick)}${roblox ? ` (Roblox: ${safe(roblox.name)}, ${roblox.id})` : ''}`,
+      note && `**Note**\n${quote(note)}`, who && `**Sent by a verified collaborator: ${safe(who.name)}**`, nick && `**Name for the credits:** ${safe(nick)}${roblox ? ` (Roblox: ${safe(roblox.name)}, ${roblox.id})` : ''}`,
       pictures.length && `**Pictures**\n${pictures.map((p) => `<img width="380" src="https://raw.githubusercontent.com/${REPO}/${commit.sha}/public${p}">`).join('\n')}`,
       `---\nSent from the wiki. Open the Vercel preview below to see the page (\`/en/${d.type === 'places' ? set.half ?? was.half : d.type}/${d.type === 'codes' ? '' : `${id}/`}\`). **Merge** publishes it; **Close** discards it.`,
     ].filter(Boolean).join('\n\n');
     const pull = await github('pulls', { title, head: branch, base: 'main', body, maintainer_can_modify: true });
-    await github(`issues/${pull.number}/labels`, { labels: ['proposal'] }).catch(() => {});
-    return json(200, { ok: true, url: pull.html_url });
+    await github(`issues/${pull.number}/labels`, { labels: [who ? 'trusted' : 'proposal'] }).catch(() => {});
+    // Changes of a verified collaborator go live at once. Removing an entry always waits for the owner.
+    let live = false;
+    if (who && !remove) for (let i = 0; i < 4 && !live; i++) { // GitHub needs a moment to see that it can be merged
+      if (i) await new Promise((done) => setTimeout(done, 1200));
+      live = await github(`pulls/${pull.number}/merge`, { merge_method: 'squash', sha: commit.sha, commit_title: `${title} (${who.name})` }, 'PUT').then((m) => Boolean(m.merged), () => false);
+    }
+    if (live) await github(`git/refs/heads/${branch}`, undefined, 'DELETE').catch(() => {});
+    return json(200, { ok: true, live, url: pull.html_url });
   } catch (e) {
     if (e instanceof Wrong) return json(400, { error: e.why, field: e.key });
     console.error(e.message); return json(502, { error: 'github' });

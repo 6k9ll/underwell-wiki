@@ -120,20 +120,39 @@ async function open() {
 
   // The name and picture that will be shown, looked up while the profile is written
   const card = h('div', { class: 'meet', role: 'status' });
-  let found: any, wait = 0;
+  let found: any, wait = 0, member: { id: number; name: string } | null = null;
+  // A collaborator proves once that the profile is theirs. From then on their changes go live without waiting (api/verify.js).
+  const proof = h('div', { class: 'proof' });
+  const ask = async (body?: any) => { try { const res = await fetch('/api/verify', body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return { status: res.status, ...(await res.json()) }; } catch { return { status: 0 }; } };
+  const act = (label: string, run: () => Promise<void>, cls = 'btn') => h('button', { type: 'button', class: cls, onclick: async (e: any) => { const b = e.currentTarget; b.disabled = true; await run(); b.disabled = false; } }, label);
+  function prove() {
+    fields.hidden = Boolean(member); card.hidden = Boolean(member);
+    if (member) return proof.replaceChildren(h('p', { class: 'ok' }, t.tMe.replace('{n}', member.name)), h('div', { class: 'acts' }, act(t.tOut, async () => { await ask({ step: 'out' }); member = null; prove(); find(0); }, 'btn quiet')));
+    if (!found?.trusted) return proof.replaceChildren();
+    proof.replaceChildren(h('p', {}, t.tAsk), h('div', { class: 'acts' }, act(t.tStart, async () => {
+      const id = found.id, c = await ask({ step: 'start', id }), note = h('p', { role: 'status' }); if (!c.ticket) return void proof.append(h('p', {}, t.eFailed));
+      const words = h('code', {}, c.words), copy = act(t.copy, async () => { try { await navigator.clipboard.writeText(c.words); copy.textContent = t.copied; } catch { getSelection()?.selectAllChildren(words); } }, 'btn quiet');
+      proof.replaceChildren(h('p', {}, t.tHow), h('p', { class: 'words' }, words, copy), h('div', { class: 'acts' }, act(t.tCheck, async () => {
+        const a = await ask({ step: 'check', ticket: c.ticket }); if (a.who) { member = a.who; return prove(); }
+        note.textContent = a.status === 409 ? t.tNo : a.status === 400 ? t.tOld : t.eFailed;
+      }), h('a', { class: 'btn quiet', href: `https://www.roblox.com/users/${id}/profile`, target: '_blank', rel: 'noopener' }, t.tOpen)), note);
+    })));
+  }
   const draft = () => {
     const name = extra.nick.trim() || found?.name;
     card.replaceChildren(...(found === null ? [h('span', {}, t.cNoProfile)] : name ? [h('span', { class: 'avatar', style: '--f:44px' }, found?.picture ? h('img', { src: found.picture, alt: '' }) : [...name][0].toUpperCase()), h('span', {}, h('b', {}, name), h('small', {}, found?.name ? `@${found.name}` : ''))] : []));
   };
   function find(ms = 500) {
-    clearTimeout(wait); const profile = extra.roblox?.trim(); found = undefined;
+    clearTimeout(wait); const profile = extra.roblox?.trim(); found = undefined; prove();
     if (!profile || profile.length < 3) return draft();
     wait = window.setTimeout(async () => {
       let res: Response | undefined, ans: any; try { res = await fetch('/api/roblox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile }) }); ans = await res.json(); } catch {}
       if (extra.roblox?.trim() !== profile) return;
-      found = res?.ok ? ans : res && [400, 404].includes(res.status) ? null : undefined; draft();
+      found = res?.ok ? ans : res && [400, 404].includes(res.status) ? null : undefined; draft(); prove();
     }, ms);
   }
+  let fields: HTMLElement = h('div');
+  ask().then((a) => { member = a.who ?? null; prove(); });
   find(0);
 
   async function post(body: any, btn: HTMLButtonElement) {
@@ -143,7 +162,7 @@ async function open() {
     btn.disabled = false; btn.textContent = label;
     if (res?.ok && ans.ok) {
       forget(); try { localStorage.setItem('uw-nick', extra.nick); localStorage.setItem('uw-roblox', extra.roblox ?? ''); } catch {}
-      const done = h('div', { class: 'sent', tabindex: '-1' }, h('p', {}, t.eSent), h('div', { class: 'acts' }, ans.url && h('a', { class: 'btn', href: ans.url, target: '_blank', rel: 'noopener' }, t.eSee), h('button', { type: 'button', class: 'btn quiet', onclick: () => open() }, t.cMore)));
+      const done = h('div', { class: 'sent', tabindex: '-1' }, h('p', {}, ans.live ? t.tLive : t.eSent), h('div', { class: 'acts' }, ans.url && h('a', { class: 'btn', href: ans.url, target: '_blank', rel: 'noopener' }, t.eSee), h('button', { type: 'button', class: 'btn quiet', onclick: () => open() }, t.cMore)));
       root!.replaceChildren(done); done.focus(); return;
     }
     if (ans.field) root!.querySelector(`[data-key="${ans.field}"]`)?.classList.add('bad');
@@ -177,15 +196,16 @@ async function open() {
       form.map(field),
       h('label', { class: 'wide' }, h('span', {}, t.eNote, h('em', {}, ` ${t.cOptional}`)), h('textarea', { rows: '2', maxlength: '1000', value: extra.note, oninput: (e: any) => { extra.note = e.target.value; save(); } })),
       h('fieldset', { class: 'wide me' }, h('legend', {}, t.cMe, h('em', {}, ` ${t.cOptional}`)), h('p', {}, t.cMeHelp),
-        h('div', { class: 'two' },
+        fields = h('div', { class: 'two' },
           h('label', {}, h('span', {}, t.cRoblox), h('input', { maxlength: '200', autocomplete: 'off', placeholder: 'https://www.roblox.com/users/…', value: extra.roblox ?? '', oninput: (e: any) => { extra.roblox = e.target.value; save(); find(); } })),
           h('label', {}, h('span', {}, t.cShow), h('input', { maxlength: '40', autocomplete: 'off', value: extra.nick, oninput: (e: any) => { extra.nick = e.target.value; save(); draft(); } }))),
-        card),
+        card, proof),
       h('label', { class: 'trap', 'aria-hidden': 'true' }, 'Website', h('input', { name: 'website', tabindex: '-1', autocomplete: 'off' })),
       h('p', { class: 'note wide' }, t.cPublic),
       h('div', { class: 'wide acts bar' }, h('button', { type: 'submit', class: 'btn' }, t.cSend), h('button', { type: 'button', class: 'btn quiet', onclick: () => { const out = changes(); if (!out) return; say(''); show.replaceChildren(preview(out), h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn', onclick: () => { show.hidden = true; body.hidden = false; } }, t.eBack))); show.hidden = false; body.hidden = true; show.scrollIntoView({ block: 'start' }); scrollBy(0, -90); } }, t.ePreview), status)) as HTMLFormElement;
     const why = h('textarea', { rows: '2', maxlength: '1000', required: true, minlength: '5' }) as HTMLTextAreaElement;
     const drop = id && h('details', { class: 'drop' }, h('summary', {}, t.eDelete), h('form', { class: 'send', onsubmit: (e: any) => { e.preventDefault(); post({ action: 'delete', note: why.value }, e.target.querySelector('button')); } }, h('label', { class: 'wide' }, h('span', {}, t.eWhy), why), h('p', { class: 'wide acts' }, h('button', { type: 'submit', class: 'btn quiet' }, t.cSend))));
+    fields.hidden = card.hidden = Boolean(member);
     root!.replaceChildren(kinds, which, ...(kept ? [h('p', { class: 'kept' }, t.eDraft, ' ', h('button', { type: 'button', class: 'btn quiet', onclick: () => { forget(); open(); } }, t.eDiscard))] : []), body, show, ...(drop ? [drop] : []));
   }
   draw();

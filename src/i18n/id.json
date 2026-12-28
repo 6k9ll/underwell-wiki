@@ -311,5 +311,15 @@
   "cMeHelp": "Muncul di halaman yang kamu perbaiki dan di halaman kredit.",
   "cShow": "Nama lain untuk ditampilkan",
   "cNoProfile": "Profil Roblox itu tidak ditemukan. Periksa tautan atau namanya.",
-  "startedHelp": "Merawatnya dengan bantuan semua orang di bawah."
+  "startedHelp": "Merawatnya dengan bantuan semua orang di bawah.",
+  "tMe": "Terverifikasi sebagai {n}. Perubahanmu langsung tayang. Menghapus entri tetap diperiksa dulu.",
+  "tAsk": "Profil ini milik kolaborator. Jika ini milikmu, verifikasi sekali dan perubahanmu akan langsung tayang.",
+  "tStart": "Verifikasi bahwa ini saya",
+  "tHow": "Tempel kata-kata ini di bagian Tentang pada profil Roblox-mu, simpan, lalu tekan Periksa. Setelah itu boleh dihapus.",
+  "tCheck": "Periksa",
+  "tOpen": "Buka profil saya",
+  "tNo": "Kata-katanya belum ada di profilmu. Simpan, tunggu beberapa detik, lalu coba lagi.",
+  "tOld": "Kata-kata ini sudah kedaluwarsa. Mulai lagi.",
+  "tOut": "Keluar",
+  "tLive": "Sudah tayang. Akan muncul di wiki sekitar dua menit lagi."
 }

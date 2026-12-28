@@ -311,5 +311,15 @@
   "cMeHelp": "Pojawia się na stronie, którą poprawisz, i na liście twórców.",
   "cShow": "Inna nazwa do wyświetlenia",
   "cNoProfile": "Nie znaleziono tego profilu Roblox. Sprawdź link lub nazwę.",
-  "startedHelp": "Dba o nią z pomocą wszystkich wymienionych niżej."
+  "startedHelp": "Dba o nią z pomocą wszystkich wymienionych niżej.",
+  "tMe": "Zweryfikowano jako {n}. Twoje zmiany są publikowane bez czekania. Usunięcie wpisu nadal jest najpierw sprawdzane.",
+  "tAsk": "Ten profil należy do współpracownika. Jeśli jest twój, zweryfikuj go raz, a twoje zmiany będą publikowane bez czekania.",
+  "tStart": "Potwierdź, że to ja",
+  "tHow": "Wklej te słowa w sekcji O mnie w swoim profilu Roblox, zapisz i naciśnij Sprawdź. Potem możesz je usunąć.",
+  "tCheck": "Sprawdź",
+  "tOpen": "Otwórz mój profil",
+  "tNo": "Tych słów nie ma jeszcze w twoim profilu. Zapisz, poczekaj kilka sekund i spróbuj ponownie.",
+  "tOld": "Te słowa wygasły. Zacznij od nowa.",
+  "tOut": "Wyloguj",
+  "tLive": "Opublikowano. Pojawi się na wiki za około dwie minuty."
 }

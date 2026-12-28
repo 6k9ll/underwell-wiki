@@ -311,5 +311,15 @@
   "cMeHelp": "Er erscheint auf der Seite, die du verbesserst, und bei den Mitwirkenden.",
   "cShow": "Anderer Anzeigename",
   "cNoProfile": "Dieses Roblox-Profil wurde nicht gefunden. Prüfe den Link oder den Namen.",
-  "startedHelp": "Pflegt es mit der Hilfe aller unten Genannten."
+  "startedHelp": "Pflegt es mit der Hilfe aller unten Genannten.",
+  "tMe": "Bestätigt als {n}. Deine Änderungen erscheinen ohne Wartezeit. Das Entfernen eines Eintrags wird weiterhin zuerst geprüft.",
+  "tAsk": "Dieses Profil gehört einem Mitarbeitenden. Wenn es deins ist, bestätige es einmal, dann erscheinen deine Änderungen ohne Wartezeit.",
+  "tStart": "Bestätigen, dass ich es bin",
+  "tHow": "Füge diese Wörter in den Info-Bereich deines Roblox-Profils ein, speichere und klicke auf Prüfen. Danach kannst du sie löschen.",
+  "tCheck": "Prüfen",
+  "tOpen": "Mein Profil öffnen",
+  "tNo": "Die Wörter stehen noch nicht in deinem Profil. Speichere, warte ein paar Sekunden und versuche es erneut.",
+  "tOld": "Diese Wörter sind abgelaufen. Fang von vorn an.",
+  "tOut": "Abmelden",
+  "tLive": "Veröffentlicht. In etwa zwei Minuten steht es im Wiki."
 }
