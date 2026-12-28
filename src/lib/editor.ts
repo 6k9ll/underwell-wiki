@@ -122,10 +122,12 @@ async function open() {
   const card = h('div', { class: 'meet', role: 'status' });
   let found: any, wait = 0, member: { id: number; name: string } | null = null;
   // Collaborators sign in with Discord (api/discord.js). From then on their changes go live without waiting.
+  // Whoever is signed in, or has just come back from Discord, sees the answer at the top of the page.
   const proof = h('div', { class: 'proof', id: 'me' }), result = query.get('discord');
+  document.querySelectorAll('.proof').forEach((x) => x.remove());
   let access: any = {};
   function prove() {
-    member = access.who ?? null; fields.hidden = card.hidden = Boolean(member);
+    member = access.who ?? null; proof.classList.toggle('in', Boolean(member)); const lead = document.querySelector<HTMLElement>('.intro-line'); if (lead) lead.hidden = Boolean(member); fields.hidden = card.hidden = Boolean(member);
     if (member) return proof.replaceChildren(h('p', { class: 'ok' }, t.tMe.replace('{n}', member.name)), h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn quiet', onclick: async () => { try { await fetch('/api/verify', { method: 'POST' }); } catch {} access.who = null; prove(); find(0); } }, t.tOut)));
     if (!access.discord) return proof.replaceChildren();
     const here = new URLSearchParams(query); here.delete('discord');
@@ -148,7 +150,7 @@ async function open() {
     }, ms);
   }
   let fields: HTMLElement = h('div');
-  fetch('/api/verify').then((res) => res.json()).then((a) => { access = a; prove(); if (result) proof.scrollIntoView({ block: 'center' }); }).catch(() => {});
+  fetch('/api/verify').then((res) => res.json()).then((a) => { access = a; prove(); if (member || result) root!.before(proof); if (result) { scrollTo(0, 0); proof.tabIndex = -1; proof.focus({ preventScroll: true }); } }).catch(() => {});
   find(0);
 
   async function post(body: any, btn: HTMLButtonElement) {
