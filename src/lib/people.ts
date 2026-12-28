@@ -28,7 +28,7 @@ export const of = (entry: string) => changes.filter((c) => c.entry === entry);
 const ids = people.flatMap((p) => p.id ?? []);
 for (let i = 0; i < ids.length; i += 50) try {
   const urls = await faces(ids.slice(i, i + 50));
-  await Promise.all(Object.entries(urls).map(async ([id, url]) => { people.find((p) => p.id === +id)!.face = `data:image/webp;base64,${(await sharp(await picture(url as string)).resize(112, 112).webp({ quality: 78 }).toBuffer()).toString('base64')}`; }));
+  await Promise.all(Object.entries(urls).map(async ([id, url]) => { people.find((p) => p.id === +id)!.face = `data:image/webp;base64,${(await sharp(await picture(url as string)).resize(150, 150).webp({ quality: 78 }).toBuffer()).toString('base64')}`; }));
 } catch (e) { console.warn(`Roblox pictures: ${(e as Error).message}`); }
 
 // 'npcs/duke' or 'guides' as [address, name]; undefined when the entry is no longer there.

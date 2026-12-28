@@ -29,14 +29,26 @@ const active = (await getCollection('codes')).filter((c) => c.data.active).lengt
 const seo = s.id === 'codes'
   ? { full: fill(t.seoCodes, { m: new Intl.DateTimeFormat(place, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(day) }), description: fill(t.seoCodesDesc, { n: active, d: new Intl.DateTimeFormat(place, { dateStyle: 'long', timeZone: 'UTC' }).format(day) }) }
   : { description: s.id === 'contribute' ? t.cLead : summary };
+// Credits: 0 the game, 1 heading, 2 what this wiki is, then thanks and how to ask for a change.
+const credits = s.id === 'credits' ? entry!.body!.split('\n').filter(Boolean) : [];
 const heads = ores.filter((o) => o.data.head && o.data.material).sort((a, b) => b.data.head!.power - a.data.head!.power);
 const power = Math.max(...heads.map((o) => o.data.head!.power));
 ---
 <Page lang={lang} title={s.id === 'codes' ? t.codesTitle : pick(s.data.name, lang)} path={s.id} wide={s.id === 'races'} {...seo}>
   {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} expired /><p class="grow"><a class="btn quiet" href={editor(lang, 'codes')}>{t.eAddCode}</a></p></Fragment>}
-  {s.id === 'credits' && <ul class="links"><li><a href={GROUP}><b>PICKHELM</b><span>{t.group}</span></a></li><li><a href={GAME}><b>Underwell</b><span>{t.play}</span></a></li><li><a href={DISCORD}><b>Discord</b><span>{t.discord}</span></a></li></ul>}
+  {s.id === 'credits' && (
+    <section class="makers-of">
+      <img src="/img/art/sunwell.webp" alt="" />
+      <div>
+        <b>PICKHELM</b>
+        <p set:html={credits[0]} />
+        <p class="acts"><a class="btn" href={GAME}>{t.play}</a><a class="btn quiet" href={GROUP}>{t.group}</a><a class="btn quiet" href={DISCORD}>{t.discord}</a></p>
+      </div>
+    </section>
+  )}
+  {s.id === 'credits' && <p class="motto">{credits[2]}</p>}
   {s.id === 'relics' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><Relics lang={lang} /></Fragment>}
-  {Content && s.id !== 'races' && <div class={`prose p-${s.id}`}><Content /></div>}
+  {Content && !['races', 'credits'].includes(s.id) && <div class={`prose p-${s.id}`}><Content /></div>}
   {s.id === 'quests' && (
     <Fragment>
       <Quests list={quests} lang={lang} giver />
@@ -44,6 +56,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
     </Fragment>
   )}
   {s.id === 'credits' && <People lang={lang} />}
+  {s.id === 'credits' && <Fragment><h2>{credits[1].slice(3)}</h2><div class="fine">{credits.slice(3).map((line) => <p>{line}</p>)}</div></Fragment>}
   {s.id === 'credits' && <p class="grow"><a class="btn quiet" href={report(link(lang, s.id))}>{t.report}</a></p>}
   {s.id === 'pickaxes' && (
     <Fragment>

@@ -15,27 +15,28 @@ const groups = [[t.started, '', team.filter((m) => m.data.started), true], [t.te
 const latest = changes.flatMap((c) => { const to = page(c.entry, lang); return to ? [{ c, to }] : []; }).slice(0, 8);
 ---
 {groups.map(([title, help, list, first]) => list.length > 0 && <Fragment>
-<h2>{title}</h2>
-{help && <p>{help}</p>}
-<ul class:list={['crowd', { first }]}>
-  {list.map(({ id, data: m }) => (
-    <li>
-      <Avatar person={member(id)} size={64} />
-      <div>
-      <b>{m.name}</b>
-      {m.started && <small>{t.startedHelp}</small>}
-      {m.discord && <button class="copy-tag" data-copy={m.discord} data-toast={t.copied} title={t.copy}>Discord: {m.discord}<i aria-hidden="true"></i></button>}
-      </div>
-    </li>
-  ))}
-</ul>
+  <h2>{title}</h2>
+  {help && <p>{help}</p>}
+  <ul class:list={['lit', { first }]}>
+    {list.map(({ id, data: m }) => (
+      <li>
+        <i class="hang" aria-hidden="true"></i>
+        <Avatar person={member(id)} size={first ? 128 : 104} />
+        <div>
+          <b>{m.name}</b>
+          {m.started && <small>{t.startedHelp}</small>}
+          {m.discord && <button class="copy-tag" data-copy={m.discord} data-toast={t.copied} title={`${t.copy}: Discord`}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" role="img" aria-label="Discord"><path d="M4 4h16v12h-6l-4 4v-4H4zM8 9v2h2V9zm6 0v2h2V9z" fill-rule="evenodd" /></svg>{m.discord}<i aria-hidden="true"></i></button>}
+        </div>
+      </li>
+    ))}
+  </ul>
 </Fragment>)}
 <h2>{t.peopleTitle}</h2>
 <p>{t.peopleHelp}</p>
 {community.length > 0 && <ul class="crowd">
   {community.map((p) => (
     <li>
-      <Avatar person={p} size={64} />
+      <Avatar person={p} size={56} />
       <div>
       <b>{p.name}</b>
       <small>{fill(t.nChanges, { n: p.n })}</small>
