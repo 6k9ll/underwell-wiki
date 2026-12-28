@@ -7,9 +7,8 @@ import { pagesLoader } from './lib/pages';
 const text = z.string();
 const from = (name: string) => glob({ pattern: '*.yaml', base: `src/data/${name}`, generateId: ({ entry }) => entry.replace(/\.yaml$/, '') });
 const order = z.number().default(999);
-// Pictures: address on the wiki, such as /img/wiki/duke.webp (the file is in public/img/wiki). by: people who sent the information.
+// Pictures: address on the wiki, such as /img/wiki/duke.webp (the file is in public/img/wiki).
 const img = z.string().optional();
-const by = z.array(z.string()).default([]);
 
 const ores = defineCollection({
   loader: from('ores'),
@@ -22,16 +21,16 @@ const ores = defineCollection({
     drops: z.object({ item: z.string(), qty: z.string() }).optional(),
     refine: z.object({ by: z.enum(['smelt', 'cut']), into: z.string(), needs: z.number() }).optional(),
     head: z.object({ tier: z.number(), power: z.number() }).optional(),
-    handle: z.number().optional(), fuel: z.number().optional(), price: z.number().optional(), img, by,
+    handle: z.number().optional(), fuel: z.number().optional(), price: z.number().optional(), img,
   }),
 });
 const creatures = defineCollection({
   loader: from('creatures'),
-  schema: z.object({ order, name: text, zones: z.array(z.string()).default([]), effect: z.string().optional(), about: text, survive: text, img, by }),
+  schema: z.object({ order, name: text, zones: z.array(z.string()).default([]), effect: z.string().optional(), about: text, survive: text, img }),
 });
 const sections = defineCollection({
   loader: from('sections'),
-  schema: z.object({ order, group: z.enum(['world', 'gear', 'progress', 'news']), status: z.enum(['ready', 'partial', 'empty']), image: z.string().optional(), icon: z.string(), scene: z.string(), name: text }),
+  schema: z.object({ order, group: z.enum(['world', 'gear', 'progress', 'news']), icon: z.string(), scene: z.string(), name: text }),
 });
 const named = (name: string) => defineCollection({ loader: from(name), schema: z.object({ name: text }) });
 const items = named('items');
@@ -58,7 +57,7 @@ const places = defineCollection({
   loader: from('places'),
   schema: z.object({
     order, half, name: z.string().optional(), zone: z.string().optional(), depth: z.array(z.number()).min(1).max(2).optional(),
-    at: z.tuple([z.number(), z.number()]).optional(), rough: flag, left: flag, players: flag, xyz, img, beasts: z.array(z.string()).default([]), text, tips, by,
+    at: z.tuple([z.number(), z.number()]).optional(), rough: flag, left: flag, players: flag, xyz, img, beasts: z.array(z.string()).default([]), text, tips,
     // stations: things to use there; `to` is the page that explains them.
     stations: z.array(z.object({ name: text, img: z.string(), text, to: z.string() })).default([]), shots: z.array(z.object({ img: z.string(), text })).default([]),
   }),
@@ -66,7 +65,7 @@ const places = defineCollection({
 const npcs = defineCollection({
   loader: from('npcs'),
   schema: z.object({
-    order, name: z.string(), half, place: z.string().optional(), visitor: flag, rough: flag, left: flag, players: flag, xyz, img, text, tips, by,
+    order, name: z.string(), half, place: z.string().optional(), visitor: flag, rough: flag, left: flag, players: flag, xyz, img, text, tips,
     at: z.tuple([z.number(), z.number()]).optional(), shots: z.array(z.object({ img: z.string(), text })).default([]),
     // also: other places where the same person stands. talk: what they answer, summed up in our own words.
     also: z.array(z.object({ place: z.string(), xyz, rough: flag })).default([]), talk: z.array(z.object({ ask: text, says: text })).default([]),
@@ -77,7 +76,7 @@ const quests = defineCollection({
   loader: from('quests'),
   schema: z.object({
     order, name: text, npc: z.string(), with: z.array(z.string()).default([]), asks: text, needs: text.optional(), level: z.number().optional(),
-    coins: z.number().optional(), xp: z.number().optional(), reward: text.optional(), players: flag, tips, by,
+    coins: z.number().optional(), xp: z.number().optional(), reward: text.optional(), players: flag, tips,
     // Race trials: the race they raise and the tier they give (1 awakened, 2 tempered, 3 ascended, 4 bonded).
     race: z.string().optional(), tier: z.number().min(1).max(4).optional(),
     steps: z.array(z.object({ text, img, xyz, tip: text.optional() })).default([]),

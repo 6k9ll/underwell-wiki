@@ -1,6 +1,5 @@
 order: 20
 group: news
-status: ready
 scene: /img/art/key.webp
 name: Codes
 icon: /img/icons/codes.webp

@@ -1,6 +1,5 @@
 order: 19
 group: news
-status: ready
 scene: /img/scenes/library.webp
 name: Updates
 icon: /img/icons/updates.webp

@@ -34,7 +34,8 @@ Every entry is one file, `src/data/<collection>/<id>.yaml`, and its name is part
 | Colour of each ore, creature and section | `src/data/colors.json` |
 | Colours and layout; interactive parts | `src/styles/wiki.css`, `public/wiki.js` |
 | Fields of the public editor | `src/lib/forms.js` (used by the form and by `api/propose.js`) |
-| Fields of the owner panel | `.pages.yml` |
+| Collaborators whose changes go live at once | `api/_lib/trust.js` |
+| People and changes on the credits page | `src/data/team/`, `src/data/contributions/` |
 
 `pnpm check` finds missing pictures and says what has no translation yet (`pnpm check --list` shows each text).
 
@@ -43,7 +44,7 @@ Every entry is one file, `src/data/<collection>/<id>.yaml`, and its name is part
 - `xyz: [-88, 1808, 51]` are the coordinates from the game's screen. In Sunwell the pin moves there by itself. `rough: true` means approximate.
 - Depths are written without the minus sign; the pages add it.
 - `at` puts a place's sign (or a person, when the drawing needs it) on its map: `[x, z]` in Sunwell, `[position across the drawing, depth]` in Underwell. One pixel of the drawing is one unit of the game.
-- `left: true` puts the label on the left of the pin. `visitor: true` means that person comes and goes. `players: true` shows "From player guides". `by` is the list of people to thank.
+- `left: true` puts the label on the left of the pin. `visitor: true` means that person comes and goes. `players: true` shows "From player guides".
 - `sells` lists kinds from `gear`, or `from:<name>` for relics that come from someone. `levels` is the name used in `unlocks`.
 
 ## Add an update
@@ -60,22 +61,28 @@ The countdown date is `data-until` in `src/pages/[lang]/index.astro`.
 - To add a language, follow the steps at the top of `src/i18n/ui.ts`.
 
 ## Publish
-The site is built with `pnpm build` into `dist`. Any static host works: import this repository and it is rebuilt after every push. Set your address in `astro.config.mjs`.
+Vercel builds the site from `main` after every push, in about two minutes. If a build fails, the last good version stays online. The address is in `astro.config.mjs`; change it there if the wiki moves to a domain of its own.
 
 ## Contributions
-- **Editor for everyone** (`/contribute/edit/`): quests with steps and screenshots, NPCs, places, creatures, ores and codes, with no account. `api/propose.js` checks what arrives, saves the pictures again as WebP and opens a pull request. **Merge** publishes it and **Close** discards it.
-- **Trusted collaborators**: the people in `api/_lib/trust.js` sign in with Discord in the editor (`api/discord.js`). Their changes are then merged at once; removing an entry still waits for the owner. Take someone out of that list to stop it. Needs `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` in Vercel, and `https://underwell-wiki.vercel.app/api/discord` as redirect in the Discord application.
-- **Credits**: a proposal with a name or a Roblox profile carries a small file in `src/data/contributions/`. Merging it shows that person on the page they changed and on the credits page. For help that came another way, add a file there by hand. The people who run the wiki are in `src/data/team/`. Pictures come from Roblox on each build (`src/lib/people.ts`).
+Everything is sent from the wiki itself; nobody needs a GitHub account.
+- **Editor** (`/contribute/edit/`): quests with steps and screenshots, NPCs, places, creatures, ores and codes. `api/propose.js` checks what arrives, saves the pictures again as WebP and opens a pull request. **Merge** publishes it and **Close** discards it.
 - **Short message** (`/contribute/`): `api/report.js` opens an issue with the label `info`.
-- Both need `REPORT_TOKEN` in Vercel (Settings, Environment Variables): a fine-grained GitHub token limited to this repository, with Contents, Issues and Pull requests set to read and write. Never put it in a file. Until it is set, the editor keeps the draft on the reader's device.
-- **Owner panel**: [Pages CMS](https://app.pagescms.org) with `.pages.yml`. It saves straight to `main`, so invite only people you trust.
-- `.github/workflows/check.yml` builds every proposal before you accept it. If a build fails, the last good version stays online.
+- **Collaborators**: the people in `api/_lib/trust.js` sign in with Discord (`api/discord.js`) and their changes are published at once. Removing an entry still waits for the owner. Take someone out of that list to stop it.
+- **Credits**: a proposal with a name or a Roblox profile carries a small file in `src/data/contributions/`. Once published, that person appears on the page they changed and on the credits page. For help that came another way, add a file there by hand. Pictures come from Roblox on each build (`src/lib/people.ts`).
+- `.github/workflows/check.yml` builds every proposal before you accept it.
+
+Settings in Vercel (Settings, Environment Variables). Never put them in a file:
+
+| Name | What it is |
+|---|---|
+| `REPORT_TOKEN` | Fine-grained GitHub token limited to this repository, with Contents, Issues and Pull requests set to read and write |
+| `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | From the Discord application, with `https://underwell-wiki.vercel.app/api/discord` as redirect |
 
 ## Visits
 Vercel Web Analytics counts visits (`<Analytics />` in `src/layouts/Base.astro`). See them in the Analytics tab of the project on Vercel.
 
 ## Search engines
-- After checking the codes, change `CHECKED` in `src/lib/wiki.ts` to that day. The month in the title of the codes page and the date in its text come from there. Update `codesDate` in `src/i18n/*.json` too.
+- After checking the codes, change `CHECKED` in `src/lib/wiki.ts` to that day. Every "last checked" date on the site, in all languages, comes from there.
 - `sitemap.xml` and `robots.txt` are made on every build.
 - `GOOGLE` in `src/lib/wiki.ts` holds the Google Search Console code.
 - `scripts/indexnow.mjs` tells Bing and others which pages changed; it runs by itself after each change (`.github/workflows/indexnow.yml`).

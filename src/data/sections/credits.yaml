@@ -1,6 +1,5 @@
 order: 21
 group: news
-status: ready
 scene: /img/art/key.webp
 name: Credits
 icon: /img/icons/credits.webp

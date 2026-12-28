@@ -1,5 +1,5 @@
-// Receives the short message on /contribute/ and opens an issue in the repository, so readers do not need a GitHub account.
-// Needs REPORT_TOKEN (see README.md). Without it the form offers GitHub instead.
+// Receives the short message on /contribute/ and opens an issue in the repository, so nobody needs a GitHub account.
+// Needs REPORT_TOKEN (see README.md).
 import { parse, users } from '../src/lib/roblox.js';
 import { json, text, safe, quote, foreign, bot, tooMany, github } from './_lib/web.js';
 const KINDS = { missing: 'Missing information', wrong: 'Something is wrong', words: 'Translation', other: 'Something else' };

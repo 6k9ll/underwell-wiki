@@ -1,6 +1,5 @@
 order: 5
 group: world
-status: ready
 scene: /img/scenes/glow-cavern.webp
 name: Ores and blocks
 icon: /img/icons/ores.webp

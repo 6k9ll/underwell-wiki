@@ -1,6 +1,5 @@
 order: 15
 group: progress
-status: ready
 scene: /img/art/gate.webp
 name: Quests
 icon: /img/icons/quests.webp

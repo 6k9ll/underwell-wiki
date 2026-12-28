@@ -40,7 +40,7 @@ const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id
       </Fragment>}
       {missing.length > 0 && <aside class="missing"><h2 data-skip>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, `${p.half}/${place.id}`))}>{t.report}</a></aside>}
       {p.players && <p class="note">{t.fromPlayers}</p>}
-      <Authors entry={`places/${place.id}`} lang={lang} by={p.by} href={link(lang, `${p.half}/${place.id}`)} />
+      <Authors entry={`places/${place.id}`} lang={lang} href={link(lang, `${p.half}/${place.id}`)} />
     </div>
   </div>
   <Pager lang={lang} list={list} id={place.id} base={p.half} />

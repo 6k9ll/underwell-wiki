@@ -5,7 +5,7 @@ import Depths from '../../components/Depths.astro';
 import Bestiary from '../../components/Bestiary.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, type Lang } from '../../i18n/ui';
-import { npcs, face, langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, GAME, GROUP } from '../../lib/wiki';
+import { npcs, face, langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, checked, GAME, GROUP } from '../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
@@ -33,7 +33,7 @@ const quick = [['guides', cut('trader')], ['ores', cut('ruby')], ['npcs', face(n
       <div class="codebox">
         <h2>{t.codesTitle}</h2>
         <Codes lang={lang} />
-        <p class="note">{t.codesDate}</p>
+        <p class="note">{checked(t.codesDate, lang)}</p>
       </div>
       <div class="news">
         <h2>{t.latest}</h2>

@@ -1,7 +1,7 @@
 ---
-// What to add (each opens its form in contribute/edit.astro) and a short message for anything else. The message posts to api/report.js; if that fails it offers GitHub with the same text.
+// What to add (each opens its form in contribute/edit.astro) and a short message for anything else. The message posts to api/report.js. Collaborators can sign in at the end.
 import { ui, type Lang } from '../i18n/ui';
-import { REPO, editor, icon } from '../lib/wiki';
+import { editor, icon } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const adds = [['quests', t.aQuest, 'quests'], ['npcs', t.aNpc, 'npcs'], ['places', t.aPlace, 'underwell'], ['creatures', t.aCreature, 'creatures'], ['ores', t.aOre, 'ores'], ['codes', t.aCode, 'codes']];
@@ -12,7 +12,7 @@ const kinds = [['missing', t.kMissing], ['wrong', t.kWrong], ['words', t.kWords]
 <ul class="adds">{adds.map(([k, l, i]) => <li><a href={editor(lang, k)}><img src={icon(i)} alt="" width="44" height="44" /><b>{l}</b></a></li>)}</ul>
 <h2>{t.eTell}</h2>
 <p>{t.eTellHelp}</p>
-<form class="send" id="send" data-repo={REPO} data-short={t.cShort} data-fail={t.cFail} data-lang={lang}>
+<form class="send" id="send" data-short={t.cShort} data-fail={t.eFailed} data-lang={lang}>
   <label class="wide"><span>{t.cPage}</span><input name="page" value={`/${lang}/`} required maxlength="120" pattern="/[A-Za-z0-9_\\/\\-]*" /></label>
   <fieldset class="wide"><legend>{t.cKind}</legend><div class="picks">{kinds.map(([k, l], i) => <label><input type="radio" name="kind" value={k} checked={i === 0} /><span>{l}</span></label>)}</div></fieldset>
   <label class="wide"><span>{t.cDetails}</span><textarea name="details" rows="6" required minlength="10" maxlength="3000" placeholder={t.cHint}></textarea></label>
@@ -29,10 +29,10 @@ const kinds = [['missing', t.kMissing], ['wrong', t.kWrong], ['words', t.kWords]
   </fieldset>
   <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
   <p class="note wide">{t.cPublic}</p>
-  <p class="wide acts"><button class="btn" type="submit" data-busy={t.cSending}>{t.cSend}</button><a class="btn quiet" id="send-github" href={`${REPO}/issues/new?template=info.yml`} target="_blank" rel="noopener" hidden>{t.cGithub}</a></p>
+  <p class="wide acts"><button class="btn" type="submit" data-busy={t.cSending}>{t.cSend}</button></p>
   <p class="wide status" id="send-status" role="status"></p>
 </form>
 <div class="sent" id="sent" hidden tabindex="-1"><p>{t.cThanks}</p><button class="btn quiet" data-again>{t.cMore}</button></div>
-<h2>{t.cBigger}</h2>
-<p>{t.cEdit}</p>
-<p><a class="btn quiet" href={`${REPO}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener">{t.cGuide}</a></p>
+<h2>{t.teamTitle}</h2>
+<p>{t.tAsk}</p>
+<p><a class="btn quiet" href={`/api/discord?back=${encodeURIComponent(editor(lang, 'quests'))}`} data-astro-reload>{t.tDiscord}</a></p>

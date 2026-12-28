@@ -28,7 +28,7 @@ const place = lang === 'en' ? 'en-GB' : lang;
 const active = (await getCollection('codes')).filter((c) => c.data.active).length;
 const seo = s.id === 'codes'
   ? { full: fill(t.seoCodes, { m: new Intl.DateTimeFormat(place, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(day) }), description: fill(t.seoCodesDesc, { n: active, d: new Intl.DateTimeFormat(place, { dateStyle: 'long', timeZone: 'UTC' }).format(day) }) }
-  : { description: s.id === 'contribute' ? t.cLead : summary };
+  : { description: s.id === 'contribute' ? t.eLead : summary };
 // Credits: 0 the game, 1 heading, 2 what this wiki is, then thanks and how to ask for a change.
 const credits = s.id === 'credits' ? entry!.body!.split('\n').filter(Boolean) : [];
 const heads = ores.filter((o) => o.data.head && o.data.material).sort((a, b) => b.data.head!.power - a.data.head!.power);

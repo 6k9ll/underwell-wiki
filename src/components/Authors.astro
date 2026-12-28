@@ -1,16 +1,15 @@
 ---
 // Who added this page, then everyone who improved it (once each, latest first), with an invitation to do the same.
 import { ui, type Lang } from '../i18n/ui';
-import { fill, report } from '../lib/wiki';
+import { formOf, report } from '../lib/wiki';
 import { of } from '../lib/people';
 import Avatar from './Avatar.astro';
-const { entry, lang, by = [], href } = Astro.props as { entry: string; lang: Lang; by?: string[]; href: string };
+const { entry, lang, href } = Astro.props as { entry: string; lang: Lang; href: string };
 const t = ui[lang];
 const all = of(entry), added = all.filter((c) => c.did === 'add').at(-1);
 const editors = all.filter((c, i) => c !== added && all.findIndex((x) => x !== added && x.person === c.person) === i);
 const list = [...(added ? [added] : []), ...editors.slice(0, 8)];
 const day = (d: Date) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(d);
-const older = by.filter((n) => !list.some((c) => c.person.name.toLowerCase() === n.toLowerCase()));
 const row = (c: (typeof list)[number]) => ({ c, parts: (c.did === 'add' ? t.didAdd : t.didEdit).split('{n}') });
 ---
 <section class="authors">
@@ -19,6 +18,5 @@ const row = (c: (typeof list)[number]) => ({ c, parts: (c.did === 'add' ? t.didA
   {list.length > 0 && (
     <ol>{list.map(row).map(({ c, parts }) => <li><Avatar person={c.person} size={36} /><span>{parts[0]}<b>{c.person.name}</b>{parts[1]}</span><time datetime={c.date.toISOString().slice(0, 10)}>{day(c.date)}</time></li>)}</ol>
   )}
-  {older.length > 0 && <p>{fill(t.eBy, { n: older.join(', ') })}</p>}
-  <p class="ask">{t.authorsHelp} <a href={report(href)}>{t.eEdit}</a></p>
+  <p class="ask">{t.authorsHelp} <a href={report(href)}>{formOf(href.split('/').slice(2).join('/')) ? t.eEdit : t.report}</a></p>
 </section>

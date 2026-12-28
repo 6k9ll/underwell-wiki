@@ -10,7 +10,7 @@ import '@fontsource/exo-2/600.css';
 import '../styles/wiki.css';
 import { ui, languages, langs, type Lang } from '../i18n/ui';
 import { seo, entry } from '../i18n/seo';
-import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, source, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
+import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, checked, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
 interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean; hidden?: boolean; full?: string }
 const { lang, title, path = '', description, accent, missing, hidden, full } = Astro.props;
 const t = ui[lang];
@@ -105,7 +105,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
             <div>
               <a class="brand" href={link(lang)}><img src="/img/icons/wordmark.webp" alt="Underwell" width="740" height="168" /><span>Wiki</span></a>
               <p>{t.legal}</p>
-              <p>{t.source}</p>
+              <p>{checked(t.source, lang)}</p>
             </div>
             <nav aria-label={t.official}>
               <h2>{t.official}</h2>
@@ -113,7 +113,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
             </nav>
             <nav aria-label={t.wiki}>
               <h2>{t.wiki}</h2>
-              <a href={report(link(lang, path))}>{t.report}</a><a href={source(path)} target="_blank" rel="noopener">{t.editPage}</a><a href={link(lang, 'credits')}>{pick(sections.find((x) => x.id === 'credits')!.data.name, lang)}</a><a href={link(lang, 'updates')}>{pick(sections.find((x) => x.id === 'updates')!.data.name, lang)}</a>
+              <a href={report(link(lang, path))}>{t.report}</a><a href={link(lang, 'credits')}>{pick(sections.find((x) => x.id === 'credits')!.data.name, lang)}</a><a href={link(lang, 'updates')}>{pick(sections.find((x) => x.id === 'updates')!.data.name, lang)}</a>
             </nav>
           </div>
         </footer>

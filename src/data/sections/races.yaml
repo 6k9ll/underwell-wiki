@@ -1,6 +1,5 @@
 order: 12
 group: progress
-status: ready
 scene: /img/art/key.webp
 name: Races
 icon: /img/icons/races.webp

@@ -15,7 +15,7 @@ const options = {
   kinds: (['ore', 'gem', 'ground', 'unknown'] as const).map((k) => [k, t[k]]),
   rarities: (['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret'] as const).map((k) => [k, t[`q-${k}`]]),
 };
-const words = Object.fromEntries(Object.entries(t).filter(([k]) => /^[efact][A-Z]/.test(k) || ['copy', 'copied', 'coords', 'world', 'depth', 'portrait', 'picture', 'survive', 'type', 'rarity', 'toughness', 'xp', 'price', 'reward', 'fromPlayers', 'goodToKnow'].includes(k)));
+const words = Object.fromEntries(Object.entries(t).filter(([k]) => /^[efact][A-Z]/.test(k) || ['copy', 'copied', 'openPage', 'coords', 'world', 'depth', 'portrait', 'picture', 'survive', 'type', 'rarity', 'toughness', 'xp', 'price', 'reward', 'fromPlayers', 'goodToKnow'].includes(k)));
 ---
 <Page lang={lang} title={t.eTitle} path="contribute/edit" hidden wide>
   <p class="intro-line">{t.eLead}</p>

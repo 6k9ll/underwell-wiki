@@ -1,14 +1,17 @@
 # Helping with the wiki
 
-You can help in any language.
+You can help in any language, and you do not need a GitHub account.
 
-## Without an account
-Press **Edit this page** on any quest, NPC, place, creature or ore, or open **Contribute** to add something new. A quest can have as many steps as you need, each with its screenshot, coordinates and tip. What you send becomes a public proposal here and is checked before it goes on the wiki.
+- **Fix something**: press **Edit this page** on any quest, NPC, place, creature or ore.
+- **Add something new**: open [Contribute](https://underwell-wiki.vercel.app/en/contribute/). A quest can have as many steps as you need, each with its screenshot, coordinates and tip.
+- **Anything else**: send a short message from the same page.
 
-## With a GitHub account
-Press "Edit this page on GitHub" at the bottom of a page, change the file and propose the change. Every entry is one file: `src/data/<collection>/<id>.yaml`. The text of each section is in `src/content/pages/en/` and the translations are in `src/i18n/data/<language>.json`.
+What you send is public and is checked before it goes on the wiki. Changes from the wiki's collaborators, who sign in with Discord, are published at once.
 
 ## Please
 - Send only what you have seen in the game, or say where it comes from.
 - Use your own screenshots and hide other players' names.
-- Do not include personal details: everything here is public.
+- Do not include personal details.
+
+## Code
+See [README.md](README.md) for how the project is organised, and run `pnpm build` and `pnpm check` before you open a pull request.

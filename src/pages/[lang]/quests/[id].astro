@@ -43,7 +43,7 @@ const others = q.with.map((id) => npcs.find((n) => n.id === id)).filter((n) => n
           ))}</ol>
         : <aside class="missing"><h2 data-skip>{t.eNoSteps}</h2><a href={report(link(lang, `quests/${quest.id}`))}>{t.eAddSteps}</a></aside>}
       {q.players && <p class="note">{t.fromPlayers}</p>}
-      <Authors entry={`quests/${quest.id}`} lang={lang} by={q.by} href={link(lang, `quests/${quest.id}`)} />
+      <Authors entry={`quests/${quest.id}`} lang={lang} href={link(lang, `quests/${quest.id}`)} />
     </div>
   </div>
   <Pager lang={lang} list={quests} id={quest.id} base="quests" />

@@ -109,7 +109,8 @@ export async function POST(request) {
       live = await github(`pulls/${pull.number}/merge`, { merge_method: 'squash', sha: commit.sha, commit_title: `${title} (${who.name})` }, 'PUT').then((m) => Boolean(m.merged), () => false);
     }
     if (live) await github(`git/refs/heads/${branch}`, undefined, 'DELETE').catch(() => {});
-    return json(200, { ok: true, live, url: pull.html_url });
+    const page = d.type === 'codes' ? 'codes/' : d.id ? `${d.type === 'places' ? set.half ?? was.half : d.type}/${id}/` : undefined;
+    return json(200, { ok: true, live, page, url: pull.html_url });
   } catch (e) {
     if (e instanceof Wrong) return json(400, { error: e.why, field: e.key });
     console.error(e.message); return json(502, { error: 'github' });

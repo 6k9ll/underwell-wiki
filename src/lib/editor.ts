@@ -160,7 +160,7 @@ async function open() {
     btn.disabled = false; btn.textContent = label;
     if (res?.ok && ans.ok) {
       forget(); try { localStorage.setItem('uw-nick', extra.nick); localStorage.setItem('uw-roblox', extra.roblox ?? ''); } catch {}
-      const done = h('div', { class: 'sent', tabindex: '-1' }, h('p', {}, ans.live ? t.tLive : t.eSent), h('div', { class: 'acts' }, ans.url && h('a', { class: 'btn', href: ans.url, target: '_blank', rel: 'noopener' }, t.eSee), h('button', { type: 'button', class: 'btn quiet', onclick: () => open() }, t.cMore)));
+      const done = h('div', { class: 'sent', tabindex: '-1' }, h('p', {}, ans.live ? t.tLive : t.eSent), h('div', { class: 'acts' }, ans.live ? ans.page && h('a', { class: 'btn', href: `/${document.documentElement.lang}/${ans.page}` }, t.openPage) : ans.url && h('a', { class: 'btn', href: ans.url, target: '_blank', rel: 'noopener' }, t.eSee), h('button', { type: 'button', class: 'btn quiet', onclick: () => open() }, t.cMore)));
       root!.replaceChildren(done); done.focus(); return;
     }
     if (ans.field) root!.querySelector(`[data-key="${ans.field}"]`)?.classList.add('bad');

@@ -1,6 +1,5 @@
 order: 7
 group: gear
-status: ready
 scene: /img/scenes/glow-cavern.webp
 name: Drill
 icon: /img/icons/drill.webp

@@ -1,6 +1,5 @@
 order: 18
 group: news
-status: ready
 scene: /img/scenes/sunwell-winter.webp
 name: Events
 icon: /img/icons/events.webp

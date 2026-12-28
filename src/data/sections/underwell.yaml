@@ -1,6 +1,5 @@
 order: 2
 group: world
-status: partial
 scene: /img/art/gate.webp
 name: Underwell
 icon: /img/icons/underwell.webp

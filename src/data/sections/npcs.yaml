@@ -1,7 +1,5 @@
 order: 3
 group: world
-status: ready
-image: /img/wiki/hook.webp
 scene: /img/scenes/market.webp
 name: NPCs
 icon: /img/icons/npcs.webp

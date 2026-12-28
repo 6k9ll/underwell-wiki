@@ -427,10 +427,7 @@
     try { ok = (await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, seconds: (Date.now() - opened) / 1e3 }) })).ok; } catch {}
     btn.disabled = false; btn.textContent = label;
     if (ok) { try { localStorage.setItem('uw-roblox', d.roblox); localStorage.setItem('uw-nick', d.nick); } catch {} f.hidden = true; $('sent').hidden = false; f.reset(); return $('sent').focus(); }
-    const spot = ['x', 'y', 'z'].some((k) => d[k]) ? ['x', 'y', 'z'].map((k) => `${k} ${d[k] || '?'}`).join(', ') : '', a = $('send-github');
-    const kinds = { missing: 'Missing information', wrong: 'Something is wrong', words: 'Translation', other: 'Something else' };
-    a.href = `${f.dataset.repo}/issues/new?${new URLSearchParams({ template: 'info.yml', page: d.page, kind: kinds[d.kind], coords: spot, details: [d.details, d.link].filter(Boolean).join('\n\n').slice(0, 4000) })}`;
-    a.hidden = false; status.textContent = f.dataset.fail; a.focus();
+    status.textContent = f.dataset.fail;
   }
   document.addEventListener('submit', (e) => { if (e.target.id === 'send') { e.preventDefault(); send(e.target); } });
 

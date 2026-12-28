@@ -5,12 +5,11 @@ import colors from '../data/colors.json';
 
 export const GAME = 'https://www.roblox.com/games/92696620593560/Underwell';
 export const GROUP = 'https://www.roblox.com/communities/734359111';
-// Date of the last check of the codes, shown in titles and texts for search engines.
+// Day the codes and the data were last checked. Every date of that kind on the site comes from here.
 export const CHECKED = '2026-12-27';
 // Code from Google Search Console (Settings, Ownership, HTML tag). Leave empty until you have it.
 export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
-export const REPO = 'https://github.com/6k9ll/underwell-wiki';
 // Entries that have their own form on /contribute/edit/ (see forms.js).
 export const formOf = (path: string) => {
   const [top, id] = path.split('/'), type = ({ sunwell: 'places', underwell: 'places' } as Record<string, string>)[top] ?? top;
@@ -22,14 +21,10 @@ export const report = (path: string) => {
   const [, lang, ...rest] = path.split('/'), f = formOf(rest.join('/'));
   return f ? editor(lang as Lang, f.type, `&id=${f.id}`) : `/${lang}/contribute/?page=${path}#send`;
 };
-// The file behind each page, to edit it on GitHub.
-export const source = (path: string) => {
-  const [top, id] = path.split('/'), type = formOf(path)?.type ?? (top === 'races' && id ? 'races' : '');
-  if (type) return `${REPO}/edit/main/src/data/${type}/${id}.yaml`;
-  return top === 'codes' ? `${REPO}/tree/main/src/data/codes` : top && !['contribute', 'npcs', 'ores', 'creatures', 'sunwell', 'underwell'].includes(top) ? `${REPO}/edit/main/src/content/pages/en/${top}.md` : `${REPO}/blob/main/CONTRIBUTING.md`;
-};
 export const pick = tr;
 export const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+// Puts the date of the last check into a text that has {d}.
+export const checked = (s: string, lang: Lang) => fill(s, { d: new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(CHECKED)) });
 export const link = (lang: Lang, path = '') => `/${lang}/${path ? path + '/' : ''}`;
 export const langPaths = () => langs.map((lang) => ({ params: { lang } }));
 
@@ -102,7 +97,6 @@ export function stats(o: Ore, lang: Lang): [string, string][] {
   ];
   return rows.filter((r): r is [string, string] => Boolean(r[1]));
 }
-
 
 export const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
 export const npcs = (await getCollection('npcs')).sort((a, b) => a.data.order - b.data.order);
