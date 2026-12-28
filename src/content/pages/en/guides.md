@@ -18,4 +18,17 @@
 | Ability | T |
 | Settings | M |
 
-On a controller, RT swings, LT is the heavy blow, Y opens the pack and B goes back.
+|Controller binds|
+| Swing | RT |
+| Heavy Swing | LT |
+| Pack | Y or up on D-pad |
+| Back-out | B |
+| Drop item | Down on D-pad |
+| Pick up item | X |
+| Refuel lantern | Right on D-pad |
+| Character | While in the inventory menu, press RT |
+| Race | Y then RS |
+| Relic ability | Left on D-pad |
+| Race ability | B |
+| Settings are in the settings tab at the top left of your screen |
+| Open cursor | Select (the two box button next to your home button) |
