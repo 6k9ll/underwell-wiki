@@ -313,13 +313,9 @@
   "cNoProfile": "Ce profil Roblox est introuvable. Vérifiez le lien ou le nom.",
   "startedHelp": "S’en occupe avec l’aide de toutes les personnes ci-dessous.",
   "tMe": "Vérifié en tant que {n}. Vos modifications sont publiées sans attendre. La suppression d’une fiche reste vérifiée avant.",
-  "tAsk": "Ce profil est celui d’un collaborateur. Si c’est le vôtre, vérifiez-le une fois et vos modifications seront publiées sans attendre.",
-  "tStart": "Vérifier que c’est moi",
-  "tHow": "Collez ces mots dans la section À propos de votre profil Roblox, enregistrez et appuyez sur Vérifier. Vous pourrez ensuite les effacer.",
-  "tCheck": "Vérifier",
-  "tOpen": "Ouvrir mon profil",
-  "tNo": "Les mots ne sont pas encore dans votre profil. Enregistrez, attendez quelques secondes et réessayez.",
-  "tOld": "Ces mots ont expiré. Recommencez.",
+  "tAsk": "Vous êtes collaborateur ? Connectez-vous et vos modifications seront publiées sans attendre.",
   "tOut": "Se déconnecter",
-  "tLive": "Publié. Ce sera sur le wiki dans environ deux minutes."
+  "tLive": "Publié. Ce sera sur le wiki dans environ deux minutes.",
+  "tDiscord": "Se connecter avec Discord",
+  "tNot": "Ce compte Discord n’est pas encore dans la liste des collaborateurs. Vous pouvez quand même envoyer votre modification, elle sera vérifiée. Pour être ajouté, envoyez ce numéro à la personne qui gère le wiki :"
 }

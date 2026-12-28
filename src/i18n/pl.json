@@ -313,13 +313,9 @@
   "cNoProfile": "Nie znaleziono tego profilu Roblox. Sprawdź link lub nazwę.",
   "startedHelp": "Dba o nią z pomocą wszystkich wymienionych niżej.",
   "tMe": "Zweryfikowano jako {n}. Twoje zmiany są publikowane bez czekania. Usunięcie wpisu nadal jest najpierw sprawdzane.",
-  "tAsk": "Ten profil należy do współpracownika. Jeśli jest twój, zweryfikuj go raz, a twoje zmiany będą publikowane bez czekania.",
-  "tStart": "Potwierdź, że to ja",
-  "tHow": "Wklej te słowa w sekcji O mnie w swoim profilu Roblox, zapisz i naciśnij Sprawdź. Potem możesz je usunąć.",
-  "tCheck": "Sprawdź",
-  "tOpen": "Otwórz mój profil",
-  "tNo": "Tych słów nie ma jeszcze w twoim profilu. Zapisz, poczekaj kilka sekund i spróbuj ponownie.",
-  "tOld": "Te słowa wygasły. Zacznij od nowa.",
+  "tAsk": "Współpracujesz z nami? Zaloguj się, a twoje zmiany będą publikowane bez czekania.",
   "tOut": "Wyloguj",
-  "tLive": "Opublikowano. Pojawi się na wiki za około dwie minuty."
+  "tLive": "Opublikowano. Pojawi się na wiki za około dwie minuty.",
+  "tDiscord": "Zaloguj się przez Discord",
+  "tNot": "Tego konta Discord nie ma jeszcze na liście współpracowników. Możesz mimo to wysłać zmianę, zostanie sprawdzona. Aby zostać dodanym, wyślij ten numer osobie prowadzącej wiki:"
 }

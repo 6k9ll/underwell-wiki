@@ -313,13 +313,9 @@
   "cNoProfile": "That Roblox profile was not found. Check the link or the name.",
   "startedHelp": "Looks after it with help from everyone below.",
   "tMe": "Verified as {n}. Your changes go live without waiting. Removing an entry is still checked first.",
-  "tAsk": "This profile belongs to a collaborator. If it is yours, verify it once and your changes will go live without waiting.",
-  "tStart": "Verify that it is me",
-  "tHow": "Paste these words in the About section of your Roblox profile, save it and press Check. You can delete them afterwards.",
-  "tCheck": "Check",
-  "tOpen": "Open my profile",
-  "tNo": "The words are not in your profile yet. Save it, wait a few seconds and try again.",
-  "tOld": "These words have expired. Start again.",
+  "tAsk": "Are you a collaborator? Sign in and your changes will go live without waiting.",
   "tOut": "Sign out",
-  "tLive": "Published. It will be on the wiki in about two minutes."
+  "tLive": "Published. It will be on the wiki in about two minutes.",
+  "tDiscord": "Sign in with Discord",
+  "tNot": "This Discord account is not on the list of collaborators yet. You can still send your change and it will be checked. To be added, send this number to whoever runs the wiki:"
 }

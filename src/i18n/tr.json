@@ -313,13 +313,9 @@
   "cNoProfile": "Bu Roblox profili bulunamadı. Bağlantıyı veya adı kontrol et.",
   "startedHelp": "Aşağıdaki herkesin yardımıyla wikiye bakıyor.",
   "tMe": "{n} olarak doğrulandı. Değişikliklerin beklemeden yayınlanır. Bir kaydı silmek yine önce incelenir.",
-  "tAsk": "Bu profil bir iş birlikçiye ait. Seninse bir kez doğrula, değişikliklerin beklemeden yayınlansın.",
-  "tStart": "Ben olduğumu doğrula",
-  "tHow": "Bu kelimeleri Roblox profilindeki Hakkında bölümüne yapıştır, kaydet ve Kontrol et’e bas. Sonra silebilirsin.",
-  "tCheck": "Kontrol et",
-  "tOpen": "Profilimi aç",
-  "tNo": "Kelimeler henüz profilinde yok. Kaydet, birkaç saniye bekle ve tekrar dene.",
-  "tOld": "Bu kelimelerin süresi doldu. Yeniden başla.",
+  "tAsk": "İş birlikçi misin? Giriş yap, değişikliklerin beklemeden yayınlansın.",
   "tOut": "Çıkış yap",
-  "tLive": "Yayınlandı. Yaklaşık iki dakika içinde wikide olacak."
+  "tLive": "Yayınlandı. Yaklaşık iki dakika içinde wikide olacak.",
+  "tDiscord": "Discord ile giriş yap",
+  "tNot": "Bu Discord hesabı henüz iş birlikçi listesinde değil. Değişikliğini yine de gönderebilirsin, incelenecektir. Eklenmek için bu numarayı wikiyi yöneten kişiye gönder:"
 }

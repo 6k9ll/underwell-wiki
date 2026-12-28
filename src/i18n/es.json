@@ -313,13 +313,9 @@
   "cNoProfile": "No se ha encontrado ese perfil de Roblox. Revisa el enlace o el nombre.",
   "startedHelp": "La cuida con la ayuda de todos los que salen abajo.",
   "tMe": "Verificado como {n}. Tus cambios se publican sin esperar. Eliminar una ficha se sigue revisando antes.",
-  "tAsk": "Este perfil es de un colaborador. Si es el tuyo, verifícalo una vez y tus cambios se publicarán sin esperar.",
-  "tStart": "Verificar que soy yo",
-  "tHow": "Pega estas palabras en el apartado «Acerca de» de tu perfil de Roblox, guarda y pulsa Comprobar. Después puedes borrarlas.",
-  "tCheck": "Comprobar",
-  "tOpen": "Abrir mi perfil",
-  "tNo": "Las palabras aún no están en tu perfil. Guarda, espera unos segundos y vuelve a probar.",
-  "tOld": "Estas palabras han caducado. Empieza de nuevo.",
+  "tAsk": "¿Eres colaborador? Entra y tus cambios se publicarán sin esperar.",
   "tOut": "Cerrar sesión",
-  "tLive": "Publicado. Estará en la wiki en unos dos minutos."
+  "tLive": "Publicado. Estará en la wiki en unos dos minutos.",
+  "tDiscord": "Entrar con Discord",
+  "tNot": "Esta cuenta de Discord todavía no está en la lista de colaboradores. Puedes enviar tu cambio igualmente y se revisará. Para que te añadan, envía este número a quien lleva la wiki:"
 }

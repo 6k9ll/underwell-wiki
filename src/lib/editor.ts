@@ -121,38 +121,34 @@ async function open() {
   // The name and picture that will be shown, looked up while the profile is written
   const card = h('div', { class: 'meet', role: 'status' });
   let found: any, wait = 0, member: { id: number; name: string } | null = null;
-  // A collaborator proves once that the profile is theirs. From then on their changes go live without waiting (api/verify.js).
-  const proof = h('div', { class: 'proof' });
-  const ask = async (body?: any) => { try { const res = await fetch('/api/verify', body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return { status: res.status, ...(await res.json()) }; } catch { return { status: 0 }; } };
-  const act = (label: string, run: () => Promise<void>, cls = 'btn') => h('button', { type: 'button', class: cls, onclick: async (e: any) => { const b = e.currentTarget; b.disabled = true; await run(); b.disabled = false; } }, label);
+  // Collaborators sign in with Discord (api/discord.js). From then on their changes go live without waiting.
+  const proof = h('div', { class: 'proof', id: 'me' }), result = query.get('discord');
+  let access: any = {};
   function prove() {
-    fields.hidden = Boolean(member); card.hidden = Boolean(member);
-    if (member) return proof.replaceChildren(h('p', { class: 'ok' }, t.tMe.replace('{n}', member.name)), h('div', { class: 'acts' }, act(t.tOut, async () => { await ask({ step: 'out' }); member = null; prove(); find(0); }, 'btn quiet')));
-    if (!found?.trusted) return proof.replaceChildren();
-    proof.replaceChildren(h('p', {}, t.tAsk), h('div', { class: 'acts' }, act(t.tStart, async () => {
-      const id = found.id, c = await ask({ step: 'start', id }), note = h('p', { role: 'status' }); if (!c.ticket) return void proof.append(h('p', {}, t.eFailed));
-      const words = h('code', {}, c.words), copy = act(t.copy, async () => { try { await navigator.clipboard.writeText(c.words); copy.textContent = t.copied; } catch { getSelection()?.selectAllChildren(words); } }, 'btn quiet');
-      proof.replaceChildren(h('p', {}, t.tHow), h('p', { class: 'words' }, words, copy), h('div', { class: 'acts' }, act(t.tCheck, async () => {
-        const a = await ask({ step: 'check', ticket: c.ticket }); if (a.who) { member = a.who; return prove(); }
-        note.textContent = a.status === 409 ? t.tNo : a.status === 400 ? t.tOld : t.eFailed;
-      }), h('a', { class: 'btn quiet', href: `https://www.roblox.com/users/${id}/profile`, target: '_blank', rel: 'noopener' }, t.tOpen)), note);
-    })));
+    member = access.who ?? null; fields.hidden = card.hidden = Boolean(member);
+    if (member) return proof.replaceChildren(h('p', { class: 'ok' }, t.tMe.replace('{n}', member.name)), h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn quiet', onclick: async () => { try { await fetch('/api/verify', { method: 'POST' }); } catch {} access.who = null; prove(); find(0); } }, t.tOut)));
+    if (!access.discord) return proof.replaceChildren();
+    const here = new URLSearchParams(query); here.delete('discord');
+    proof.replaceChildren(...[
+      result === 'no' && access.denied ? h('p', { role: 'status' }, t.tNot, ' ', h('code', {}, access.denied)) : h('p', {}, t.tAsk), result === 'error' && h('p', { role: 'status' }, t.eFailed),
+      h('div', { class: 'acts' }, h('a', { class: 'btn', href: `/api/discord?back=${encodeURIComponent(`${location.pathname}?${here}`)}`, 'data-astro-reload': true }, t.tDiscord)),
+    ].filter(Boolean) as HTMLElement[]);
   }
   const draft = () => {
     const name = extra.nick.trim() || found?.name;
     card.replaceChildren(...(found === null ? [h('span', {}, t.cNoProfile)] : name ? [h('span', { class: 'avatar', style: '--f:44px' }, found?.picture ? h('img', { src: found.picture, alt: '' }) : [...name][0].toUpperCase()), h('span', {}, h('b', {}, name), h('small', {}, found?.name ? `@${found.name}` : ''))] : []));
   };
   function find(ms = 500) {
-    clearTimeout(wait); const profile = extra.roblox?.trim(); found = undefined; prove();
+    clearTimeout(wait); const profile = extra.roblox?.trim(); found = undefined;
     if (!profile || profile.length < 3) return draft();
     wait = window.setTimeout(async () => {
       let res: Response | undefined, ans: any; try { res = await fetch('/api/roblox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile }) }); ans = await res.json(); } catch {}
       if (extra.roblox?.trim() !== profile) return;
-      found = res?.ok ? ans : res && [400, 404].includes(res.status) ? null : undefined; draft(); prove();
+      found = res?.ok ? ans : res && [400, 404].includes(res.status) ? null : undefined; draft();
     }, ms);
   }
   let fields: HTMLElement = h('div');
-  ask().then((a) => { member = a.who ?? null; prove(); });
+  fetch('/api/verify').then((res) => res.json()).then((a) => { access = a; prove(); if (result) proof.scrollIntoView({ block: 'center' }); }).catch(() => {});
   find(0);
 
   async function post(body: any, btn: HTMLButtonElement) {

@@ -313,13 +313,9 @@
   "cNoProfile": "Không tìm thấy hồ sơ Roblox đó. Hãy kiểm tra liên kết hoặc tên.",
   "startedHelp": "Chăm sóc wiki với sự giúp đỡ của mọi người bên dưới.",
   "tMe": "Đã xác minh là {n}. Thay đổi của bạn được đăng ngay. Việc xóa mục vẫn được kiểm tra trước.",
-  "tAsk": "Hồ sơ này là của một cộng tác viên. Nếu là của bạn, hãy xác minh một lần và thay đổi của bạn sẽ được đăng ngay.",
-  "tStart": "Xác minh đây là tôi",
-  "tHow": "Dán những từ này vào phần Giới thiệu trên hồ sơ Roblox của bạn, lưu lại rồi nhấn Kiểm tra. Sau đó bạn có thể xóa chúng.",
-  "tCheck": "Kiểm tra",
-  "tOpen": "Mở hồ sơ của tôi",
-  "tNo": "Hồ sơ của bạn chưa có những từ này. Hãy lưu, đợi vài giây rồi thử lại.",
-  "tOld": "Những từ này đã hết hạn. Hãy bắt đầu lại.",
+  "tAsk": "Bạn là cộng tác viên? Hãy đăng nhập và thay đổi của bạn sẽ được đăng ngay.",
   "tOut": "Đăng xuất",
-  "tLive": "Đã đăng. Sẽ có trên wiki sau khoảng hai phút."
+  "tLive": "Đã đăng. Sẽ có trên wiki sau khoảng hai phút.",
+  "tDiscord": "Đăng nhập bằng Discord",
+  "tNot": "Tài khoản Discord này chưa có trong danh sách cộng tác viên. Bạn vẫn có thể gửi thay đổi và nó sẽ được kiểm tra. Để được thêm vào, hãy gửi số này cho người quản lý wiki:"
 }
