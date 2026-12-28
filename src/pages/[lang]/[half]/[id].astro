@@ -4,7 +4,7 @@ import Page from '../../../layouts/Page.astro';
 import Pager from '../../../components/Pager.astro';
 import Glance from '../../../components/Glance.astro';
 import Mini from '../../../components/Mini.astro';
-import By from '../../../components/By.astro';
+import Authors from '../../../components/Authors.astro';
 import Faces from '../../../components/Faces.astro';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
 import { places, sections, pick, standing, report, link, cut, placeName, placeDepth, oresIn, oreName } from '../../../lib/wiki';
@@ -39,8 +39,8 @@ const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id
         <ul class="mini">{oresIn(place).map((o) => <li><a href={link(lang, `ores/${o.id}`)}><img src={cut(o.id)} alt="" loading="lazy" />{oreName(o.data, lang)}</a></li>)}</ul>
       </Fragment>}
       {missing.length > 0 && <aside class="missing"><h2 data-skip>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, `${p.half}/${place.id}`))}>{t.report}</a></aside>}
-      <By list={p.by} lang={lang} />
       {p.players && <p class="note">{t.fromPlayers}</p>}
+      <Authors entry={`places/${place.id}`} lang={lang} by={p.by} href={link(lang, `${p.half}/${place.id}`)} />
     </div>
   </div>
   <Pager lang={lang} list={list} id={place.id} base={p.half} />

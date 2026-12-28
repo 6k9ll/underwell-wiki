@@ -881,14 +881,60 @@ content:
     label: Name shown in the credits
     type: string
     required: true
+  - name: roblox
+    label: Number of the Roblox profile, from its link
+    type: number
   - name: entry
     label: What they helped with, such as npcs/duke
     type: string
     required: true
+  - name: did
+    label: What they did
+    type: select
+    options:
+      values:
+      - add
+      - edit
   - name: date
     label: Date, such as 2026-12-28
     type: string
     required: true
+- name: team
+  label: Wiki team (credits)
+  type: collection
+  path: src/data/team
+  format: yaml
+  filename:
+    template: '{primary}.yaml'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: order
+    label: Position
+    type: number
+  - name: roblox
+    label: Number of the Roblox profile, from its link
+    type: number
+  - name: discord
+    label: Discord user name
+    type: string
+  - name: github
+    label: GitHub user name
+    type: string
+  - name: started
+    label: Started the wiki
+    type: boolean
 - name: texts
   label: Page texts
   type: collection

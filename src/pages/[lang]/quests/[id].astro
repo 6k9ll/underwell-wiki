@@ -5,7 +5,7 @@ import Pager from '../../../components/Pager.astro';
 import Glance from '../../../components/Glance.astro';
 import Mini from '../../../components/Mini.astro';
 import Coords from '../../../components/Coords.astro';
-import By from '../../../components/By.astro';
+import Authors from '../../../components/Authors.astro';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
 import { quests, npcs, npcSpot, pays, link, fill, face, faceKind, report } from '../../../lib/wiki';
 export const getStaticPaths = () => langs.flatMap((lang) => quests.map((quest) => ({ params: { lang, id: quest.id }, props: { quest } })));
@@ -42,8 +42,8 @@ const others = q.with.map((id) => npcs.find((n) => n.id === id)).filter((n) => n
             </li>
           ))}</ol>
         : <aside class="missing"><h2 data-skip>{t.eNoSteps}</h2><a href={report(link(lang, `quests/${quest.id}`))}>{t.eAddSteps}</a></aside>}
-      <By list={q.by} lang={lang} />
       {q.players && <p class="note">{t.fromPlayers}</p>}
+      <Authors entry={`quests/${quest.id}`} lang={lang} by={q.by} href={link(lang, `quests/${quest.id}`)} />
     </div>
   </div>
   <Pager lang={lang} list={quests} id={quest.id} base="quests" />

@@ -1,6 +1,7 @@
 ---
 // Every other section: Markdown text, plus data blocks where there are any.
 import { getCollection, render } from 'astro:content';
+import Authors from '../../components/Authors.astro';
 import People from '../../components/People.astro';
 import Page from '../../layouts/Page.astro';
 import Gear from '../../components/Gear.astro';
@@ -83,4 +84,5 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   )}
   {s.id === 'contribute' && <Contribute lang={lang} />}
   {s.id === 'jobs' && <Planner lang={lang} />}
+  {entry && !['credits', 'contribute', 'updates'].includes(s.id) && <Authors entry={s.id} lang={lang} href={link(lang, s.id)} />}
 </Page>

@@ -8,8 +8,6 @@ export const GROUP = 'https://www.roblox.com/communities/734359111';
 // Date of the last check of the codes, shown in titles and texts for search engines.
 export const CHECKED = '2026-12-27';
 // Code from Google Search Console (Settings, Ownership, HTML tag). Leave empty until you have it.
-// Creator of the wiki, shown in the credits. discord: user name; empty hides it.
-export const OWNER = { name: 'klaus', discord: '', github: 'https://github.com/6k9ll' };
 export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
 export const REPO = 'https://github.com/6k9ll/underwell-wiki';

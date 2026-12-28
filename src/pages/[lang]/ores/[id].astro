@@ -1,6 +1,7 @@
 ---
 import Page from '../../../layouts/Page.astro';
 import Pager from '../../../components/Pager.astro';
+import Authors from '../../../components/Authors.astro';
 import Glance from '../../../components/Glance.astro';
 import Found from '../../../components/Found.astro';
 import { ui, langs, type Lang } from '../../../i18n/ui';
@@ -47,6 +48,7 @@ const about = [`${pick(o.name, lang)}, Underwell (Roblox)`, `${t.depth}: ${depth
         </div>
       )}
       {o.kind !== 'ground' && near.length > 0 && <Fragment><h2>{t.sameDepth}</h2><ul class="mini">{near.map((n) => <li><a href={link(lang, `ores/${n.id}`)}><img src={cut(n.id)} alt="" loading="lazy" />{oreName(n.data, lang)}</a></li>)}</ul></Fragment>}
+      <Authors entry={`ores/${ore.id}`} lang={lang} href={link(lang, `ores/${ore.id}`)} />
     </div>
   </div>
   <Pager lang={lang} list={ores} id={ore.id} base="ores" />

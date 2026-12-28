@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { parseDocument, stringify } from 'yaml';
 import { FORMS, LIMITS, Wrong, clean, slug } from '../src/lib/forms.js';
+import { parse, users } from '../src/lib/roblox.js';
 import { REPO, json, text, safe, quote, foreign, bot, tooMany, github } from './_lib/web.js';
 
 const WAITING = 40; // Open proposals before the form asks people to come back later
@@ -23,7 +24,9 @@ export async function POST(request) {
   if (raw.length > 4_600_000) return json(413, { error: 'big' });
   let d; try { d = JSON.parse(raw); } catch { return json(400, { error: 'format' }); }
   if (bot(d)) return json(200, { ok: true });
-  const form = Object.hasOwn(FORMS, d.type) && FORMS[d.type], remove = d.action === 'delete', nick = text(d.nick, 40).replace(/[^\p{L}\p{N} ._-]/gu, '').trim(), note = text(d.note, 1000);
+  const form = Object.hasOwn(FORMS, d.type) && FORMS[d.type], remove = d.action === 'delete';
+  let nick = text(d.nick, 40).replace(/[^\p{L}\p{N} ._-]/gu, '').trim();
+  const note = text(d.note, 1000), profile = text(d.roblox, 200);
   const old = typeof d.id === 'string' && /^[\w-]{1,60}$/.test(d.id) ? d.id : '';
   if (!form || (d.id && !old) || (remove && (!old || note.length < 5))) return json(400, { error: 'format' });
 
@@ -34,6 +37,13 @@ export async function POST(request) {
     for (const f of form) if (!remove && !(old && f.key === 'id') && (!old || Object.hasOwn(sent, f.key))) set[f.key] = clean(f, sent[f.key]);
   } catch (e) { if (e instanceof Wrong) return json(400, { error: e.why, field: e.key }); throw e; }
   if (!remove && !Object.keys(set).length) return json(400, { error: 'nothing' });
+  // The profile gives the number that stays the same if the name changes. If Roblox does not answer, the written name is kept.
+  let roblox;
+  if (profile && !remove) {
+    const who = parse(profile); if (!who) return json(400, { error: 'profile' });
+    try { [roblox] = await users([who]); if (!roblox) return json(400, { error: 'profile' }); } catch (e) { console.error(e.message); }
+    nick ||= roblox?.name ?? who.name ?? '';
+  }
   if (tooMany(request)) return json(429, { error: 'too-many' });
 
   try {
@@ -66,13 +76,12 @@ export async function POST(request) {
       const doc = parseDocument(before ?? '{}');
       for (const [k, v] of Object.entries(set)) v === undefined ? doc.delete(k) : doc.set(k, doc.createNode(v));
       if (!before && PLAYERS.includes(d.type)) doc.set('players', true);
-      if (nick && d.type !== 'codes') { const by = doc.toJS().by ?? []; if (!by.includes(nick)) doc.set('by', doc.createNode([...by, nick])); }
       tree.push({ path, mode: '100644', type: 'blob', content: before ? doc.toString({ lineWidth: 0 }) : stringify(doc.toJS(), { lineWidth: 0 }) });
     }
 
-    // Counted on the credits page once the proposal is merged.
+    // Shown on the page and on the credits once the proposal is merged.
     const now = new Date();
-    if (nick && !remove) tree.push({ path: `src/data/contributions/${now.toISOString().slice(0, 10)}-${now.getTime().toString(36)}.yaml`, mode: '100644', type: 'blob', content: stringify({ name: nick, entry: `${d.type}/${id}`, date: now.toISOString().slice(0, 10) }) });
+    if (nick && !remove) tree.push({ path: `src/data/contributions/${now.toISOString().slice(0, 10)}-${now.getTime().toString(36)}.yaml`, mode: '100644', type: 'blob', content: stringify({ name: nick, ...(roblox && { roblox: roblox.id }), entry: `${d.type}/${id}`, did: old ? 'edit' : 'add', date: now.toISOString() }) });
 
     const verb = remove ? 'Remove' : old ? 'Edit' : 'Add', title = `${verb} ${d.type}: ${id}`;
     const base = await github(`git/commits/${main}`);
@@ -83,7 +92,7 @@ export async function POST(request) {
     const was = before ? parseDocument(before).toJS() : {};
     const body = [
       remove ? '**Asks to remove this entry.**' : ['| Field | Before | Proposed |', '|---|---|---|', ...Object.entries(set).filter(([k, v]) => v !== undefined || was[k] !== undefined).map(([k, v]) => `| ${k} | ${show(was[k])} | ${show(v)} |`)].join('\n'),
-      note && `**Note**\n${quote(note)}`, nick && `**Name for the credits:** ${safe(nick)}`,
+      note && `**Note**\n${quote(note)}`, nick && `**Name for the credits:** ${safe(nick)}${roblox ? ` (Roblox: ${safe(roblox.name)}, ${roblox.id})` : ''}`,
       pictures.length && `**Pictures**\n${pictures.map((p) => `<img width="380" src="https://raw.githubusercontent.com/${REPO}/${commit.sha}/public${p}">`).join('\n')}`,
       `---\nSent from the wiki. Open the Vercel preview below to see the page (\`/en/${d.type === 'places' ? set.half ?? was.half : d.type}/${d.type === 'codes' ? '' : `${id}/`}\`). **Merge** publishes it; **Close** discards it.`,
     ].filter(Boolean).join('\n\n');

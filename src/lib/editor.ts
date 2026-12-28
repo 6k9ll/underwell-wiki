@@ -38,8 +38,8 @@ async function open() {
   if (!id && query.get('npc') && type === 'quests') start.npc = query.get('npc');
   const drafts = `uw-edit:${type}:${id || (start.npc ?? '')}`;
   let kept: any; try { kept = JSON.parse(localStorage.getItem(drafts)!); } catch {}
-  let data: Record<string, any> = kept?.data ?? copy(start), extra: { nick: string; note: string } = kept?.extra ?? { nick: '', note: '' }, timer = 0;
-  try { extra.nick ||= localStorage.getItem('uw-nick') ?? ''; } catch {}
+  let data: Record<string, any> = kept?.data ?? copy(start), extra: { nick: string; note: string; roblox?: string } = kept?.extra ?? { nick: '', note: '' }, timer = 0;
+  try { extra.nick ||= localStorage.getItem('uw-nick') ?? ''; extra.roblox ||= localStorage.getItem('uw-roblox') ?? ''; } catch {}
   const save = () => { clearTimeout(timer); timer = window.setTimeout(() => { try { localStorage.setItem(drafts, JSON.stringify({ data, extra })); } catch { try { localStorage.setItem(drafts, JSON.stringify({ data: JSON.parse(JSON.stringify(data, (_, v) => (v?.data ? undefined : v))), extra })); } catch {} } }, 400); };
   const forget = () => { clearTimeout(timer); try { localStorage.removeItem(drafts); } catch {} };
   const status = h('p', { class: 'status', role: 'status' });
@@ -118,18 +118,36 @@ async function open() {
     return out;
   }
 
+  // The name and picture that will be shown, looked up while the profile is written
+  const card = h('div', { class: 'meet', role: 'status' });
+  let found: any, wait = 0;
+  const draft = () => {
+    const name = extra.nick.trim() || found?.name;
+    card.replaceChildren(...(found === null ? [h('span', {}, t.cNoProfile)] : name ? [h('span', { class: 'avatar', style: '--f:44px' }, found?.picture ? h('img', { src: found.picture, alt: '' }) : [...name][0].toUpperCase()), h('span', {}, h('b', {}, name), h('small', {}, found?.name ? `@${found.name}` : ''))] : []));
+  };
+  function find(ms = 500) {
+    clearTimeout(wait); const profile = extra.roblox?.trim(); found = undefined;
+    if (!profile || profile.length < 3) return draft();
+    wait = window.setTimeout(async () => {
+      let res: Response | undefined, ans: any; try { res = await fetch('/api/roblox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile }) }); ans = await res.json(); } catch {}
+      if (extra.roblox?.trim() !== profile) return;
+      found = res?.ok ? ans : res && [400, 404].includes(res.status) ? null : undefined; draft();
+    }, ms);
+  }
+  find(0);
+
   async function post(body: any, btn: HTMLButtonElement) {
     const label = btn.textContent; btn.disabled = true; btn.textContent = t.cSending; say('');
     let res: Response | undefined, ans: any = {};
-    try { res = await fetch('/api/propose', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type, id, ...body, nick: extra.nick, website: (root!.querySelector('[name=website]') as HTMLInputElement).value, seconds: (Date.now() - began) / 1e3 }) }); ans = await res.json(); } catch {}
+    try { res = await fetch('/api/propose', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type, id, ...body, nick: extra.nick, roblox: extra.roblox?.trim(), website: (root!.querySelector('[name=website]') as HTMLInputElement).value, seconds: (Date.now() - began) / 1e3 }) }); ans = await res.json(); } catch {}
     btn.disabled = false; btn.textContent = label;
     if (res?.ok && ans.ok) {
-      forget(); try { localStorage.setItem('uw-nick', extra.nick); } catch {}
+      forget(); try { localStorage.setItem('uw-nick', extra.nick); localStorage.setItem('uw-roblox', extra.roblox ?? ''); } catch {}
       const done = h('div', { class: 'sent', tabindex: '-1' }, h('p', {}, t.eSent), h('div', { class: 'acts' }, ans.url && h('a', { class: 'btn', href: ans.url, target: '_blank', rel: 'noopener' }, t.eSee), h('button', { type: 'button', class: 'btn quiet', onclick: () => open() }, t.cMore)));
       root!.replaceChildren(done); done.focus(); return;
     }
     if (ans.field) root!.querySelector(`[data-key="${ans.field}"]`)?.classList.add('bad');
-    say(({ 'not-configured': t.eClosed, big: t.eBig, full: t.eFull, exists: t.eExists, links: t.eLinks, picture: t.eBadShot } as any)[ans.error] ?? (res?.status === 413 ? t.eBig : ans.field ? t.eCheck : t.eFailed));
+    say(({ 'not-configured': t.eClosed, big: t.eBig, full: t.eFull, exists: t.eExists, links: t.eLinks, picture: t.eBadShot, profile: t.cNoProfile } as any)[ans.error] ?? (res?.status === 413 ? t.eBig : ans.field ? t.eCheck : t.eFailed));
   }
   // Keeps the message under the server's limit: smaller pictures first, then ask for fewer
   async function fit(out: Record<string, any>) {
@@ -158,7 +176,11 @@ async function open() {
     const body = h('form', { class: 'send editor', novalidate: true, onsubmit: async (e: Event) => { e.preventDefault(); const out = changes(); if (!out) return; if (!(await fit(out))) return say(t.eBig); post({ data: out, note: extra.note }, body.querySelector('[type=submit]')!); } },
       form.map(field),
       h('label', { class: 'wide' }, h('span', {}, t.eNote, h('em', {}, ` ${t.cOptional}`)), h('textarea', { rows: '2', maxlength: '1000', value: extra.note, oninput: (e: any) => { extra.note = e.target.value; save(); } })),
-      h('label', {}, h('span', {}, t.cNick, h('em', {}, ` ${t.cOptional}`)), h('input', { maxlength: '40', autocomplete: 'off', value: extra.nick, oninput: (e: any) => { extra.nick = e.target.value; save(); } })),
+      h('fieldset', { class: 'wide me' }, h('legend', {}, t.cMe, h('em', {}, ` ${t.cOptional}`)), h('p', {}, t.cMeHelp),
+        h('div', { class: 'two' },
+          h('label', {}, h('span', {}, t.cRoblox), h('input', { maxlength: '200', autocomplete: 'off', placeholder: 'https://www.roblox.com/users/…', value: extra.roblox ?? '', oninput: (e: any) => { extra.roblox = e.target.value; save(); find(); } })),
+          h('label', {}, h('span', {}, t.cShow), h('input', { maxlength: '40', autocomplete: 'off', value: extra.nick, oninput: (e: any) => { extra.nick = e.target.value; save(); draft(); } }))),
+        card),
       h('label', { class: 'trap', 'aria-hidden': 'true' }, 'Website', h('input', { name: 'website', tabindex: '-1', autocomplete: 'off' })),
       h('p', { class: 'note wide' }, t.cPublic),
       h('div', { class: 'wide acts bar' }, h('button', { type: 'submit', class: 'btn' }, t.cSend), h('button', { type: 'button', class: 'btn quiet', onclick: () => { const out = changes(); if (!out) return; say(''); show.replaceChildren(preview(out), h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn', onclick: () => { show.hidden = true; body.hidden = false; } }, t.eBack))); show.hidden = false; body.hidden = true; show.scrollIntoView({ block: 'start' }); scrollBy(0, -90); } }, t.ePreview), status)) as HTMLFormElement;

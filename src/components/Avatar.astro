@@ -1,0 +1,5 @@
+---
+import type { Person } from '../lib/people';
+const { person: p, size = 48 } = Astro.props as { person: Person; size?: number };
+---
+<span class="avatar" style={`--f:${size}px`} aria-hidden="true">{p.face ? <img src={p.face} alt="" /> : [...p.name][0].toUpperCase()}</span>

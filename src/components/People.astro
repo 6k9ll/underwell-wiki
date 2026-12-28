@@ -1,35 +1,51 @@
 ---
-// Who makes this wiki: its creator, and everyone whose changes were accepted, with their share of the total.
-// api/propose.js adds one file to src/data/contributions with each proposal, so merging it is what counts it.
-import { getCollection } from 'astro:content';
+// The people behind the wiki: the team, everyone who sent something, and the latest changes.
 import { ui, type Lang } from '../i18n/ui';
-import { OWNER, icon, fill, editor } from '../lib/wiki';
+import { fill, link } from '../lib/wiki';
+import { team, member, community, changes, page } from '../lib/people';
+import Avatar from './Avatar.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const people = new Map<string, { name: string; n: number }>();
-const mine = OWNER.name.toLowerCase();
-for (const { data } of (await getCollection('contributions')).sort((a, b) => a.data.date.localeCompare(b.data.date) || a.id.localeCompare(b.id))) {
-  const key = data.name.toLowerCase(); if (key === mine) continue;
-  const p = people.get(key) ?? { name: data.name, n: 0 }; p.n++; people.set(key, p);
-}
-const list = [...people.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
-const total = list.reduce((n, p) => n + p.n, 0), top = list[0]?.n ?? 1;
-const share = (n: number) => new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 1 }).format(n / total);
+const total = community.reduce((n, p) => n + p.n, 0);
+// Shares say little with one or two people, so they start with the third.
+const share = (n: number) => (community.length > 2 ? new Intl.NumberFormat(lang, { style: 'percent' }).format(n / total) : '');
+const day = (d: Date) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(d);
+const latest = changes.flatMap((c) => { const to = page(c.entry, lang); return to ? [{ c, to }] : []; }).slice(0, 8);
 ---
-<h2>{t.creatorTitle}</h2>
-<div class="creator">
-  <img src={icon('credits')} alt="" width="56" height="56" />
-  <p><b>{OWNER.name}</b><small>{t.creatorRole}</small></p>
-  <p class="acts">
-    {OWNER.discord && <button class="btn" data-copy={OWNER.discord} data-toast={t.copied}>Discord: {OWNER.discord}</button>}
-    <a class="btn quiet" href={OWNER.github}>GitHub</a>
-  </p>
-</div>
+<h2>{t.teamTitle}</h2>
+<p>{t.teamHelp}</p>
+<ul class="crowd">
+  {team.map(({ id, data: m }) => (
+    <li>
+      <Avatar person={member(id)} size={64} />
+      <div>
+      <b>{m.name}</b>
+      {m.started && <small>{t.started}</small>}
+      {(m.roblox || m.discord || m.github) && <p>
+        {m.roblox && <a href={`https://www.roblox.com/users/${m.roblox}/profile`}>Roblox</a>}
+        {m.discord && <button data-copy={m.discord} data-toast={t.copied} title={m.discord}>Discord</button>}
+        {m.github && <a href={`https://github.com/${m.github}`}>GitHub</a>}
+      </p>}
+      </div>
+    </li>
+  ))}
+</ul>
 <h2>{t.peopleTitle}</h2>
 <p>{t.peopleHelp}</p>
-{list.length > 0 ? (
-  <ol class="people">
-    {list.map((p) => <li style={`--w:${(p.n / top) * 100}%`}><b>{p.name}</b><span>{share(p.n)}</span><small>{fill(t.nChanges, { n: p.n })}</small></li>)}
-  </ol>
-) : <p class="note">{t.noPeople}</p>}
-<p><a class="btn" href={editor(lang, 'quests')}>{t.addYours}</a></p>
+{community.length > 0 && <ul class="crowd">
+  {community.map((p) => (
+    <li>
+      <Avatar person={p} size={64} />
+      <div>
+      {p.id ? <a href={`https://www.roblox.com/users/${p.id}/profile`}><b>{p.name}</b></a> : <b>{p.name}</b>}
+      <small>{fill(t.nChanges, { n: p.n })}</small>
+      {share(p.n) && <span class="share" style={`--w:${(p.n / total) * 100}%`}>{share(p.n)}</span>}
+      </div>
+    </li>
+  ))}
+</ul>}
+<div class="invite"><p>{community.length ? t.joinHelp : `${t.noPeople} ${t.joinHelp}`}</p><a class="btn" href={link(lang, 'contribute')}>{t.addYours}</a></div>
+{latest.length > 0 && <Fragment>
+  <h2>{t.latestChanges}</h2>
+  <ol class="log">{latest.map(({ c, to }) => <li><Avatar person={c.person} size={36} /><span><b>{c.person.name}</b> <a href={to[0]}>{to[1]}</a></span><time datetime={c.date.toISOString().slice(0, 10)}>{day(c.date)}</time></li>)}</ol>
+</Fragment>}

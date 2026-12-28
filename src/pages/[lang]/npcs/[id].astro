@@ -6,7 +6,7 @@ import Coords from '../../../components/Coords.astro';
 import Glance from '../../../components/Glance.astro';
 import Mini from '../../../components/Mini.astro';
 import Quests from '../../../components/Quests.astro';
-import By from '../../../components/By.astro';
+import Authors from '../../../components/Authors.astro';
 import Gear from '../../../components/Gear.astro';
 import { getCollection } from 'astro:content';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
@@ -51,8 +51,8 @@ const more = sections.find((s) => s.id === n.page);
       {spots.length > 1 && spots.some(npcSpot) && <Fragment><h2>{t.where}</h2><div class="spots two">{spots.filter(npcSpot).map((x) => <div><Mini npc={x} lang={lang} small /><Coords xyz={x.data.xyz} rough={x.data.rough} lang={lang} /></div>)}</div></Fragment>}
       {more && <p><a class="btn quiet" href={link(lang, more.id)}>{fill(t.readMore, { n: pick(more.data.name, lang) })}</a></p>}
       {missing.length > 0 && <aside class="missing"><h2 data-skip>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, `npcs/${npc.id}`))}>{t.report}</a></aside>}
-      <By list={n.by} lang={lang} />
       {n.players && <p class="note">{t.fromPlayers}</p>}
+      <Authors entry={`npcs/${npc.id}`} lang={lang} by={n.by} href={link(lang, `npcs/${npc.id}`)} />
     </div>
   </div>
   <Pager lang={lang} list={npcs} id={npc.id} base="npcs" />
