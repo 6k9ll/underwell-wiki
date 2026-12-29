@@ -1,6 +1,10 @@
 order: 52
 kind: relic
-name: Unidentified relic
-note: Number 13 in the collection. Its name and effect are still missing.
+name: Waking Eye
+note: Looks towards waking stones and burns when one is close, only its wearer can see and break them in bag.
 color: '#3fe0a8'
 img: /img/gear/relic-unidentified.webp
+rarity: rare
+about: One of theirs. It floats where you can see it and looks where the waking stones are. It does not blink. You have checked.
+from: Hush
+quest: the-eye-cultists
