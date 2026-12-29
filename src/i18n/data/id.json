@@ -703,7 +703,6 @@
  "Lanterns": "Lentera",
  "Pickaxes and forging": "Beliung dan penempaan",
  "Robux shop": "Toko Robux",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejack menjual helm dan mengubah perlengkapanmu selama sirkus ada di kota. Mantel peredam (muffler coat) berasal dari palka kapal dagang, dan pakaian musim dingin dari Father Underwell.",
  "Forge your pickaxe": "Tempa beliungmu",
  "What helps": "Yang membantu",
  "What": "Apa",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "1,7× lebih cepat · membakar 1,5× batu bara · mengisi sendiri",
  "2.8× faster · burns 2.3x coal · feeds itself": "2,8× lebih cepat · memakai 2,3× batu bara · mengisi sendiri",
  "4.5× faster · same coal · feeds itself": "4,5× lebih cepat · batu bara sama · mengisi sendiri",
- "Wakes you where you fell in the well": "Membangunkanmu di tempat kamu jatuh di sumur"
+ "Wakes you where you fell in the well": "Membangunkanmu di tempat kamu jatuh di sumur",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejack menjual helm dan mengubah perlengkapanmu selama sirkus ada di kota.",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Mantel peredam (muffler coat) berasal dari palka kapal dagang, dan pakaian musim dingin dari Father Underwell.",
+ "Outfits": "Pakaian",
+ "Outfits go on the body, so you can wear one together with a helmet.": "Pakaian dikenakan di badan, jadi bisa dipakai bersama helm.",
+ "Miner's helmet": "Helm penambang"
 }

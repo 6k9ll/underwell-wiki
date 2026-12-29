@@ -703,7 +703,6 @@
  "Lanterns": "Latarnie",
  "Pickaxes and forging": "Kilofy i kucie",
  "Robux shop": "Sklep Robux",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejack sprzedaje hełmy i przerabia sprzęt, gdy cyrk jest w mieście. Płaszcz tłumiący (muffler coat) pochodzi z ładowni statku handlowego, a strój zimowy od Father Underwella.",
  "Forge your pickaxe": "Wykuj swój kilof",
  "What helps": "Co pomaga",
  "What": "Co",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "1,7× szybsze · spala 1,5× węgla · samo się zasila",
  "2.8× faster · burns 2.3x coal · feeds itself": "2,8× szybsze · spala 2,3× węgla · samo się zasila",
  "4.5× faster · same coal · feeds itself": "4,5× szybsze · tyle samo węgla · samo się zasila",
- "Wakes you where you fell in the well": "Budzi cię tam, gdzie padłeś w studni"
+ "Wakes you where you fell in the well": "Budzi cię tam, gdzie padłeś w studni",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejack sprzedaje hełmy i przerabia sprzęt, gdy cyrk jest w mieście.",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Płaszcz tłumiący (muffler coat) pochodzi z ładowni statku handlowego, a strój zimowy od Father Underwella.",
+ "Outfits": "Stroje",
+ "Outfits go on the body, so you can wear one together with a helmet.": "Stroje nosi się na ciele, więc można mieć na sobie strój i hełm jednocześnie.",
+ "Miner's helmet": "Hełm górnika"
 }

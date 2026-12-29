@@ -53,7 +53,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'credits' && <p class="motto">{credits[2]}</p>}
   {s.id === 'relics' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><Relics lang={lang} /></Fragment>}
   {Content && !['races', 'credits'].includes(s.id) && <div class={`prose p-${s.id}`}><Content /></div>}
-  {['pickaxes', 'backpacks', 'lanterns', 'drill', 'helmets', 'items', 'shop'].includes(s.id) && <GearView lang={lang} />}
+  {['pickaxes', 'backpacks', 'lanterns', 'drill', 'helmets', 'outfits', 'items', 'shop'].includes(s.id) && <GearView lang={lang} />}
   {s.id === 'quests' && (
     <Fragment>
       <Quests list={quests} lang={lang} giver />
@@ -98,6 +98,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'lanterns' && <Fragment><GearList kind="lantern" title={t['k-lantern']} lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
   {s.id === 'helmets' && <Fragment><h2>{t['k-helmet']}</h2><Gear kind="helmet" lang={lang} /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
+  {s.id === 'outfits' && <GearList kind="outfit" title={t['k-outfit']} lang={lang} />}
   {s.id === 'items' && (['item', 'shipitem', 'eventitem', 'consumable'] as const).map((k) => <GearList kind={k} title={t[`k-${k}`]} lang={lang} />)}
   {s.id === 'sanity' && <Dangers lang={lang} />}
   {s.id === 'shop' && (

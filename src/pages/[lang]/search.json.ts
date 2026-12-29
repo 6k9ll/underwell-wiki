@@ -4,7 +4,7 @@ import { getCollection, render } from 'astro:content';
 import { ui, tr, type Lang } from '../../i18n/ui';
 import { langPaths, link, ores, creatures, sections, races, gear, raceIcon, pick, icon, cut, places, placeName, placeLink, placeDepth, npcs, face, quests, pays, depthShort, breaks, oreName, term, fill } from '../../lib/wiki';
 export const getStaticPaths = langPaths;
-const where = { pack: 'backpacks', schematic: 'pickaxes', drill: 'drill', pickbox: 'shop', packbox: 'shop', relic: 'relics', card: 'shop', helmet: 'helmets', alter: 'helmets', hold: 'pickaxes', item: 'items', shipitem: 'items', eventitem: 'items', consumable: 'items', lantern: 'lanterns', burlpick: 'pickaxes', eventpick: 'pickaxes', eventpack: 'backpacks' } as const;
+const where = { pack: 'backpacks', schematic: 'pickaxes', drill: 'drill', pickbox: 'shop', packbox: 'shop', relic: 'relics', card: 'shop', helmet: 'helmets', outfit: 'outfits', alter: 'helmets', hold: 'pickaxes', item: 'items', shipitem: 'items', eventitem: 'items', consumable: 'items', lantern: 'lanterns', burlpick: 'pickaxes', eventpick: 'pickaxes', eventpack: 'backpacks' } as const;
 export const GET: APIRoute = async ({ params }) => {
   const lang = params.lang as Lang, t = ui[lang];
   const of = (id: string) => pick(sections.find((s) => s.id === id.split('/')[0])!.data.name, lang);

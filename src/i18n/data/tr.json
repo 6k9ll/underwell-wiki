@@ -703,7 +703,6 @@
  "Lanterns": "Fenerler",
  "Pickaxes and forging": "Kazmalar ve demircilik",
  "Robux shop": "Robux mağazası",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejack, sirk şehirdeyken kask satar ve ekipmanını değiştirir. Susturucu palto (muffler coat) ticaret gemisinin ambarından, kış kıyafeti ise Father Underwell'den gelir.",
  "Forge your pickaxe": "Kazmanı döv",
  "What helps": "Ne yardımcı olur",
  "What": "Ne",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "1,7× daha hızlı · 1,5× kömür yakar · kendini besler",
  "2.8× faster · burns 2.3x coal · feeds itself": "2,8× daha hızlı · 2,3× kömür yakar · kendini besler",
  "4.5× faster · same coal · feeds itself": "4,5× daha hızlı · aynı kömür · kendini besler",
- "Wakes you where you fell in the well": "Seni kuyuda düştüğün yerde uyandırır"
+ "Wakes you where you fell in the well": "Seni kuyuda düştüğün yerde uyandırır",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejack, sirk şehirdeyken kask satar ve ekipmanını değiştirir.",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Susturucu palto (muffler coat) ticaret gemisinin ambarından, kış kıyafeti ise Father Underwell'den gelir.",
+ "Outfits": "Kıyafetler",
+ "Outfits go on the body, so you can wear one together with a helmet.": "Kıyafetler gövdeye giyilir, bu yüzden bir kaskla birlikte giyebilirsin.",
+ "Miner's helmet": "Madenci kaskı"
 }

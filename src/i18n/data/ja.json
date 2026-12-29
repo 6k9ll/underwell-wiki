@@ -703,7 +703,6 @@
  "Lanterns": "ランタン",
  "Pickaxes and forging": "ツルハシと鍛冶",
  "Robux shop": "Robuxショップ",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejackはサーカスが町にいる間、ヘルメットを売り、装備を改造してくれます。マフラーコートは交易船の船倉、冬の衣装はFather Underwellから手に入ります。",
  "Forge your pickaxe": "ツルハシを鍛える",
  "What helps": "役立つもの",
  "What": "対象",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "1.7×速い · 石炭1.5×消費 · 自動給炭",
  "2.8× faster · burns 2.3x coal · feeds itself": "2.8倍速い · 石炭の消費は2.3倍 · 自動で補給",
  "4.5× faster · same coal · feeds itself": "4.5×速い · 石炭は同じ · 自動給炭",
- "Wakes you where you fell in the well": "井戸の中で倒れた場所で目を覚ます"
+ "Wakes you where you fell in the well": "井戸の中で倒れた場所で目を覚ます",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejackはサーカスが町にいる間、ヘルメットを売り、装備を改造してくれます。",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "マフラーコートは交易船の船倉、冬の衣装はFather Underwellから手に入ります。",
+ "Outfits": "衣装",
+ "Outfits go on the body, so you can wear one together with a helmet.": "衣装は体に着けるので、ヘルメットと同時に着用できます。",
+ "Miner's helmet": "鉱夫のヘルメット"
 }

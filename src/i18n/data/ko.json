@@ -703,7 +703,6 @@
  "Lanterns": "랜턴",
  "Pickaxes and forging": "곡괭이와 단조",
  "Robux shop": "Robux 상점",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejack은 서커스가 마을에 있는 동안 헬멧을 팔고 장비를 개조해 줍니다. 소음 코트(muffler coat)는 무역선 화물칸에서, 겨울 의상은 Father Underwell에게서 얻습니다.",
  "Forge your pickaxe": "곡괭이 만들기",
  "What helps": "도움이 되는 것",
  "What": "항목",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "1.7× 빠름 · 석탄 1.5× 소모 · 자동 급탄",
  "2.8× faster · burns 2.3x coal · feeds itself": "2.8배 빠름 · 석탄 2.3배 소모 · 스스로 연료 보충",
  "4.5× faster · same coal · feeds itself": "4.5× 빠름 · 석탄 동일 · 자동 급탄",
- "Wakes you where you fell in the well": "우물에서 쓰러진 곳에서 깨어납니다"
+ "Wakes you where you fell in the well": "우물에서 쓰러진 곳에서 깨어납니다",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejack은 서커스가 마을에 있는 동안 헬멧을 팔고 장비를 개조해 줍니다.",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "소음 코트(muffler coat)는 무역선 화물칸에서, 겨울 의상은 Father Underwell에게서 얻습니다.",
+ "Outfits": "의상",
+ "Outfits go on the body, so you can wear one together with a helmet.": "의상은 몸에 입으므로 헬멧과 함께 착용할 수 있습니다.",
+ "Miner's helmet": "광부의 헬멧"
 }

@@ -1,0 +1,10 @@
+order: 13
+group: gear
+scene: /img/scenes/harbour.webp
+name: Outfits
+icon: /img/icons/outfits.webp
+related:
+- helmets
+- npcs/quartermaster
+- npcs/father-underwell
+- events

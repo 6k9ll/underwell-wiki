@@ -703,7 +703,6 @@
  "Lanterns": "Фонари",
  "Pickaxes and forging": "Кирки и ковка",
  "Robux shop": "Магазин за Robux",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejack продаёт каски и переделывает снаряжение, пока цирк в городе. Глушащее пальто (muffler coat) продаётся в трюме торгового корабля, а зимний наряд — у Father Underwell.",
  "Forge your pickaxe": "Выкуйте кирку",
  "What helps": "Что помогает",
  "What": "Что",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "В 1,7× быстрее · жжёт в 1,5× больше угля · сам заправляется",
  "2.8× faster · burns 2.3x coal · feeds itself": "В 2,8 раза быстрее · расходует в 2,3 раза больше угля · сам себя заправляет",
  "4.5× faster · same coal · feeds itself": "В 4,5× быстрее · столько же угля · сам заправляется",
- "Wakes you where you fell in the well": "Возвращает вас туда, где вы погибли в колодце"
+ "Wakes you where you fell in the well": "Возвращает вас туда, где вы погибли в колодце",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejack продаёт каски и переделывает снаряжение, пока цирк в городе.",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Глушащее пальто (muffler coat) продаётся в трюме торгового корабля, а зимний наряд — у Father Underwell.",
+ "Outfits": "Наряды",
+ "Outfits go on the body, so you can wear one together with a helmet.": "Наряды надеваются на тело, поэтому их можно носить вместе с каской.",
+ "Miner's helmet": "Шлем шахтёра"
 }

@@ -703,7 +703,6 @@
  "Lanterns": "Đèn",
  "Pickaxes and forging": "Cuốc và rèn",
  "Robux shop": "Cửa hàng Robux",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejack bán mũ bảo hộ và chỉnh sửa trang bị khi rạp xiếc ở trong thị trấn. Áo khoác giảm thanh (muffler coat) có trong khoang tàu buôn, còn bộ đồ mùa đông có ở Father Underwell.",
  "Forge your pickaxe": "Rèn chiếc cuốc của bạn",
  "What helps": "Điều gì có ích",
  "What": "Điều",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "Nhanh hơn 1,7× · đốt 1,5× than · tự nạp",
  "2.8× faster · burns 2.3x coal · feeds itself": "Nhanh hơn 2,8× · tốn 2,3× than · tự nạp than",
  "4.5× faster · same coal · feeds itself": "Nhanh hơn 4,5× · cùng lượng than · tự nạp",
- "Wakes you where you fell in the well": "Đánh thức bạn tại nơi bạn gục trong giếng"
+ "Wakes you where you fell in the well": "Đánh thức bạn tại nơi bạn gục trong giếng",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejack bán mũ bảo hộ và chỉnh sửa trang bị khi rạp xiếc ở trong thị trấn.",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Áo khoác giảm thanh (muffler coat) có trong khoang tàu buôn, còn bộ đồ mùa đông có ở Father Underwell.",
+ "Outfits": "Trang phục",
+ "Outfits go on the body, so you can wear one together with a helmet.": "Trang phục mặc trên người nên bạn có thể mặc cùng mũ bảo hộ.",
+ "Miner's helmet": "Mũ thợ mỏ"
 }

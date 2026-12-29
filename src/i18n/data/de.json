@@ -703,7 +703,6 @@
  "Lanterns": "Laternen",
  "Pickaxes and forging": "Spitzhacken und Schmieden",
  "Robux shop": "Robux-Shop",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejack verkauft Helme und verändert deine Ausrüstung, solange der Zirkus in der Stadt ist. Der Dämpfermantel (Muffler coat) stammt aus dem Laderaum des Handelsschiffs, das Winteroutfit von Father Underwell.",
  "Forge your pickaxe": "Schmiede deine Spitzhacke",
  "What helps": "Was hilft",
  "What": "Was",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "1,7× schneller · 1,5× Kohle · füllt sich selbst nach",
  "2.8× faster · burns 2.3x coal · feeds itself": "2,8× schneller · verbraucht 2,3× Kohle · versorgt sich selbst",
  "4.5× faster · same coal · feeds itself": "4,5× schneller · gleiche Kohle · füllt sich selbst nach",
- "Wakes you where you fell in the well": "Weckt dich dort, wo du im Brunnen gefallen bist"
+ "Wakes you where you fell in the well": "Weckt dich dort, wo du im Brunnen gefallen bist",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejack verkauft Helme und verändert deine Ausrüstung, solange der Zirkus in der Stadt ist.",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Der Dämpfermantel (Muffler coat) stammt aus dem Laderaum des Handelsschiffs, das Winteroutfit von Father Underwell.",
+ "Outfits": "Outfits",
+ "Outfits go on the body, so you can wear one together with a helmet.": "Outfits trägt man am Körper, also passt eines zusammen mit einem Helm.",
+ "Miner's helmet": "Bergmannshelm"
 }

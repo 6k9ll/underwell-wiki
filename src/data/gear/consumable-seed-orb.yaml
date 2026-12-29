@@ -2,3 +2,5 @@ order: 7
 kind: consumable
 name: Seed orb
 note: Restores 20 sanity
+rarity: uncommon
+img: /img/wiki/seed-orb.webp

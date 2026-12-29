@@ -703,7 +703,6 @@
  "Lanterns": "提灯",
  "Pickaxes and forging": "镐子与锻造",
  "Robux shop": "Robux 商店",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "马戏团在镇上时，Jinglejack 出售头盔并改装你的装备。消音大衣（muffler coat）来自商船的货舱，冬季服装来自 Father Underwell。",
  "Forge your pickaxe": "锻造你的镐子",
  "What helps": "有帮助的事",
  "What": "事项",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "快1.7× · 耗煤1.5× · 自动添煤",
  "2.8× faster · burns 2.3x coal · feeds itself": "速度 2.8 倍 · 耗煤 2.3 倍 · 自动添煤",
  "4.5× faster · same coal · feeds itself": "快4.5× · 耗煤相同 · 自动添煤",
- "Wakes you where you fell in the well": "让你在井中倒下的地方醒来"
+ "Wakes you where you fell in the well": "让你在井中倒下的地方醒来",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "马戏团在镇上时，Jinglejack 出售头盔并改装你的装备。",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "消音大衣（muffler coat）来自商船的货舱，冬季服装来自 Father Underwell。",
+ "Outfits": "服装",
+ "Outfits go on the body, so you can wear one together with a helmet.": "服装穿在身上，因此可以和头盔同时穿戴。",
+ "Miner's helmet": "矿工头盔"
 }

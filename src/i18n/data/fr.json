@@ -703,7 +703,6 @@
  "Lanterns": "Lanternes",
  "Pickaxes and forging": "Pioches et forge",
  "Robux shop": "Boutique Robux",
- "Jinglejack sells helmets and alters your gear while the circus is in town. The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Jinglejack vend des casques et modifie votre équipement quand le cirque est en ville. Le manteau étouffant (muffler coat) vient de la cale du navire marchand, et la tenue d'hiver de Father Underwell.",
  "Forge your pickaxe": "Forger votre pioche",
  "What helps": "Ce qui aide",
  "What": "Quoi",
@@ -820,5 +819,10 @@
  "1.7× faster · burns 1.5× coal · feeds itself": "1,7× plus rapide · brûle 1,5× de charbon · s'alimente seule",
  "2.8× faster · burns 2.3x coal · feeds itself": "2,8× plus rapide · consomme 2,3× de charbon · s'alimente seule",
  "4.5× faster · same coal · feeds itself": "4,5× plus rapide · même charbon · s'alimente seule",
- "Wakes you where you fell in the well": "Vous réveille là où vous êtes tombé dans le puits"
+ "Wakes you where you fell in the well": "Vous réveille là où vous êtes tombé dans le puits",
+ "Jinglejack sells helmets and alters your gear while the circus is in town.": "Jinglejack vend des casques et modifie votre équipement quand le cirque est en ville.",
+ "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Le manteau étouffant (muffler coat) vient de la cale du navire marchand, et la tenue d'hiver de Father Underwell.",
+ "Outfits": "Tenues",
+ "Outfits go on the body, so you can wear one together with a helmet.": "Les tenues se portent sur le corps : vous pouvez en porter une avec un casque.",
+ "Miner's helmet": "Casque de mineur"
 }

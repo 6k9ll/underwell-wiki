@@ -8,6 +8,7 @@ xyz:
 - 51
 img: /img/wiki/quartermaster.webp
 sells:
+- outfit
 - hold
 - shipitem
 levels: Trading ship
