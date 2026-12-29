@@ -1,0 +1,7 @@
+name: Hush
+npc: hush
+asks: Race rebirth questline.
+needs: Have the blink questline completed.
+steps:
+  - text: You must first find hush in the valley below the blood caves where the cavern worm resides.
+order: 4
