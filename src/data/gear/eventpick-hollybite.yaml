@@ -1,0 +1,12 @@
+kind: eventpick
+name: Hollybite
+rarity: rare
+img: /img/wiki/sent/hollybite-f9c5dae949.webp
+about: Holly and a red ribbon. the berries are not for eating.
+cost: "40"
+damage: 15
+extra: 1
+from: Father Underwell
+place: square
+event: Winter event 2026
+order: 99

@@ -1,0 +1,11 @@
+kind: eventpick
+name: Giftwrap
+rarity: uncommon
+img: /img/wiki/sent/giftwrap-439b3da240.webp
+about: somebody tied a present to a pickaxe. it still digs. nobody has opened it.
+cost: "15"
+damage: 7
+from: Father Underwell
+place: square
+event: Winter event 2026
+order: 99
