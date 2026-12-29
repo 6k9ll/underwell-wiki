@@ -7,3 +7,7 @@ xp: 900
 tips:
   - Once you accept, the worms attack three to four times as often in the nest.
   - Pearls bitten out of your pack do not count.
+  - The explosion from the powderjaw pickaxe attracts the blood worms.
+steps:
+  - text: Dig around Y level -300. You will know you're close to the blood caves when you're digging through bloodstone. Then, you will have to find the blood worms' nest in order to find the nest pearls. You can find the nest in the main area of the blood caves, or by listening for the audio cue of blood worms burrowing and slithering around.
+    tip: 'Note: the blood worms official index name are "Crystal worms," but the community of underwell refers to them as blood worms.'
