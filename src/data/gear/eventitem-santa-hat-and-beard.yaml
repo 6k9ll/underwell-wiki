@@ -1,9 +1,9 @@
 order: 1
 kind: eventitem
-name: Father Underwell’s hat
+name: Gingerbread Friend
 from: Father Underwell
-event: Christmas event 2026
+event: Christmas Event 2026
 rarity: epic
-note: +4% slower sanity lost
-about: Red felt with thick fur brim. It comes down over the ears, and the deep sounds further off.
-ginger: 120
+note: +10% slower sanity loss, walks beside you.
+about: This one stopped running . It walks beside you and hums, and the dark is a little less sure of itself.
+ginger: 150

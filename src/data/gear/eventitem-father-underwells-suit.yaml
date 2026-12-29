@@ -1,8 +1,8 @@
 kind: eventitem
-name: Father Underwell’s suit
+name: Bottomless Stocking
 rarity: legendary
-note: +8% mining damage, 5% slower sanity loss
-about: Red wool, white cuffs and a scarf that has been down more chimneys than you have been down wells.
-ginger: 400
+note: +20% backpack space
+about: Put your arm in. Keep going there is always room for one more thing.
+ginger: 300
 from: Father Underwell
-event: Christmas event 2026
+event: Christmas Event 2026
