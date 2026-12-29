@@ -20,7 +20,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; } p { margin: 0 0 1rem; }
 kbd { font: 700 .8125rem var(--body); border: 1px solid currentColor; padding: 0 .5em; opacity: .7; }
 
 /* Rarity colours, as in the game */
-.q-common { --q: #c3c8d0; } .q-uncommon { --q: #7fd08a; } .q-rare { --q: #74a9ff; } .q-epic { --q: #c58bff; } .q-legendary { --q: #ffc545; } .q-mythic { --q: #ff7060; } .q-secret { --q: #c8f06a; }
+.q-common { --q: #c3c8d0; } .q-uncommon { --q: #7fd08a; } .q-rare { --q: #74a9ff; } .q-rare-plus { --q: #46d2ff; } .q-epic { --q: #c58bff; } .q-epic-plus { --q: #ff6ade; } .q-legendary { --q: #ffc545; } .q-mythic { --q: #ff7060; } .q-secret { --q: #c8f06a; }
 .r-everywhere, .r-soft, .r-common { --q: #c3c8d0; } .r-uncommon { --q: #7fd08a; } .r-rare { --q: #74a9ff; } .r-very-rare { --q: #c58bff; } .r-legendary { --q: #ffc545; }
 
 /* Frame */
@@ -464,3 +464,5 @@ body:has(.p-faq) #tabs { display: none; } .p-faq h2 { margin: 1.6rem 0 .35rem; f
 .gear-table td small { display: block; } .gear-table td small a { color: var(--dim); } .gear-table .nowrap:has(.trade) { white-space: normal; min-width: 7rem; }
 @media (max-width: 760px) { .gear-table td small { display: inline; } .gear-table td small::before { content: ', '; } }
 @media (max-width: 1240px) { .gear-table .told { min-width: 9rem; } .gear-table th:first-child + .plain { min-width: 8rem; } .gear-table .mat { min-width: 8rem; } .gear-table .nowrap { white-space: normal; } }
+.rank { display: block; font: 600 .8125rem/1.4 var(--body); color: var(--q); } .gear .rank { margin-bottom: .2rem; } .odds span .rank { display: inline; }
+.odds li > span:last-child .rank { color: var(--q); }

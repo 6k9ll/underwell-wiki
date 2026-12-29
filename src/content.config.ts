@@ -36,7 +36,7 @@ const named = (name: string) => defineCollection({ loader: from(name), schema: z
 const items = defineCollection({ loader: from('items'), schema: z.object({ name: text, img }) });
 const terms = named('terms');
 const codes = defineCollection({ loader: from('codes'), schema: z.object({ active: z.boolean(), reward: text }) });
-const rarity = z.enum(['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret']);
+const rarity = z.enum(['common', 'uncommon', 'rare', 'rare-plus', 'epic', 'epic-plus', 'legendary', 'mythic', 'secret']);
 const races = defineCollection({
   loader: from('races'),
   schema: z.object({ order, name: z.string(), rarity, odds: z.string(), use: z.string(), gives: z.array(z.string()), costs: z.array(z.string()), tiers: z.array(z.string()), source: z.enum(['game', 'players']), icon: z.string() }),

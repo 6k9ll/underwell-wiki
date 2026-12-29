@@ -23,7 +23,7 @@ const box = kind.endsWith('box');
         <img class:list={{ none: shot(g) === UNKNOWN }} src={shot(g)} alt="" width="48" height="48" loading="lazy" />
         <b>{g.name}</b><em>{g.chance!.toLocaleString(lang)}%</em>
         <i style={`--v:${Math.max(0.6, g.chance!)}%`}></i>
-        <span>{t[`q-${g.rarity}`]}</span><span>{main(g)}{g.cap && `. ${fill(t.cap, { n: g.cap })}`}{g.extra && <Fragment>. <b class="gold">{fill(t.extra, { n: g.extra })}</b></Fragment>}{g.note && `. ${tr(g.note, lang)}`}{g.about && <q>{tr(g.about, lang)}</q>}</span>
+        <span>{t[`q-${g.rarity}`]}</span><span>{g.rarity && <span class="rank">{t[`q-${g.rarity}`]}. </span>}{main(g)}{g.cap && `. ${fill(t.cap, { n: g.cap })}`}{g.extra && <Fragment>. <b class="gold">{fill(t.extra, { n: g.extra })}</b></Fragment>}{g.note && `. ${tr(g.note, lang)}`}{g.about && <q>{tr(g.about, lang)}</q>}</span>
       </li>
     ))}
   </ul>
@@ -33,6 +33,7 @@ const box = kind.endsWith('box');
       <li class={`q-${g.rarity}`}>
         <img class:list={{ none: shot(g) === UNKNOWN, cut: shot(g).includes('/cut/') }} src={shot(g)} alt="" loading="lazy" />
         <b>{g.name}</b>
+        {g.rarity && <em class="rank">{t[`q-${g.rarity}`]}</em>}
         {main(g) && <Fragment><span>{main(g)}</span><i class="meter" style={`--v:${((g.carry ?? g.damage)! / top) * 100}%`}></i></Fragment>}
         {g.cap && <span>{fill(t.cap, { n: g.cap })}</span>}
         {g.extra && <span class="gold">{fill(t.extra, { n: g.extra })}</span>}

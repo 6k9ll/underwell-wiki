@@ -4,5 +4,6 @@ name: Demon King
 rarity: mythic
 damage: 33
 chance: 0.05
-note: Every 6th hit in a row lands twice as hard
+note: "Wrath: every 6th hit in a row lands twice as hard"
+cap: 10
 from: Robux shop

@@ -8,28 +8,30 @@ const { list, lang, seller } = Astro.props as { list: typeof gear; lang: Lang; s
 const t = ui[lang], { of } = things();
 const rows = list.map(({ data: g }) => {
   const how = getting(g, lang), at = (...labels: string[]) => how.filter((r) => labels.includes(r.label) && r.name !== '?');
-  const does = [g.carry && fill(t.carries, { n: g.carry }), g.damage && fill(t.damage, { n: g.damage }), g.cap && fill(t.cap, { n: g.cap }), g.note && tr(g.note, lang), g.chance && `${g.chance.toLocaleString(lang)}%`].filter(Boolean).join('. ');
+  const does = [g.carry && fill(t.carries, { n: g.carry }), g.damage && fill(t.damage, { n: g.damage }), g.cap && fill(t.cap, { n: g.cap }), g.note && tr(g.note, lang)].filter(Boolean).join('. ');
   const paid = g.price ? 'coins' : g.trade ? 'trade' : g.cost ? 'cost' : g.kind === 'card' || g.kind.endsWith('box') ? 'robux' : g.quest || g.kind === 'relic' || g.from === 'The one you start with' ? 'free' : '';
   return { g, does, paid, pic: g.img ?? (g.kind === 'relic' ? '/img/icons/relic-unknown.webp' : of(g.name)), who: at(t.gFrom, t.rFrom), spot: at(t.gPlace), event: at(t.gEvent), quest: at(t.gQuest) };
 });
 const has = (f: (r: (typeof rows)[number]) => unknown) => rows.some((r) => f(r));
 const from = list.every((x) => x.data.kind === 'relic') ? t.rFrom : t.gFrom;
-const cols = { does: has((r) => r.does || r.g.extra), about: has((r) => r.g.about), price: has((r) => r.paid !== 'free'), level: has((r) => r.g.level), who: !seller, event: has((r) => r.event.length), quest: has((r) => r.quest.length) };
+const cols = { does: has((r) => r.does || r.g.extra), about: has((r) => r.g.about), price: has((r) => r.paid !== 'free'), level: has((r) => r.g.level), odds: has((r) => r.g.chance), who: !seller, event: has((r) => r.event.length), quest: has((r) => r.quest.length) };
 ---
 <div class="scroll"><table class="index gear-table">
   <thead><tr>
     <th data-key="name"><button>{t.name}</button></th>
     {cols.does && <th class="plain">{t.fNote}</th>}{cols.about && <th class="plain">{t.fDesc}</th>}
+    {cols.odds && <th data-key="chance"><button>{t.odds}</button></th>}
     {cols.price && <th data-key="price"><button>{t.gPrice}</button></th>}
     {cols.level && <th data-key="level"><button>{t.level.replace('{n}', '').trim()}</button></th>}
     {cols.who && <th class="plain">{from}</th>}{cols.event && <th class="plain">{t.gEvent}</th>}{cols.quest && <th class="plain">{t.gQuest}</th>}
   </tr></thead>
   <tbody>
     {rows.map(({ g, does, paid, pic, who, spot, event, quest }) => (
-      <tr data-name={tr(g.name, lang)} data-price={g.price ?? g.trade ?? -1} data-level={g.level ?? 0}>
-        <td><span class={`mat q-${g.rarity}`} style={g.color && `--q:${g.color}`}><img class:list={{ none: pic === UNKNOWN || pic.includes('relic-unknown') }} src={pic} alt="" loading="lazy" /><b>{tr(g.name, lang)}</b></span></td>
+      <tr data-name={tr(g.name, lang)} data-price={g.price ?? g.trade ?? -1} data-level={g.level ?? 0} data-chance={g.chance ?? 0}>
+        <td><span class={`mat q-${g.rarity}`} style={g.color && `--q:${g.color}`}><img class:list={{ none: pic === UNKNOWN || pic.includes('relic-unknown') }} src={pic} alt="" loading="lazy" /><b>{tr(g.name, lang)}{g.rarity && <em class="rank">{t[`q-${g.rarity}`]}</em>}</b></span></td>
         {cols.does && <td>{does}{g.extra && <span class="gold">{fill(t.extra, { n: g.extra })}</span>}</td>}
         {cols.about && <td class="told">{g.about && tr(g.about, lang)}</td>}
+        {cols.odds && <td data-l={t.odds}>{g.chance && `${g.chance.toLocaleString(lang)}%`}</td>}
         {cols.price && <td data-l={t.gPrice} class="nowrap">{paid === 'coins' ? <Fragment><img class="coin" src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price!.toLocaleString(lang) })}</Fragment> : paid === 'trade' ? <b class="trade">{fill(t.tradeCoins, { n: g.trade! })}</b> : paid === 'cost' ? tr(g.cost!, lang) : paid === 'robux' ? fill(t.robux, { n: g.kind === 'card' ? 5 : 50 }) : paid === 'free' ? '' : '?'}</td>}
         {cols.level && <td data-l={t.level.replace('{n}', '').trim()}>{g.level}</td>}
         {([['who', who, from], ['event', event, t.gEvent], ['quest', quest, t.gQuest]] as const).filter(([k]) => cols[k]).map(([k, links, label]) => <td data-l={label}>{k === 'who' && links.length === 0 && spot.map((r) => <a href={r.href}>{r.name}</a>)}{links.length ? links.map((r) => (r.href ? <a href={r.href}>{r.name}</a> : r.name)) : k === 'who' && !spot.length && !event.length && !quest.length ? '?' : ''}{k === 'who' && links.length > 0 && spot.map((r) => <small><a href={r.href}>{r.name}</a></small>)}</td>)}

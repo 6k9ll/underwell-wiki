@@ -72,7 +72,7 @@ export const LANGS = ['es', 'pt', 'tr', 'fr', 'de', 'it', 'pl', 'ru', 'id', 'vi'
 export const fileOf = (type, id) => (type === 'pages' ? `src/content/pages/en/${id}.md` : type === 'words' ? `src/i18n/data/${id}.json` : `src/data/${type}/${id}.yaml`);
 
 export const LISTS = {
-  worlds: ['sunwell', 'underwell'], kinds: ['ore', 'gem', 'ground', 'unknown'], rarities: ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret'],
+  worlds: ['sunwell', 'underwell'], kinds: ['ore', 'gem', 'ground', 'unknown'], rarities: ['common', 'uncommon', 'rare', 'rare-plus', 'epic', 'epic-plus', 'legendary', 'mythic', 'secret'],
   oreRarities: ['everywhere', 'soft', 'common', 'uncommon', 'rare', 'very-rare', 'legendary'], forms: ['veins', 'pockets'], ways: ['smelt', 'cut'], sources: ['game', 'players'],
   zones: ['near-top', 'first-cave', 'geodes', 'lush-caves', 'red-band', 'red-band-crystals', 'worms-nest', 'second-cave', 'great-canyon', 'gloom-keep', 'third-cave', 'deep-reaches', 'lower-caves', 'valley', 'halls', 'limestone', 'granite', 'everywhere'],
   effects: ['grabs', 'hallucinations', 'slams', 'traps', 'venom', 'sanity', 'spills', 'half-health', 'death', 'hunts'],
