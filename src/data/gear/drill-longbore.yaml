@@ -4,6 +4,8 @@ name: Longbore
 rarity: epic
 level: 15
 img: /img/wiki/sent/longbore-63bfc77cc8.webp
-note: 2.8× faster · burns 2.3x coal · feeds itself
+note: 2.8× faster · burns 2.3x coal · auto-feed
 price: 22000
 from: Hook
+about: A long cold beast that goes where it likes. it eats like two men.
+place: workshop
