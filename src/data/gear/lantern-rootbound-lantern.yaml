@@ -3,5 +3,8 @@ kind: lantern
 name: Rootbound lantern
 level: 8
 from: Duke
-note: +20 light, coal lasts 25% longer
+note: +20 light · coal lasts 25% longer
 price: 2500
+img: /img/wiki/sent/rootbound-lantern-1ee5897c55.webp
+about: An old lamp whose roots grew around it and never let go. A wider, steadier light that is gentler on coal.
+place: square
