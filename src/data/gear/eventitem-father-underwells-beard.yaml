@@ -1,8 +1,8 @@
 kind: eventitem
-name: Father Underwell’s Beard
+name: Little Reindeer
 rarity: legendary
-note: +10% health
-about: It hooks over the ears. Warm, a little itchy, and for some reason everything hits softer.
-ginger: 180
+note: +12% walk speed, walks beside you
+about: Too small for the sleigh, so he gave it away. It has never once been late.
+ginger: 220
 from: Father Underwell
-event: Christmas event 2026
+event: Christmas Event 2026
