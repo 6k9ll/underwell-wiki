@@ -1,5 +1,9 @@
 order: 1
 kind: eventitem
-name: Santa hat and beard
+name: Father Underwell’s hat
 from: Father Underwell
-event: Winter event 2026
+event: Christmas event 2026
+rarity: epic
+note: +4% slower sanity lost
+about: Red felt with thick fur brim. It comes down over the ears, and the deep sounds further off.
+ginger: 120
