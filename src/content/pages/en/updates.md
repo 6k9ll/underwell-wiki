@@ -1,5 +1,13 @@
 A short summary of each version. The full notes are in the update-logs channel of the official Discord.
 
+## 1.0.9: banners over sunwell
+28 December 2026
+- Banners in Sunwell show the clans that lead in ore mined, pickaxes forged and time played.
+- The storage chest also keeps helmets, outfits, relics, gadgets, food and showcase stands.
+- Pointing at a block shows its name, its health and whether your pickaxe can break it.
+- The server list can be searched and sorted, and low end and potato modes help phones.
+- Type /clan in the chat to talk only to your clan, and again to go back.
+
 ## 1.0.8: step of the shadow
 26 December 2026
 - An awakened hollow can shadow step with T.

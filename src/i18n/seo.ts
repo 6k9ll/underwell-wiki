@@ -2,6 +2,8 @@
 import type { Lang } from './ui';
 export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
   en: {
+    faq: ['Underwell FAQ: the questions players ask most'],
+    items: ['Underwell items and gadgets'],
     ores: ['Underwell ores: every ore by depth, pickaxe and price', 'All ores and gems in Underwell on Roblox: the depth where each one appears, the pickaxe that breaks it and what it sells for.'],
     npcs: ['Underwell NPCs: locations, coordinates and what they sell', 'Every NPC in Underwell on Roblox: where to find them in Sunwell and in the caves, their coordinates, their quests and what they sell.'],
     creatures: ['Underwell creatures: what they do and how to survive', 'Every creature in the caves of Underwell on Roblox, from the Dweller to the crystal worm: where it lives, what it does and how to survive it.'],
@@ -24,6 +26,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Underwell map: every cave by depth and how to get there', 'Interactive map of the caves of Underwell on Roblox: how to reach each one, its depth, its ores and the creatures to watch out for.'],
   },
   es: {
+    faq: ['Preguntas frecuentes de Underwell (Roblox)'],
+    items: ['Objetos y artilugios de Underwell'],
     ores: ['Minerales de Underwell: profundidad, pico y precio', 'Todos los minerales y gemas de Underwell en Roblox: a qué profundidad aparece cada uno, con qué pico se rompe y por cuánto se vende.'],
     npcs: ['NPC de Underwell: dónde están, coordenadas y qué venden', 'Todos los NPC de Underwell en Roblox: dónde encontrarlos en Sunwell y en las cuevas, sus coordenadas, sus misiones y qué venden.'],
     creatures: ['Criaturas de Underwell: qué hacen y cómo sobrevivir', 'Todas las criaturas de las cuevas de Underwell en Roblox: dónde vive cada una, qué hace y cómo sobrevivir.'],
@@ -46,6 +50,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Mapa de Underwell: todas las cuevas y cómo llegar', 'Mapa interactivo de las cuevas de Underwell en Roblox: cómo llegar a cada una, su profundidad, sus minerales y las criaturas con las que tener cuidado.'],
   },
   pt: {
+    faq: ['Perguntas frequentes de Underwell (Roblox)'],
+    items: ['Itens e apetrechos de Underwell'],
     ores: ['Minérios de Underwell: profundidade, picareta e preço'],
     npcs: ['NPCs de Underwell: onde estão, coordenadas e o que vendem'],
     creatures: ['Criaturas de Underwell: o que fazem e como sobreviver'],
@@ -68,6 +74,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Mapa de Underwell: todas as cavernas e como chegar'],
   },
   fr: {
+    faq: ['Questions fréquentes sur Underwell (Roblox)'],
+    items: ['Objets et gadgets d\'Underwell'],
     ores: ['Minerais d\'Underwell : profondeur, pioche et prix'],
     npcs: ['PNJ d\'Underwell : emplacements, coordonnées et ventes'],
     creatures: ['Créatures d\'Underwell : effets et comment survivre'],
@@ -90,6 +98,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Carte d\'Underwell : toutes les grottes et comment y aller'],
   },
   de: {
+    faq: ['Häufige Fragen zu Underwell (Roblox)'],
+    items: ['Gegenstände und Geräte in Underwell'],
     ores: ['Underwell-Erze: Tiefe, Spitzhacke und Preis'],
     npcs: ['Underwell-NPCs: Orte, Koordinaten und Waren'],
     creatures: ['Underwell-Kreaturen: was sie tun und wie du überlebst'],
@@ -112,6 +122,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Underwell-Karte: alle Höhlen und der Weg dorthin'],
   },
   it: {
+    faq: ['Domande frequenti su Underwell (Roblox)'],
+    items: ['Oggetti e gadget di Underwell'],
     ores: ['Minerali di Underwell: profondità, piccone e prezzo'],
     npcs: ['PNG di Underwell: dove sono, coordinate e cosa vendono'],
     creatures: ['Creature di Underwell: cosa fanno e come sopravvivere'],
@@ -134,6 +146,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Mappa di Underwell: tutte le grotte e come arrivarci'],
   },
   pl: {
+    faq: ['Częste pytania o Underwell (Roblox)'],
+    items: ['Przedmioty i gadżety w Underwell'],
     ores: ['Rudy w Underwell: głębokość, kilof i cena'],
     npcs: ['NPC w Underwell: gdzie są, koordynaty i co sprzedają'],
     creatures: ['Stworzenia w Underwell: co robią i jak przeżyć'],
@@ -156,6 +170,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Mapa Underwell: wszystkie jaskinie i jak tam dojść'],
   },
   ru: {
+    faq: ['Частые вопросы об Underwell (Roblox)'],
+    items: ['Предметы и приспособления в Underwell'],
     ores: ['Руды в Underwell: глубина, кирка и цена'],
     npcs: ['NPC в Underwell: где найти, координаты и что продают'],
     creatures: ['Существа в Underwell: что делают и как выжить'],
@@ -178,6 +194,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Карта Underwell: все пещеры и как добраться'],
   },
   tr: {
+    faq: ['Underwell sık sorulan sorular (Roblox)'],
+    items: ['Underwell eşyaları ve aletleri'],
     ores: ['Underwell cevherleri: derinlik, kazma ve fiyat'],
     npcs: ['Underwell NPC\'leri: yerleri, koordinatları ve sattıkları'],
     creatures: ['Underwell yaratıkları: ne yaparlar, nasıl kurtulursun'],
@@ -200,6 +218,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Underwell haritası: tüm mağaralar ve nasıl gidilir'],
   },
   id: {
+    faq: ['Pertanyaan umum Underwell (Roblox)'],
+    items: ['Barang dan peralatan Underwell'],
     ores: ['Bijih Underwell: kedalaman, beliung, dan harga'],
     npcs: ['NPC Underwell: lokasi, koordinat, dan barang jualan'],
     creatures: ['Makhluk Underwell: efek dan cara bertahan hidup'],
@@ -222,6 +242,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Peta Underwell: semua gua dan cara ke sana'],
   },
   vi: {
+    faq: ['Câu hỏi thường gặp về Underwell (Roblox)'],
+    items: ['Vật phẩm và dụng cụ trong Underwell'],
     ores: ['Quặng trong Underwell: độ sâu, cuốc và giá bán'],
     npcs: ['NPC trong Underwell: vị trí, tọa độ và món bán'],
     creatures: ['Sinh vật trong Underwell: tác hại và cách sống sót'],
@@ -244,6 +266,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Bản đồ Underwell: mọi hang động và cách đến'],
   },
   ja: {
+    faq: ['Underwellのよくある質問（Roblox）'],
+    items: ['Underwellのアイテムと道具'],
     ores: ['Underwellの鉱石一覧：深さ、必要なツルハシ、売値'],
     npcs: ['UnderwellのNPC一覧：場所、座標、売っている物'],
     creatures: ['Underwellの生き物：特徴と生き残り方'],
@@ -266,6 +290,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Underwellの地図：全洞窟と行き方'],
   },
   ko: {
+    faq: ['Underwell 자주 묻는 질문 (Roblox)'],
+    items: ['Underwell 아이템과 도구'],
     ores: ['Underwell 광석: 깊이, 필요한 곡괭이, 판매가'],
     npcs: ['Underwell NPC: 위치, 좌표, 판매 품목'],
     creatures: ['Underwell 생물: 특징과 생존 방법'],
@@ -288,6 +314,8 @@ export const seo: Partial<Record<Lang, Record<string, [string, string?]>>> = {
     underwell: ['Underwell 지도: 모든 동굴과 가는 방법'],
   },
   zh: {
+    faq: ['Underwell 常见问题（Roblox）'],
+    items: ['Underwell 物品与道具'],
     ores: ['Underwell 矿石大全：深度、所需镐子与售价'],
     npcs: ['Underwell NPC 大全：位置、坐标与出售物品'],
     creatures: ['Underwell 生物：特点与生存方法'],

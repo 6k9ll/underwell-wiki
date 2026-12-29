@@ -423,5 +423,6 @@
   "oresHere": "Minerais ici",
   "related": "À voir avec",
   "layersTitle": "Tous les lieux, de haut en bas",
-  "anyDepthHelp": "Ils dépendent de votre lumière et de votre raison, pas du lieu."
+  "anyDepthHelp": "Ils dépendent de votre lumière et de votre raison, pas du lieu.",
+  "k-item": "Objets et gadgets"
 }

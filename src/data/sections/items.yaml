@@ -1,0 +1,10 @@
+order: 13
+group: gear
+scene: /img/scenes/circus.webp
+name: Items and gadgets
+icon: /img/icons/items.webp
+related:
+- npcs/duke
+- lanterns
+- helmets
+- shop

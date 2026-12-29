@@ -423,5 +423,6 @@
   "oresHere": "Ores here",
   "related": "Goes with this",
   "layersTitle": "Every place from top to bottom",
-  "anyDepthHelp": "These depend on your light and your sanity, not on where you are."
+  "anyDepthHelp": "These depend on your light and your sanity, not on where you are.",
+  "k-item": "Items and gadgets"
 }

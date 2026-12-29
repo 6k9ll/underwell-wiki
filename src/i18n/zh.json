@@ -423,5 +423,6 @@
   "oresHere": "这里的矿石",
   "related": "相关页面",
   "layersTitle": "从上到下的所有地点",
-  "anyDepthHelp": "这些取决于你的光源和理智，而不是所在地点。"
+  "anyDepthHelp": "这些取决于你的光源和理智，而不是所在地点。",
+  "k-item": "物品与道具"
 }

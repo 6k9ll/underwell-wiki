@@ -36,7 +36,7 @@ export function page(entry: string, lang: Lang): [string, string] | undefined {
   const [kind, id] = entry.split('/'), section = sections.find((s) => s.id === kind);
   if (kind === 'places') { const p = places.find((x) => x.id === id); return p && [placeLink(p, lang), placeName(p, lang)]; }
   const at = (id: string, name?: string): [string, string] | undefined => { const s = sections.find((x) => x.id === id); return s && [link(lang, id), name ?? pick(s.data.name, lang)]; };
-  if (kind === 'gear') { const g = gear.find((x) => x.id === id); return g && at(({ pack: 'backpacks', schematic: 'pickaxes', drill: 'drill', relic: 'relics' } as Record<string, string>)[g.data.kind] ?? 'shop', g.data.name); }
+  if (kind === 'gear') { const g = gear.find((x) => x.id === id); return g && at(({ pack: 'backpacks', schematic: 'pickaxes', drill: 'drill', relic: 'relics', helmet: 'helmets', alter: 'helmets', hold: 'pickaxes', item: 'items' } as Record<string, string>)[g.data.kind] ?? 'shop', g.data.name); }
   if (kind === 'unlocks') return at('jobs'); if (kind === 'items') return at('ores');
   if (kind === 'words') return [editor(lang, 'words', `&id=${id}`), `${ui[lang].tWords}: ${languages[id as Lang] ?? id}`];
   if (!id || kind === 'codes') return section && [link(lang, kind), pick(section.data.name, lang)];

@@ -1,0 +1,8 @@
+order: 4
+name: A selection of my own
+npc: gorbert
+asks: Forge 1 pickaxe
+coins: 120
+xp: 80
+steps:
+  - text: Use the anvil in Sunwell, then come back to him before he leaves.

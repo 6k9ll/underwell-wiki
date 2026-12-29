@@ -92,6 +92,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
   {s.id === 'helmets' && <Fragment><h2>{t['k-helmet']}</h2><Gear kind="helmet" lang={lang} /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
+  {s.id === 'items' && <Gear kind="item" lang={lang} />}
   {s.id === 'sanity' && <Dangers lang={lang} />}
   {s.id === 'shop' && (
     <Fragment>

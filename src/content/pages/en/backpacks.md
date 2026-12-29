@@ -1,5 +1,7 @@
 You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.
 
+The storage chest also keeps helmets, outfits, relics, gadgets, food and showcase stands.
+
 | Action | Keyboard | Controller |
 |---|---|---|
 | Open pack | ` / I | Y |

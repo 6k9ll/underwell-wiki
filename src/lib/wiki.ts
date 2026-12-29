@@ -13,7 +13,7 @@ export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
 // What the workshop (/contribute/edit/) opens for each page: the entry, the text of a section or, when it has no text, its list.
 const ENTRIES: Record<string, string> = { quests: 'quests', npcs: 'npcs', sunwell: 'places', underwell: 'places', creatures: 'creatures', ores: 'ores', races: 'races' };
-const LISTED: Record<string, [string, string?]> = { quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], helmets: ['gear', 'helmet'], shop: ['gear'] };
+const LISTED: Record<string, [string, string?]> = { quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], helmets: ['gear', 'helmet'], items: ['gear', 'item'], shop: ['gear'] };
 export const editor = (lang: Lang, type: string, more = '') => `/${lang}/contribute/edit/?type=${type}${more}`;
 /** Address of the form of a page, or undefined when it cannot be changed (credits, contribute). */
 export const editOf = (path: string, lang: Lang) => {

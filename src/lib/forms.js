@@ -75,9 +75,9 @@ export const LISTS = {
   oreRarities: ['everywhere', 'soft', 'common', 'uncommon', 'rare', 'very-rare', 'legendary'], forms: ['veins', 'pockets'], ways: ['smelt', 'cut'], sources: ['game', 'players'],
   zones: ['near-top', 'first-cave', 'geodes', 'lush-caves', 'red-band', 'red-band-crystals', 'worms-nest', 'second-cave', 'great-canyon', 'gloom-keep', 'third-cave', 'deep-reaches', 'lower-caves', 'valley', 'halls', 'limestone', 'granite', 'everywhere'],
   effects: ['grabs', 'hallucinations', 'slams', 'traps', 'venom', 'sanity', 'spills', 'half-health', 'death', 'hunts'],
-  gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'alter', 'hold'],
+  gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'alter', 'hold', 'item'],
   sells: ['pack', 'schematic', 'drill', 'helmet', 'alter', 'hold', 'from:The Eclipsed', 'from:Circus'],
-  sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'guides', 'helmets', 'jobs', 'lanterns', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
+  sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'faq', 'guides', 'helmets', 'items', 'jobs', 'lanterns', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
 };
 export const LIMITS = { images: 80, changes: 80, bytes: 3_000_000 };
 
