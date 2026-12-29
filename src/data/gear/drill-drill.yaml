@@ -4,3 +4,5 @@ name: Drill
 rarity: common
 img: /img/gear/drill.webp
 note: The basic drill
+price: 2200
+from: Hook
