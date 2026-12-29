@@ -770,7 +770,6 @@
  "Above the red band, higher than -300. Look for the big tree.": "赤い帯より上、-300より浅い場所です。大きな木を探しましょう。",
  "To find the elevator inside, look behind the waterfall, to the left or right: a long gloomstone wall marks it.": "中のエレベーターは滝の裏の左か右にあります。長く続く陰鬱石の壁が目印です。",
  "A wandering miner, a hollow, resting at a camp near depth -95. Wanderers like him pass through and offer small jobs.": "-95付近の野営地で休む流れの鉱夫で、種族はhollowです。こうした旅人は一時的に立ち寄り、小さな仕事をくれます。",
- "A selection of my own": "自分だけの一本",
  "Forge 1 pickaxe": "ツルハシを1本鍛える",
  "Use the anvil in Sunwell, then come back to him before he leaves.": "Sunwellの金床で鍛え、彼が去る前に戻りましょう。",
  "28 December 2026": "2026年12月28日",
@@ -824,5 +823,6 @@
  "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "マフラーコートは交易船の船倉、冬の衣装はFather Underwellから手に入ります。",
  "Outfits": "衣装",
  "Outfits go on the body, so you can wear one together with a helmet.": "衣装は体に着けるので、ヘルメットと同時に着用できます。",
- "Miner's helmet": "鉱夫のヘルメット"
+ "Miner's helmet": "鉱夫のヘルメット",
+ "Meeting him is random. The job changes each time, and so can the wanderer who gives it.": "出会えるかどうかは運次第です。仕事は毎回変わり、頼んでくる旅人も変わることがあります。"
 }

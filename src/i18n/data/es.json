@@ -770,7 +770,6 @@
  "Above the red band, higher than -300. Look for the big tree.": "Por encima de la banda roja, antes de -300. Busca el gran árbol.",
  "To find the elevator inside, look behind the waterfall, to the left or right: a long gloomstone wall marks it.": "Para encontrar el ascensor de dentro, mira detrás de la cascada, a la izquierda o a la derecha: lo delata un muro largo de piedra lúgubre.",
  "A wandering miner, a hollow, resting at a camp near depth -95. Wanderers like him pass through and offer small jobs.": "Un minero errante, un hollow, que descansa en un campamento cerca de -95. Los errantes como él van de paso y ofrecen encargos pequeños.",
- "A selection of my own": "Una selección propia",
  "Forge 1 pickaxe": "Forja 1 pico",
  "Use the anvil in Sunwell, then come back to him before he leaves.": "Usa el yunque de Sunwell y vuelve con él antes de que se vaya.",
  "28 December 2026": "28 de diciembre de 2026",
@@ -824,5 +823,6 @@
  "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "El abrigo silenciador (muffler coat) sale de la bodega del barco mercante, y el traje de invierno, de Father Underwell.",
  "Outfits": "Trajes",
  "Outfits go on the body, so you can wear one together with a helmet.": "Los trajes van en el cuerpo, así que puedes llevar uno junto con un casco.",
- "Miner's helmet": "Casco de minero"
+ "Miner's helmet": "Casco de minero",
+ "Meeting him is random. The job changes each time, and so can the wanderer who gives it.": "Encontrarlo es cuestión de suerte. El encargo cambia cada vez, y también puede cambiar quién lo da."
 }

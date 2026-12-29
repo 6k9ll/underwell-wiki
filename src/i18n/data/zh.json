@@ -770,7 +770,6 @@
  "Above the red band, higher than -300. Look for the big tree.": "在红带上方，不到 -300。寻找那棵大树。",
  "To find the elevator inside, look behind the waterfall, to the left or right: a long gloomstone wall marks it.": "要找到里面的电梯，去瀑布后面，看左边或右边：一堵很长的幽暗石墙就是标志。",
  "A wandering miner, a hollow, resting at a camp near depth -95. Wanderers like him pass through and offer small jobs.": "一名四处漂泊的 hollow 矿工，在 -95 附近的营地休息。像他这样的旅人只是路过，会给些小任务。",
- "A selection of my own": "我自己的收藏",
  "Forge 1 pickaxe": "锻造 1 把镐子",
  "Use the anvil in Sunwell, then come back to him before he leaves.": "在 Sunwell 的铁砧锻造，然后在他离开前回去找他。",
  "28 December 2026": "2026年12月28日",
@@ -824,5 +823,6 @@
  "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "消音大衣（muffler coat）来自商船的货舱，冬季服装来自 Father Underwell。",
  "Outfits": "服装",
  "Outfits go on the body, so you can wear one together with a helmet.": "服装穿在身上，因此可以和头盔同时穿戴。",
- "Miner's helmet": "矿工头盔"
+ "Miner's helmet": "矿工头盔",
+ "Meeting him is random. The job changes each time, and so can the wanderer who gives it.": "能否遇到他全凭运气。委托每次都不同，给委托的流浪者也可能不同。"
 }

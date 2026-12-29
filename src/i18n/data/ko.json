@@ -770,7 +770,6 @@
  "Above the red band, higher than -300. Look for the big tree.": "붉은 띠 위쪽, -300보다 얕은 곳입니다. 큰 나무를 찾으세요.",
  "To find the elevator inside, look behind the waterfall, to the left or right: a long gloomstone wall marks it.": "안쪽 엘리베이터는 폭포 뒤의 왼쪽이나 오른쪽에 있습니다. 긴 음침석 벽이 그 표시입니다.",
  "A wandering miner, a hollow, resting at a camp near depth -95. Wanderers like him pass through and offer small jobs.": "-95 근처 야영지에서 쉬는 떠돌이 광부로, hollow 종족입니다. 이런 떠돌이는 잠시 머물며 작은 일을 줍니다.",
- "A selection of my own": "나만의 선택",
  "Forge 1 pickaxe": "곡괭이 1개 만들기",
  "Use the anvil in Sunwell, then come back to him before he leaves.": "Sunwell의 모루에서 만든 뒤 그가 떠나기 전에 돌아가세요.",
  "28 December 2026": "2026년 12월 28일",
@@ -824,5 +823,6 @@
  "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "소음 코트(muffler coat)는 무역선 화물칸에서, 겨울 의상은 Father Underwell에게서 얻습니다.",
  "Outfits": "의상",
  "Outfits go on the body, so you can wear one together with a helmet.": "의상은 몸에 입으므로 헬멧과 함께 착용할 수 있습니다.",
- "Miner's helmet": "광부의 헬멧"
+ "Miner's helmet": "광부의 헬멧",
+ "Meeting him is random. The job changes each time, and so can the wanderer who gives it.": "만남은 무작위입니다. 일은 매번 바뀌고, 일을 주는 방랑자도 바뀔 수 있습니다."
 }

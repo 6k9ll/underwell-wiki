@@ -770,7 +770,6 @@
  "Above the red band, higher than -300. Look for the big tree.": "Kızıl kuşağın üstünde, -300'den yukarıda. Büyük ağacı ara.",
  "To find the elevator inside, look behind the waterfall, to the left or right: a long gloomstone wall marks it.": "İçerideki asansörü bulmak için şelalenin arkasına, sola ya da sağa bak: uzun bir kasvet taşı duvarı onu gösterir.",
  "A wandering miner, a hollow, resting at a camp near depth -95. Wanderers like him pass through and offer small jobs.": "-95 civarında bir kampta dinlenen gezgin bir madenci, bir hollow. Onun gibi gezginler gelip geçer ve küçük işler verir.",
- "A selection of my own": "Kendi seçkim",
  "Forge 1 pickaxe": "1 kazma döv",
  "Use the anvil in Sunwell, then come back to him before he leaves.": "Sunwell'deki örsü kullan ve o gitmeden yanına dön.",
  "28 December 2026": "28 Aralık 2026",
@@ -824,5 +823,6 @@
  "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Susturucu palto (muffler coat) ticaret gemisinin ambarından, kış kıyafeti ise Father Underwell'den gelir.",
  "Outfits": "Kıyafetler",
  "Outfits go on the body, so you can wear one together with a helmet.": "Kıyafetler gövdeye giyilir, bu yüzden bir kaskla birlikte giyebilirsin.",
- "Miner's helmet": "Madenci kaskı"
+ "Miner's helmet": "Madenci kaskı",
+ "Meeting him is random. The job changes each time, and so can the wanderer who gives it.": "Onunla karşılaşmak şansa bağlıdır. İş her seferinde değişir, işi veren gezgin de değişebilir."
 }

@@ -770,7 +770,6 @@
  "Above the red band, higher than -300. Look for the big tree.": "Выше красного пояса, не доходя до -300. Ищите большое дерево.",
  "To find the elevator inside, look behind the waterfall, to the left or right: a long gloomstone wall marks it.": "Чтобы найти лифт внутри, посмотрите за водопадом, слева или справа: его выдаёт длинная стена из мрачного камня.",
  "A wandering miner, a hollow, resting at a camp near depth -95. Wanderers like him pass through and offer small jobs.": "Странствующий шахтёр, hollow, отдыхает в лагере около -95. Такие странники бывают проездом и дают небольшую работу.",
- "A selection of my own": "Мой собственный выбор",
  "Forge 1 pickaxe": "Выковать 1 кирку",
  "Use the anvil in Sunwell, then come back to him before he leaves.": "Используйте наковальню в Sunwell и вернитесь к нему, пока он не ушёл.",
  "28 December 2026": "28 декабря 2026 г.",
@@ -824,5 +823,6 @@
  "The muffler coat comes from the hold of the trading ship, and the winter outfit from Father Underwell.": "Глушащее пальто (muffler coat) продаётся в трюме торгового корабля, а зимний наряд — у Father Underwell.",
  "Outfits": "Наряды",
  "Outfits go on the body, so you can wear one together with a helmet.": "Наряды надеваются на тело, поэтому их можно носить вместе с каской.",
- "Miner's helmet": "Шлем шахтёра"
+ "Miner's helmet": "Шлем шахтёра",
+ "Meeting him is random. The job changes each time, and so can the wanderer who gives it.": "Встреча с ним случайна. Поручение каждый раз новое, и дать его может другой странник."
 }
