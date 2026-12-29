@@ -461,3 +461,6 @@ body:has(.p-faq) #tabs { display: none; } .p-faq h2 { margin: 1.6rem 0 .35rem; f
 .entry .gear-table .nowrap { white-space: normal; } .entry .gear-table .mat { min-width: 8rem; } .entry .gear-table th:first-child + .plain { min-width: 9rem; }
 .gold, .odds span .gold { color: #ffd257; font: inherit; font-weight: 600; } .gear-table .gold { display: block; } .gear q, .odds q { display: block; margin-block: .35rem; font-style: italic; color: var(--dim); quotes: none; } .gear-table .told { min-width: 12rem; font-size: .875rem; font-style: italic; color: var(--dim); }
 @media (max-width: 760px) { .gear-table .told { grid-column: 1 / -1; } }
+.gear-table td small { display: block; } .gear-table td small a { color: var(--dim); } .gear-table .nowrap:has(.trade) { white-space: normal; min-width: 7rem; }
+@media (max-width: 760px) { .gear-table td small { display: inline; } .gear-table td small::before { content: ', '; } }
+@media (max-width: 1240px) { .gear-table .told { min-width: 9rem; } .gear-table th:first-child + .plain { min-width: 8rem; } .gear-table .mat { min-width: 8rem; } .gear-table .nowrap { white-space: normal; } }
