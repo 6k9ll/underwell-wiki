@@ -258,10 +258,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "收购矿石，以12金币出售煤。他的价格每隔几分钟就变。",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "出售遗物、提灯，以及梯子、营火、滑索枪等道具。",
  "Guides your first descent and gives jobs.": "带你第一次下井，并发布工作。",
- "Keeps the tribute.": "看守贡品。",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "看守贡品。就在 Jinglejack 的帐篷后面。",
  "Trades gingerbread men for winter items during the event.": "活动期间用姜饼人兑换冬季物品。",
  "Starts the eye cultists quest above the blood caves.": "在血洞上方开启眼之教团任务。",
- "Finishes the eye cultists quest in the canyon worm's area.": "在峡谷蠕虫的区域完成眼之教团任务。",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "在峡谷蠕虫的区域完成眼之教团任务。和 Blink 一样，如果没人留在那里，Hush 就会离开。",
  "Deals relic cards in a safe room of the gloom keep.": "在幽暗要塞的安全屋里发遗物卡牌。",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "你一开始只有小背包，Hook出售更大的。镇上的储物箱能装得多得多，下次来还在，一个按钮就能全部存入。",
  "Action": "操作",
@@ -499,7 +499,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "又深又硬的岩石，含秘银、精金和陨石。",
  "The bottom of the known mine, where voidstone hides in small pockets.": "已知矿井的底部，虚空石藏在小矿囊里。",
  "The gate": "大门",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "眼之教徒任务的终点。穿过它是安全的，但后面的井会触发重生。",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "眼之教徒任务的终点。穿过它是安全的，但后面的井会触发重生。只能通过传送到达这里，完成 Hush 的最后一个任务后会立即传送过来。",
  "An open valley of shale and limestone.": "由页岩和石灰岩构成的开阔山谷。",
  "Stone halls of marble, sandstone and basalt.": "由大理石、砂岩和玄武岩构成的石厅。",
  "Two jobs at a time, replaced every half hour": "每次两个委托，每半小时更换",
@@ -684,5 +684,8 @@
  "Open the cursor": "显示光标",
  "Voidstone": "虚空石",
  "Polished voidstone": "抛光虚空石",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "停靠在港口。Quartermaster 发布订单，并用贸易币出售船舱货物；码头的告示板显示货物、报酬和离港倒计时。"
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "停靠在港口。Quartermaster 发布订单，并用贸易币出售船舱货物；码头的告示板显示货物、报酬和离港倒计时。",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "如果没人拖住 Blink，他就会离开。做眼之教团任务时，请留一个人陪着他。",
+ "This is where you get the nest pearls that Rusk asks for.": "Rusk 要的巢穴珍珠就在这里获得。",
+ "Nest pearls come from a block called Broodglass.": "巢穴珍珠来自名为 Broodglass 的方块。"
 }

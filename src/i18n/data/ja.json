@@ -258,10 +258,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "鉱石を買い、石炭を12コインで売ります。値段は数分ごとに変わります。",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "レリック、ランタン、はしご、たき火、ジップラインガンなどの道具を売ります。",
  "Guides your first descent and gives jobs.": "最初の降下を案内し、仕事をくれます。",
- "Keeps the tribute.": "貢ぎ物を守っています。",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "貢ぎ物を守っています。Jinglejackのテントの裏にいます。",
  "Trades gingerbread men for winter items during the event.": "イベント中、ジンジャーブレッドマンを冬のアイテムと交換します。",
  "Starts the eye cultists quest above the blood caves.": "血の洞窟の上で目の教団のクエストを始めます。",
- "Finishes the eye cultists quest in the canyon worm's area.": "キャニオンワームのエリアで目の教団のクエストを終えます。",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "キャニオンワームのエリアで目の教団のクエストを終えます。Blinkと同じく、誰も残っていないとHushは消えます。",
  "Deals relic cards in a safe room of the gloom keep.": "陰鬱の砦の安全な部屋でレリックのカードを配ります。",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "最初は小さなバックパックで、大きなものはHookが売っています。町の収納箱はずっと多く入り、次に来るまで保管され、ボタン一つで全部しまえます。",
  "Action": "操作",
@@ -499,7 +499,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "ミスリル、アダマンタイト、隕石を含む、深く硬い岩です。",
  "The bottom of the known mine, where voidstone hides in small pockets.": "知られている鉱山の底。ヴォイドストーンが小さな塊で隠れています。",
  "The gate": "門",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "目の教団クエストの終着点。通り抜けるのは安全ですが、奥の井戸に入ると転生します。",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "目の教団クエストの終着点。通り抜けるのは安全ですが、奥の井戸に入ると転生します。ここへはテレポートでしか来られず、Hushの最後のクエストを終えた直後に飛ばされます。",
  "An open valley of shale and limestone.": "頁岩と石灰岩の開けた谷です。",
  "Stone halls of marble, sandstone and basalt.": "大理石、砂岩、玄武岩の広間です。",
  "Two jobs at a time, replaced every half hour": "一度に二件、三十分ごとに入れ替わる",
@@ -684,5 +684,8 @@
  "Open the cursor": "カーソルを表示",
  "Voidstone": "ヴォイドストーン",
  "Polished voidstone": "磨かれたヴォイドストーン",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "港に停まる船です。Quartermasterが注文を出し、船倉の品を交易コインで売ります。桟橋の掲示板には積み荷、報酬、出航までの時間が表示されます。"
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "港に停まる船です。Quartermasterが注文を出し、船倉の品を交易コインで売ります。桟橋の掲示板には積み荷、報酬、出航までの時間が表示されます。",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "誰も相手をしていないとBlinkは消えます。目の教団のクエスト中は、誰かがそばに残りましょう。",
+ "This is where you get the nest pearls that Rusk asks for.": "Ruskが求める巣の真珠はここで手に入ります。",
+ "Nest pearls come from a block called Broodglass.": "巣の真珠はBroodglassというブロックから出ます。"
 }

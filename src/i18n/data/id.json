@@ -258,10 +258,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Membeli bijih dan menjual batu bara seharga 12 koin. Harganya berubah tiap beberapa menit.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Menjual relik, lentera, dan alat seperti tangga, api unggun, dan pistol zipline.",
  "Guides your first descent and gives jobs.": "Memandu penurunan pertamamu dan memberi pekerjaan.",
- "Keeps the tribute.": "Menjaga upeti.",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "Menjaga upeti. Berada di belakang tenda Jinglejack.",
  "Trades gingerbread men for winter items during the event.": "Menukar manusia jahe dengan barang musim dingin selama acara.",
  "Starts the eye cultists quest above the blood caves.": "Memulai misi pemuja mata di atas gua darah.",
- "Finishes the eye cultists quest in the canyon worm's area.": "Menyelesaikan misi pemuja mata di wilayah cacing ngarai.",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Menyelesaikan misi pemuja mata di wilayah cacing ngarai. Seperti Blink, Hush pergi jika tidak ada yang tinggal di sana.",
  "Deals relic cards in a safe room of the gloom keep.": "Membagikan kartu relik di ruang aman benteng kelam.",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "Kamu mulai dengan tas kecil, dan Hook menjual yang lebih besar. Peti di kota muat jauh lebih banyak, menyimpannya antar kunjungan, dan mengambil semuanya dengan satu tombol.",
  "Action": "Aksi",
@@ -499,7 +499,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "Batu dalam dan keras dengan mithril, adamantit, dan meteorit.",
  "The bottom of the known mine, where voidstone hides in small pockets.": "Dasar tambang yang dikenal, tempat batu hampa bersembunyi di kantong kecil.",
  "The gate": "Gerbang",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "Akhir misi pemuja mata. Melewatinya aman, tetapi sumur di belakangnya memicu kelahiran kembali.",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "Akhir misi pemuja mata. Melewatinya aman, tetapi sumur di belakangnya memicu kelahiran kembali. Tempat ini hanya bisa dicapai lewat teleportasi, tepat setelah misi terakhir Hush selesai.",
  "An open valley of shale and limestone.": "Lembah terbuka dari serpih dan batu kapur.",
  "Stone halls of marble, sandstone and basalt.": "Aula batu dari marmer, batu pasir, dan basal.",
  "Two jobs at a time, replaced every half hour": "Dua pekerjaan sekaligus, diganti tiap setengah jam",
@@ -684,5 +684,8 @@
  "Open the cursor": "Tampilkan kursor",
  "Voidstone": "Batu hampa",
  "Polished voidstone": "Batu hampa poles",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Berlabuh di pelabuhan. Quartermaster memberi pesanan dan menjual isi palka dengan koin dagang, sedangkan papan di dermaga menampilkan muatan, bayaran, dan waktu menuju keberangkatan."
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Berlabuh di pelabuhan. Quartermaster memberi pesanan dan menjual isi palka dengan koin dagang, sedangkan papan di dermaga menampilkan muatan, bayaran, dan waktu menuju keberangkatan.",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Blink pergi jika tidak ada yang menemaninya. Selama misi pemuja mata, minta seseorang tetap bersamanya.",
+ "This is where you get the nest pearls that Rusk asks for.": "Di sinilah kamu mendapatkan mutiara sarang yang diminta Rusk.",
+ "Nest pearls come from a block called Broodglass.": "Mutiara sarang berasal dari blok bernama Broodglass."
 }

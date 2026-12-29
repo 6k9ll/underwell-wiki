@@ -258,10 +258,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Skupuje rudę i sprzedaje węgiel po 12 monet. Jego ceny zmieniają się co kilka minut.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Sprzedaje relikty, latarnie i gadżety, takie jak drabiny, ognisko i pistolet do tyrolki.",
  "Guides your first descent and gives jobs.": "Prowadzi pierwsze zejście i daje zlecenia.",
- "Keeps the tribute.": "Strzeże daniny.",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "Strzeże daniny. Znajdziesz go za namiotem Jinglejacka.",
  "Trades gingerbread men for winter items during the event.": "Podczas wydarzenia wymienia piernikowe ludziki na zimowe przedmioty.",
  "Starts the eye cultists quest above the blood caves.": "Zaczyna zadanie kultystów oka nad krwawymi jaskiniami.",
- "Finishes the eye cultists quest in the canyon worm's area.": "Kończy zadanie kultystów oka w rejonie robaka z kanionu.",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Kończy zadanie kultystów oka w rejonie robaka z kanionu. Tak jak Blink, Hush znika, jeśli nikt tam nie zostanie.",
  "Deals relic cards in a safe room of the gloom keep.": "Rozdaje karty reliktów w bezpiecznym pokoju mrocznej twierdzy.",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "Zaczynasz z małym plecakiem, a Hook sprzedaje większe. Skrzynia w mieście mieści znacznie więcej, przechowuje rzeczy między wizytami i zbiera wszystko jednym przyciskiem.",
  "Action": "Akcja",
@@ -499,7 +499,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "Głęboka, twarda skała z mithrilem, adamantytem i meteorytem.",
  "The bottom of the known mine, where voidstone hides in small pockets.": "Dno znanej kopalni, gdzie kamień pustki kryje się w małych gniazdach.",
  "The gate": "Brama",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "Koniec zadania kultystów oka. Przejście jest bezpieczne, ale studnia za nią wywołuje odrodzenie.",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "Koniec zadania kultystów oka. Przejście jest bezpieczne, ale studnia za nią wywołuje odrodzenie. Trafisz tu tylko przez teleport, tuż po ukończeniu ostatniego zadania Hush.",
  "An open valley of shale and limestone.": "Otwarta dolina z łupku i wapienia.",
  "Stone halls of marble, sandstone and basalt.": "Kamienne sale z marmuru, piaskowca i bazaltu.",
  "Two jobs at a time, replaced every half hour": "Dwa zlecenia naraz, wymieniane co pół godziny",
@@ -684,5 +684,8 @@
  "Open the cursor": "Pokaż kursor",
  "Voidstone": "Kamień pustki",
  "Polished voidstone": "Polerowany kamień pustki",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Cumuje w porcie. Quartermaster daje zamówienia i sprzedaje z ładowni za monety handlowe, a tablica na nabrzeżu pokazuje ładunek, zapłatę i czas do odpłynięcia."
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Cumuje w porcie. Quartermaster daje zamówienia i sprzedaje z ładowni za monety handlowe, a tablica na nabrzeżu pokazuje ładunek, zapłatę i czas do odpłynięcia.",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Blink znika, jeśli nikt go nie zajmuje. Podczas zadania kultystów oka niech ktoś z nim zostanie.",
+ "This is where you get the nest pearls that Rusk asks for.": "Tu zdobędziesz perły z gniazda, o które prosi Rusk.",
+ "Nest pearls come from a block called Broodglass.": "Perły z gniazda pochodzą z bloku o nazwie Broodglass."
 }

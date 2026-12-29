@@ -258,10 +258,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Achète le minerai et vend le charbon 12 pièces. Ses prix changent toutes les quelques minutes.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Vend des reliques, des lanternes et des gadgets : échelles, feu de camp, pistolet à tyrolienne.",
  "Guides your first descent and gives jobs.": "Guide votre première descente et donne des missions.",
- "Keeps the tribute.": "Garde le tribut.",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "Garde le tribut. Se trouve derrière la tente de Jinglejack.",
  "Trades gingerbread men for winter items during the event.": "Échange des bonshommes de pain d'épices contre des objets d'hiver pendant l'événement.",
  "Starts the eye cultists quest above the blood caves.": "Lance la quête des cultistes de l'œil, au-dessus des grottes de sang.",
- "Finishes the eye cultists quest in the canyon worm's area.": "Termine la quête des cultistes de l'œil dans la zone du ver du canyon.",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Termine la quête des cultistes de l'œil dans la zone du ver du canyon. Comme Blink, Hush s'en va si personne ne reste sur place.",
  "Deals relic cards in a safe room of the gloom keep.": "Distribue des cartes de reliques dans une salle sûre du donjon lugubre.",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "Vous commencez avec un petit sac, et Hook en vend de plus grands. Le coffre en ville contient bien plus, garde tout entre les visites et prend tout d'un seul bouton.",
  "Action": "Action",
@@ -499,7 +499,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "Une roche profonde et dure, avec mithril, adamantite et météorite.",
  "The bottom of the known mine, where voidstone hides in small pockets.": "Le fond de la mine connue, où la pierre du vide se cache en petites poches.",
  "The gate": "Le portail",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "La fin de la quête des cultistes de l'œil. Le traverser est sans danger, mais le puits derrière déclenche une renaissance.",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "La fin de la quête des cultistes de l'œil. Le traverser est sans danger, mais le puits derrière déclenche une renaissance. On n'y arrive que par téléportation, juste après la dernière quête de Hush.",
  "An open valley of shale and limestone.": "Une vallée ouverte de schiste et de calcaire.",
  "Stone halls of marble, sandstone and basalt.": "Des salles de marbre, de grès et de basalte.",
  "Two jobs at a time, replaced every half hour": "Deux missions à la fois, renouvelées toutes les demi-heures",
@@ -684,5 +684,8 @@
  "Open the cursor": "Afficher le curseur",
  "Voidstone": "Pierre du vide",
  "Polished voidstone": "Pierre du vide polie",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Il accoste au port. Le Quartermaster donne ses commandes et vend le contenu de la cale contre des pièces de commerce. Le tableau du quai indique la cargaison, ce qu'elle rapporte et le temps avant le départ."
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Il accoste au port. Le Quartermaster donne ses commandes et vend le contenu de la cale contre des pièces de commerce. Le tableau du quai indique la cargaison, ce qu'elle rapporte et le temps avant le départ.",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Blink s'en va si personne ne l'occupe. Pendant la quête des cultistes de l'œil, laissez quelqu'un avec lui.",
+ "This is where you get the nest pearls that Rusk asks for.": "C'est ici que l'on trouve les perles de nid demandées par Rusk.",
+ "Nest pearls come from a block called Broodglass.": "Les perles de nid viennent d'un bloc appelé Broodglass."
 }

@@ -258,10 +258,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Kauft Erz und verkauft Kohle für 12 Münzen. Seine Preise ändern sich alle paar Minuten.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Verkauft Relikte, Laternen und Geräte wie Leitern, ein Lagerfeuer und eine Seilrutschenpistole.",
  "Guides your first descent and gives jobs.": "Führt dich beim ersten Abstieg und vergibt Aufträge.",
- "Keeps the tribute.": "Bewahrt den Tribut auf.",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "Bewahrt den Tribut auf. Steht hinter Jinglejacks Zelt.",
  "Trades gingerbread men for winter items during the event.": "Tauscht während des Events Lebkuchenmänner gegen Wintersachen.",
  "Starts the eye cultists quest above the blood caves.": "Startet die Quest der Augenkultisten über den Bluthöhlen.",
- "Finishes the eye cultists quest in the canyon worm's area.": "Beendet die Quest der Augenkultisten im Gebiet des Canyonwurms.",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Beendet die Quest der Augenkultisten im Gebiet des Canyonwurms. Wie Blink verschwindet Hush, wenn niemand dort bleibt.",
  "Deals relic cards in a safe room of the gloom keep.": "Verteilt Reliktkarten in einem sicheren Raum der Düsterfeste.",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "Du beginnst mit einem kleinen Rucksack, Hook verkauft größere. Die Truhe in der Stadt fasst viel mehr, bewahrt alles zwischen Besuchen auf und nimmt alles per Knopfdruck.",
  "Action": "Aktion",
@@ -499,7 +499,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "Tiefes, hartes Gestein mit Mithril, Adamantit und Meteorit.",
  "The bottom of the known mine, where voidstone hides in small pockets.": "Der Grund der bekannten Mine, wo Leerenstein in kleinen Nestern steckt.",
  "The gate": "Das Tor",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "Das Ende der Quest der Augenkultisten. Hindurchzugehen ist sicher, aber der Brunnen dahinter löst eine Wiedergeburt aus.",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "Das Ende der Quest der Augenkultisten. Hindurchzugehen ist sicher, aber der Brunnen dahinter löst eine Wiedergeburt aus. Hierher kommst du nur per Teleport, direkt nach Hushs letzter Quest.",
  "An open valley of shale and limestone.": "Ein offenes Tal aus Schiefer und Kalkstein.",
  "Stone halls of marble, sandstone and basalt.": "Steinhallen aus Marmor, Sandstein und Basalt.",
  "Two jobs at a time, replaced every half hour": "Zwei Aufträge zugleich, jede halbe Stunde neu",
@@ -684,5 +684,8 @@
  "Open the cursor": "Mauszeiger einblenden",
  "Voidstone": "Leerenstein",
  "Polished voidstone": "Polierter Leerenstein",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Es legt im Hafen an. Der Quartermaster vergibt die Bestellungen und verkauft aus dem Laderaum gegen Handelsmünzen. Die Tafel am Kai zeigt die Ladung, den Lohn und die Zeit bis zur Abfahrt."
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Es legt im Hafen an. Der Quartermaster vergibt die Bestellungen und verkauft aus dem Laderaum gegen Handelsmünzen. Die Tafel am Kai zeigt die Ladung, den Lohn und die Zeit bis zur Abfahrt.",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Blink verschwindet, wenn ihn niemand beschäftigt. Lass während der Quest der Augenkultisten jemanden bei ihm.",
+ "This is where you get the nest pearls that Rusk asks for.": "Hier bekommst du die Nestperlen, die Rusk verlangt.",
+ "Nest pearls come from a block called Broodglass.": "Nestperlen stammen aus einem Block namens Broodglass."
 }

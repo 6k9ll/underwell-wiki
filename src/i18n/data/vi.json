@@ -258,10 +258,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Mua quặng và bán than giá 12 xu. Giá của ông đổi sau mỗi vài phút.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Bán di vật, đèn lồng và đồ nghề như thang, lửa trại và súng đu dây.",
  "Guides your first descent and gives jobs.": "Dẫn chuyến xuống đầu tiên của bạn và giao việc.",
- "Keeps the tribute.": "Giữ cống phẩm.",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "Giữ cống phẩm. Ở phía sau lều của Jinglejack.",
  "Trades gingerbread men for winter items during the event.": "Đổi người bánh gừng lấy đồ mùa đông trong sự kiện.",
  "Starts the eye cultists quest above the blood caves.": "Bắt đầu nhiệm vụ giáo phái con mắt phía trên hang máu.",
- "Finishes the eye cultists quest in the canyon worm's area.": "Kết thúc nhiệm vụ giáo phái con mắt trong vùng sâu hẻm núi.",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Kết thúc nhiệm vụ giáo phái con mắt trong vùng sâu hẻm núi. Giống Blink, Hush rời đi nếu không ai ở lại đó.",
  "Deals relic cards in a safe room of the gloom keep.": "Chia thẻ di vật trong phòng an toàn của pháo đài u ám.",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "Bạn bắt đầu với ba lô nhỏ, và Hook bán loại lớn hơn. Rương trong thị trấn chứa nhiều hơn hẳn, giữ đồ giữa các lần ghé và cất tất cả chỉ với một nút.",
  "Action": "Hành động",
@@ -499,7 +499,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "Đá sâu và cứng, có mithril, adamantite và thiên thạch.",
  "The bottom of the known mine, where voidstone hides in small pockets.": "Đáy của khu mỏ đã biết, nơi đá hư không ẩn trong những túi nhỏ.",
  "The gate": "Cánh cổng",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "Kết thúc nhiệm vụ giáo phái con mắt. Đi qua thì an toàn, nhưng cái giếng phía sau gây tái sinh.",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "Kết thúc nhiệm vụ giáo phái con mắt. Đi qua thì an toàn, nhưng cái giếng phía sau gây tái sinh. Chỉ đến được đây bằng dịch chuyển, ngay sau khi hoàn thành nhiệm vụ cuối của Hush.",
  "An open valley of shale and limestone.": "Thung lũng mở bằng đá phiến và đá vôi.",
  "Stone halls of marble, sandstone and basalt.": "Các sảnh bằng cẩm thạch, sa thạch và bazan.",
  "Two jobs at a time, replaced every half hour": "Hai nhiệm vụ cùng lúc, thay mới mỗi nửa giờ",
@@ -684,5 +684,8 @@
  "Open the cursor": "Hiện con trỏ",
  "Voidstone": "Đá hư không",
  "Polished voidstone": "Đá hư không đánh bóng",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Tàu cập bến ở bến cảng. Quartermaster giao đơn hàng và bán hàng trong khoang bằng xu thương mại, còn bảng ở bến cho biết hàng, tiền trả và thời gian đến lúc khởi hành."
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Tàu cập bến ở bến cảng. Quartermaster giao đơn hàng và bán hàng trong khoang bằng xu thương mại, còn bảng ở bến cho biết hàng, tiền trả và thời gian đến lúc khởi hành.",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Blink sẽ rời đi nếu không có ai giữ chân. Khi làm nhiệm vụ giáo phái con mắt, hãy để một người ở lại với Blink.",
+ "This is where you get the nest pearls that Rusk asks for.": "Đây là nơi lấy ngọc trai tổ mà Rusk yêu cầu.",
+ "Nest pearls come from a block called Broodglass.": "Ngọc trai tổ rơi ra từ khối tên là Broodglass."
 }

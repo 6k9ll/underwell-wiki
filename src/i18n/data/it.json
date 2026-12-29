@@ -258,10 +258,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Compra minerale e vende carbone a 12 monete. I suoi prezzi cambiano ogni pochi minuti.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Vende reliquie, lanterne e congegni come scale, un falò e una pistola per teleferica.",
  "Guides your first descent and gives jobs.": "Guida la tua prima discesa e assegna lavori.",
- "Keeps the tribute.": "Custodisce il tributo.",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "Custodisce il tributo. Si trova dietro la tenda di Jinglejack.",
  "Trades gingerbread men for winter items during the event.": "Scambia omini di pan di zenzero con oggetti invernali durante l'evento.",
  "Starts the eye cultists quest above the blood caves.": "Avvia la missione dei cultisti dell'occhio sopra le grotte di sangue.",
- "Finishes the eye cultists quest in the canyon worm's area.": "Conclude la missione dei cultisti dell'occhio nella zona del verme del canyon.",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Conclude la missione dei cultisti dell'occhio nella zona del verme del canyon. Come Blink, Hush se ne va se nessuno resta lì.",
  "Deals relic cards in a safe room of the gloom keep.": "Distribuisce carte reliquia in una stanza sicura della fortezza tetra.",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "Inizi con uno zaino piccolo, e Hook ne vende di più grandi. Il baule in città contiene molto di più, conserva tutto tra una visita e l'altra e raccoglie tutto con un pulsante.",
  "Action": "Azione",
@@ -499,7 +499,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "Roccia profonda e dura, con mithril, adamantite e meteorite.",
  "The bottom of the known mine, where voidstone hides in small pockets.": "Il fondo della miniera conosciuta, dove la pietra del vuoto si nasconde in piccole sacche.",
  "The gate": "Il portale",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "La fine della missione dei cultisti dell'occhio. Attraversarlo è sicuro, ma il pozzo dietro provoca una rinascita.",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "La fine della missione dei cultisti dell'occhio. Attraversarlo è sicuro, ma il pozzo dietro provoca una rinascita. Ci si arriva solo con il teletrasporto, subito dopo l'ultima missione di Hush.",
  "An open valley of shale and limestone.": "Una valle aperta di scisto e calcare.",
  "Stone halls of marble, sandstone and basalt.": "Sale di marmo, arenaria e basalto.",
  "Two jobs at a time, replaced every half hour": "Due incarichi alla volta, sostituiti ogni mezz'ora",
@@ -684,5 +684,8 @@
  "Open the cursor": "Mostrare il cursore",
  "Voidstone": "Pietra del vuoto",
  "Polished voidstone": "Pietra del vuoto lucidata",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Attracca al porto. Il Quartermaster assegna gli ordini e vende dalla stiva in cambio di monete commerciali, e la lavagna sul molo mostra il carico, quanto paga e il tempo alla partenza."
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Attracca al porto. Il Quartermaster assegna gli ordini e vende dalla stiva in cambio di monete commerciali, e la lavagna sul molo mostra il carico, quanto paga e il tempo alla partenza.",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Blink se ne va se nessuno lo tiene occupato. Durante la missione dei cultisti dell'occhio, lascia qualcuno con lui.",
+ "This is where you get the nest pearls that Rusk asks for.": "Qui si trovano le perle di nido chieste da Rusk.",
+ "Nest pearls come from a block called Broodglass.": "Le perle di nido vengono da un blocco chiamato Broodglass."
 }

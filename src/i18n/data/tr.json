@@ -168,10 +168,10 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Cevher alır ve kömürü 12 jetona satar. Fiyatları birkaç dakikada bir değişir.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Yadigâr, fener ve merdiven, kamp ateşi, zipline tabancası gibi araçlar satar.",
  "Guides your first descent and gives jobs.": "İlk inişinde yol gösterir ve iş verir.",
- "Keeps the tribute.": "Haracı saklar.",
+ "Keeps the tribute. Found behind Jinglejack's tent.": "Haracı saklar. Jinglejack'in çadırının arkasında bulunur.",
  "Trades gingerbread men for winter items during the event.": "Etkinlikte zencefilli kurabiye adamları kış eşyalarıyla takas eder.",
  "Starts the eye cultists quest above the blood caves.": "Göz tarikatı görevini kan mağaralarının üstünde başlatır.",
- "Finishes the eye cultists quest in the canyon worm's area.": "Göz tarikatı görevini kanyon solucanının bölgesinde bitirir.",
+ "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Göz tarikatı görevini kanyon solucanının bölgesinde bitirir. Blink gibi, orada kimse kalmazsa Hush da gider.",
  "Deals relic cards in a safe room of the gloom keep.": "Kasvet kalesinin güvenli bir odasında yadigâr kartları dağıtır.",
  "You begin with a small pack, and Hook sells larger ones. The storage chest in town holds much more, keeps it between visits and takes everything with one button.": "Küçük bir çantayla başlarsın, Hook daha büyüklerini satar. Kasabadaki sandık çok daha fazlasını alır, ziyaretler arasında saklar ve tek tuşla her şeyi toplar.",
  "Action": "Eylem",
@@ -351,7 +351,7 @@
  "Deep, hard rock with mithril, adamantite and meteorite.": "Mitril, adamantit ve göktaşı içeren derin, sert kaya.",
  "The bottom of the known mine, where voidstone hides in small pockets.": "Bilinen madenin dibi; boşluk taşı burada küçük ceplerde saklanır.",
  "The gate": "Geçit",
- "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth.": "Göz tarikatı görevinin sonu. İçinden geçmek güvenli, ama arkasındaki kuyu yeniden doğuşu başlatır.",
+ "The end of the eye cultists quest. Walking through is safe, but the well behind it triggers a rebirth. You only get here by teleport, right after finishing Hush's last quest.": "Göz tarikatı görevinin sonu. İçinden geçmek güvenli, ama arkasındaki kuyu yeniden doğuşu başlatır. Buraya yalnızca ışınlanarak, Hush'ın son görevi biter bitmez gelinir.",
  "An open valley of shale and limestone.": "Şeyl ve kireçtaşından açık bir vadi.",
  "Stone halls of marble, sandstone and basalt.": "Mermer, kumtaşı ve bazalttan taş salonlar.",
  "Two jobs at a time, replaced every half hour": "Aynı anda iki iş, yarım saatte bir yenilenir",
@@ -684,5 +684,8 @@
  "Open the cursor": "İmleci aç",
  "Voidstone": "Boşluk taşı",
  "Polished voidstone": "Cilalı boşluk taşı",
- "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Limana yanaşır. Quartermaster siparişleri verir ve ambardakileri ticaret jetonuyla satar; iskeledeki pano yükü, ödemeyi ve kalkışa kalan süreyi gösterir."
+ "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Limana yanaşır. Quartermaster siparişleri verir ve ambardakileri ticaret jetonuyla satar; iskeledeki pano yükü, ödemeyi ve kalkışa kalan süreyi gösterir.",
+ "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Kimse oyalamazsa Blink gider. Göz tarikatı görevi sırasında biri yanında kalsın.",
+ "This is where you get the nest pearls that Rusk asks for.": "Rusk'ın istediği yuva incileri burada bulunur.",
+ "Nest pearls come from a block called Broodglass.": "Yuva incileri Broodglass adlı bloktan çıkar."
 }
