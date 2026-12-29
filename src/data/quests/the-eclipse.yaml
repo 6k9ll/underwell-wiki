@@ -5,6 +5,8 @@ players: true
 asks: Find and use the eclipse quill
 reward: The Eclipseborn race
 steps:
-  - text: Draw the eclipse quill from the Eclipsed's cards in the gloom keep, then use it. That resets the save and gives you the race. The gloom keep lies near depth -500, through a doorway in the great canyon.
+  - text: In order to be reborn as the eclipseborn race, you first have to find the eclipse npc that spawns inside of the gloom keep's safe rooms. in order to find the gloom keep, dig down to the valley where the cavern worm is and look for an archway made of stone surrounded by gloomstone. Then, you will find the eclipse npc in any room inside the gloom keep that has a door.
+    tip: "Note: the safe rooms inside gloom keep can spawn on any floor inside the maze."
 tips:
   - "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux, event items, and special currencies."
+  - The eclipse only has a 1/5 chance to spawn in the gloom keep per mine reset. You will know if he spawns if there is a sun and moon mask bordering the underwell sign above the elevator in sunwell.
