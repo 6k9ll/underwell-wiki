@@ -4,3 +4,6 @@ npc: quartermaster
 asks: Have cargo on board when the ship sails
 xp: 250
 reward: 10 trade coins, 20 cargo
+needs: In order to complete this quest, you have to have cargo in the trading ship before the ship sails. You can do this by completing a different quartermaster quest or by doing any other available quest.
+tips:
+  - Any completed quest adds cargo to the trading ship, even if miniscule.
