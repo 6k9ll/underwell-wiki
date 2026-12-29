@@ -2,6 +2,7 @@
 // Everything in gear.yaml. Boxes show their odds, relics a list, and the rest cards with a bar to compare them.
 import { ui, tr, type Lang } from '../i18n/ui';
 import { gear, icon, fill } from '../lib/wiki';
+import { things, UNKNOWN } from '../lib/things';
 // kind can also be "from:<name>": relics that come from someone.
 // by: only what this person sells.
 const { kind, lang, by } = Astro.props as { kind: string; lang: Lang; by?: string };
@@ -9,12 +10,14 @@ const t = ui[lang];
 const list = gear.filter((g) => (!by || g.data.from === by) && (kind.startsWith('from:') ? g.data.from === kind.slice(5) : g.data.kind === kind));
 const top = Math.max(...list.map((g) => g.data.carry ?? g.data.damage ?? 0));
 const main = (g: (typeof list)[number]['data']) => (g.carry ? fill(t.carries, { n: g.carry }) : g.damage ? fill(t.damage, { n: g.damage }) : '');
+const { of } = things(), shot = (g: (typeof list)[number]['data']) => g.img ?? of(g.name);
 const box = kind.endsWith('box');
 ---
 {box ? (
   <ul class="odds">
     {list.map(({ data: g }) => (
       <li class={`q-${g.rarity}`}>
+        <img class:list={{ none: shot(g) === UNKNOWN }} src={shot(g)} alt="" width="48" height="48" loading="lazy" />
         <b>{g.name}</b><em>{g.chance!.toLocaleString(lang)}%</em>
         <i style={`--v:${Math.max(0.6, g.chance!)}%`}></i>
         <span>{t[`q-${g.rarity}`]}</span><span>{main(g)}{g.note && `. ${tr(g.note, lang)}`}</span>
@@ -22,10 +25,10 @@ const box = kind.endsWith('box');
     ))}
   </ul>
 ) : (
-  <ul class:list={['gear', { plain: !list.some((g) => g.data.img) }]}>
+  <ul class="gear">
     {list.map(({ data: g }) => (
       <li class={`q-${g.rarity}`}>
-        {g.img && <img src={g.img} alt="" loading="lazy" />}
+        <img class:list={{ none: shot(g) === UNKNOWN, cut: shot(g).includes('/cut/') }} src={shot(g)} alt="" loading="lazy" />
         <b>{g.name}</b>
         {main(g) && <Fragment><span>{main(g)}</span><i class="meter" style={`--v:${((g.carry ?? g.damage)! / top) * 100}%`}></i></Fragment>}
         {g.extra && <span>{fill(t.extra, { n: g.extra })}</span>}

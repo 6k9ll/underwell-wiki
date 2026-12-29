@@ -61,7 +61,7 @@ export const FORMS = {
   ],
   unlocks: [count('level', 'fLevel', 999, { required: true, min: 1, group: undefined }), line('who', 'fWho', 60, { required: true, hints: 'whos' }), line('what', 'fWhat', 200, { required: true })],
   codes: [{ key: 'id', kind: 'code', label: 'fCode', required: true, max: 30 }, line('reward', 'reward', 120, { required: true }), { key: 'active', kind: 'flag', label: 'fActive', on: true }],
-  items: [line('name', 'name', 60, { required: true })],
+  items: [line('name', 'name', 60, { required: true }), image('img', 'picture', { square: true, clear: true })],
   pages: [{ key: 'body', kind: 'blocks', label: 'tTexts', required: true, items: 200, max: 1500 }],
 };
 export const TYPES = Object.keys(FORMS);

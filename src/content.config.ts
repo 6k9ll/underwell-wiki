@@ -33,7 +33,7 @@ const sections = defineCollection({
   schema: z.object({ order, group: z.enum(['start', 'world', 'gear', 'progress', 'news', 'wiki']), icon: z.string(), scene: z.string(), name: text, related: z.array(z.string()).default([]) }),
 });
 const named = (name: string) => defineCollection({ loader: from(name), schema: z.object({ name: text }) });
-const items = named('items');
+const items = defineCollection({ loader: from('items'), schema: z.object({ name: text, img }) });
 const terms = named('terms');
 const codes = defineCollection({ loader: from('codes'), schema: z.object({ active: z.boolean(), reward: text }) });
 const rarity = z.enum(['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret']);

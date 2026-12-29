@@ -2,7 +2,7 @@
 // and a tray where the changes wait, on this device, until they are sent together to api/propose.js.
 import { refs, usedBy, pictures, LIMITS } from '../forms.js';
 import { h, into, btn, tool, copy, fill, pictureIn, type Kid } from './dom';
-import { load, all, setup, t, work, extra, fields, form, change, add, touch, undo, diff, save, merged, blank, ready, nameOf, picOf, gaps, options, published, onchange, type Change, type Data, type Field, type Setup } from './store';
+import { load, all, setup, t, work, extra, fields, form, change, add, touch, undo, diff, save, merged, blank, ready, nameOf, picOf, pictured, BLANK, gaps, options, published, onchange, type Change, type Data, type Field, type Setup } from './store';
 import { row, type Where } from './fields';
 import { changesOf, compare, preview } from './show';
 import { sheet, words } from './sheet';
@@ -32,7 +32,7 @@ async function start() {
   }
   const item = (ty: string, x: string) => {
     const c = work.get(x.startsWith('~') ? x : `${ty}/${x}`), miss = gaps(ty, c?.data ?? all[ty][x] ?? {}), pic = picOf(ty, x), state = c && (c.action === 'add' ? t.wNew : c.action === 'delete' ? t.wGone : t.wEdited);
-    return h('button', { type: 'button', class: `ws-item${c?.action === 'delete' ? ' gone' : ''}`, 'data-at': `${ty}/${x}`, 'aria-current': ty === type && x === id ? 'true' : undefined, onclick: () => openIt(ty, x) }, pic || ['npcs', 'places', 'quests', 'creatures', 'gear'].includes(ty) ? h('span', { class: 'pic' }, pic ? h('img', { src: pic, alt: '', loading: 'lazy' }) : false) : false, h('span', { class: 'ws-what' }, h('b', {}, nameOf(ty, x)), (find && ty !== type) || !miss.length ? h('small', {}, find ? setup.types.find((s) => s[0] === ty)![1] : sub(ty, c?.data ?? all[ty][x])) : h('small', { class: 'gap' }, fill(t.wMissing, { n: miss.join(', ') }))), state ? h('em', {}, state) : false);
+    return h('button', { type: 'button', class: `ws-item${c?.action === 'delete' ? ' gone' : ''}`, 'data-at': `${ty}/${x}`, 'aria-current': ty === type && x === id ? 'true' : undefined, onclick: () => openIt(ty, x) }, pic || pictured(ty) ? h('span', { class: 'pic' }, h('img', { src: pic || BLANK, alt: '', loading: 'lazy' })) : false, h('span', { class: 'ws-what' }, h('b', {}, nameOf(ty, x)), (find && ty !== type) || !miss.length ? h('small', {}, find ? setup.types.find((s) => s[0] === ty)![1] : sub(ty, c?.data ?? all[ty][x])) : h('small', { class: 'gap' }, fill(t.wMissing, { n: miss.join(', ') }))), state ? h('em', {}, state) : false);
   };
   const sub = (ty: string, d: Data = {}) => (ty === 'gear' ? options('gearKinds').find((o) => o[0] === d.kind)?.[1] : ty === 'quests' ? nameOf('npcs', d.npc ?? '') : ty === 'unlocks' ? `${d.who ?? ''}, ${d.level ?? ''}` : ty === 'codes' ? d.reward : '') ?? '';
   const idsOf = (ty: string) => [...[...work.values()].filter((c) => c.type === ty && c.action === 'add').map((c) => c.id), ...Object.keys(all[ty] ?? {})];

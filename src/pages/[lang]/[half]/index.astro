@@ -23,7 +23,7 @@ const { Content } = await render(entry);
   {half === 'sunwell' && <ul class="places">
     {places.filter((p) => p.data.half === half).map((p) => (
       <li><a href={placeLink(p, lang)}>
-        {p.data.img ? <img class:list={['shot', { px: pixel(p.data.img) }]} src={p.data.img} alt="" loading="lazy" /> : <span class="shot blank"><img src={icon(half)} alt="" /></span>}
+        {p.data.img ? <img class:list={['shot', { px: pixel(p.data.img) }]} src={p.data.img} alt="" loading="lazy" /> : <span class="shot blank"><img src="/img/icons/question.webp" alt="" /></span>}
         <b>{placeName(p, lang)}</b><p>{tr(p.data.text, lang)}</p>
       </a></li>
     ))}

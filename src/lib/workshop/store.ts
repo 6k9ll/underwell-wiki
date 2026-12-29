@@ -102,3 +102,5 @@ export function gaps(type: string, d: Data): string[] {
   return ({ npcs: () => [no('img', t.portrait), no('xyz', t.coords)], places: () => [no('img', t.picture), d.half === 'underwell' ? no('depth', t.depth) : no('xyz', t.coords)], quests: () => [no('steps', t.fSteps)],
     ores: () => [no('rarity', t.rarity), no('toughness', t.toughness), no('xp', t.xp), no('price', t.price)], gear: () => [['pack', 'schematic', 'drill', 'lantern', 'burlpick', 'eventpick', 'eventpack', 'relic', 'card'].includes(d.kind) && no('img', t.picture), d.kind === 'relic' && no('note', t.fNote)] } as Record<string, () => (string | false)[]>)[type]?.().filter(Boolean) as string[] ?? [];
 }
+// Entries of these types can have a picture; a question mark stands in for it until then.
+export const BLANK = '/img/icons/question.webp', pictured = (type: string) => type === 'quests' || form(type).some((f) => f.kind === 'image');

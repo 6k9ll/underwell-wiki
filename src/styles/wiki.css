@@ -448,3 +448,9 @@ dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow:
 .faces-row + .prose { margin-top: 2.6rem; }
 @media (max-width: 1000px) { .rail { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); } }
 body:has(.p-faq) #tabs { display: none; } .p-faq h2 { margin: 1.6rem 0 .35rem; font-size: 1.2rem; } .p-faq p { margin: 0; }
+/* Pictures in lists and tables; a question mark where there is none yet */
+.gear li > img.none, .gear li > img.cut { object-fit: contain; padding: 1.6rem; background: #ffffff0a; } .gear li > img.none { padding: 2.2rem; opacity: .5; image-rendering: pixelated; }
+.odds li { grid-template-columns: 48px 1fr auto; } .odds li > img { grid-row: 1 / span 3; width: 48px; height: 48px; align-self: center; object-fit: contain; } .odds li > img.none { padding: 9px; opacity: .5; image-rendering: pixelated; background: #ffffff1a; } .odds i { grid-column: 2 / -1; }
+.thing { display: inline-block; width: 32px; height: 32px; margin: -4px .7rem -4px 0; vertical-align: middle; object-fit: contain; } .thing[src$="question.webp"] { padding: 4px; opacity: .55; image-rendering: pixelated; }
+.zone-pic { display: flex; align-items: center; gap: .7rem; } .zone-pic img { flex: none; width: 52px; height: 36px; object-fit: cover; } .zone-pic img.none { object-fit: contain; padding: 6px; opacity: .5; background: #ffffff1a; }
+.odds li > span:last-child { grid-column: 2 / -1; text-align: left; }

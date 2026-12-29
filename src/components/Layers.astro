@@ -1,6 +1,7 @@
 ---
 // Every place below ground in one table, from the top down: depth, way there, dangers and ores.
 import { ui, tr, type Lang } from '../i18n/ui';
+import { UNKNOWN } from '../lib/things';
 import { places, creatures, placeName, placeLink, placeDepth, oresIn, oreName, cut, link, pick } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -10,7 +11,7 @@ const list = places.filter((p) => p.data.half === 'underwell').sort((a, b) => (a
   <thead><tr><th>{t.area}</th><th>{t.depth}</th><th>{t.reach}</th><th>{t.danger}</th><th>{t.oresHere}</th></tr></thead>
   <tbody>
     {list.map((p) => <tr>
-      <th><a href={placeLink(p, lang)}>{placeName(p, lang)}</a></th>
+      <th><a class="zone-pic" href={placeLink(p, lang)}><img class:list={{ none: !p.data.img }} src={p.data.img ?? UNKNOWN} alt="" loading="lazy" />{placeName(p, lang)}</a></th>
       <td data-label={t.depth}>{p.data.depth ? placeDepth(p, lang) : '?'}</td>
       <td data-label={t.reach}>{p.data.reach ? tr(p.data.reach, lang) : '?'}</td>
       <td data-label={t.danger}><span class="imgs">{p.data.beasts.map((id) => { const c = pick(creatures.find((x) => x.id === id)!.data.name, lang); return <a href={link(lang, `creatures/${id}`)} title={c}><img src={cut(id)} alt={c} loading="lazy" /></a>; })}</span></td>

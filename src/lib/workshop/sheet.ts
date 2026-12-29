@@ -1,6 +1,6 @@
 // Two ways to change a lot at once: the entries as a spreadsheet, and the translations of a language.
 import { h, into, btn, area, cells, fill } from './dom';
-import { add, all, change, fields, form, nameOf, options, picOf, setup, t, touch, work, diff, save, type Change, type Field } from './store';
+import { add, all, change, fields, form, nameOf, options, picOf, pictured, BLANK, setup, t, touch, work, diff, save, type Change, type Field } from './store';
 const FLAT = ['line', 'number', 'code', 'pick', 'flag', 'text'];
 
 export function sheet(type: string, kind: string, open: (id: string) => void) {
@@ -20,7 +20,7 @@ export function sheet(type: string, kind: string, open: (id: string) => void) {
       if (f.kind === 'pick') return h('td', {}, h('select', { ...keys, onchange: (e: any) => put(c, f, e.target.value || undefined, tr) }, h('option', { value: '' }, ''), lists.get(f.key)!.map((o) => h('option', { value: o[0], selected: o[0] === v }, o[1]))));
       return h('td', { class: f.kind === 'number' ? 'num' : (f.max ?? 0) > 100 ? 'long' : '' }, h('input', { value: String(v ?? ''), maxlength: String(f.kind === 'number' ? 9 : f.max), inputmode: f.kind === 'number' ? 'decimal' : undefined, ...keys, oninput: (e: any) => put(c, f, e.target.value === '' ? undefined : e.target.value, tr) }));
     };
-    tr.append(h('th', {}, h('button', { type: 'button', onclick: () => open(c.id) }, picOf(type, c.id) ? h('img', { src: picOf(type, c.id), alt: '', loading: 'lazy' }) : false, h('span', {}, nameOf(type, c.id)))), ...cols.map(cell));
+    tr.append(h('th', {}, h('button', { type: 'button', onclick: () => open(c.id) }, picOf(type, c.id) || pictured(type) ? h('img', { src: picOf(type, c.id) || BLANK, alt: '', loading: 'lazy' }) : false, h('span', {}, nameOf(type, c.id)))), ...cols.map(cell));
     // A block copied from a spreadsheet fills the cells to the right and below; extra rows become new entries.
     tr.addEventListener('paste', (e) => {
       const data = cells(e.clipboardData), td = (e.target as Element).closest('td'); if (!data || !td) return; e.preventDefault();
