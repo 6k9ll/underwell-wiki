@@ -468,5 +468,9 @@
   "vYoung": "Votre compte Discord doit avoir au moins deux semaines pour voter.",
   "vClosed": "Le vote est fermé pour le moment.",
   "vArtist": "Artiste",
-  "vTitle": "Titre"
+  "vTitle": "Titre",
+  "mCoins": "Pièces",
+  "mTrade": "Pièces de commerce",
+  "mGinger": "Pain d'épices",
+  "mBuys": "Ce qu'elles achètent"
 }

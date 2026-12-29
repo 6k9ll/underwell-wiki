@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Zaloguj się przez Discord, by głosować. Masz jeden głos na rysunek i możesz go cofnąć.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "Top 3 miesiąca liczy głosy oddane w danym miesiącu. Top 3 wszech czasów liczy wszystkie głosy.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Twoja nazwa z Discorda nie jest pokazywana ani zapisywana. Tylko zaszyfrowany numer, by każdy głos liczył się raz.",
- "Fan art": "Fan arty"
+ "Fan art": "Fan arty",
+ "The three currencies are always in sight at the top of the screen.": "Trzy waluty są zawsze widoczne na górze ekranu.",
+ "Coins": "Monety",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "Pieniądze na co dzień. Hook, Duke i Jinglejack sprzedają swój sprzęt za monety.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Zarabiasz je, sprzedając rudę Stonetakerowi, w pracach i zadaniach oraz dzięki kodom.",
+ "Trade coins": "Monety handlowe",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "Pieniądze statku handlowego. Quartermaster sprzedaje za nie kilofy i stroje z ładowni.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "Gdy statek odpływa, twój ładunek zmienia się w monety handlowe. Każde zlecenie i zadanie dodaje ładunek, a tygodniowy kontrakt od poziomu 25 daje 40.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "Ładunek zostaje na swoim serwerze, ale monety handlowe masz na każdym.",
+ "Gingerbread": "Pierniki",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "Pieniądze zimowego wydarzenia, do 1 stycznia. Father Underwell wymienia je na kilofy i zimowe przedmioty.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "Łap piernikowe ludziki w jaskiniach, raz dziennie wygraj Sleigh Run po 10 kolejnych i używaj kodów.",
+ "If you are reborn": "Jeśli się odrodzisz",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "Odrodzenie jako inna rasa zabiera wszystkie monety. Monety handlowe i pierniki zostają z tobą.",
+ "Currencies": "Waluty"
 }

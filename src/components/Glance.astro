@@ -1,7 +1,7 @@
 ---
 // The facts people look for first, in one row under the title. Coordinates can be copied.
 import { ui, type Lang } from '../i18n/ui';
-type Fact = { label: string; value?: string | number | false; links?: [string, string][]; xyz?: number[]; rough?: boolean } | false | undefined;
+type Fact = { label: string; value?: string | number | false; links?: [string, string][]; icon?: string; xyz?: number[]; rough?: boolean } | false | undefined;
 const { facts, lang } = Astro.props as { facts: Fact[]; lang: Lang };
 const t = ui[lang];
 const list = facts.filter((f) => f && (f.value || f.links?.length || f.xyz)) as Exclude<Fact, false | undefined>[];
@@ -13,7 +13,7 @@ const list = facts.filter((f) => f && (f.value || f.links?.length || f.xyz)) as 
       <dd>
         {f.links?.map(([href, name], i) => <Fragment>{i > 0 && ', '}<a href={href}>{name}</a></Fragment>)}
         {f.xyz && <button class="copy-xyz" data-copy={f.xyz.join(' ')} data-toast={t.copied} title={t.copyXyz} aria-label={`${t.copyXyz}: ${f.xyz.join(' ')}`}>{f.xyz.map((n, i) => <span class={'xyz'[i]}><small>{'xyz'[i]}</small>{n}</span>)}<i aria-hidden="true"></i></button>}
-        {!f.links?.length && !f.xyz && f.value}
+        {!f.links?.length && !f.xyz && <Fragment>{f.icon && <img class="money" src={f.icon} alt="" width="24" height="24" />}{f.value}</Fragment>}
       </dd>
     </div>
   ))}

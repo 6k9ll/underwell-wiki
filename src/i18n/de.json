@@ -468,5 +468,9 @@
   "vYoung": "Dein Discord-Konto muss zum Abstimmen mindestens zwei Wochen alt sein.",
   "vClosed": "Die Abstimmung ist gerade geschlossen.",
   "vArtist": "Künstler",
-  "vTitle": "Titel"
+  "vTitle": "Titel",
+  "mCoins": "Münzen",
+  "mTrade": "Handelsmünzen",
+  "mGinger": "Lebkuchen",
+  "mBuys": "Wofür man sie ausgibt"
 }

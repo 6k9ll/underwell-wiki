@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Accedi con Discord per votare. Hai un voto per disegno e puoi ritirarlo.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "La top 3 del mese conta i voti dati in quel mese. La top 3 di sempre conta tutti i voti.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Il tuo nome Discord non viene mai mostrato né conservato. Solo un numero cifrato, così ogni voto conta una volta.",
- "Fan art": "Fan art"
+ "Fan art": "Fan art",
+ "The three currencies are always in sight at the top of the screen.": "Le tre valute sono sempre visibili in alto sullo schermo.",
+ "Coins": "Monete",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "I soldi di tutti i giorni. Hook, Duke e Jinglejack vendono il loro equipaggiamento per monete.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Si guadagnano vendendo minerale a Stonetaker, con lavori e missioni, e con i codici.",
+ "Trade coins": "Monete commerciali",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "I soldi della nave mercantile. Il Quartermaster vende per esse picconi e abiti della stiva.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "Quando la nave salpa, il tuo carico diventa monete commerciali. Ogni ordine e missione aggiunge carico, e il contratto settimanale dal livello 25 ne paga 40.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "Il carico resta sul suo server, ma le monete commerciali ti seguono ovunque.",
+ "Gingerbread": "Pan di zenzero",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "I soldi dell'evento invernale, fino al 1º gennaio. Father Underwell lo scambia con picconi e oggetti invernali.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "Cattura gli omini di pan di zenzero nelle grotte, vinci Sleigh Run una volta al giorno per altri 10 e usa i codici.",
+ "If you are reborn": "Se rinasci",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "Rinascere come un'altra razza ti toglie tutte le monete. Le monete commerciali e il pan di zenzero restano con te.",
+ "Currencies": "Valute"
 }

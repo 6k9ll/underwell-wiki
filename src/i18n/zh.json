@@ -468,5 +468,9 @@
   "vYoung": "Discord 账号注册满两周才能投票。",
   "vClosed": "目前无法投票。",
   "vArtist": "作者",
-  "vTitle": "标题"
+  "vTitle": "标题",
+  "mCoins": "金币",
+  "mTrade": "贸易币",
+  "mGinger": "姜饼",
+  "mBuys": "可以买什么"
 }

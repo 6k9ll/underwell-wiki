@@ -2,7 +2,8 @@
 // The same table for every kind of gear and for relics: what it does, what it costs, who has it, where, and its event or quest.
 // A column only shows when something in the list fills it; the seller, the place and the price always show, with "?" when nobody has written them.
 import { ui, tr, type Lang } from '../i18n/ui';
-import { gear, gearPath, link, fill, getting, icon } from '../lib/wiki';
+import { gear, gearPath, link, fill, getting } from '../lib/wiki';
+import Price from './Price.astro';
 import { things, UNKNOWN } from '../lib/things';
 const { list, lang, seller } = Astro.props as { list: typeof gear; lang: Lang; seller?: string };
 const t = ui[lang], { of } = things();
@@ -32,7 +33,7 @@ const cols = { does: has((r) => r.does || r.g.extra), about: has((r) => r.g.abou
         {cols.does && <td>{does}{g.extra && <span class="gold">{fill(t.extra, { n: g.extra })}</span>}</td>}
         {cols.about && <td class="told">{g.about && tr(g.about, lang)}</td>}
         {cols.odds && <td data-l={t.odds}>{g.chance && `${g.chance.toLocaleString(lang)}%`}</td>}
-        {cols.price && <td data-l={t.gPrice} class="nowrap">{paid === 'coins' ? <Fragment><img class="coin" src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price!.toLocaleString(lang) })}</Fragment> : paid === 'trade' ? <b class="trade">{fill(t.tradeCoins, { n: g.trade! })}</b> : paid === 'ginger' ? <b class="ginger">{fill(t.ginger, { n: g.ginger! })}</b> : paid === 'cost' ? tr(g.cost!, lang) : paid === 'robux' ? fill(t.robux, { n: g.kind === 'card' ? 5 : 50 }) : paid === 'free' ? '' : '?'}</td>}
+        {cols.price && <td data-l={t.gPrice} class="nowrap">{paid === 'free' ? '' : paid ? <Price g={g} lang={lang} /> : '?'}</td>}
         {cols.level && <td data-l={t.level.replace('{n}', '').trim()}>{g.level}</td>}
         {([['who', who, from], ['event', event, t.gEvent], ['quest', quest, t.gQuest]] as const).filter(([k]) => cols[k]).map(([k, links, label]) => <td data-l={label}>{k === 'who' && links.length === 0 && spot.map((r) => <a href={r.href}>{r.name}</a>)}{links.length ? links.map((r) => (r.href ? <a href={r.href}>{r.name}</a> : r.name)) : k === 'who' && !spot.length && !event.length && !quest.length ? '?' : ''}{k === 'who' && links.length > 0 && spot.map((r) => <small><a href={r.href}>{r.name}</a></small>)}</td>)}
       </tr>

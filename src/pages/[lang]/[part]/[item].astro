@@ -6,7 +6,7 @@ import Glance from '../../../components/Glance.astro';
 import Mini from '../../../components/Mini.astro';
 import Authors from '../../../components/Authors.astro';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
-import { gear, gearPath, getting, paid, npcs, places, quests, face, faceKind, icon, brief, fill, link, report, npcSpot, placeSpot } from '../../../lib/wiki';
+import { gear, gearPath, getting, paid, moneyOf, npcs, places, quests, face, faceKind, icon, brief, fill, link, report, npcSpot, placeSpot } from '../../../lib/wiki';
 import { things, UNKNOWN } from '../../../lib/things';
 export const getStaticPaths = () => langs.flatMap((lang) => gear.map((g) => { const [part, item] = gearPath(g).split('/'); return { params: { lang, part, item }, props: { g } }; }));
 const lang = Astro.params.lang as Lang;
@@ -28,7 +28,7 @@ const facts = `${t.gPrice}: ${price}`;
 <Page lang={lang} title={name} path={path} picture="cut" shot={blank ? undefined : pic} sub={lang !== 'en' && name !== g.name ? fill(t.inGame, { n: g.name }) : undefined}
   description={brief(name, lang, rank, [...does, ...notes].join(', '), from && `${from.label}: ${from.name}`, price && facts, at(t.gEvent) && `${t.gEvent}: ${at(t.gEvent)!.name}`)}>
   <Glance lang={lang} facts={[
-    { label: t.gPrice, value: price || (g.kind !== 'relic' && !g.quest && '?') },
+    { label: t.gPrice, icon: moneyOf(g) && `/img/icons/money-${moneyOf(g)}.webp`, value: price || (g.kind !== 'relic' && !g.quest && '?') },
     rank && { label: t.rarity, value: rank },
     g.level && { label: t.fLevel, value: g.level },
     g.chance && { label: t.odds, value: `${g.chance.toLocaleString(lang)}%` },

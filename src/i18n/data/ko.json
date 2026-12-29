@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Discord로 로그인하면 투표할 수 있습니다. 그림마다 한 표이며 취소할 수 있습니다.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "이달의 톱 3은 그달의 표만 셉니다. 역대 톱 3은 모든 표를 셉니다.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Discord 이름은 표시되거나 저장되지 않습니다. 한 번만 집계하기 위해 변환된 번호만 사용합니다.",
- "Fan art": "팬아트"
+ "Fan art": "팬아트",
+ "The three currencies are always in sight at the top of the screen.": "세 가지 화폐는 항상 화면 위쪽에 표시됩니다.",
+ "Coins": "코인",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "평소에 쓰는 돈입니다. Hook, Duke, Jinglejack은 장비를 코인으로 팝니다.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Stonetaker에게 광석을 팔거나, 일과 퀘스트를 하거나, 코드를 써서 얻습니다.",
+ "Trade coins": "무역 코인",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "무역선의 돈입니다. Quartermaster가 화물칸의 곡괭이와 의상을 이 코인으로 팝니다.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "배가 출항하면 화물이 무역 코인으로 바뀝니다. 주문과 퀘스트마다 화물이 늘고, 25레벨부터의 주간 계약은 40을 줍니다.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "화물은 해당 서버에 남지만 무역 코인은 어느 서버에서나 쓸 수 있습니다.",
+ "Gingerbread": "진저브레드",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "1월 1일까지 열리는 겨울 이벤트의 돈입니다. Father Underwell이 곡괭이와 겨울 아이템으로 바꿔 줍니다.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "동굴에서 진저브레드맨을 잡고, 하루 한 번 Sleigh Run에서 이겨 10개를 더 받고, 코드를 쓰세요.",
+ "If you are reborn": "환생하면",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "다른 종족으로 환생하면 코인을 모두 잃습니다. 무역 코인과 진저브레드는 남습니다.",
+ "Currencies": "화폐"
 }

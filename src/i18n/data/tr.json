@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Oy vermek için Discord ile gir. Her çizim için bir oyun var ve geri alabilirsin.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "Ayın ilk 3'ü o ay verilen oyları sayar. Tüm zamanların ilk 3'ü bütün oyları sayar.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Discord adın asla gösterilmez ve saklanmaz. Her oy bir kez sayılsın diye yalnızca karıştırılmış bir numara tutulur.",
- "Fan art": "Hayran çizimleri"
+ "Fan art": "Hayran çizimleri",
+ "The three currencies are always in sight at the top of the screen.": "Üç para birimi ekranın üstünde her zaman görünür.",
+ "Coins": "Jeton",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "Günlük para. Hook, Duke ve Jinglejack ekipmanlarını jetonla satar.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Stonetaker'a cevher satarak, işler ve görevlerle ve kodlarla kazanılır.",
+ "Trade coins": "Ticaret jetonu",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "Ticaret gemisinin parası. Quartermaster ambardaki kazma ve kıyafetleri bununla satar.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "Gemi yola çıkınca yükün ticaret jetonuna dönüşür. Her sipariş ve görev yük ekler; 25. seviyeden itibaren haftalık sözleşme 40 öder.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "Yük kendi sunucusunda kalır, ticaret jetonları ise her sunucuda seninledir.",
+ "Gingerbread": "Zencefilli kurabiye",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "1 Ocak'a kadar süren kış etkinliğinin parası. Father Underwell bunu kazma ve kış eşyalarıyla takas eder.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "Mağaralarda zencefilli kurabiye adamları yakala, 10 tane daha için günde bir kez Sleigh Run'ı kazan ve kod kullan.",
+ "If you are reborn": "Yeniden doğarsan",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "Başka bir ırk olarak yeniden doğmak tüm jetonlarını alır. Ticaret jetonları ve zencefilli kurabiye sende kalır.",
+ "Currencies": "Para birimleri"
 }

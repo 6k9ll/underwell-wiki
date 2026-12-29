@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Masuk dengan Discord untuk memilih. Kamu punya satu suara per gambar dan bisa menariknya.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "3 teratas bulan ini menghitung suara bulan itu. 3 teratas sepanjang masa menghitung semua suara.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Nama Discord-mu tidak pernah ditampilkan atau disimpan. Hanya nomor acak, agar tiap suara dihitung sekali.",
- "Fan art": "Fan art"
+ "Fan art": "Fan art",
+ "The three currencies are always in sight at the top of the screen.": "Ketiga mata uang selalu terlihat di bagian atas layar.",
+ "Coins": "Koin",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "Uang sehari-hari. Hook, Duke, dan Jinglejack menjual perlengkapan dengan koin.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Didapat dengan menjual bijih ke Stonetaker, dari pekerjaan dan misi, serta dari kode.",
+ "Trade coins": "Koin dagang",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "Uang kapal dagang. Quartermaster menjual beliung dan pakaian dari palka dengan koin ini.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "Saat kapal berlayar, kargomu menjadi koin dagang. Setiap pesanan dan misi menambah kargo, dan kontrak mingguan mulai level 25 membayar 40.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "Kargo tetap di servernya, tetapi koin dagang ikut denganmu ke mana saja.",
+ "Gingerbread": "Kue jahe",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "Uang acara musim dingin, sampai 1 Januari. Father Underwell menukarnya dengan beliung dan barang musim dingin.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "Tangkap manusia jahe di gua, menangkan Sleigh Run sekali sehari untuk 10 lagi, dan pakai kode.",
+ "If you are reborn": "Jika terlahir kembali",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "Terlahir kembali sebagai ras lain mengambil semua koinmu. Koin dagang dan kue jahe tetap bersamamu.",
+ "Currencies": "Mata uang"
 }

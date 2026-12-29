@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Войдите через Discord, чтобы голосовать. У вас один голос за каждый рисунок, и его можно отозвать.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "Топ-3 месяца считает голоса за этот месяц. Топ-3 за всё время считает все голоса.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Ваше имя в Discord не показывается и не хранится. Только зашифрованный номер, чтобы каждый голос считался один раз.",
- "Fan art": "Фан-арт"
+ "Fan art": "Фан-арт",
+ "The three currencies are always in sight at the top of the screen.": "Три валюты всегда видны вверху экрана.",
+ "Coins": "Монеты",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "Деньги на каждый день. Hook, Duke и Jinglejack продают снаряжение за монеты.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Их дают за руду, проданную Stonetaker, за работу и задания, а также по кодам.",
+ "Trade coins": "Торговые монеты",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "Деньги торгового корабля. Quartermaster продаёт за них кирки и наряды из трюма.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "Когда корабль отплывает, ваш груз превращается в торговые монеты. Каждый заказ и задание добавляют груз, а недельный контракт с 25 уровня даёт 40.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "Груз остаётся на своём сервере, а торговые монеты с вами на любом.",
+ "Gingerbread": "Пряники",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "Деньги зимнего события, до 1 января. Father Underwell меняет их на кирки и зимние вещи.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "Ловите пряничных человечков в пещерах, раз в день выигрывайте Sleigh Run ради ещё 10 и вводите коды.",
+ "If you are reborn": "Если вы переродитесь",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "Перерождение в другую расу забирает все монеты. Торговые монеты и пряники остаются с вами.",
+ "Currencies": "Валюты"
 }

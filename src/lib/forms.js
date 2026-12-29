@@ -79,7 +79,7 @@ export const LISTS = {
   effects: ['grabs', 'hallucinations', 'slams', 'traps', 'venom', 'sanity', 'spills', 'half-health', 'death', 'hunts'],
   gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'outfit', 'alter', 'hold', 'item', 'shipitem', 'eventitem', 'consumable', 'lantern', 'eventlantern', 'burlpick', 'eventpick', 'eventpack'],
   sells: ['pack', 'schematic', 'drill', 'lantern', 'eventlantern', 'item', 'shipitem', 'eventitem', 'consumable', 'helmet', 'outfit', 'alter', 'hold', 'burlpick', 'eventpick', 'eventpack', 'from:The Eclipsed', 'from:Circus'],
-  sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'fanart', 'faq', 'guides', 'helmets', 'outfits', 'items', 'jobs', 'lanterns', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
+  sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'fanart', 'faq', 'guides', 'helmets', 'outfits', 'items', 'jobs', 'lanterns', 'money', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
 };
 export const LIMITS = { images: 80, changes: 80, bytes: 3_000_000 };
 

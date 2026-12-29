@@ -1,0 +1,11 @@
+order: 19
+group: progress
+scene: /img/scenes/market.webp
+name: Currencies
+icon: /img/icons/money-trade.webp
+related:
+- jobs
+- quests
+- npcs/quartermaster
+- npcs/father-underwell
+- shop

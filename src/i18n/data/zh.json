@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "使用 Discord 登录即可投票。每幅画一票，可以撤回。",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "本月前三只统计当月的票数，历史前三统计全部票数。",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "你的 Discord 名称不会显示或保存，只保留一个加密编号，以确保每票只计一次。",
- "Fan art": "同人画作"
+ "Fan art": "同人画作",
+ "The three currencies are always in sight at the top of the screen.": "三种货币始终显示在屏幕上方。",
+ "Coins": "金币",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "日常使用的钱。Hook、Duke 和 Jinglejack 的装备都用金币出售。",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "把矿石卖给 Stonetaker、完成工作和任务，或使用兑换码都能获得。",
+ "Trade coins": "贸易币",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "贸易船使用的钱。Quartermaster 用它出售船舱里的镐子和服装。",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "船启航后，你的货物会变成贸易币。每个订单和任务都会增加货物，25 级起的每周合约支付 40。",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "货物只留在所在服务器，贸易币则在任何服务器都能用。",
+ "Gingerbread": "姜饼",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "冬季活动的货币，截至 1 月 1 日。Father Underwell 用镐子和冬季物品与你交换。",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "在洞穴里抓姜饼人，每天赢一次 Sleigh Run 再得 10 个，也可以使用兑换码。",
+ "If you are reborn": "如果重生",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "重生为其他种族会失去所有金币，贸易币和姜饼则会保留。",
+ "Currencies": "货币"
 }

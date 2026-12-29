@@ -14,7 +14,7 @@ const pay = ({ data: q }: Quest) => [q.coins && fill(t.coins, { n: q.coins }), q
       {n && <span class="by"><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span>{n.data.name}</span>}
       <h3>{tr(q.data.name, lang)}</h3>
       <p>{tr(q.data.asks, lang)}</p>
-      <span class="pay">{pay(q).map((x) => <b>{x}</b>)}</span>
+      <span class="pay">{pay(q).map((x, i) => <b>{i === 0 && Boolean(q.data.coins) && <img src="/img/icons/money-coins.webp" alt="" width="16" height="16" />}{x}</b>)}</span>
       <small>{q.data.steps.length ? fill(t.nSteps, { n: q.data.steps.length }) : t.eNoSteps}</small>
     </a></li>
   ); })}

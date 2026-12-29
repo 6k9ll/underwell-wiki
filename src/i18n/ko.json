@@ -468,5 +468,9 @@
   "vYoung": "투표하려면 Discord 계정을 만든 지 2주가 지나야 합니다.",
   "vClosed": "지금은 투표할 수 없습니다.",
   "vArtist": "작가",
-  "vTitle": "제목"
+  "vTitle": "제목",
+  "mCoins": "코인",
+  "mTrade": "무역 코인",
+  "mGinger": "진저브레드",
+  "mBuys": "어디에 쓰나"
 }

@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "投票するにはDiscordでログインします。1作品につき1票で、取り消すこともできます。",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "今月のトップ3はその月の票だけを数えます。歴代トップ3はすべての票を数えます。",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Discordの名前が表示・保存されることはありません。1人1票にするため、変換した番号だけを使います。",
- "Fan art": "ファンアート"
+ "Fan art": "ファンアート",
+ "The three currencies are always in sight at the top of the screen.": "3種類の通貨は、いつも画面の上部に表示されています。",
+ "Coins": "コイン",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "普段使うお金です。Hook、Duke、Jinglejackは装備をコインで売っています。",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Stonetakerに鉱石を売る、仕事やクエストをこなす、コードを使うなどで手に入ります。",
+ "Trade coins": "交易コイン",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "交易船のお金です。Quartermasterが船倉のツルハシや衣装をこれで売っています。",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "船が出航すると、積み荷が交易コインに変わります。依頼やクエストで積み荷が増え、レベル25からの週間契約では40もらえます。",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "積み荷はそのサーバーに残りますが、交易コインはどのサーバーでも使えます。",
+ "Gingerbread": "ジンジャーブレッド",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "1月1日までの冬イベントのお金です。Father Underwellがツルハシや冬のアイテムと交換してくれます。",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "洞窟でジンジャーブレッドマンを捕まえ、1日1回Sleigh Runに勝って10個もらい、コードも使いましょう。",
+ "If you are reborn": "転生した場合",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "別の種族に転生すると、コインはすべて失われます。交易コインとジンジャーブレッドは残ります。",
+ "Currencies": "通貨"
 }

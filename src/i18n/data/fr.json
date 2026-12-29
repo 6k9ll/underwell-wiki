@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Connectez-vous avec Discord pour voter. Vous avez un vote par dessin et pouvez le retirer.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "Le top 3 du mois compte les votes donnés ce mois-là. Le top 3 de tous les temps compte tous les votes.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Votre nom Discord n'est jamais affiché ni conservé. Seulement un numéro brouillé, pour que chaque vote compte une fois.",
- "Fan art": "Fan arts"
+ "Fan art": "Fan arts",
+ "The three currencies are always in sight at the top of the screen.": "Les trois monnaies sont toujours visibles en haut de l'écran.",
+ "Coins": "Pièces",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "L'argent de tous les jours. Hook, Duke et Jinglejack vendent leur équipement contre des pièces.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "On en gagne en vendant du minerai à Stonetaker, avec les travaux et les quêtes, et avec les codes.",
+ "Trade coins": "Pièces de commerce",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "L'argent du navire marchand. Le Quartermaster vend contre elles des pioches et des tenues de la cale.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "Quand le navire part, votre cargaison devient des pièces de commerce. Chaque commande et chaque quête ajoute de la cargaison, et le contrat hebdomadaire dès le niveau 25 en rapporte 40.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "La cargaison reste sur son serveur, mais les pièces de commerce vous suivent partout.",
+ "Gingerbread": "Pain d'épices",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "L'argent de l'événement d'hiver, jusqu'au 1er janvier. Father Underwell l'échange contre des pioches et des objets d'hiver.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "Attrapez les bonshommes de pain d'épices dans les grottes, gagnez Sleigh Run une fois par jour pour 10 de plus et utilisez des codes.",
+ "If you are reborn": "Si vous renaissez",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "Renaître dans une autre race prend toutes vos pièces. Les pièces de commerce et le pain d'épices restent avec vous.",
+ "Currencies": "Monnaies"
 }

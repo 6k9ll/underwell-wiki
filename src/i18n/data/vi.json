@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Đăng nhập bằng Discord để bầu. Mỗi tranh bạn có một phiếu và có thể rút lại.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "Top 3 tháng tính phiếu trong tháng đó. Top 3 mọi thời đại tính tất cả phiếu.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Tên Discord của bạn không bao giờ được hiển thị hay lưu lại. Chỉ có một số đã mã hóa để mỗi phiếu được tính một lần.",
- "Fan art": "Tranh của fan"
+ "Fan art": "Tranh của fan",
+ "The three currencies are always in sight at the top of the screen.": "Ba loại tiền luôn hiện ở đầu màn hình.",
+ "Coins": "Xu",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "Tiền dùng hằng ngày. Hook, Duke và Jinglejack bán trang bị lấy xu.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Kiếm xu bằng cách bán quặng cho Stonetaker, làm việc, làm nhiệm vụ và nhập mã.",
+ "Trade coins": "Xu thương mại",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "Tiền của tàu buôn. Quartermaster bán cuốc và trang phục trong khoang tàu bằng xu này.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "Khi tàu nhổ neo, hàng của bạn đổi thành xu thương mại. Mỗi đơn hàng và nhiệm vụ đều thêm hàng, còn hợp đồng tuần từ cấp 25 trả 40.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "Hàng ở lại máy chủ của nó, còn xu thương mại theo bạn đến mọi máy chủ.",
+ "Gingerbread": "Bánh gừng",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "Tiền của sự kiện mùa đông, đến ngày 1 tháng 1. Father Underwell đổi bánh gừng lấy cuốc và đồ mùa đông.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "Bắt người bánh gừng trong hang, thắng Sleigh Run mỗi ngày một lần để có thêm 10, và nhập mã.",
+ "If you are reborn": "Nếu bạn tái sinh",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "Tái sinh thành chủng tộc khác sẽ lấy hết xu của bạn. Xu thương mại và bánh gừng vẫn còn.",
+ "Currencies": "Các loại tiền"
 }

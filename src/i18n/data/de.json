@@ -896,5 +896,19 @@
  "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Melde dich mit Discord an, um abzustimmen. Du hast eine Stimme pro Zeichnung und kannst sie zurücknehmen.",
  "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "Die Top 3 des Monats zählen die Stimmen dieses Monats. Die Top 3 aller Zeiten zählen alle Stimmen.",
  "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Dein Discord-Name wird nie gezeigt oder gespeichert. Nur eine verschlüsselte Nummer, damit jede Stimme einmal zählt.",
- "Fan art": "Fan-Art"
+ "Fan art": "Fan-Art",
+ "The three currencies are always in sight at the top of the screen.": "Die drei Währungen stehen immer oben auf dem Bildschirm.",
+ "Coins": "Münzen",
+ "The everyday money. Hook, Duke and Jinglejack sell their gear for coins.": "Das Geld für jeden Tag. Hook, Duke und Jinglejack verkaufen ihre Ausrüstung für Münzen.",
+ "You earn them selling ore to Stonetaker, with jobs and quests, and with codes.": "Du verdienst sie, wenn du Stonetaker Erz verkaufst, mit Aufträgen und Quests und mit Codes.",
+ "Trade coins": "Handelsmünzen",
+ "The money of the trading ship. The Quartermaster sells pickaxes and outfits from the hold for them.": "Das Geld des Handelsschiffs. Der Quartermaster verkauft dafür Spitzhacken und Outfits aus dem Laderaum.",
+ "When the ship sails, your cargo turns into trade coins. Every order and quest adds cargo, and the weekly contract from level 25 pays 40.": "Wenn das Schiff ablegt, wird deine Fracht zu Handelsmünzen. Jeder Auftrag und jede Quest bringt Fracht, und der Wochenvertrag ab Level 25 zahlt 40.",
+ "Cargo stays on its server, but trade coins follow you to any of them.": "Fracht bleibt auf ihrem Server, Handelsmünzen begleiten dich auf jeden.",
+ "Gingerbread": "Lebkuchen",
+ "The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.": "Das Geld des Winterevents, bis 1. Januar. Father Underwell tauscht es gegen Spitzhacken und Wintersachen.",
+ "Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.": "Fang die Lebkuchenmänner in den Höhlen, gewinne einmal am Tag Sleigh Run für 10 weitere und nutze Codes.",
+ "If you are reborn": "Wenn du wiedergeboren wirst",
+ "Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.": "Die Wiedergeburt als andere Rasse nimmt dir alle Münzen. Handelsmünzen und Lebkuchen bleiben dir.",
+ "Currencies": "Währungen"
 }

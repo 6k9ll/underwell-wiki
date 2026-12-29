@@ -29,7 +29,7 @@ const about = [`${pick(o.name, lang)}, Underwell (Roblox)`, `${t.depth}: ${depth
     { label: t.depth, value: depthText(o.depth, lang) },
     o.kind !== 'unknown' && { label: t.breaksWith, value: cap(breaks(o, lang)) },
     { label: t.foundIn, links: homes.map((p) => [placeLink(p, lang), placeName(p, lang)]), value: o.zones.map((z) => term(z, lang)).join(', ') },
-    { label: t.price, value: o.price && fill(t.coins, { n: o.price }) },
+    { label: t.price, icon: '/img/icons/money-coins.webp', value: o.price && fill(t.coins, { n: o.price }) },
   ]} />
   <div class="entry">
     <div class={`card r-${o.rarity ?? "none"}`}>

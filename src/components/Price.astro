@@ -1,0 +1,9 @@
+---
+// A price with the picture of its currency, as the game shows them. Nothing when nobody has written it.
+import type { Lang } from '../i18n/ui';
+import { paid, moneyOf } from '../lib/wiki';
+import type { gear } from '../lib/wiki';
+const { g, lang } = Astro.props as { g: (typeof gear)[number]['data']; lang: Lang };
+const text = paid(g, lang), kind = moneyOf(g);
+---
+{text && <span class:list={['price', kind]}>{kind && <img src={`/img/icons/money-${kind}.webp`} alt="" width="16" height="16" />}{text}</span>}

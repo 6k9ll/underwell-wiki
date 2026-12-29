@@ -1,0 +1,19 @@
+---
+// What each currency buys, below the text of the page. Coins buy most things, so they lead to the sections instead.
+import { ui, tr, type Lang } from '../i18n/ui';
+import { gear, gearPath, link, moneyOf, sections, pick, icon } from '../lib/wiki';
+import { things, UNKNOWN } from '../lib/things';
+import Price from './Price.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang], { of } = things();
+const shot = (g: (typeof gear)[number]['data']) => g.img ?? of(g.name);
+const lists = (['trade', 'ginger'] as const).map((k) => ({ k, list: gear.filter((g) => moneyOf(g.data) === k).sort((a, b) => (a.data.trade ?? a.data.ginger ?? 0) - (b.data.trade ?? b.data.ginger ?? 0)) })).filter((x) => x.list.length);
+const where = ['pickaxes', 'drill', 'lanterns', 'helmets', 'items', 'backpacks'].map((id) => sections.find((s) => s.id === id)!);
+---
+<h2>{t.mBuys}</h2>
+<h3 class="money-head"><img src="/img/icons/money-coins.webp" alt="" width="32" height="32" />{t.mCoins}</h3>
+<ul class="mini money-list">{where.map((s) => <li><a href={link(lang, s.id)}><img src={icon(s.id)} alt="" />{pick(s.data.name, lang)}</a></li>)}</ul>
+{lists.map(({ k, list }) => <Fragment>
+  <h3 class="money-head"><img src={`/img/icons/money-${k}.webp`} alt="" width="32" height="32" />{k === 'trade' ? t.mTrade : t.mGinger}</h3>
+  <ul class="mini money-list">{list.map((g) => <li><a href={link(lang, gearPath(g))}><img class:list={{ dimmed: shot(g.data) === UNKNOWN }} src={shot(g.data)} alt="" loading="lazy" /><span>{tr(g.data.name, lang)}<Price g={g.data} lang={lang} /></span></a></li>)}</ul>
+</Fragment>)}

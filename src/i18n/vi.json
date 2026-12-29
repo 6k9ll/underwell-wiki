@@ -468,5 +468,9 @@
   "vYoung": "Tài khoản Discord phải có ít nhất hai tuần tuổi mới được bầu.",
   "vClosed": "Hiện không thể bầu.",
   "vArtist": "Họa sĩ",
-  "vTitle": "Tên tranh"
+  "vTitle": "Tên tranh",
+  "mCoins": "Xu",
+  "mTrade": "Xu thương mại",
+  "mGinger": "Bánh gừng",
+  "mBuys": "Dùng để mua gì"
 }

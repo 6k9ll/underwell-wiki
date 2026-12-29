@@ -12,6 +12,7 @@ import Planner from '../../components/Planner.astro';
 import Contribute from '../../components/Contribute.astro';
 import Quests from '../../components/Quests.astro';
 import FanArt from '../../components/FanArt.astro';
+import Currencies from '../../components/Currencies.astro';
 import Relics from '../../components/Relics.astro';
 import Dangers from '../../components/Dangers.astro';
 import Codes from '../../components/Codes.astro';
@@ -102,6 +103,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
   {s.id === 'helmets' && <Fragment><h2>{t['k-helmet']}</h2><Gear kind="helmet" lang={lang} /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
   {s.id === 'outfits' && <GearList kind="outfit" title={t['k-outfit']} lang={lang} />}
+  {s.id === 'money' && <Currencies lang={lang} />}
   {s.id === 'items' && (['item', 'shipitem', 'eventitem', 'consumable'] as const).map((k) => <GearList kind={k} title={t[`k-${k}`]} lang={lang} />)}
   {s.id === 'sanity' && <Dangers lang={lang} />}
   {s.id === 'shop' && (

@@ -468,5 +468,9 @@
   "vYoung": "Oy vermek için Discord hesabın en az iki haftalık olmalı.",
   "vClosed": "Oylama şu anda kapalı.",
   "vArtist": "Çizer",
-  "vTitle": "Başlık"
+  "vTitle": "Başlık",
+  "mCoins": "Jeton",
+  "mTrade": "Ticaret jetonu",
+  "mGinger": "Zencefilli kurabiye",
+  "mBuys": "Neye harcanır"
 }
