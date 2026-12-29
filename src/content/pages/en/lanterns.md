@@ -1,8 +1,3 @@
-![Sunauger lantern test 3](/img/wiki/sent/lanterns-503391ca2c.webp)
-
-![Lantern 2 test](/img/wiki/sent/lanterns-bbaa83be18.webp)
-
-![Lantern 1 test](/img/wiki/sent/lanterns-15b86fa6c9.webp)
 The lantern uses fuel only while you are underground. Press F to refuel.
 
 | Fuel | Burn time |
