@@ -3,4 +3,7 @@ kind: hold
 name: Pumpjack
 rarity: rare
 trade: 130
-note: Effect not recorded
+note: A pick with a guard and a hose. nobody aboard knows what the hose is for.
+img: /img/wiki/sent/pumpjack-3e93cd3124.webp
+damage: 27
+extra: 2
