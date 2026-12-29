@@ -65,9 +65,12 @@ Vercel builds the site from `main` after every push, in about two minutes. If a 
 
 ## Contributions
 Everything is sent from the wiki itself; nobody needs a GitHub account.
-- **Editor** (`/contribute/edit/`): quests with steps and screenshots, NPCs, places, creatures, ores and codes. `api/propose.js` checks what arrives, saves the pictures again as WebP and opens a pull request. **Merge** publishes it and **Close** discards it.
+- **Workshop** (`/contribute/edit/`, code in `src/lib/workshop/`): add, change or remove any entry, the text of a section or a translation. Changes wait on the visitor's device, with their pictures, and are sent together. There is a form for each entry, a table to change many at once (it accepts rows copied from a spreadsheet), earlier versions, and a review with before and after.
+  - `src/lib/forms.js` says which fields each kind of entry has. The form, the table and the server all read it: a new field goes there and in `src/content.config.ts`.
+  - `api/picture.js` saves each picture again as WebP; `api/propose.js` checks everything and opens one pull request for all the changes; `api/history.js` gives earlier versions. **Merge** publishes a proposal and **Close** discards it.
+  - Nothing can be removed while another entry points to it, and if two people change the same field the second one chooses which version stays.
 - **Short message** (`/contribute/`): `api/report.js` opens an issue with the label `info`.
-- **Collaborators**: the people in `api/_lib/trust.js` sign in with Discord (`api/discord.js`) and their changes are published at once. Removing an entry still waits for the owner. Take someone out of that list to stop it.
+- **Collaborators**: the people in `api/_lib/trust.js` sign in with Discord (`api/discord.js`) and their changes are published at once. What they remove still waits for the owner (`owner: true` in that file). Take someone out of that list to stop it.
 - **Credits**: a proposal with a name or a Roblox profile carries a small file in `src/data/contributions/`. Once published, that person appears on the page they changed and on the credits page. For help that came another way, add a file there by hand. Pictures come from Roblox on each build (`src/lib/people.ts`).
 - `.github/workflows/check.yml` builds every proposal before you accept it.
 

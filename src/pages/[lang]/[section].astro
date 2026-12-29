@@ -35,7 +35,7 @@ const heads = ores.filter((o) => o.data.head && o.data.material).sort((a, b) => 
 const power = Math.max(...heads.map((o) => o.data.head!.power));
 ---
 <Page lang={lang} title={s.id === 'codes' ? t.codesTitle : pick(s.data.name, lang)} path={s.id} wide={s.id === 'races'} {...seo}>
-  {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} expired /><p class="grow"><a class="btn quiet" href={editor(lang, 'codes')}>{t.eAddCode}</a></p></Fragment>}
+  {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} expired /><p class="grow"><a class="btn quiet" href={editor(lang, 'codes', '&new=1')}>{t.eAddCode}</a></p></Fragment>}
   {s.id === 'credits' && (
     <section class="makers-of">
       <img class="cover" src="/img/art/pickhelm.webp" alt="" width="1440" height="456" />
@@ -53,7 +53,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'quests' && (
     <Fragment>
       <Quests list={quests} lang={lang} giver />
-      <p class="grow"><a class="btn" href={editor(lang, 'quests')}>{t.eAddQuest}</a></p>
+      <p class="grow"><a class="btn" href={editor(lang, 'quests', '&new=1')}>{t.eAddQuest}</a></p>
     </Fragment>
   )}
   {s.id === 'credits' && <People lang={lang} />}

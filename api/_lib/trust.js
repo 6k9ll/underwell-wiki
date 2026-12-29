@@ -1,9 +1,10 @@
 // Collaborators whose changes go live without waiting. The list is separate from the credits on purpose: only the owner edits it.
 // They sign in with Discord (api/discord.js) and a signed cookie remembers them. discord is the number of the account, which never changes.
 // Someone without a number cannot sign in yet. roblox is the profile that signs their changes.
+// owner: whoever accepts the proposals. Only the owner's removals go live at once.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 export const TRUSTED = [
-  { name: 'klaus', roblox: 361561708, discord: '579027164431646731' },
+  { name: 'klaus', roblox: 361561708, discord: '579027164431646731', owner: true },
   { name: 'Agent Bacon', roblox: 1153598036, discord: '609718907829354508' },
   { name: 'epicxcake', roblox: 1862353906, discord: '1032979956671717426' },
   { name: 'Freaky Lev', roblox: 5395091734, discord: '715623579999272973' },
@@ -26,5 +27,5 @@ export const cookie = (name, value, seconds, site = 'Strict') => `${name}=${valu
 export const SESSION = 'uw_trust', DENIED = 'uw_denied', DAYS = 90;
 // The list is read again on every request, so taking someone out of it works at once.
 export function session(request) {
-  const p = byDiscord(open('session', read(request, SESSION)) ?? ''); return p ? { id: p.roblox, name: p.name } : null;
+  const p = byDiscord(open('session', read(request, SESSION)) ?? ''); return p ? { id: p.roblox, name: p.name, ...(p.owner && { owner: true }) } : null;
 }

@@ -1,10 +1,10 @@
 ---
-// What to add (each opens its form in contribute/edit.astro) and a short message for anything else. The message posts to api/report.js. Collaborators can sign in at the end.
+// What to add or change (each opens its form in contribute/edit.astro) and a short message for anything else. The message posts to api/report.js. Collaborators can sign in at the end.
 import { ui, type Lang } from '../i18n/ui';
 import { editor, icon } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const adds = [['quests', t.aQuest, 'quests'], ['npcs', t.aNpc, 'npcs'], ['places', t.aPlace, 'underwell'], ['creatures', t.aCreature, 'creatures'], ['ores', t.aOre, 'ores'], ['codes', t.aCode, 'codes']];
+const adds = [['quests', t.aQuest, 'quests'], ['npcs', t.aNpc, 'npcs'], ['places', t.aPlace, 'underwell'], ['creatures', t.aCreature, 'creatures'], ['ores', t.aOre, 'ores'], ['races', t.rOne, 'races'], ['gear', t.gear, 'pickaxes'], ['unlocks', t.tUnlocks, 'jobs'], ['codes', t.aCode, 'codes'], ['pages', t.tTexts, 'guides'], ['words', t.tWords, 'contribute']];
 const kinds = [['missing', t.kMissing], ['wrong', t.kWrong], ['words', t.kWords], ['other', t.kOther]];
 ---
 <p class="intro-line">{t.eLead}</p>

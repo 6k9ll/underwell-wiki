@@ -2,7 +2,7 @@
 // Inner pages: scene header, a bar with the parts of the page that stays in sight, and the article.
 import Base from './Base.astro';
 import { ui, type Lang } from '../i18n/ui';
-import { sections, pick, link, icon, pixel, formOf, report } from '../lib/wiki';
+import { sections, pick, link, icon, pixel, editOf, listOf } from '../lib/wiki';
 interface Props { lang: Lang; title: string; path: string; description?: string; accent?: string; picture?: string; shot?: string; backdrop?: string; sub?: string; wide?: boolean; hidden?: boolean; full?: string; modified?: string }
 const { lang, title, path, picture, backdrop, sub, wide } = Astro.props;
 const t = ui[lang];
@@ -29,7 +29,7 @@ const html = (await Astro.slots.render('default')).replace(/<h2([^>]*)>([\s\S]*?
         <nav class="crumbs"><a href={link(lang)}>{t.home}</a><span>{t[section.data.group]}</span>{inner && <a href={link(lang, top)}>{pick(section.data.name, lang)}</a>}</nav>
         <h1>{!picture && <img src={icon(top)} alt="" width="52" height="52" />}{title}</h1>
         {sub && <p class="sub">{sub}</p>}
-        {formOf(path) && <a class="edit" href={report(link(lang, path))}>{t.eEdit}</a>}
+        <p class="edits">{editOf(path, lang) && <a class="edit" href={editOf(path, lang)}>{t.eEdit}</a>}{listOf(path, lang) && <a class="edit" href={listOf(path, lang)}>{t.wEditList}</a>}</p>
       </div>
     </header>
     {tabs.length > 2 && <nav class="tabs" id="tabs" aria-label={t.onPage}><ul>{tabs.map(([id, text]) => <li><a href={`#${id}`} set:html={text} /></li>)}</ul></nav>}

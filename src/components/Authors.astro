@@ -1,7 +1,7 @@
 ---
 // Who added this page, then everyone who improved it (once each, latest first), with an invitation to do the same.
 import { ui, type Lang } from '../i18n/ui';
-import { formOf, report } from '../lib/wiki';
+import { editOf, report } from '../lib/wiki';
 import { of } from '../lib/people';
 import Avatar from './Avatar.astro';
 const { entry, lang, href } = Astro.props as { entry: string; lang: Lang; href: string };
@@ -18,5 +18,5 @@ const row = (c: (typeof list)[number]) => ({ c, parts: (c.did === 'add' ? t.didA
   {list.length > 0 && (
     <ol>{list.map(row).map(({ c, parts }) => <li><Avatar person={c.person} size={36} /><span>{parts[0]}<b>{c.person.name}</b>{parts[1]}</span><time datetime={c.date.toISOString().slice(0, 10)}>{day(c.date)}</time></li>)}</ol>
   )}
-  <p class="ask">{t.authorsHelp} <a href={report(href)}>{formOf(href.split('/').slice(2).join('/')) ? t.eEdit : t.report}</a></p>
+  <p class="ask">{t.authorsHelp} <a href={report(href)}>{editOf(href.split('/').slice(2).join('/').replace(/\/$/, ''), lang) ? t.eEdit : t.report}</a></p>
 </section>

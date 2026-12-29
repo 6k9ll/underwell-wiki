@@ -1,4 +1,4 @@
-// Shared by the two functions: answers, text cleaning, limits and calls to GitHub.
+// Shared by the functions: answers, text cleaning, limits and calls to GitHub.
 export const REPO = '6k9ll/underwell-wiki';
 export const json = (status, data) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 export const text = (v, max) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max);
@@ -13,10 +13,10 @@ export function foreign(request) {
 // Bots fill in the hidden field or answer at once
 export const bot = (d) => Boolean(d?.website) || !(Number(d?.seconds) >= 3);
 
-// At most five messages per address every ten minutes (more for collaborators). Kept in memory only: nothing about the sender is stored.
+// Limits per address every ten minutes, more for collaborators. Kept in memory only: nothing about the sender is stored.
 const recent = new Map();
-export function tooMany(request, most = 5) {
-  const who = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown', now = Date.now();
+export function tooMany(request, most = 5, what = 'send') {
+  const who = `${what} ${(request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'}`, now = Date.now();
   const times = (recent.get(who) ?? []).filter((t) => now - t < 6e5);
   if (times.length >= most) return true;
   recent.set(who, [...times, now]);

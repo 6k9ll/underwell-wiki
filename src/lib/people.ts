@@ -1,9 +1,9 @@
 // Who wrote what. src/data/contributions has one file per accepted change; src/data/team has the people who run the wiki.
 import { getCollection } from 'astro:content';
 import sharp from 'sharp';
-import type { Lang } from '../i18n/ui';
+import { languages, ui, type Lang } from '../i18n/ui';
 import { faces, picture } from './roblox.js';
-import { link, pick, sections, npcs, places, quests, creatures, ores, placeName, placeLink } from './wiki';
+import { link, pick, sections, races, gear, editor, npcs, places, quests, creatures, ores, placeName, placeLink } from './wiki';
 
 export interface Person { name: string; id?: number; face?: string; team: boolean; n: number; entries: string[] }
 export interface Change { person: Person; entry: string; did: 'add' | 'edit'; date: Date }
@@ -35,7 +35,11 @@ for (let i = 0; i < ids.length; i += 50) try {
 export function page(entry: string, lang: Lang): [string, string] | undefined {
   const [kind, id] = entry.split('/'), section = sections.find((s) => s.id === kind);
   if (kind === 'places') { const p = places.find((x) => x.id === id); return p && [placeLink(p, lang), placeName(p, lang)]; }
+  const at = (id: string, name?: string): [string, string] | undefined => { const s = sections.find((x) => x.id === id); return s && [link(lang, id), name ?? pick(s.data.name, lang)]; };
+  if (kind === 'gear') { const g = gear.find((x) => x.id === id); return g && at(({ pack: 'backpacks', schematic: 'pickaxes', drill: 'drill', relic: 'relics' } as Record<string, string>)[g.data.kind] ?? 'shop', g.data.name); }
+  if (kind === 'unlocks') return at('jobs'); if (kind === 'items') return at('ores');
+  if (kind === 'words') return [editor(lang, 'words', `&id=${id}`), `${ui[lang].tWords}: ${languages[id as Lang] ?? id}`];
   if (!id || kind === 'codes') return section && [link(lang, kind), pick(section.data.name, lang)];
-  const found = ({ npcs, quests, creatures, ores } as Record<string, { id: string; data: { name: any } }[]>)[kind]?.find((x) => x.id === id);
+  const found = ({ npcs, quests, creatures, ores, races } as Record<string, { id: string; data: { name: any } }[]>)[kind]?.find((x) => x.id === id);
   return found && [link(lang, entry), pick(found.data.name, lang)];
 }

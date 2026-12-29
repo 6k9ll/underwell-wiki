@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import { ui, langs, tr, type Lang } from '../i18n/ui';
 import colors from '../data/colors.json';
+import { FIXED_PAGES } from './forms.js';
 
 export const GAME = 'https://www.roblox.com/games/92696620593560/Underwell';
 export const GROUP = 'https://www.roblox.com/communities/734359111';
@@ -10,17 +11,20 @@ export const CHECKED = '2026-12-27';
 // Code from Google Search Console (Settings, Ownership, HTML tag). Leave empty until you have it.
 export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
-// Entries that have their own form on /contribute/edit/ (see forms.js).
-export const formOf = (path: string) => {
-  const [top, id] = path.split('/'), type = ({ sunwell: 'places', underwell: 'places' } as Record<string, string>)[top] ?? top;
-  return ['quests', 'npcs', 'places', 'creatures', 'ores'].includes(type) && id ? { type, id } : undefined;
-};
+// What the workshop (/contribute/edit/) opens for each page: the entry, the text of a section or, when it has no text, its list.
+const ENTRIES: Record<string, string> = { quests: 'quests', npcs: 'npcs', sunwell: 'places', underwell: 'places', creatures: 'creatures', ores: 'ores', races: 'races' };
+const LISTED: Record<string, [string, string?]> = { quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], shop: ['gear'] };
 export const editor = (lang: Lang, type: string, more = '') => `/${lang}/contribute/edit/?type=${type}${more}`;
-// Where "send info or a fix" goes: the entry's form, or the short message with the page filled in.
-export const report = (path: string) => {
-  const [, lang, ...rest] = path.split('/'), f = formOf(rest.join('/'));
-  return f ? editor(lang as Lang, f.type, `&id=${f.id}`) : `/${lang}/contribute/?page=${path}#send`;
+/** Address of the form of a page, or undefined when it cannot be changed (credits, contribute). */
+export const editOf = (path: string, lang: Lang) => {
+  const [top, id] = path.split('/');
+  if (id) return ENTRIES[top] && editor(lang, ENTRIES[top], `&id=${id}`);
+  return existsSync(`src/content/pages/en/${top}.md`) && !FIXED_PAGES.includes(top) ? editor(lang, 'pages', `&id=${top}`) : undefined;
 };
+/** Address of the table with everything a section lists. */
+export const listOf = (path: string, lang: Lang) => { const l = LISTED[path]; return l && editor(lang, l[0], `&view=table${l[1] ? `&kind=${l[1]}` : ''}`); };
+// Where "send info or a fix" goes: the form of the page, or the short message with the page filled in.
+export const report = (path: string) => { const [, lang, ...rest] = path.split('/'); return editOf(rest.join('/').replace(/\/$/, ''), lang as Lang) ?? `/${lang}/contribute/?page=${path}#send`; };
 export const pick = tr;
 export const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
 // Puts the date of the last check into a text that has {d}.

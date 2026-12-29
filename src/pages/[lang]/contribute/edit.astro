@@ -1,26 +1,32 @@
 ---
-// Add or fix an entry: ?type=quests (&id=the-eclipse to edit, &npc=duke to start a quest for Duke). Drawn by src/lib/editor.ts.
+// The workshop: add, change and remove anything on the wiki. Drawn by src/lib/workshop.
+// ?type=quests (&id=the-eclipse to open one, &new=1 to start one, &npc=duke for a quest of Duke), &view=table, ?view=review.
 import Page from '../../../layouts/Page.astro';
-import { ui, type Lang } from '../../../i18n/ui';
-import { langPaths, races, npcs, places, placeName, sections, pick } from '../../../lib/wiki';
+import '../../../styles/workshop.css';
+import { getCollection } from 'astro:content';
+import { ui, languages, tr, type Lang } from '../../../i18n/ui';
+import { langPaths, races, npcs, places, quests, creatures, ores, oreName, placeName, sections, pick, icon, MAPS } from '../../../lib/wiki';
+import { LISTS } from '../../../lib/forms.js';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
-const names = { quests: t.aQuest, npcs: t.aNpc, places: t.aPlace, creatures: t.aCreature, ores: t.aOre, codes: t.aCode };
+const sec = (id: string) => pick(sections.find((s) => s.id === id)!.data.name, lang);
+const terms = new Map((await getCollection('terms')).map((x) => [x.id, tr(x.data.name, lang)]));
+const types = [['quests', sec('quests'), icon('quests')], ['npcs', sec('npcs'), icon('npcs')], ['places', t.places, icon('underwell')], ['creatures', sec('creatures'), icon('creatures')], ['ores', sec('ores'), icon('ores')], ['races', sec('races'), icon('races')], ['gear', t.gear, icon('pickaxes')], ['unlocks', t.tUnlocks, icon('jobs')], ['codes', sec('codes'), icon('codes')], ['items', t.tItems, icon('backpacks')], ['pages', t.tTexts, icon('guides')], ['words', t.tWords, icon('contribute')]];
+const kinds: Record<string, string> = { pack: t.pack, schematic: t.schematic, drill: t.drill, pickbox: t.pickBox, packbox: t.packBox, relic: sec('relics'), card: t.cards, helmet: t['k-helmet'], alter: t['k-alter'], hold: t['k-hold'], 'from:The Eclipsed': `${sec('relics')}: The Eclipsed`, 'from:Circus': `${sec('relics')}: Circus` };
 const options = {
-  npcs: npcs.map((n) => [n.id, n.data.name]),
-  places: places.map((p) => [p.id, placeName(p, lang)]),
-  races: races.map((r) => [r.id, r.data.name]),
-  worlds: ['sunwell', 'underwell'].map((id) => [id, pick(sections.find((s) => s.id === id)!.data.name, lang)]),
-  kinds: (['ore', 'gem', 'ground', 'unknown'] as const).map((k) => [k, t[k]]),
-  rarities: (['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret'] as const).map((k) => [k, t[`q-${k}`]]),
+  npcs: npcs.map((n) => [n.id, n.data.name]), places: places.map((p) => [p.id, placeName(p, lang)]), races: races.map((r) => [r.id, r.data.name]), quests: quests.map((q) => [q.id, tr(q.data.name, lang)]),
+  creatures: creatures.map((c) => [c.id, tr(c.data.name, lang)]), ores: ores.map((o) => [o.id, oreName(o.data, lang)]), items: (await getCollection('items')).map((x) => [x.id, tr(x.data.name, lang)]), pages: sections.map((s) => [s.id, sec(s.id)]),
+  worlds: LISTS.worlds.map((id) => [id, sec(id)]), kinds: LISTS.kinds.map((k) => [k, t[k as 'ore']]), rarities: LISTS.rarities.map((k) => [k, t[`q-${k}` as 'q-rare']]), ways: LISTS.ways.map((k) => [k, t[k as 'cut']]), sources: LISTS.sources.map((k) => [k, k === 'game' ? t.fromGame : t.fromPlayers]),
+  ...Object.fromEntries((['zones', 'effects', 'forms', 'oreRarities'] as const).map((k) => [k, LISTS[k].map((x) => [x, terms.get(x)])])), gearKinds: LISTS.gearKinds.map((k) => [k, kinds[k]]), sells: LISTS.sells.map((k) => [k, kinds[k]]), sections: LISTS.sections.map((k) => [k, sec(k)]),
 };
-const words = Object.fromEntries(Object.entries(t).filter(([k]) => /^[efact][A-Z]/.test(k) || ['copy', 'copied', 'openPage', 'coords', 'world', 'depth', 'portrait', 'picture', 'survive', 'type', 'rarity', 'toughness', 'xp', 'price', 'reward', 'fromPlayers', 'goodToKnow'].includes(k)));
+const maps = { sunwell: { ...MAPS.sunwell, spot: undefined, x: 290, y: 228 }, underwell: { ...MAPS.underwell, spot: undefined, x: 0, y: 0 } };
+const words = Object.fromEntries(Object.entries(t).filter(([k]) => !/^(seo|h[A-Z])/.test(k)));
 ---
 <Page lang={lang} title={t.eTitle} path="contribute/edit" hidden wide>
   <p class="intro-line">{t.eLead}</p>
-  <div id="editor" data-lang={lang}></div>
-  <noscript><p>{t.eFailed}</p></noscript>
-  <script is:inline type="application/json" id="editor-data" set:html={JSON.stringify({ names, options, t: words }).replace(/</g, '\\u003c')}></script>
+  <div id="workshop" data-lang={lang}><p>…</p></div>
+  <noscript><p>{t.eLoad}</p></noscript>
+  <script is:inline type="application/json" id="workshop-data" set:html={JSON.stringify({ types, options, maps, langs: Object.entries(languages), t: words }).replace(/</g, '\\u003c')}></script>
 </Page>
-<script>import '../../../lib/editor';</script>
+<script>import '../../../lib/workshop';</script>
