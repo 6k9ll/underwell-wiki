@@ -7,7 +7,7 @@ import Mini from '../../../components/Mini.astro';
 import Authors from '../../../components/Authors.astro';
 import Faces from '../../../components/Faces.astro';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
-import { places, sections, pick, standing, report, link, cut, placeName, placeDepth, oresIn, oreName } from '../../../lib/wiki';
+import { places, sections, pick, standing, report, brief, link, cut, placeName, placeDepth, oresIn, oreName } from '../../../lib/wiki';
 export const getStaticPaths = () => langs.flatMap((lang) => places.map((place) => ({ params: { lang, half: place.data.half, id: place.id }, props: { place } })));
 const lang = Astro.params.lang as Lang;
 const { place } = Astro.props;
@@ -17,7 +17,7 @@ const people = standing.filter((n) => n.data.place === place.id);
 const missing = [!p.xyz && t.coords, p.half === 'underwell' && !p.depth && t.depth, !p.img && t.picture].filter(Boolean);
 const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id, data: { name: placeName(x, lang) } }));
 ---
-<Page lang={lang} title={placeName(place, lang)} path={`${p.half}/${place.id}`} picture="place" shot={p.img} description={tr(p.text, lang)} backdrop={p.img}>
+<Page lang={lang} title={placeName(place, lang)} path={`${p.half}/${place.id}`} picture="place" shot={p.img} description={brief(placeName(place, lang), lang, p.depth && `${t.depth}: ${placeDepth(place, lang)}`, tr(p.text, lang), p.reach && `${t.reach}: ${tr(p.reach, lang)}`)} backdrop={p.img}>
   <Glance lang={lang} facts={[
     { label: t.world, links: [[link(lang, p.half), pick(sections.find((s) => s.id === p.half)!.data.name, lang)]] },
     p.half === 'underwell' && { label: t.depth, value: placeDepth(place, lang) },

@@ -10,7 +10,7 @@ import Authors from '../../../components/Authors.astro';
 import Gear from '../../../components/Gear.astro';
 import { getCollection } from 'astro:content';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
-import { npcs, standing, places, sections, pick, report, editor, questsOf, link, fill, face, faceKind, placeName, placeLink, npcSpot } from '../../../lib/wiki';
+import { npcs, standing, places, sections, pick, report, editor, questsOf, brief, link, fill, face, faceKind, placeName, placeLink, npcSpot } from '../../../lib/wiki';
 export const getStaticPaths = () => langs.flatMap((lang) => npcs.map((npc) => ({ params: { lang, id: npc.id }, props: { npc } })));
 const lang = Astro.params.lang as Lang;
 const { npc } = Astro.props;
@@ -25,7 +25,7 @@ const jobs = questsOf(npc.id);
 const missing = [!n.xyz && t.coords, !n.img && t.portrait].filter(Boolean);
 const more = sections.find((s) => s.id === n.page);
 ---
-<Page lang={lang} title={n.name} path={`npcs/${npc.id}`} picture="face" shot={n.img} description={tr(n.text, lang)} backdrop={home?.data.img}>
+<Page lang={lang} title={n.name} path={`npcs/${npc.id}`} picture="face" shot={n.img} description={brief(n.name, lang, home && `${t.where}: ${placeName(home, lang)}`, tr(n.text, lang), ...n.tips.map((x) => tr(x, lang)))} backdrop={home?.data.img}>
   <Glance lang={lang} facts={[
     { label: t.foundIn, links: homes.map((p) => [placeLink(p, lang), placeName(p, lang)]), value: !n.xyz && '?' },
     spots.length === 1 ? { label: t.coords, xyz: n.xyz, rough: n.rough, value: '?' } : undefined,

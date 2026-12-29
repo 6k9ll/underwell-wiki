@@ -26,9 +26,9 @@ const plain = (entry?.body ?? '').split('\n').filter((l) => l && !/^(#|\||-|!\[|
 const summary = plain.length > 170 ? `${plain.slice(0, 167).replace(/\s+\S*$/, '')}…` : plain || undefined;
 const day = new Date(CHECKED);
 const place = lang === 'en' ? 'en-GB' : lang;
-const active = (await getCollection('codes')).filter((c) => c.data.active).length;
+const working = (await getCollection('codes')).filter((c) => c.data.active).map((c) => c.id), active = working.length;
 const seo = s.id === 'codes'
-  ? { full: fill(t.seoCodes, { m: new Intl.DateTimeFormat(place, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(day), n: active }), modified: CHECKED, description: fill(t.seoCodesDesc, { n: active, d: new Intl.DateTimeFormat(place, { dateStyle: 'long', timeZone: 'UTC' }).format(day) }) }
+  ? { full: fill(t.seoCodes, { m: new Intl.DateTimeFormat(place, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(day), n: active }), modified: CHECKED, description: fill(t.seoCodesDesc, { n: active, c: working.join(', '), d: new Intl.DateTimeFormat(place, { dateStyle: 'long', timeZone: 'UTC' }).format(day) }) }
   : { description: s.id === 'contribute' ? t.eLead : summary };
 // Credits: 0 the game, 1 heading, 2 what this wiki is, then thanks and how to ask for a change.
 const credits = s.id === 'credits' ? entry!.body!.split('\n').filter(Boolean) : [];

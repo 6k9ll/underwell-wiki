@@ -138,3 +138,9 @@ export const pageOf = (path: string, lang: Lang) => {
   if (id || !section) throw new Error(`No page "${path}" (related)`);
   return { href: link(lang, top), name: pick(section.data.name, lang), img: section.data.icon, kind: 'face icon' };
 };
+
+/** Description for search results: the facts of one entry in a line, cut at a word. */
+export const brief = (name: string, lang: Lang, ...parts: (string | false | undefined)[]) => {
+  const s = [`${name}, Underwell (Roblox)`, ...parts].filter(Boolean).map((x) => String(x).trim().replace(/[.。]$/, '')).join('. ') + '.', max = ['ja', 'ko', 'zh'].includes(lang) ? 110 : 160;
+  return s.length > max ? `${s.slice(0, max - 1).replace(/[\s,.:;]+\S*$/, '')}…` : s;
+};
