@@ -2,10 +2,11 @@ half: sunwell
 order: 2
 name: Stone bridge
 at:
-- -150
-- -88
+  - -150
+  - -88
 xyz:
-- -128
-- 1814
-- -99
+  - -128
+  - 1814
+  - -99
 text: It joins the town and the library. Quill Knight stands at the town end.
+img: /img/wiki/sent/stone-bridge-1415a819fd.webp
