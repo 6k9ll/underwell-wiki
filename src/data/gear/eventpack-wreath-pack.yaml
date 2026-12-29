@@ -1,0 +1,10 @@
+kind: eventpack
+name: Wreath pack
+rarity: uncommon
+img: /img/wiki/sent/wreath-pack-7462d5f17a.webp
+about: A lantern in a wreath, lit on your back. it keeps no one away.
+ginger: 25
+carry: 80
+from: Father Underwell
+place: square
+event: Christmas Event 2026
