@@ -11,6 +11,8 @@ With low sanity you start seeing things that are not there. At the lowest levels
 | A member of your clan nearby | 5% slower loss |
 | Jinglejack's cap | 2% slower loss |
 | Driving the Shade away | Restores part of it |
+| Yuma fruit | Restores 30 sanity |
+| Seed orb | Restores 20 sanity |
 
 ## What makes it worse
 - Darkness, and more so the deeper you are.
