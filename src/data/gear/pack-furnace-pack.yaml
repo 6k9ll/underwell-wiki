@@ -3,5 +3,7 @@ kind: pack
 name: Furnace pack
 rarity: legendary
 level: 22
-img: /img/gear/furnace-pack.webp
+img: /img/wiki/sent/furnace-pack-02bfc59179.webp
 carry: 155
+price: 12000
+from: Hook

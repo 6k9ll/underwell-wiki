@@ -2,5 +2,7 @@ order: 1
 kind: pack
 name: Drifter's pack
 rarity: common
-img: /img/gear/drifters-pack.webp
+img: /img/wiki/sent/drifter-s-pack-cf98c0b038.webp
 carry: 38
+price: 120
+from: Hook

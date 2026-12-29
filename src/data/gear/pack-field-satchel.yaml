@@ -2,5 +2,7 @@ order: 3
 kind: pack
 name: Field satchel
 rarity: uncommon
-img: /img/gear/field-satchel.webp
+img: /img/wiki/sent/field-satchel-173a990e7c.webp
 carry: 60
+price: 650
+from: Hook

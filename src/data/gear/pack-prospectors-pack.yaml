@@ -3,5 +3,7 @@ kind: pack
 name: Prospector's pack
 rarity: rare
 level: 9
-img: /img/gear/prospectors-pack.webp
+img: /img/wiki/sent/prospector-s-pack-72001c3050.webp
 carry: 90
+price: 2400
+from: Hook
