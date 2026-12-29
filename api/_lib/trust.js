@@ -29,3 +29,6 @@ export const SESSION = 'uw_trust', DENIED = 'uw_denied', DAYS = 90;
 export function session(request) {
   const p = byDiscord(open('session', read(request, SESSION)) ?? ''); return p ? { id: p.roblox, name: p.name, ...(p.owner && { owner: true }) } : null;
 }
+// Anybody can sign in to vote for the fan art: another cookie, which gives no other permission. Collaborators vote with the one they already have.
+export const VOTER = 'uw_voter';
+export const voter = (request) => { const id = open('voter', read(request, VOTER)) ?? open('session', read(request, SESSION)); return /^\d{15,21}$/.test(id ?? '') ? id : null; };

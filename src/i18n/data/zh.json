@@ -889,5 +889,12 @@
  "Momentum: every hit swings faster, up to +50%": "Momentum: 每次命中都会加快挥动，最多 +50%",
  "1.7× faster · burns 1.5× coal · auto-feed": "快1.7× · 耗煤1.5× · 自动添煤",
  "2.8× faster · burns 2.3x coal · auto-feed": "速度 2.8 倍 · 耗煤 2.3 倍 · 自动添煤",
- "4.5× faster · same coal · auto-feed": "快4.5× · 耗煤相同 · 自动添煤"
+ "4.5× faster · same coal · auto-feed": "快4.5× · 耗煤相同 · 自动添煤",
+ "Drawings of Underwell made by its players. Vote for the ones you like and send your own.": "玩家绘制的 Underwell 画作。为喜欢的作品投票，也欢迎投稿。",
+ "How it works": "如何参与",
+ "Send a drawing you made, or one whose artist lets you share it. Someone from the wiki looks at it before it appears.": "投稿你自己的画作，或作者允许你分享的作品。上线前会由 wiki 成员审核。",
+ "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "使用 Discord 登录即可投票。每幅画一票，可以撤回。",
+ "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "本月前三只统计当月的票数，历史前三统计全部票数。",
+ "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "你的 Discord 名称不会显示或保存，只保留一个加密编号，以确保每票只计一次。",
+ "Fan art": "同人画作"
 }

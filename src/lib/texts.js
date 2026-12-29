@@ -11,7 +11,7 @@ export function texts(pictures = () => {}) {
     else if (Array.isArray(v)) v.forEach((x) => walk(x, key, type, at));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!SKIP.has(k) || typeof x === 'string') walk(x, k, type, at);
   };
-  for (const d of readdirSync('src/data', { withFileTypes: true })) if (d.isDirectory() && !['contributions', 'team'].includes(d.name)) for (const f of readdirSync(`src/data/${d.name}`)) walk(parse(readFileSync(`src/data/${d.name}/${f}`, 'utf8')), '', d.name, `${d.name}/${f.slice(0, -5)}`);
+  for (const d of readdirSync('src/data', { withFileTypes: true })) if (d.isDirectory() && !['contributions', 'team', 'arts'].includes(d.name)) for (const f of readdirSync(`src/data/${d.name}`)) walk(parse(readFileSync(`src/data/${d.name}/${f}`, 'utf8')), '', d.name, `${d.name}/${f.slice(0, -5)}`);
   for (const f of readdirSync('src/content/pages/en')) for (const line of readFileSync(`src/content/pages/en/${f}`, 'utf8').replace(/\r/g, '').split('\n')) {
     if (/^[|\- ]*$/.test(line)) continue;
     const text = line.replace(/^(## |- |\d+\. )/, '');

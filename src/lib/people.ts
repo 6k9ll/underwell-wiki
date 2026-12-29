@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import sharp from 'sharp';
 import { languages, ui, type Lang } from '../i18n/ui';
 import { faces, picture } from './roblox.js';
-import { link, pick, sections, races, gear, gearPath, editor, npcs, places, quests, creatures, ores, placeName, placeLink } from './wiki';
+import { link, pick, sections, races, arts, gear, gearPath, editor, npcs, places, quests, creatures, ores, placeName, placeLink } from './wiki';
 
 export interface Person { name: string; id?: number; face?: string; team: boolean; n: number; entries: string[] }
 export interface Change { person: Person; entry: string; did: 'add' | 'edit'; date: Date }
@@ -37,6 +37,7 @@ export function page(entry: string, lang: Lang): [string, string] | undefined {
   if (kind === 'places') { const p = places.find((x) => x.id === id); return p && [placeLink(p, lang), placeName(p, lang)]; }
   const at = (id: string, name?: string): [string, string] | undefined => { const s = sections.find((x) => x.id === id); return s && [link(lang, id), name ?? pick(s.data.name, lang)]; };
   if (kind === 'gear') { const g = gear.find((x) => x.id === id); return g && [link(lang, gearPath(g)), pick(g.data.name, lang)]; }
+  if (kind === 'arts') { const a = arts.find((x) => x.id === id); return a && [link(lang, `fanart/${id}`), a.data.name]; }
   if (kind === 'unlocks') return at('jobs'); if (kind === 'items') return at('ores');
   if (kind === 'words') return [editor(lang, 'words', `&id=${id}`), `${ui[lang].tWords}: ${languages[id as Lang] ?? id}`];
   if (!id || kind === 'codes') return section && [link(lang, kind), pick(section.data.name, lang)];

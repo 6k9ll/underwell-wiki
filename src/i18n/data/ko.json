@@ -889,5 +889,12 @@
  "Momentum: every hit swings faster, up to +50%": "Momentum: 칠 때마다 휘두르는 속도 증가, 최대 +50%",
  "1.7× faster · burns 1.5× coal · auto-feed": "1.7× 빠름 · 석탄 1.5× 소모 · 자동 급탄",
  "2.8× faster · burns 2.3x coal · auto-feed": "2.8배 빠름 · 석탄 2.3배 소모 · 스스로 연료 보충",
- "4.5× faster · same coal · auto-feed": "4.5× 빠름 · 석탄 동일 · 자동 급탄"
+ "4.5× faster · same coal · auto-feed": "4.5× 빠름 · 석탄 동일 · 자동 급탄",
+ "Drawings of Underwell made by its players. Vote for the ones you like and send your own.": "플레이어들이 그린 Underwell 그림입니다. 마음에 드는 그림에 투표하고 직접 그린 그림도 보내 주세요.",
+ "How it works": "이용 방법",
+ "Send a drawing you made, or one whose artist lets you share it. Someone from the wiki looks at it before it appears.": "직접 그린 그림이나 작가가 공유를 허락한 그림을 보내 주세요. 올라가기 전에 위키 담당자가 확인합니다.",
+ "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Discord로 로그인하면 투표할 수 있습니다. 그림마다 한 표이며 취소할 수 있습니다.",
+ "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "이달의 톱 3은 그달의 표만 셉니다. 역대 톱 3은 모든 표를 셉니다.",
+ "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Discord 이름은 표시되거나 저장되지 않습니다. 한 번만 집계하기 위해 변환된 번호만 사용합니다.",
+ "Fan art": "팬아트"
 }

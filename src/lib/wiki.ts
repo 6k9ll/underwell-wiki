@@ -12,8 +12,8 @@ export const CHECKED = '2026-12-27';
 export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
 // What the workshop (/contribute/edit/) opens for each page: the entry, the text of a section or, when it has no text, its list.
-const ENTRIES: Record<string, string> = { quests: 'quests', npcs: 'npcs', sunwell: 'places', underwell: 'places', creatures: 'creatures', ores: 'ores', races: 'races' };
-const LISTED: Record<string, [string, string?]> = { quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], helmets: ['gear', 'helmet'], outfits: ['gear', 'outfit'], items: ['gear', 'item'], lanterns: ['gear', 'lantern'], shop: ['gear'] };
+const ENTRIES: Record<string, string> = { fanart: 'arts', quests: 'quests', npcs: 'npcs', sunwell: 'places', underwell: 'places', creatures: 'creatures', ores: 'ores', races: 'races' };
+const LISTED: Record<string, [string, string?]> = { fanart: ['arts'], quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], helmets: ['gear', 'helmet'], outfits: ['gear', 'outfit'], items: ['gear', 'item'], lanterns: ['gear', 'lantern'], shop: ['gear'] };
 export const editor = (lang: Lang, type: string, more = '') => `/${lang}/contribute/edit/?type=${type}${more}`;
 /** Address of the form of a page, or undefined when it cannot be changed (credits, contribute). */
 export const editOf = (path: string, lang: Lang) => {
@@ -89,6 +89,8 @@ for (const g of gear) { const p = `${GEAR_AT[g.data.kind]}/${slug(g.data.name)}`
 export const gearPath = (g: { id: string }) => paths.get(g.id)!;
 /** What it costs, in words; empty when nobody has written it. */
 export const paid = (g: (typeof gear)[number]['data'], lang: Lang) => { const t = ui[lang]; return g.price ? fill(t.coins, { n: g.price.toLocaleString(lang) }) : g.trade ? fill(t.tradeCoins, { n: g.trade.toLocaleString(lang) }) : g.ginger ? fill(t.ginger, { n: g.ginger.toLocaleString(lang) }) : g.cost ? tr(g.cost, lang) : g.kind === 'card' ? fill(t.robux, { n: 5 }) : g.kind.endsWith('box') ? fill(t.robux, { n: 50 }) : ''; };
+// Newest first
+export const arts = (await getCollection('arts')).sort((a, b) => Number(b.data.date ?? 0) - Number(a.data.date ?? 0));
 export const raceIcon = (r: (typeof races)[number]) => r.data.icon;
 
 export function stats(o: Ore, lang: Lang): [string, string][] {

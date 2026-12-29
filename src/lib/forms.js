@@ -62,6 +62,7 @@ export const FORMS = {
   ],
   unlocks: [count('level', 'fLevel', 999, { required: true, min: 1, group: undefined }), line('who', 'fWho', 60, { required: true, hints: 'whos' }), line('what', 'fWhat', 200, { required: true })],
   codes: [{ key: 'id', kind: 'code', label: 'fCode', required: true, max: 30 }, line('reward', 'reward', 120, { required: true }), { key: 'active', kind: 'flag', label: 'fActive', on: true }],
+  arts: [line('name', 'vTitle', 60, { required: true }), line('by', 'vArtist', 40, { required: true }), image('img', 'picture', { required: true }), line('about', 'fDesc', 300)],
   items: [line('name', 'name', 60, { required: true }), image('img', 'picture', { square: true, clear: true })],
   pages: [{ key: 'body', kind: 'blocks', label: 'tTexts', required: true, items: 200, max: 1500 }],
 };
@@ -78,7 +79,7 @@ export const LISTS = {
   effects: ['grabs', 'hallucinations', 'slams', 'traps', 'venom', 'sanity', 'spills', 'half-health', 'death', 'hunts'],
   gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'outfit', 'alter', 'hold', 'item', 'shipitem', 'eventitem', 'consumable', 'lantern', 'eventlantern', 'burlpick', 'eventpick', 'eventpack'],
   sells: ['pack', 'schematic', 'drill', 'lantern', 'eventlantern', 'item', 'shipitem', 'eventitem', 'consumable', 'helmet', 'outfit', 'alter', 'hold', 'burlpick', 'eventpick', 'eventpack', 'from:The Eclipsed', 'from:Circus'],
-  sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'faq', 'guides', 'helmets', 'outfits', 'items', 'jobs', 'lanterns', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
+  sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'fanart', 'faq', 'guides', 'helmets', 'outfits', 'items', 'jobs', 'lanterns', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
 };
 export const LIMITS = { images: 80, changes: 80, bytes: 3_000_000 };
 
@@ -169,7 +170,7 @@ export function lacks(type, d) {
 }
 export const slug = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50);
 /** Id of a new entry, from what was written in it. */
-export const newId = (type, d) => (type === 'codes' ? d.id : type === 'unlocks' ? slug(`${d.who} ${d.level} ${d.what}`) : type === 'gear' ? slug(`${d.kind} ${d.name}`) : type === 'places' && !d.name ? d.zone : slug(d.name ?? '')) ?? '';
+export const newId = (type, d) => (type === 'arts' ? `${slug(d.name ?? '') || 'art'}-${Date.now().toString(36).slice(-5)}` : type === 'codes' ? d.id : type === 'unlocks' ? slug(`${d.who} ${d.level} ${d.what}`) : type === 'gear' ? slug(`${d.kind} ${d.name}`) : type === 'places' && !d.name ? d.zone : slug(d.name ?? '')) ?? '';
 
 // Follows every reference to another entry: fn(type, id) returns the new value, or undefined to take it out.
 export function refs(type, data, fn) {

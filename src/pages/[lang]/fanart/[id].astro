@@ -1,0 +1,28 @@
+---
+// One artwork, large, with its artist and its votes.
+import Page from '../../../layouts/Page.astro';
+import Pager from '../../../components/Pager.astro';
+import Vote from '../../../components/Vote.astro';
+import { ui, langs, type Lang } from '../../../i18n/ui';
+import { arts, brief, fill, link } from '../../../lib/wiki';
+import { sized } from '../../../lib/size';
+export const getStaticPaths = () => langs.flatMap((lang) => arts.map((art) => ({ params: { lang, id: art.id }, props: { art } })));
+const lang = Astro.params.lang as Lang, { art } = Astro.props, a = art.data, t = ui[lang];
+const by = fill(t.vBy, { n: a.by }), [w, h] = await sized(a.img), home = link(lang, 'fanart');
+const day = a.date && new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'long', timeZone: 'UTC' }).format(a.date);
+const data = { list: [], fail: t.vFail, young: t.vYoung, slow: t.wSlow, closed: t.vClosed };
+---
+<Page lang={lang} title={a.name} path={`fanart/${art.id}`} picture="art" shot={a.img} sub={by} description={brief(a.name, lang, by, a.about)}>
+  <div id="fanart" class="one-art">
+    <a class="art-big" href={a.img} target="_blank" rel="noopener"><img src={a.img} alt={a.name} width={w} height={h} /></a>
+    <div class="art-info">
+      <Vote art={art.id} lang={lang} big />
+      <p>{a.about && <Fragment>{a.about}<br /></Fragment>}<small class="dim">{by}{day && `, ${day}`}</small></p>
+      <a class="btn quiet" id="art-sign" href={`/api/discord?back=${encodeURIComponent(link(lang, `fanart/${art.id}`))}`} data-astro-reload hidden>{t.vSign}</a>
+    </div>
+    <p class="art-say" id="art-say" role="status"></p>
+    <p class="art-tools"><a href={home}>{t.vGallery}</a><a href={`/${lang}/contribute/?page=${link(lang, `fanart/${art.id}`)}#send`}>{t.report}</a></p>
+    <script is:inline type="application/json" id="fanart-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+  </div>
+  <Pager lang={lang} list={arts} id={art.id} base="fanart" />
+</Page>

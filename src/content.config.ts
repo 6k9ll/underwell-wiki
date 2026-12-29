@@ -33,6 +33,8 @@ const sections = defineCollection({
   schema: z.object({ order, group: z.enum(['start', 'world', 'gear', 'progress', 'news', 'wiki']), icon: z.string(), scene: z.string(), name: text, related: z.array(z.string()).default([]) }),
 });
 const named = (name: string) => defineCollection({ loader: from(name), schema: z.object({ name: text }) });
+// Fan art. date is written by api/propose.js when it arrives.
+const arts = defineCollection({ loader: from('arts'), schema: z.object({ name: z.string(), by: z.string(), img: z.string(), about: z.string().optional(), date: z.coerce.date().optional() }) });
 const items = defineCollection({ loader: from('items'), schema: z.object({ name: text, img }) });
 const terms = named('terms');
 const codes = defineCollection({ loader: from('codes'), schema: z.object({ active: z.boolean(), reward: text }) });
@@ -89,4 +91,4 @@ const contributions = defineCollection({ loader: from('contributions'), schema: 
 const team = defineCollection({ loader: from('team'), schema: z.object({ order, name: z.string(), roblox: z.number().optional(), discord: z.string().optional(), started: flag }) });
 const pages = defineCollection({ loader: pagesLoader(['en', 'es', 'pt', 'tr', 'fr', 'de', 'it', 'pl', 'ru', 'id', 'vi', 'ja', 'ko', 'zh']), schema: z.object({}) });
 
-export const collections = { ores, creatures, sections, items, terms, codes, races, gear, places, npcs, quests, unlocks, contributions, team, pages };
+export const collections = { arts, ores, creatures, sections, items, terms, codes, races, gear, places, npcs, quests, unlocks, contributions, team, pages };

@@ -105,6 +105,7 @@ export async function POST(request) {
       const doc = parseDocument(before || '{}');
       for (const [k, v] of Object.entries(j.set)) if (k !== 'id') v === undefined ? doc.delete(k) : doc.set(k, doc.createNode(v));
       if (!before && PLAYERS.includes(j.type) && !who) doc.set('players', true);
+      if (!before && j.type === 'arts') doc.set('date', new Date().toISOString());
       j.content = before ? doc.toString({ lineWidth: 0 }) : stringify(doc.toJS(), { lineWidth: 0 });
     }));
     if (conflicts.length) return json(409, { error: 'conflict', conflicts });

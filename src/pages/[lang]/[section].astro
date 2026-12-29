@@ -11,6 +11,7 @@ import Race from '../../components/Race.astro';
 import Planner from '../../components/Planner.astro';
 import Contribute from '../../components/Contribute.astro';
 import Quests from '../../components/Quests.astro';
+import FanArt from '../../components/FanArt.astro';
 import Relics from '../../components/Relics.astro';
 import Dangers from '../../components/Dangers.astro';
 import Codes from '../../components/Codes.astro';
@@ -37,7 +38,7 @@ const credits = s.id === 'credits' ? entry!.body!.split('\n').filter(Boolean) : 
 const heads = ores.filter((o) => o.data.head && o.data.material).sort((a, b) => b.data.head!.power - a.data.head!.power);
 const power = Math.max(...heads.map((o) => o.data.head!.power));
 ---
-<Page lang={lang} title={s.id === 'codes' ? t.codesTitle : pick(s.data.name, lang)} path={s.id} wide={s.id === 'races'} {...seo}>
+<Page lang={lang} title={s.id === 'codes' ? t.codesTitle : pick(s.data.name, lang)} path={s.id} wide={['races', 'fanart'].includes(s.id)} {...seo}>
   {s.id === 'codes' && <Fragment><p class="intro-line">{seo.description}</p><Codes lang={lang} expired /><p class="grow"><a class="btn quiet" href={editor(lang, 'codes', '&new=1')}>{t.eAddCode}</a></p></Fragment>}
   {s.id === 'credits' && (
     <section class="makers-of">
@@ -51,8 +52,9 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
     </section>
   )}
   {s.id === 'credits' && <p class="motto">{credits[2]}</p>}
+  {s.id === 'fanart' && Content && <FanArt lang={lang}><div class="prose"><Content /></div></FanArt>}
   {s.id === 'relics' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><Relics lang={lang} /></Fragment>}
-  {Content && !['races', 'credits'].includes(s.id) && <div class={`prose p-${s.id}`}><Content /></div>}
+  {Content && !['races', 'credits', 'fanart'].includes(s.id) && <div class={`prose p-${s.id}`}><Content /></div>}
   {['pickaxes', 'backpacks', 'lanterns', 'drill', 'helmets', 'outfits', 'items', 'shop'].includes(s.id) && <GearView lang={lang} />}
   {s.id === 'quests' && (
     <Fragment>
@@ -111,5 +113,5 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   )}
   {s.id === 'contribute' && <Contribute lang={lang} />}
   {s.id === 'jobs' && <Planner lang={lang} />}
-  {entry && !['credits', 'contribute', 'updates'].includes(s.id) && <Authors entry={s.id} lang={lang} href={link(lang, s.id)} />}
+  {entry && !['credits', 'contribute', 'updates', 'fanart'].includes(s.id) && <Authors entry={s.id} lang={lang} href={link(lang, s.id)} />}
 </Page>

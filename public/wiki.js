@@ -333,6 +333,47 @@
     press(btn); store.set('uw-view', v); measure(); stops();
   }
 
+  /* Fan art: votes, podiums and past winners. The page already has the pictures; api/vote.js only brings numbers. */
+  let votes = null, mine = new Set(), signed = false;
+  const art = { get data() { const el = $('fanart-data'); return el && JSON.parse(el.textContent); }, say(s = '') { const el = $('art-say'); if (el) el.textContent = s; } };
+  function drawArt() {
+    const d = art.data; if (!d) return; const ever = votes?.ever ?? {};
+    all('[data-vote]').forEach((b) => { const on = mine.has(b.dataset.vote); b.setAttribute('aria-pressed', on); b.title = b.querySelector('span').textContent = on ? b.dataset.on : b.dataset.off; b.querySelector('b').textContent = votes ? ever[b.dataset.vote] ?? 0 : ''; });
+    if ($('art-sign')) $('art-sign').hidden = signed || !votes; if ($('art-out')) $('art-out').hidden = !signed;
+    if (!d.list.length || !votes) return;
+    const top = (n = {}) => d.list.map((a, i) => ({ ...a, i, n: n[a.id] ?? 0 })).filter((a) => a.n).sort((a, b) => b.n - a.n || b.i - a.i).slice(0, 3); // Same votes: the older one first
+    const spot = (a, i) => { const li = make('li', `n${i + 1}`), link = make('a', 'frame'), img = make('img'); link.href = a.href; img.src = a.img; img.alt = a.name; img.loading = 'lazy'; link.append(img); li.append(link, make('i', '', i + 1), make('b', '', a.name), make('small', '', a.by), make('em', '', fill(d.votes, { n: a.n }))); return li; };
+    all('[data-podium]').forEach((ol) => { const list = top(ol.dataset.podium === 'ever' ? ever : votes.months[votes.now]); [...ol.children].forEach((li, i) => list[i] && li.replaceWith(spot(list[i], i))); if (list.length < 3) [...ol.children].forEach((li, i) => { if (!list[i] && !li.classList.contains('blank')) { const e = make('li', `n${i + 1} blank`), f = make('span', 'frame'), q = make('img'); q.src = '/img/icons/question.webp'; q.alt = ''; f.append(q); e.append(f, make('i', '', i + 1), make('b', '', d.empty)); li.replaceWith(e); } }); });
+    const box = $('art-past'), past = Object.keys(votes.months).filter((m) => m < votes.now).sort().reverse().map((m) => [m, top(votes.months[m])]).filter(([, l]) => l.length);
+    if (box) { box.hidden = !past.length; box.lastElementChild.replaceChildren(...past.map(([m, l]) => { const row = make('div', 'past-month'), ol = make('ol', 'podium-row'), h = make('h3', '', new Intl.DateTimeFormat(d.place, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${m}-01`))); ol.append(...l.map(spot)); row.append(h, ol); return row; })); }
+  }
+  function sortArt(how) { const ul = $('gallery'); if (!ul) return; const n = (li) => votes?.ever[li.dataset.art] ?? 0; ul.append(...[...ul.children].sort((a, b) => (how === 'most' && n(b) - n(a)) || a.dataset.n - b.dataset.n)); }
+  async function fanart() {
+    if (!$('fanart')) return; const d = art.data, q = new URLSearchParams(location.search), back = q.get('discord');
+    if ($('art-until')) { const now = new Date(), end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)); $('art-until').textContent = fill(d.until, { d: new Intl.DateTimeFormat(d.place, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(end) }); }
+    if (back) history.replaceState(history.state, '', location.pathname);
+    drawArt();
+    try {
+      const get = async (u) => { const r = await fetch(u); if (!r.ok) throw r; return r.json(); };
+      const [n, me] = await Promise.all([get('/api/vote'), get('/api/vote?me=1')]); votes = n; signed = me.signed; mine = new Set(me.mine);
+      for (const a of mine) if (!votes.ever[a]) { votes.ever[a] = 1; (votes.months[votes.now] ??= {})[a] ??= 1; } // The shared count can be a minute old
+      drawArt();
+      let want; try { want = sessionStorage.getItem('uw-vote'); sessionStorage.removeItem('uw-vote'); } catch {}
+      if (back === 'ok' && want && signed && !mine.has(want)) vote(want); else if (back && back !== 'ok') art.say(d.fail);
+    } catch { if (document.querySelector('[data-vote]')) art.say(d.closed); }
+  }
+  async function vote(id) {
+    const d = art.data, on = !mine.has(id); if (!votes) return art.say(d.closed);
+    if (!signed) { try { sessionStorage.setItem('uw-vote', id); } catch {} location.href = $('art-sign').href; return; }
+    const was = [structuredClone(votes), new Set(mine)], month = (votes.months[votes.now] ??= {}); art.say();
+    on ? mine.add(id) : mine.delete(id); for (const c of on ? [votes.ever, month] : [votes.ever]) c[id] = Math.max(0, (c[id] ?? 0) + (on ? 1 : -1)); drawArt(); // Shown at once and put right with the answer
+    try {
+      const r = await fetch('/api/vote', { method: 'POST', body: JSON.stringify({ art: id, on }) }), a = await r.json();
+      if (r.ok) { votes = { now: a.now, ever: a.ever, months: a.months }; mine = new Set(a.mine); } else { [votes, mine] = was; if (r.status === 401) signed = false; art.say({ 'new-account': d.young, 'too-many': d.slow, 'not-configured': d.closed }[a.error] ?? d.fail); }
+    } catch { [votes, mine] = was; art.say(d.fail); }
+    drawArt();
+  }
+
   /* Event countdown */
   function count() {
     all('[data-until]').forEach((el) => {
@@ -405,6 +446,9 @@
     if ((el = on('[data-relic]'))) wear(el);
     if ((el = on('[data-race]'))) choose(el, '[data-race]', '[data-panel]');
     if ((el = on('th[data-key]'))) sort(el);
+    if ((el = on('[data-vote]'))) vote(el.dataset.vote);
+    if ((el = on('[data-artsort]'))) { press(el); sortArt(el.dataset.artsort); }
+    if (on('#art-out')) fetch('/api/vote', { method: 'DELETE' }).then(() => fetch('/api/verify', { method: 'POST' })).then(() => { signed = false; mine.clear(); drawArt(); });
     if ((el = on('[data-view]'))) view(el.dataset.view);
     if ((el = on('.seg [data-kind]'))) { kind = el.dataset.kind; press(el); filter(); }
     if ((el = on('[data-found]'))) { const s = new Set(store.get(KEY, [])), k = el.dataset.found; s.has(k) ? s.delete(k) : s.add(k); store.set(KEY, [...s]); found(); }
@@ -450,7 +494,7 @@
 
   function start() {
     kind = ''; document.body.classList.remove('nav-open');
-    form(); found(); count(); level(); measure(); mark(); depth(); weave(); picked = -1e4; moving.clear(); view3 = { z: 1, x: 0, y: 0 }; ride(); lantern(); town();
+    form(); found(); count(); level(); measure(); mark(); depth(); weave(); picked = -1e4; moving.clear(); view3 = { z: 1, x: 0, y: 0 }; ride(); lantern(); town(); fanart();
     view(store.get('uw-view', 'grid') === 'table' ? 'table' : 'grid');
     const now = document.querySelector('.rail [aria-current=page]') ?? document.querySelector('.rail [aria-current]'); if (now) { const r = $('rail'); r.scrollTop = window.UW_RAIL ?? store.get('uw-rail', 0); const b = now.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight - 40) r.scrollTop += b.top - innerHeight / 2; }
     openPin(); stops(); setTimeout(stops, 900);

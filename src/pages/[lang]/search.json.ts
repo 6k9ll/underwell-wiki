@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection, render } from 'astro:content';
 import { ui, tr, type Lang } from '../../i18n/ui';
-import { langPaths, link, ores, creatures, sections, races, gear, gearPath, GEAR_AT, raceIcon, pick, icon, cut, places, placeName, placeLink, placeDepth, npcs, face, quests, pays, depthShort, breaks, oreName, term, fill } from '../../lib/wiki';
+import { langPaths, link, ores, creatures, sections, races, arts, gear, gearPath, GEAR_AT, raceIcon, pick, icon, cut, places, placeName, placeLink, placeDepth, npcs, face, quests, pays, depthShort, breaks, oreName, term, fill } from '../../lib/wiki';
 export const getStaticPaths = langPaths;
 export const GET: APIRoute = async ({ params }) => {
   const lang = params.lang as Lang, t = ui[lang];
@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ params }) => {
     ...ores.filter((o) => o.data.kind !== 'unknown').map((o) => [pick(o.data.name, lang), o.data.name, of('ores'), link(lang, `ores/${o.id}`), cut(o.id), [depthShort(o.data.depth), upper(breaks(o.data, lang)), o.data.price && fill(t.coins, { n: o.data.price })].filter(Boolean), '', oreName(o.data, lang)]),
     ...races.map((r) => [r.data.name, r.data.name, of('races'), link(lang, `races/${r.id}`), raceIcon(r), [t[`q-${r.data.rarity}`]], r.data.gives.map((x) => tr(x, lang)).join('. ')]),
     ...gear.map((g) => [pick(g.data.name, lang), g.data.name, of(GEAR_AT[g.data.kind]), link(lang, gearPath(g)), g.data.img ?? icon(GEAR_AT[g.data.kind]), [g.data.rarity && t[`q-${g.data.rarity}`], g.data.from && tr(g.data.from, lang), g.data.price && fill(t.coins, { n: g.data.price.toLocaleString(lang) }), g.data.level && fill(t.level, { n: g.data.level })].filter(Boolean), g.data.note ? tr(g.data.note, lang) : '']),
+    ...arts.map((a) => [a.data.name, a.data.name, of('fanart'), link(lang, `fanart/${a.id}`), a.data.img, [fill(t.vBy, { n: a.data.by })], a.data.about ?? '']),
     ...codes.map((c) => [c.id, c.id, of('codes'), link(lang, 'codes'), icon('codes'), [pick(c.data.reward, lang)]]),
     ...heads,
   ];

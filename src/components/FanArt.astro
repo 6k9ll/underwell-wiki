@@ -1,0 +1,40 @@
+---
+// Fan art: the three with most votes this month and of all time, everything that has been sent, and the winners of past months.
+// The page works without the votes; public/wiki.js brings them from api/vote.js and fills the podiums.
+import { ui, type Lang } from '../i18n/ui';
+import { arts, link, editor, fill } from '../lib/wiki';
+import { sized } from '../lib/size';
+import Vote from './Vote.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang], send = editor(lang, 'arts', '&new=1');
+const list = await Promise.all(arts.map(async (a) => ({ ...a, size: await sized(a.data.img) })));
+const place = lang === 'en' ? 'en-GB' : lang;
+const data = { list: list.map((a) => ({ id: a.id, name: a.data.name, by: fill(t.vBy, { n: a.data.by }), img: a.data.img, href: link(lang, `fanart/${a.id}`) })), place, until: t.vUntil, votes: t.vVotes, empty: t.vEmpty, fail: t.vFail, young: t.vYoung, slow: t.wSlow, closed: t.vClosed };
+const podiums = [['month', t.vMonth], ['ever', t.vEver]] as const;
+---
+<div id="fanart">
+  <div class="art-lead">
+    <p class="lead">{t.vLead}</p>
+    <p class="acts"><a class="btn" href={send}>{t.vSend}</a><a class="btn quiet" id="art-sign" href={`/api/discord?back=${encodeURIComponent(link(lang, 'fanart'))}`} data-astro-reload hidden>{t.vSign}</a><button class="btn quiet" id="art-out" hidden>{t.tOut}</button></p>
+  </div>
+  <p class="art-say" id="art-say" role="status"></p>
+  {podiums.map(([id, title]) => (
+    <section class={`podium is-${id}`}>
+      <h2>{title}</h2>{id === 'month' && <p class="dim" id="art-until"></p>}
+      <ol data-podium={id}>{[1, 2, 3].map((n) => <li class={`n${n} blank`}><span class="frame"><img src="/img/icons/question.webp" alt="" /></span><i>{n}</i><b>{t.vEmpty}</b></li>)}</ol>
+    </section>
+  ))}
+  <h2>{t.vGallery}</h2>
+  {list.length > 0 ? <Fragment>
+    <div class="filters"><div class="seg" role="group" aria-label={t.vGallery}><button data-artsort="new" aria-pressed="true">{t.vNew}</button><button data-artsort="most" aria-pressed="false">{t.vMost}</button></div></div>
+    <ul class="gallery" id="gallery">
+      {list.map((a, i) => <li data-art={a.id} data-n={i}>
+        <a href={link(lang, `fanart/${a.id}`)}><img src={a.data.img} alt={a.data.name} width={a.size[0]} height={a.size[1]} loading="lazy" /></a>
+        <div><span><b>{a.data.name}</b><small>{fill(t.vBy, { n: a.data.by })}</small></span><Vote art={a.id} lang={lang} /></div>
+      </li>)}
+    </ul>
+  </Fragment> : <div class="art-none"><img src="/img/icons/fanart.webp" alt="" width="64" height="64" /><p>{t.vNone}</p><a class="btn" href={send}>{t.vSend}</a></div>}
+  <section id="art-past" hidden><h2 data-skip>{t.vPast}</h2><div></div></section>
+  <slot />
+  <script is:inline type="application/json" id="fanart-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+</div>

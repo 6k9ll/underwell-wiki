@@ -889,5 +889,12 @@
  "Momentum: every hit swings faster, up to +50%": "Momentum: 当てるたびに振りが速くなる。最大+50%",
  "1.7× faster · burns 1.5× coal · auto-feed": "1.7×速い · 石炭1.5×消費 · 自動給炭",
  "2.8× faster · burns 2.3x coal · auto-feed": "2.8倍速い · 石炭の消費は2.3倍 · 自動で補給",
- "4.5× faster · same coal · auto-feed": "4.5×速い · 石炭は同じ · 自動給炭"
+ "4.5× faster · same coal · auto-feed": "4.5×速い · 石炭は同じ · 自動給炭",
+ "Drawings of Underwell made by its players. Vote for the ones you like and send your own.": "プレイヤーが描いたUnderwellのイラスト。好きな作品に投票し、自分の作品も送ってください。",
+ "How it works": "しくみ",
+ "Send a drawing you made, or one whose artist lets you share it. Someone from the wiki looks at it before it appears.": "自分で描いた作品、または作者が共有を認めている作品を送ってください。掲載前にWikiの担当者が確認します。",
+ "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "投票するにはDiscordでログインします。1作品につき1票で、取り消すこともできます。",
+ "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "今月のトップ3はその月の票だけを数えます。歴代トップ3はすべての票を数えます。",
+ "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Discordの名前が表示・保存されることはありません。1人1票にするため、変換した番号だけを使います。",
+ "Fan art": "ファンアート"
 }

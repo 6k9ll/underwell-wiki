@@ -889,5 +889,12 @@
  "Momentum: every hit swings faster, up to +50%": "Momentum: Her vuruş sonrakini hızlandırır, en fazla +%50",
  "1.7× faster · burns 1.5× coal · auto-feed": "1,7× daha hızlı · 1,5× kömür yakar · kendini besler",
  "2.8× faster · burns 2.3x coal · auto-feed": "2,8× daha hızlı · 2,3× kömür yakar · kendini besler",
- "4.5× faster · same coal · auto-feed": "4,5× daha hızlı · aynı kömür · kendini besler"
+ "4.5× faster · same coal · auto-feed": "4,5× daha hızlı · aynı kömür · kendini besler",
+ "Drawings of Underwell made by its players. Vote for the ones you like and send your own.": "Oyuncuların Underwell çizimleri. Beğendiklerine oy ver, kendininkini gönder.",
+ "How it works": "Nasıl çalışır",
+ "Send a drawing you made, or one whose artist lets you share it. Someone from the wiki looks at it before it appears.": "Kendi çizdiğin ya da çizerinin paylaşmana izin verdiği bir çizim gönder. Yayımlanmadan önce wiki ekibinden biri bakar.",
+ "Sign in with Discord to vote. You have one vote for each drawing, and you can take it back.": "Oy vermek için Discord ile gir. Her çizim için bir oyun var ve geri alabilirsin.",
+ "The top 3 of the month counts the votes given in that month. The top 3 of all time counts every vote.": "Ayın ilk 3'ü o ay verilen oyları sayar. Tüm zamanların ilk 3'ü bütün oyları sayar.",
+ "Your Discord name is never shown or kept. Only a scrambled number, so that each vote counts once.": "Discord adın asla gösterilmez ve saklanmaz. Her oy bir kez sayılsın diye yalnızca karıştırılmış bir numara tutulur.",
+ "Fan art": "Hayran çizimleri"
 }
