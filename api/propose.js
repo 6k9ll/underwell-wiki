@@ -128,7 +128,7 @@ export async function POST(request) {
         ...jobs.map((j) => `### ${verbs[j.action]} ${j.type}/${j.id}\n${j.action === 'delete' ? (j.why ? quote(j.why) : '') : `| Field | Before | Proposed |\n|---|---|---|\n${rows(j)}`}`),
         note && `**Note**\n${quote(note)}`, who && `**Sent by a signed-in collaborator: ${safe(who.name)}**`, nick && `**Name for the credits:** ${safe(nick)}${roblox ? ` (Roblox: ${safe(roblox.name)}, ${roblox.id})` : ''}`,
         shots.size && acts.size && !(acts.size === 1 && acts.has('delete')) && `**Pictures**\n${[...shots.keys()].map((p) => `<img width="380" src="https://raw.githubusercontent.com/${REPO}/${commit.sha}/public${p}">`).join('\n')}`,
-        '---\nSent from the wiki. The Vercel preview below shows how the pages look. **Merge** publishes it; **Close** discards it.',
+        '---\nSent from the wiki. **Merge** publishes it; **Close** discards it.',
       ].filter(Boolean).join('\n\n').slice(0, 60000);
       const pull = await github('pulls', { title, head: branch, base: 'main', body, maintainer_can_modify: true });
       await github(`issues/${pull.number}/labels`, { labels: [who ? 'trusted' : 'proposal'] }).catch(() => {});
