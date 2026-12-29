@@ -26,6 +26,7 @@ const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id
   ]} />
   <div class="entry">
     <div class="card">
+      {p.img?.startsWith('/img/wiki/') && <a href={p.img} target="_blank" rel="noopener"><img class="view" src={p.img} alt={placeName(place, lang)} /></a>}
       <Mini place={place} lang={lang} small />
     </div>
     <div class="prose">
