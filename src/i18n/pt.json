@@ -424,5 +424,10 @@
   "related": "Combina com isto",
   "layersTitle": "Todos os lugares, de cima a baixo",
   "anyDepthHelp": "Dependem da sua luz e da sua sanidade, não de onde você está.",
-  "k-item": "Itens e apetrechos"
+  "k-item": "Itens e apetrechos",
+  "k-lantern": "Lanternas",
+  "k-burlpick": "Picaretas do Burl",
+  "k-eventpick": "Picaretas de eventos",
+  "k-eventpack": "Mochilas de eventos",
+  "fCost": "Preço em outra moeda"
 }

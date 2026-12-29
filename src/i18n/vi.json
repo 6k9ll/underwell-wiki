@@ -424,5 +424,10 @@
   "related": "Liên quan",
   "layersTitle": "Mọi địa điểm từ trên xuống dưới",
   "anyDepthHelp": "Chúng phụ thuộc vào ánh sáng và độ tỉnh táo của bạn, không phải nơi bạn đứng.",
-  "k-item": "Vật phẩm và dụng cụ"
+  "k-item": "Vật phẩm và dụng cụ",
+  "k-lantern": "Đèn",
+  "k-burlpick": "Cuốc từ Burl",
+  "k-eventpick": "Cuốc sự kiện",
+  "k-eventpack": "Ba lô sự kiện",
+  "fCost": "Giá bằng loại tiền khác"
 }

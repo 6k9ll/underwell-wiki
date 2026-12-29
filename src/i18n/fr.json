@@ -424,5 +424,10 @@
   "related": "À voir avec",
   "layersTitle": "Tous les lieux, de haut en bas",
   "anyDepthHelp": "Ils dépendent de votre lumière et de votre raison, pas du lieu.",
-  "k-item": "Objets et gadgets"
+  "k-item": "Objets et gadgets",
+  "k-lantern": "Lanternes",
+  "k-burlpick": "Pioches de Burl",
+  "k-eventpick": "Pioches d'événements",
+  "k-eventpack": "Sacs d'événements",
+  "fCost": "Prix dans une autre monnaie"
 }

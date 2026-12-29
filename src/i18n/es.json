@@ -424,5 +424,10 @@
   "related": "Va con esto",
   "layersTitle": "Todos los lugares, de arriba abajo",
   "anyDepthHelp": "Dependen de tu luz y de tu cordura, no de dónde estés.",
-  "k-item": "Objetos y artilugios"
+  "k-item": "Objetos y artilugios",
+  "k-lantern": "Linternas",
+  "k-burlpick": "Picos de Burl",
+  "k-eventpick": "Picos de eventos",
+  "k-eventpack": "Mochilas de eventos",
+  "fCost": "Precio en otra moneda"
 }

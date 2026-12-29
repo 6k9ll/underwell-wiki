@@ -424,5 +424,10 @@
   "related": "관련 페이지",
   "layersTitle": "위에서 아래까지 모든 장소",
   "anyDepthHelp": "장소가 아니라 빛과 정신력에 따라 나타납니다.",
-  "k-item": "아이템과 도구"
+  "k-item": "아이템과 도구",
+  "k-lantern": "랜턴",
+  "k-burlpick": "Burl의 곡괭이",
+  "k-eventpick": "이벤트 곡괭이",
+  "k-eventpack": "이벤트 가방",
+  "fCost": "다른 화폐 가격"
 }

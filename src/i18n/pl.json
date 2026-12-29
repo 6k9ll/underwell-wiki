@@ -424,5 +424,10 @@
   "related": "Powiązane",
   "layersTitle": "Wszystkie miejsca od góry do dołu",
   "anyDepthHelp": "Zależą od twojego światła i poczytalności, a nie od miejsca.",
-  "k-item": "Przedmioty i gadżety"
+  "k-item": "Przedmioty i gadżety",
+  "k-lantern": "Latarnie",
+  "k-burlpick": "Kilofy od Burla",
+  "k-eventpick": "Kilofy z wydarzeń",
+  "k-eventpack": "Plecaki z wydarzeń",
+  "fCost": "Cena w innej walucie"
 }

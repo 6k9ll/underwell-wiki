@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import Authors from '../../components/Authors.astro';
 import People from '../../components/People.astro';
 import Page from '../../layouts/Page.astro';
+import GearList from '../../components/GearList.astro';
 import Gear from '../../components/Gear.astro';
 import Race from '../../components/Race.astro';
 import Planner from '../../components/Planner.astro';
@@ -64,6 +65,8 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
     <Fragment>
       <h2>{t.schematics}</h2><Gear kind="schematic" lang={lang} />
       <h2>{t['k-hold']}</h2><Gear kind="hold" lang={lang} />
+      <GearList kind="burlpick" title={t['k-burlpick']} lang={lang} />
+      <GearList kind="eventpick" title={t['k-eventpick']} lang={lang} />
       <h2>{t.headsTable}</h2>
       <table>
         <thead><tr><th>{t.material}</th><th>{t.tier}</th><th>{t.power}</th><th>{t.handle}</th></tr></thead>
@@ -89,7 +92,8 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
       </table></div>
     </Fragment>
   )}
-  {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /></Fragment>}
+  {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /><GearList kind="eventpack" title={t['k-eventpack']} lang={lang} /></Fragment>}
+  {s.id === 'lanterns' && <Fragment><GearList kind="lantern" title={t['k-lantern']} lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
   {s.id === 'helmets' && <Fragment><h2>{t['k-helmet']}</h2><Gear kind="helmet" lang={lang} /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
   {s.id === 'items' && <Gear kind="item" lang={lang} />}

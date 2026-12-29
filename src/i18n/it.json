@@ -424,5 +424,10 @@
   "related": "Collegato a questo",
   "layersTitle": "Tutti i luoghi, dall'alto in basso",
   "anyDepthHelp": "Dipendono dalla tua luce e dalla tua sanità, non da dove sei.",
-  "k-item": "Oggetti e gadget"
+  "k-item": "Oggetti e gadget",
+  "k-lantern": "Lanterne",
+  "k-burlpick": "Picconi di Burl",
+  "k-eventpick": "Picconi degli eventi",
+  "k-eventpack": "Zaini degli eventi",
+  "fCost": "Prezzo in un'altra valuta"
 }

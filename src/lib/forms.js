@@ -55,8 +55,8 @@ export const FORMS = {
   ],
   gear: [
     pick('kind', 'type', 'gearKinds', { required: true }), name, pick('rarity', 'rarity', 'rarities'), image('img', 'picture', { square: true, clear: true }), line('note', 'fNote', 200),
-    count('level', 'fLevel', 999), count('price', 'fPrice'), count('trade', 'fTrade', 1e7, { when: ['hold'] }), count('carry', 'fCarry', 1e5, { when: ['pack', 'packbox'] }),
-    count('damage', 'fDamage', 1e5, { when: ['schematic', 'pickbox', 'hold'] }), count('extra', 'fExtra', 999, { when: ['schematic', 'hold'] }), count('chance', 'fChance', 100, { dec: true, when: ['pickbox', 'packbox'], must: true }),
+    count('level', 'fLevel', 999), count('price', 'fPrice'), count('trade', 'fTrade', 1e7, { when: ['hold'] }), count('carry', 'fCarry', 1e5, { when: ['pack', 'packbox', 'eventpack'] }),
+    line('cost', 'fCost', 60, { when: ['burlpick', 'eventpick', 'eventpack', 'item', 'lantern'] }), count('damage', 'fDamage', 1e5, { when: ['schematic', 'pickbox', 'hold', 'burlpick', 'eventpick'] }), count('extra', 'fExtra', 999, { when: ['schematic', 'hold', 'burlpick', 'eventpick'] }), count('chance', 'fChance', 100, { dec: true, when: ['pickbox', 'packbox'], must: true }),
     line('from', 'rFrom', 60, { hints: 'sources2' }), { key: 'color', kind: 'color', label: 'fColor', group: 'more', when: ['relic'] }, order,
   ],
   unlocks: [count('level', 'fLevel', 999, { required: true, min: 1, group: undefined }), line('who', 'fWho', 60, { required: true, hints: 'whos' }), line('what', 'fWhat', 200, { required: true })],
@@ -75,8 +75,8 @@ export const LISTS = {
   oreRarities: ['everywhere', 'soft', 'common', 'uncommon', 'rare', 'very-rare', 'legendary'], forms: ['veins', 'pockets'], ways: ['smelt', 'cut'], sources: ['game', 'players'],
   zones: ['near-top', 'first-cave', 'geodes', 'lush-caves', 'red-band', 'red-band-crystals', 'worms-nest', 'second-cave', 'great-canyon', 'gloom-keep', 'third-cave', 'deep-reaches', 'lower-caves', 'valley', 'halls', 'limestone', 'granite', 'everywhere'],
   effects: ['grabs', 'hallucinations', 'slams', 'traps', 'venom', 'sanity', 'spills', 'half-health', 'death', 'hunts'],
-  gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'alter', 'hold', 'item'],
-  sells: ['pack', 'schematic', 'drill', 'helmet', 'alter', 'hold', 'from:The Eclipsed', 'from:Circus'],
+  gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'alter', 'hold', 'item', 'lantern', 'burlpick', 'eventpick', 'eventpack'],
+  sells: ['pack', 'schematic', 'drill', 'lantern', 'item', 'helmet', 'alter', 'hold', 'from:The Eclipsed', 'from:Circus'],
   sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'faq', 'guides', 'helmets', 'items', 'jobs', 'lanterns', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
 };
 export const LIMITS = { images: 80, changes: 80, bytes: 3_000_000 };

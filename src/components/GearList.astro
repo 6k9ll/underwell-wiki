@@ -1,0 +1,11 @@
+---
+// A heading, the gear of one kind and the way to add to it. It also shows while the list is empty, so people can fill it.
+import Gear from './Gear.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { gear, editor } from '../lib/wiki';
+const { kind, title, lang } = Astro.props as { kind: string; title: string; lang: Lang };
+const t = ui[lang];
+---
+<h2>{title}</h2>
+{gear.some((g) => g.data.kind === kind) ? <Gear kind={kind} lang={lang} /> : <p class="dim">{t.eNoSteps}</p>}
+<p class="grow"><a class="btn quiet" href={editor(lang, 'gear', `&view=table&kind=${kind}`)}>{t.wEditList}</a></p>

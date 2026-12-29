@@ -424,5 +424,10 @@
   "related": "Terkait dengan ini",
   "layersTitle": "Semua tempat dari atas ke bawah",
   "anyDepthHelp": "Ini bergantung pada cahaya dan kewarasanmu, bukan tempatmu.",
-  "k-item": "Barang dan peralatan"
+  "k-item": "Barang dan peralatan",
+  "k-lantern": "Lentera",
+  "k-burlpick": "Beliung dari Burl",
+  "k-eventpick": "Beliung acara",
+  "k-eventpack": "Tas acara",
+  "fCost": "Harga dalam mata uang lain"
 }

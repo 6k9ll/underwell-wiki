@@ -6,7 +6,7 @@ export type Field = { key: string; kind: string; label: string; group?: string; 
 export type Data = Record<string, any>;
 export interface Change { key: string; type: string; id: string; action: 'add' | 'edit' | 'delete'; base: Data; data: Data; why?: string; at: number }
 export type Option = [id: string, label: string, pic?: string];
-export interface Setup { types: [string, string, string][]; options: Record<string, [string, string][]>; maps: Record<string, { img: string; w: number; h: number; x: number; y: number }>; langs: [string, string][]; icons: Record<string, string>; t: Record<string, string> }
+export interface Setup { types: [string, string, string][]; gear: [string, string, string[]][]; options: Record<string, [string, string][]>; maps: Record<string, { img: string; w: number; h: number; x: number; y: number }>; langs: [string, string][]; icons: Record<string, string>; t: Record<string, string> }
 
 export let all: Record<string, Record<string, Data>> = {}, pics: Record<string, Record<string, string>> = {}, setup: Setup, t: Record<string, string>;
 export const work = new Map<string, Change>();
@@ -100,5 +100,5 @@ export const hints = (list: string): string[] => [...new Set(list === 'whos' ? [
 export function gaps(type: string, d: Data): string[] {
   const no = (k: string, label: string) => (d[k] === undefined || d[k] === '' || (Array.isArray(d[k]) && !d[k].length)) && label;
   return ({ npcs: () => [no('img', t.portrait), no('xyz', t.coords)], places: () => [no('img', t.picture), d.half === 'underwell' ? no('depth', t.depth) : no('xyz', t.coords)], quests: () => [no('steps', t.fSteps)],
-    ores: () => [no('rarity', t.rarity), no('toughness', t.toughness), no('xp', t.xp), no('price', t.price)], gear: () => [['pack', 'schematic', 'drill', 'relic', 'card'].includes(d.kind) && no('img', t.picture), d.kind === 'relic' && no('note', t.fNote)] } as Record<string, () => (string | false)[]>)[type]?.().filter(Boolean) as string[] ?? [];
+    ores: () => [no('rarity', t.rarity), no('toughness', t.toughness), no('xp', t.xp), no('price', t.price)], gear: () => [['pack', 'schematic', 'drill', 'lantern', 'burlpick', 'eventpick', 'eventpack', 'relic', 'card'].includes(d.kind) && no('img', t.picture), d.kind === 'relic' && no('note', t.fNote)] } as Record<string, () => (string | false)[]>)[type]?.().filter(Boolean) as string[] ?? [];
 }

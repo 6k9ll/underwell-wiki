@@ -424,5 +424,10 @@
   "related": "関連ページ",
   "layersTitle": "上から下まで全ての場所",
   "anyDepthHelp": "場所ではなく、明かりと正気度によって起こります。",
-  "k-item": "アイテムと道具"
+  "k-item": "アイテムと道具",
+  "k-lantern": "ランタン",
+  "k-burlpick": "Burlのツルハシ",
+  "k-eventpick": "イベントのツルハシ",
+  "k-eventpack": "イベントのバックパック",
+  "fCost": "別の通貨での値段"
 }

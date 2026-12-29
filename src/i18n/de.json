@@ -424,5 +424,10 @@
   "related": "Passt dazu",
   "layersTitle": "Alle Orte von oben nach unten",
   "anyDepthHelp": "Sie hängen von deinem Licht und deinem Verstand ab, nicht vom Ort.",
-  "k-item": "Gegenstände und Geräte"
+  "k-item": "Gegenstände und Geräte",
+  "k-lantern": "Laternen",
+  "k-burlpick": "Spitzhacken von Burl",
+  "k-eventpick": "Event-Spitzhacken",
+  "k-eventpack": "Event-Rucksäcke",
+  "fCost": "Preis in anderer Währung"
 }
