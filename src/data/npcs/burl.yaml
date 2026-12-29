@@ -3,7 +3,7 @@ name: Burl
 half: underwell
 place: lush-caves
 players: true
-text: Lives in the lush caves beside the great tree and asks for items.
+text: Lives in the lush caves beside the great tree and asks for items. Burl's Quests can only be started once the Tutorial is finished.
 img: /img/wiki/sent/burl-aa86e9475a.webp
 sells:
-- burlpick
+  - burlpick
