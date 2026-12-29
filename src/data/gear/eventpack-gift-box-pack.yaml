@@ -1,0 +1,10 @@
+kind: eventpack
+name: Gift box pack
+rarity: common
+img: /img/wiki/sent/gift-box-pack-cf8a123f84.webp
+about: A present with straps. it was meant for somebody. it is yours now.
+ginger: 10
+carry: 55
+from: Father Underwell
+place: square
+event: Christmas Event 2026
