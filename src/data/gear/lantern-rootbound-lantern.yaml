@@ -3,3 +3,5 @@ kind: lantern
 name: Rootbound lantern
 level: 8
 from: Duke
+note: +20 light, coal lasts 25% longer
+price: 2500

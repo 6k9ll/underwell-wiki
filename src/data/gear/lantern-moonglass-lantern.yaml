@@ -3,3 +3,5 @@ kind: lantern
 name: Moonglass lantern
 level: 15
 from: Duke
+note: +45% light, coal lasts 67% longer
+price: 9000

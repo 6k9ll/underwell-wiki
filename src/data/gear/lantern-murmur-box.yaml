@@ -1,0 +1,7 @@
+kind: lantern
+name: Murmur box
+note: Shows your noise on six lamps, warns when a creature is listening, worn on belt
+level: 10
+price: 1800
+from: Duke
+order: 94.5
