@@ -1,7 +1,18 @@
-name: Hush
+name: The eye cultists
 npc: hush
 asks: Race rebirth questline.
 needs: Have the blink questline completed.
 steps:
-  - text: You must first find hush in the valley below the blood caves where the cavern worm resides.
+  - text: You must first find hush in the valley below the blood caves where the cavern worm resides. Stay in the dark below 380m for two minutes.
+  - text: Mine six eyestones and return to Hush. (Eyestones look like a black block with a green eye.)
+    tip: When activating this quest, Hush gives you a relic that looks at the nearest eyestone and glows a brighter green the closer you are.
+  - text: At this point, a chalice of sorts will be strapped to you, you have to stand near other players and drain their sanity from them. The chalice only consumes 20 sanity PER PLAYER, so you need at least 5 players to drain.
+  - text: Finally, you will be asked to dig down to -1000m. After dropping to -1001, you will be teleported to the rebirth area. Walk into the gate then jump into the fire pit to be reborn as the many-eyed race!
+    tip: "Note: this will reset all gold coins, bought schematics, bought backpacks, drills, levels, and all ore."
 order: 4
+tips:
+  - "WARNING: finishing this questline WILL rebirth you. The only stuff that will be kept is robux bought items, relics, trade coins, event items, and gingerbread."
+level: 20
+coins: 0
+xp: 0
+reward: many-eyed race.
