@@ -424,10 +424,18 @@
   "related": "Goes with this",
   "layersTitle": "Every place from top to bottom",
   "anyDepthHelp": "These depend on your light and your sanity, not on where you are.",
-  "k-item": "Items and gadgets",
+  "k-item": "Sold by Duke",
   "k-lantern": "Lanterns",
   "k-burlpick": "Pickaxes from Burl",
   "k-eventpick": "Event pickaxes",
   "k-eventpack": "Event packs",
-  "fCost": "Price in another currency"
+  "fCost": "Price in another currency",
+  "k-shipitem": "Sold at the harbour",
+  "k-eventitem": "Event items",
+  "k-consumable": "Consumables",
+  "gFrom": "Sold by",
+  "gPlace": "Where",
+  "gEvent": "Event",
+  "gQuest": "Quest",
+  "gPrice": "Price"
 }

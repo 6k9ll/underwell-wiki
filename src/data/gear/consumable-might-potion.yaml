@@ -1,0 +1,5 @@
+order: 1
+kind: consumable
+name: Might potion
+note: '+25% mining damage'
+from: Robux shop

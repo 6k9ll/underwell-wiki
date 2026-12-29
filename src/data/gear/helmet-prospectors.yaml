@@ -5,3 +5,5 @@ rarity: rare
 price: 4000
 level: 14
 note: +2% mining damage
+from: Jinglejack
+event: Circus

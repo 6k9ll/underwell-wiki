@@ -819,5 +819,6 @@
  "Cargo cannot cross-share between other servers. However, once the ship sails, your cargo converts into tradecoins and can be cross-shared between servers. Tradecoins can be used to buy items from Quartermaster.": "Il carico non si condivide tra server. Quando la nave salpa, diventa monete commerciali, valide su tutti i server. Con quelle compri oggetti dal Quartermaster.",
  "1.7× faster · burns 1.5× coal · feeds itself": "1,7× più veloce · brucia 1,5× carbone · si alimenta da sola",
  "2.8× faster · burns 2.3x coal · feeds itself": "2,8× più veloce · consuma 2,3× di carbone · si alimenta da sola",
- "4.5× faster · same coal · feeds itself": "4,5× più veloce · stesso carbone · si alimenta da sola"
+ "4.5× faster · same coal · feeds itself": "4,5× più veloce · stesso carbone · si alimenta da sola",
+ "Wakes you where you fell in the well": "Ti risveglia dove sei caduto nel pozzo"
 }

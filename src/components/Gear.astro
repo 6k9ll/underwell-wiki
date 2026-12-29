@@ -1,18 +1,21 @@
 ---
 // Everything in gear.yaml. Boxes show their odds, relics a list, and the rest cards with a bar to compare them.
 import { ui, tr, type Lang } from '../i18n/ui';
-import { gear, icon, fill } from '../lib/wiki';
+import { gear, icon, fill, getting } from '../lib/wiki';
+import GearTable from './GearTable.astro';
 import { things, UNKNOWN } from '../lib/things';
 // kind can also be "from:<name>": relics that come from someone.
-// by: only what this person sells.
-const { kind, lang, by } = Astro.props as { kind: string; lang: Lang; by?: string };
+// by: only what this person sells. seller: on that person's own page, where saying who and where again is not needed.
+const { kind, lang, by, seller } = Astro.props as { kind: string; lang: Lang; by?: string; seller?: string };
 const t = ui[lang];
 const list = gear.filter((g) => (!by || g.data.from === by) && (kind.startsWith('from:') ? g.data.from === kind.slice(5) : g.data.kind === kind));
 const top = Math.max(...list.map((g) => g.data.carry ?? g.data.damage ?? 0));
 const main = (g: (typeof list)[number]['data']) => (g.carry ? fill(t.carries, { n: g.carry }) : g.damage ? fill(t.damage, { n: g.damage }) : '');
 const { of } = things(), shot = (g: (typeof list)[number]['data']) => g.img ?? of(g.name);
+const START = 'The one you start with';
 const box = kind.endsWith('box');
 ---
+<div data-as="grid">
 {box ? (
   <ul class="odds">
     {list.map(({ data: g }) => (
@@ -33,10 +36,12 @@ const box = kind.endsWith('box');
         {main(g) && <Fragment><span>{main(g)}</span><i class="meter" style={`--v:${((g.carry ?? g.damage)! / top) * 100}%`}></i></Fragment>}
         {g.extra && <span>{fill(t.extra, { n: g.extra })}</span>}
         {g.note && <span>{tr(g.note, lang)}</span>}
-        {g.from && !kind.startsWith('from:') && <span class="dim">{fill(t.from, { n: tr(g.from, lang) })}</span>}
+        {getting(g, lang).filter((r) => !seller || ![t.gFrom, t.gPlace, t.rFrom].includes(r.label)).map((r) => <span class="get"><i>{r.label}</i>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</span>)}
         {kind === 'card' && <span class="dim">{fill(t.robux, { n: 5 })}</span>}
-        {(g.price || g.trade || g.cost || g.level) && <small>{g.price && <Fragment><img src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price.toLocaleString(lang) })}</Fragment>}{g.trade && <b class="trade">{fill(t.tradeCoins, { n: g.trade })}</b>}{g.cost && <b>{tr(g.cost, lang)}</b>}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>}
+        {(kind !== 'card' && !g.quest || g.level) && <small>{!g.price && !g.trade && !g.cost && kind !== 'card' && !g.quest && g.from !== START && <b>{t.gPrice}: ?</b>}{g.price && <Fragment><img src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price.toLocaleString(lang) })}</Fragment>}{g.trade && <b class="trade">{fill(t.tradeCoins, { n: g.trade })}</b>}{g.cost && <b>{tr(g.cost, lang)}</b>}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>}
       </li>
     ))}
   </ul>
 )}
+</div>
+<div data-as="table" hidden><GearTable list={list} lang={lang} seller={seller} /></div>

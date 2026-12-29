@@ -2,6 +2,7 @@
 // Relics laid out like the character panel of the game: two active slots, the collection and what the two worn ones do.
 // public/wiki.js moves the relics in and out of the two slots.
 import { ui, tr, type Lang } from '../i18n/ui';
+import GearTable from './GearTable.astro';
 import { gear, fill } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -30,7 +31,4 @@ const shot = (g: (typeof list)[number]) => g.data.img ?? '/img/icons/relic-unkno
   </div>
 </div>
 <h2>{t.rEffect}</h2>
-<div class="scroll"><table class="relic-table">
-  <thead><tr><th colspan="2">{t.rName}</th><th>{t.rEffect}</th><th>{t.rFrom}</th></tr></thead>
-  <tbody>{list.map((g) => <tr><td class="thumb"><img class:list={{ none: !g.data.img }} src={shot(g)} alt="" loading="lazy" width="44" height="44" /></td><th>{tr(g.data.name, lang)}</th><td>{g.data.note && tr(g.data.note, lang)}</td><td>{g.data.from && tr(g.data.from, lang)}</td></tr>)}</tbody>
-</table></div>
+<GearTable list={list} lang={lang} />

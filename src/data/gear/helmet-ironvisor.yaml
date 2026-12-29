@@ -5,3 +5,5 @@ rarity: epic
 price: 8000
 level: 24
 note: +3% mining damage, +3% health
+from: Jinglejack
+event: Circus

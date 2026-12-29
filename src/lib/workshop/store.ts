@@ -95,12 +95,12 @@ export function options(from: string): Option[] {
   const fresh = [...work.values()].filter((c) => c.type === from && c.action === 'add' && c.data.name).map((c) => [c.id, c.data.name, picOf(from, c.id)] as Option);
   return [...fresh, ...Object.keys(all[from] ?? {}).filter((id) => work.get(`${from}/${id}`)?.action !== 'delete').map((id) => [id, nameOf(from, id), picOf(from, id)] as Option).sort((a, b) => a[1].localeCompare(b[1]))];
 }
-export const hints = (list: string): string[] => [...new Set(list === 'whos' ? [...Object.values(all.unlocks).map((u) => u.who), ...Object.values(all.npcs).map((n) => n.name)] : Object.values(all.gear).map((g) => g.from).filter(Boolean))].sort();
+export const hints = (list: string): string[] => [...new Set(list === 'whos' ? [...Object.values(all.unlocks).map((u) => u.who), ...Object.values(all.npcs).map((n) => n.name)] : list === 'events' ? Object.values(all.gear).map((g) => g.event) : [...Object.values(all.gear).map((g) => g.from), ...Object.values(all.npcs).map((n) => n.name)])].filter(Boolean).sort();
 // What a visitor would miss on the page
 export function gaps(type: string, d: Data): string[] {
   const no = (k: string, label: string) => (d[k] === undefined || d[k] === '' || (Array.isArray(d[k]) && !d[k].length)) && label;
   return ({ npcs: () => [no('img', t.portrait), no('xyz', t.coords)], places: () => [no('img', t.picture), d.half === 'underwell' ? no('depth', t.depth) : no('xyz', t.coords)], quests: () => [no('steps', t.fSteps)],
-    ores: () => [no('rarity', t.rarity), no('toughness', t.toughness), no('xp', t.xp), no('price', t.price)], gear: () => [['pack', 'schematic', 'drill', 'lantern', 'burlpick', 'eventpick', 'eventpack', 'relic', 'card'].includes(d.kind) && no('img', t.picture), d.kind === 'relic' && no('note', t.fNote)] } as Record<string, () => (string | false)[]>)[type]?.().filter(Boolean) as string[] ?? [];
+    ores: () => [no('rarity', t.rarity), no('toughness', t.toughness), no('xp', t.xp), no('price', t.price)], gear: () => [!['pickbox', 'packbox'].includes(d.kind) && no('img', t.picture), d.kind === 'relic' && no('note', t.fNote), !['card', 'pickbox', 'packbox'].includes(d.kind) && !d.quest && !d.event && no('from', t.gFrom), !['card', 'pickbox', 'packbox', 'relic'].includes(d.kind) && !d.trade && !d.cost && !d.quest && no('price', t.gPrice)] } as Record<string, () => (string | false)[]>)[type]?.().filter(Boolean) as string[] ?? [];
 }
 // Entries of these types can have a picture; a question mark stands in for it until then.
 export const BLANK = '/img/icons/question.webp', pictured = (type: string) => type === 'quests' || form(type).some((f) => f.kind === 'image');

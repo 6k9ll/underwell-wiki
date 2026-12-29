@@ -9,6 +9,7 @@ xyz:
 img: /img/wiki/quartermaster.webp
 sells:
 - hold
+- shipitem
 levels: Trading ship
 text: 'Runs the trading ship: gives orders, keeps the ship''s book and sells from the hold for trade coins.'
 at:

@@ -424,10 +424,18 @@
   "related": "Va con esto",
   "layersTitle": "Todos los lugares, de arriba abajo",
   "anyDepthHelp": "Dependen de tu luz y de tu cordura, no de dónde estés.",
-  "k-item": "Objetos y artilugios",
+  "k-item": "Los vende Duke",
   "k-lantern": "Linternas",
   "k-burlpick": "Picos de Burl",
   "k-eventpick": "Picos de eventos",
   "k-eventpack": "Mochilas de eventos",
-  "fCost": "Precio en otra moneda"
+  "fCost": "Precio en otra moneda",
+  "k-shipitem": "Se venden en el puerto",
+  "k-eventitem": "Objetos de eventos",
+  "k-consumable": "Consumibles",
+  "gFrom": "Lo vende",
+  "gPlace": "Dónde",
+  "gEvent": "Evento",
+  "gQuest": "Misión",
+  "gPrice": "Precio"
 }

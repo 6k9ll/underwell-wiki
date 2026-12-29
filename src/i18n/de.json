@@ -424,10 +424,18 @@
   "related": "Passt dazu",
   "layersTitle": "Alle Orte von oben nach unten",
   "anyDepthHelp": "Sie hängen von deinem Licht und deinem Verstand ab, nicht vom Ort.",
-  "k-item": "Gegenstände und Geräte",
+  "k-item": "Bei Duke",
   "k-lantern": "Laternen",
   "k-burlpick": "Spitzhacken von Burl",
   "k-eventpick": "Event-Spitzhacken",
   "k-eventpack": "Event-Rucksäcke",
-  "fCost": "Preis in anderer Währung"
+  "fCost": "Preis in anderer Währung",
+  "k-shipitem": "Am Hafen",
+  "k-eventitem": "Event-Gegenstände",
+  "k-consumable": "Verbrauchsgüter",
+  "gFrom": "Verkauft von",
+  "gPlace": "Wo",
+  "gEvent": "Event",
+  "gQuest": "Quest",
+  "gPrice": "Preis"
 }

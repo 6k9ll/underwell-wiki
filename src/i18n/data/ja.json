@@ -819,5 +819,6 @@
  "Cargo cannot cross-share between other servers. However, once the ship sails, your cargo converts into tradecoins and can be cross-shared between servers. Tradecoins can be used to buy items from Quartermaster.": "積み荷はサーバー間で共有されません。船が出航すると積み荷は交易コインに変わり、どのサーバーでも使えます。Quartermasterから品物を買うのに使います。",
  "1.7× faster · burns 1.5× coal · feeds itself": "1.7×速い · 石炭1.5×消費 · 自動給炭",
  "2.8× faster · burns 2.3x coal · feeds itself": "2.8倍速い · 石炭の消費は2.3倍 · 自動で補給",
- "4.5× faster · same coal · feeds itself": "4.5×速い · 石炭は同じ · 自動給炭"
+ "4.5× faster · same coal · feeds itself": "4.5×速い · 石炭は同じ · 自動給炭",
+ "Wakes you where you fell in the well": "井戸の中で倒れた場所で目を覚ます"
 }

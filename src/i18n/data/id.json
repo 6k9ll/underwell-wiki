@@ -819,5 +819,6 @@
  "Cargo cannot cross-share between other servers. However, once the ship sails, your cargo converts into tradecoins and can be cross-shared between servers. Tradecoins can be used to buy items from Quartermaster.": "Kargo tidak dibagi antarserver. Setelah kapal berlayar, kargomu menjadi koin dagang yang berlaku di semua server. Koin itu dipakai membeli barang dari Quartermaster.",
  "1.7× faster · burns 1.5× coal · feeds itself": "1,7× lebih cepat · membakar 1,5× batu bara · mengisi sendiri",
  "2.8× faster · burns 2.3x coal · feeds itself": "2,8× lebih cepat · memakai 2,3× batu bara · mengisi sendiri",
- "4.5× faster · same coal · feeds itself": "4,5× lebih cepat · batu bara sama · mengisi sendiri"
+ "4.5× faster · same coal · feeds itself": "4,5× lebih cepat · batu bara sama · mengisi sendiri",
+ "Wakes you where you fell in the well": "Membangunkanmu di tempat kamu jatuh di sumur"
 }

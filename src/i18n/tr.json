@@ -424,10 +424,18 @@
   "related": "Bununla ilgili",
   "layersTitle": "Yukarıdan aşağıya tüm yerler",
   "anyDepthHelp": "Bunlar nerede olduğuna değil, ışığına ve akıl sağlığına bağlıdır.",
-  "k-item": "Eşyalar ve aletler",
+  "k-item": "Duke satıyor",
   "k-lantern": "Fenerler",
   "k-burlpick": "Burl'ün kazmaları",
   "k-eventpick": "Etkinlik kazmaları",
   "k-eventpack": "Etkinlik çantaları",
-  "fCost": "Başka para biriminde fiyat"
+  "fCost": "Başka para biriminde fiyat",
+  "k-shipitem": "Limanda satılanlar",
+  "k-eventitem": "Etkinlik eşyaları",
+  "k-consumable": "Tüketilenler",
+  "gFrom": "Satan",
+  "gPlace": "Nerede",
+  "gEvent": "Etkinlik",
+  "gQuest": "Görev",
+  "gPrice": "Fiyat"
 }

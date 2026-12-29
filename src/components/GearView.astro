@@ -1,0 +1,7 @@
+---
+// Cards or table, for every list of the page. The choice is remembered (public/wiki.js).
+import { ui, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+<div class="filters gear-view"><div class="seg" role="group"><button data-view="grid" aria-pressed="true">{t.grid}</button><button data-view="table" aria-pressed="false">{t.table}</button></div></div>

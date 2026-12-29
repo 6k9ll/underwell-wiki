@@ -327,9 +327,10 @@
   }
   const press = (btn) => all('button', btn.parentElement).forEach((b) => b.setAttribute('aria-pressed', b === btn));
   function view(v) {
-    if (!$('grid') || !$('table')) return;
-    $('grid').hidden = v === 'table'; $('table').hidden = v !== 'table';
-    press(document.querySelector(`[data-view=${v}]`)); store.set('uw-view', v); measure(); stops();
+    const btn = document.querySelector(`[data-view=${v}]`); if (!btn) return;
+    if ($('grid') && $('table')) { $('grid').hidden = v === 'table'; $('table').hidden = v !== 'table'; }
+    all('[data-as]').forEach((x) => (x.hidden = x.dataset.as !== v)); // Lists of gear
+    press(btn); store.set('uw-view', v); measure(); stops();
   }
 
   /* Event countdown */

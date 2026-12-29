@@ -1,0 +1,5 @@
+order: 2
+kind: consumable
+name: Calm potion
+note: '35% slower sanity loss'
+from: Robux shop

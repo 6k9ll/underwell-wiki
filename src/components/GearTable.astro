@@ -1,0 +1,38 @@
+---
+// The same table for every kind of gear and for relics: what it does, what it costs, who has it, where, and its event or quest.
+// A column only shows when something in the list fills it; the seller, the place and the price always show, with "?" when nobody has written them.
+import { ui, tr, type Lang } from '../i18n/ui';
+import { gear, fill, getting, icon } from '../lib/wiki';
+import { things, UNKNOWN } from '../lib/things';
+const { list, lang, seller } = Astro.props as { list: typeof gear; lang: Lang; seller?: string };
+const t = ui[lang], { of } = things();
+const rows = list.map(({ data: g }) => {
+  const how = getting(g, lang), at = (...labels: string[]) => how.filter((r) => labels.includes(r.label) && r.name !== '?');
+  const does = [g.carry && fill(t.carries, { n: g.carry }), g.damage && fill(t.damage, { n: g.damage }), g.extra && fill(t.extra, { n: g.extra }), g.note && tr(g.note, lang), g.chance && `${g.chance.toLocaleString(lang)}%`].filter(Boolean).join('. ');
+  const paid = g.price ? 'coins' : g.trade ? 'trade' : g.cost ? 'cost' : g.kind === 'card' ? 'robux' : g.quest || g.kind === 'relic' || g.from === 'The one you start with' ? 'free' : '';
+  return { g, does, paid, pic: g.img ?? (g.kind === 'relic' ? '/img/icons/relic-unknown.webp' : of(g.name)), who: at(t.gFrom, t.rFrom), spot: at(t.gPlace), event: at(t.gEvent), quest: at(t.gQuest) };
+});
+const has = (f: (r: (typeof rows)[number]) => unknown) => rows.some((r) => f(r));
+const from = list.every((x) => x.data.kind === 'relic') ? t.rFrom : t.gFrom;
+const cols = { does: has((r) => r.does), price: has((r) => r.paid !== 'free'), level: has((r) => r.g.level), who: !seller, spot: !seller && has((r) => r.spot.length), event: has((r) => r.event.length), quest: has((r) => r.quest.length) };
+---
+<div class="scroll"><table class="index gear-table">
+  <thead><tr>
+    <th data-key="name"><button>{t.name}</button></th>
+    {cols.does && <th class="plain">{t.rEffect}</th>}
+    {cols.price && <th data-key="price"><button>{t.gPrice}</button></th>}
+    {cols.level && <th data-key="level"><button>{t.level.replace('{n}', '').trim()}</button></th>}
+    {cols.who && <th class="plain">{from}</th>}{cols.spot && <th class="plain">{t.gPlace}</th>}{cols.event && <th class="plain">{t.gEvent}</th>}{cols.quest && <th class="plain">{t.gQuest}</th>}
+  </tr></thead>
+  <tbody>
+    {rows.map(({ g, does, paid, pic, who, spot, event, quest }) => (
+      <tr data-name={tr(g.name, lang)} data-price={g.price ?? g.trade ?? -1} data-level={g.level ?? 0}>
+        <td><span class={`mat q-${g.rarity}`} style={g.color && `--q:${g.color}`}><img class:list={{ none: pic === UNKNOWN || pic.includes('relic-unknown') }} src={pic} alt="" loading="lazy" /><b>{tr(g.name, lang)}</b></span></td>
+        {cols.does && <td>{does}</td>}
+        {cols.price && <td data-l={t.gPrice} class="nowrap">{paid === 'coins' ? <Fragment><img class="coin" src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price!.toLocaleString(lang) })}</Fragment> : paid === 'trade' ? <b class="trade">{fill(t.tradeCoins, { n: g.trade! })}</b> : paid === 'cost' ? tr(g.cost!, lang) : paid === 'robux' ? fill(t.robux, { n: 5 }) : paid === 'free' ? '' : '?'}</td>}
+        {cols.level && <td data-l={t.level.replace('{n}', '').trim()}>{g.level}</td>}
+        {([['who', who, from], ['spot', spot, t.gPlace], ['event', event, t.gEvent], ['quest', quest, t.gQuest]] as const).filter(([k]) => cols[k]).map(([k, links, label]) => <td data-l={label}>{links.length ? links.map((r) => (r.href ? <a href={r.href}>{r.name}</a> : r.name)) : k === 'who' && !spot.length && !event.length && !quest.length ? '?' : ''}</td>)}
+      </tr>
+    ))}
+  </tbody>
+</table></div>

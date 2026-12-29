@@ -424,10 +424,18 @@
   "related": "À voir avec",
   "layersTitle": "Tous les lieux, de haut en bas",
   "anyDepthHelp": "Ils dépendent de votre lumière et de votre raison, pas du lieu.",
-  "k-item": "Objets et gadgets",
+  "k-item": "Vendus par Duke",
   "k-lantern": "Lanternes",
   "k-burlpick": "Pioches de Burl",
   "k-eventpick": "Pioches d'événements",
   "k-eventpack": "Sacs d'événements",
-  "fCost": "Prix dans une autre monnaie"
+  "fCost": "Prix dans une autre monnaie",
+  "k-shipitem": "Vendus au port",
+  "k-eventitem": "Objets d'événements",
+  "k-consumable": "Consommables",
+  "gFrom": "Vendu par",
+  "gPlace": "Où",
+  "gEvent": "Événement",
+  "gQuest": "Quête",
+  "gPrice": "Prix"
 }

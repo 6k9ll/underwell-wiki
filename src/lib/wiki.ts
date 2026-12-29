@@ -144,3 +144,14 @@ export const brief = (name: string, lang: Lang, ...parts: (string | false | unde
   const s = [`${name}, Underwell (Roblox)`, ...parts].filter(Boolean).map((x) => String(x).trim().replace(/[.。]$/, '')).join('. ') + '.', max = ['ja', 'ko', 'zh'].includes(lang) ? 110 : 160;
   return s.length > max ? `${s.slice(0, max - 1).replace(/[\s,.:;]+\S*$/, '')}…` : s;
 };
+
+/** How to get a piece of gear: who has it, where, and the event or quest it belongs to. Names of people and places become links. */
+export function getting(g: (typeof gear)[number]['data'], lang: Lang) {
+  const t = ui[lang], who = npcs.find((n) => n.data.name === g.from?.replace(/'s quests$/, '')), spot = places.find((p) => p.id === (g.place ?? who?.data.place)) ?? (g.from ? places.find((p) => p.data.name === g.from) : undefined), quest = quests.find((q) => q.id === g.quest);
+  const rows: { label: string; name: string; href?: string }[] = [];
+  if (g.from && !(spot && spot.data.name === g.from)) rows.push({ label: who && g.from === who.data.name ? t.gFrom : t.rFrom, name: tr(g.from, lang), href: who ? link(lang, `npcs/${who.id}`) : g.from === 'Robux shop' ? link(lang, 'shop') : undefined });
+  if (spot) rows.push({ label: t.gPlace, name: placeName(spot, lang), href: placeLink(spot, lang) });
+  if (g.event) rows.push({ label: t.gEvent, name: tr(g.event, lang), href: link(lang, 'events') });
+  if (quest) rows.push({ label: t.gQuest, name: tr(quest.data.name, lang), href: link(lang, `quests/${quest.id}`) });
+  return rows.length ? rows : [{ label: t.rFrom, name: '?' }];
+}

@@ -819,5 +819,6 @@
  "Cargo cannot cross-share between other servers. However, once the ship sails, your cargo converts into tradecoins and can be cross-shared between servers. Tradecoins can be used to buy items from Quartermaster.": "Yük sunucular arasında paylaşılmaz. Gemi yola çıkınca yükün ticaret parasına dönüşür ve bu para her sunucuda geçer. Onunla Quartermaster'dan eşya alabilirsin.",
  "1.7× faster · burns 1.5× coal · feeds itself": "1,7× daha hızlı · 1,5× kömür yakar · kendini besler",
  "2.8× faster · burns 2.3x coal · feeds itself": "2,8× daha hızlı · 2,3× kömür yakar · kendini besler",
- "4.5× faster · same coal · feeds itself": "4,5× daha hızlı · aynı kömür · kendini besler"
+ "4.5× faster · same coal · feeds itself": "4,5× daha hızlı · aynı kömür · kendini besler",
+ "Wakes you where you fell in the well": "Seni kuyuda düştüğün yerde uyandırır"
 }

@@ -819,5 +819,6 @@
  "Cargo cannot cross-share between other servers. However, once the ship sails, your cargo converts into tradecoins and can be cross-shared between servers. Tradecoins can be used to buy items from Quartermaster.": "Груз не переносится между серверами. Когда корабль отплывает, он превращается в торговые монеты, которые действуют на всех серверах. На них можно купить предметы у Quartermaster.",
  "1.7× faster · burns 1.5× coal · feeds itself": "В 1,7× быстрее · жжёт в 1,5× больше угля · сам заправляется",
  "2.8× faster · burns 2.3x coal · feeds itself": "В 2,8 раза быстрее · расходует в 2,3 раза больше угля · сам себя заправляет",
- "4.5× faster · same coal · feeds itself": "В 4,5× быстрее · столько же угля · сам заправляется"
+ "4.5× faster · same coal · feeds itself": "В 4,5× быстрее · столько же угля · сам заправляется",
+ "Wakes you where you fell in the well": "Возвращает вас туда, где вы погибли в колодце"
 }

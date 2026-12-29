@@ -424,10 +424,18 @@
   "related": "相关页面",
   "layersTitle": "从上到下的所有地点",
   "anyDepthHelp": "这些取决于你的光源和理智，而不是所在地点。",
-  "k-item": "物品与道具",
+  "k-item": "Duke 出售",
   "k-lantern": "提灯",
   "k-burlpick": "Burl 的镐子",
   "k-eventpick": "活动镐子",
   "k-eventpack": "活动背包",
-  "fCost": "其他货币价格"
+  "fCost": "其他货币价格",
+  "k-shipitem": "港口出售",
+  "k-eventitem": "活动物品",
+  "k-consumable": "消耗品",
+  "gFrom": "出售者",
+  "gPlace": "地点",
+  "gEvent": "活动",
+  "gQuest": "任务",
+  "gPrice": "价格"
 }

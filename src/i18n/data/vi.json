@@ -819,5 +819,6 @@
  "Cargo cannot cross-share between other servers. However, once the ship sails, your cargo converts into tradecoins and can be cross-shared between servers. Tradecoins can be used to buy items from Quartermaster.": "Hàng không dùng chung giữa các máy chủ. Khi tàu nhổ neo, hàng của bạn đổi thành xu thương mại, dùng được ở mọi máy chủ. Dùng xu đó mua đồ của Quartermaster.",
  "1.7× faster · burns 1.5× coal · feeds itself": "Nhanh hơn 1,7× · đốt 1,5× than · tự nạp",
  "2.8× faster · burns 2.3x coal · feeds itself": "Nhanh hơn 2,8× · tốn 2,3× than · tự nạp than",
- "4.5× faster · same coal · feeds itself": "Nhanh hơn 4,5× · cùng lượng than · tự nạp"
+ "4.5× faster · same coal · feeds itself": "Nhanh hơn 4,5× · cùng lượng than · tự nạp",
+ "Wakes you where you fell in the well": "Đánh thức bạn tại nơi bạn gục trong giếng"
 }
