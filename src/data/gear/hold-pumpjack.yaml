@@ -3,9 +3,10 @@ kind: hold
 name: Pumpjack
 rarity: rare
 trade: 130
-about: "A pick with a guard and a hose. Nobody aboard knows what the hose is for."
+about: A pick with a guard and a hose. nobody aboard knows what the hose is for.
 img: /img/wiki/sent/pumpjack-3e93cd3124.webp
 damage: 27
 extra: 2
 from: Quartermaster
 place: trading-ship
+cap: 6

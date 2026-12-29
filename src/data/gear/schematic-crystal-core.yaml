@@ -7,5 +7,6 @@ level: 13
 img: /img/wiki/sent/crystal-core-e8f9071e76.webp
 damage: 16
 extra: 1
-about: "A head grown, not forged. Don't ask me how."
+about: A head grown, not forged. don't ask me how.
 from: Hook
+place: workshop
