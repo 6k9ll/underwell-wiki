@@ -1,4 +1,7 @@
 order: 90
 kind: item
-name: Ladder
+name: Wooden ladder
 from: Duke
+note: Lasts 30 minutes, carry 3
+level: 7
+price: 140

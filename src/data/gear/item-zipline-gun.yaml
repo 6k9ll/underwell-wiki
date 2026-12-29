@@ -1,4 +1,7 @@
-order: 92
+order: 90.5
 kind: item
 name: Zipline gun
 from: Duke
+note: 5 shots, lines last 15 minutes
+level: 12
+price: 450
