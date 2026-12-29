@@ -1,4 +1,4 @@
-order: 4
+order: 0
 name: The eclipse
 npc: eclipsed
 players: true
@@ -7,4 +7,4 @@ reward: The Eclipseborn race
 steps:
   - text: Draw the eclipse quill from the Eclipsed's cards in the gloom keep, then use it. That resets the save and gives you the race. The gloom keep lies near depth -500, through a doorway in the great canyon.
 tips:
-  - "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux and special currencies."
+  - "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux, event items, and special currencies."
