@@ -78,7 +78,7 @@
   "sameDepth": "À la même profondeur",
   "inGame": "Dans le jeu : {n}",
   "showsAt": "Voir à la profondeur",
-  "anyDepth": "Toutes",
+  "anyDepth": "Dangers à toute profondeur",
   "carries": "Capacité : {n}",
   "damage": "+{n} % de dégâts",
   "extra": "{n} minerai de plus pour forger",
@@ -132,7 +132,7 @@
   "noCoords": "Pas encore de coordonnées",
   "noDepth": "Profondeur inconnue",
   "mapHelp": "Choisissez un repère pour voir ce qui s'y trouve. Les repères en pointillés sont approximatifs.",
-  "mapDown": "Faites défiler pour descendre en ascenseur. Le panneau montre le lieu que vous traversez.",
+  "mapDown": "Faites défiler ou choisissez un lieu. Le panneau montre comment y aller, ses dangers et ses minerais.",
   "notPlaced": "Pas encore sur la carte",
   "whoHere": "Qui vous y croiserez",
   "sells": "Ce qu'il vend",
@@ -416,6 +416,12 @@
   "fWhat": "Ce que cela débloque",
   "wEditList": "Modifier sa liste",
   "rOne": "Race",
-  "uStop": "Dernier arrêt. À partir d'ici, il faut creuser.",
-  "uPort": "Par téléportation seulement"
+  "uStop": "L'ascenseur s'arrête ici. Plus bas, il faut creuser.",
+  "uPort": "Par téléportation seulement",
+  "reach": "Comment y aller",
+  "danger": "Attention à",
+  "oresHere": "Minerais ici",
+  "related": "À voir avec",
+  "layersTitle": "Tous les lieux, de haut en bas",
+  "anyDepthHelp": "Ils dépendent de votre lumière et de votre raison, pas du lieu."
 }

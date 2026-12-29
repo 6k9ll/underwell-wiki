@@ -10,6 +10,7 @@ import Planner from '../../components/Planner.astro';
 import Contribute from '../../components/Contribute.astro';
 import Quests from '../../components/Quests.astro';
 import Relics from '../../components/Relics.astro';
+import Dangers from '../../components/Dangers.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, langs, tr, type Lang } from '../../i18n/ui';
 import { sections, ores, races, raceIcon, item, pick, link, cut, tint, report, fill, editor, quests, CHECKED, GAME, GROUP, DISCORD } from '../../lib/wiki';
@@ -62,6 +63,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'pickaxes' && (
     <Fragment>
       <h2>{t.schematics}</h2><Gear kind="schematic" lang={lang} />
+      <h2>{t['k-hold']}</h2><Gear kind="hold" lang={lang} />
       <h2>{t.headsTable}</h2>
       <table>
         <thead><tr><th>{t.material}</th><th>{t.tier}</th><th>{t.power}</th><th>{t.handle}</th></tr></thead>
@@ -89,6 +91,8 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   )}
   {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
+  {s.id === 'helmets' && <Fragment><h2>{t['k-helmet']}</h2><Gear kind="helmet" lang={lang} /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
+  {s.id === 'sanity' && <Dangers lang={lang} />}
   {s.id === 'shop' && (
     <Fragment>
       <h2>{t.pickBox}</h2><div class="box"><img src="/img/gear/pickaxe-box.webp" alt="" /><Gear kind="pickbox" lang={lang} /></div>

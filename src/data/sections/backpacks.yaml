@@ -1,5 +1,9 @@
-order: 9
+order: 12
 group: gear
 scene: /img/scenes/market.webp
 name: Packs and storage
 icon: /img/icons/backpacks.webp
+related:
+- npcs/hook
+- sunwell/workshop
+- shop

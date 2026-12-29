@@ -1,7 +1,7 @@
 // Every English text that has a translation in src/i18n/data, with the entry it comes from. Used by scripts/check.mjs and by the workshop.
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
-const SKIP = new Set(['img', 'icon', 'scene', 'npc', 'with', 'place', 'zone', 'zones', 'half', 'kind', 'group', 'rarity', 'source', 'material', 'form', 'effect', 'beasts', 'sells', 'levels', 'page', 'odds', 'breaksWith', 'drops', 'refine', 'to', 'race', 'color', 'who']);
+const SKIP = new Set(['img', 'icon', 'scene', 'npc', 'with', 'place', 'zone', 'zones', 'half', 'kind', 'group', 'rarity', 'source', 'material', 'form', 'effect', 'beasts', 'sells', 'levels', 'page', 'odds', 'breaksWith', 'drops', 'refine', 'to', 'race', 'color', 'who', 'related']);
 const PROPER = ['npcs', 'races', 'gear']; // Their names stay in English
 /** Map of text → 'type/id'. pictures: called with each address found. */
 export function texts(pictures = () => {}) {

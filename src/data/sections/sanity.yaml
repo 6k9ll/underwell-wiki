@@ -1,0 +1,11 @@
+order: 17
+group: progress
+scene: /img/scenes/glow-cavern.webp
+name: Sanity
+icon: /img/icons/sanity.webp
+related:
+- lanterns
+- creatures
+- underwell/gloom-keep
+- underwell/great-canyon
+- shop

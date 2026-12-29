@@ -1,5 +1,10 @@
-order: 10
+order: 13
 group: gear
 scene: /img/scenes/library.webp
 name: Relics
 icon: /img/icons/relics.webp
+related:
+- npcs/eclipsed
+- underwell/gloom-keep
+- npcs/duke
+- npcs/gloomsong

@@ -1,5 +1,10 @@
-order: 17
-group: progress
+order: 1
+group: start
 scene: /img/scenes/library.webp
 name: First steps and controls
 icon: /img/icons/guides.webp
+related:
+- sunwell/workshop
+- npcs/maestro
+- lanterns
+- quests

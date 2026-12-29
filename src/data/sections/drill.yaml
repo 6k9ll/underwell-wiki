@@ -1,5 +1,9 @@
-order: 7
+order: 9
 group: gear
 scene: /img/scenes/glow-cavern.webp
 name: Drill
 icon: /img/icons/drill.webp
+related:
+- npcs/hook
+- ores
+- backpacks

@@ -78,7 +78,7 @@
   "sameDepth": "In derselben Tiefe",
   "inGame": "Im Spiel: {n}",
   "showsAt": "Zeigen in Tiefe",
-  "anyDepth": "Jede Tiefe",
+  "anyDepth": "Gefahren in jeder Tiefe",
   "carries": "Fasst {n}",
   "damage": "+{n} % Schaden",
   "extra": "{n} Erz extra zum Schmieden",
@@ -132,7 +132,7 @@
   "noCoords": "Noch keine Koordinaten",
   "noDepth": "Tiefe unbekannt",
   "mapHelp": "Wähle eine Markierung, um zu sehen, was dort ist. Gestrichelte sind ungefähr.",
-  "mapDown": "Scrolle, um mit dem Aufzug hinabzufahren. Die Tafel zeigt den Ort, an dem du vorbeikommst.",
+  "mapDown": "Scrolle oder wähle einen Ort. Die Tafel zeigt den Weg, die Gefahren und die Erze.",
   "notPlaced": "Noch nicht auf der Karte",
   "whoHere": "Wen du dort triffst",
   "sells": "Was es zu kaufen gibt",
@@ -416,6 +416,12 @@
   "fWhat": "Was es freischaltet",
   "wEditList": "Liste bearbeiten",
   "rOne": "Volk",
-  "uStop": "Letzter Halt. Ab hier wird gegraben.",
-  "uPort": "Nur per Teleport"
+  "uStop": "Der Aufzug hält hier. Weiter unten wird gegraben.",
+  "uPort": "Nur per Teleport",
+  "reach": "So kommst du hin",
+  "danger": "Achte auf",
+  "oresHere": "Erze hier",
+  "related": "Passt dazu",
+  "layersTitle": "Alle Orte von oben nach unten",
+  "anyDepthHelp": "Sie hängen von deinem Licht und deinem Verstand ab, nicht vom Ort."
 }

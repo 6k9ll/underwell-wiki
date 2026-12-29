@@ -1,5 +1,7 @@
-order: 20.5
-group: news
+order: 22
+group: wiki
 scene: /img/scenes/forge.webp
 name: Contribute
 icon: /img/icons/contribute.webp
+related:
+- credits

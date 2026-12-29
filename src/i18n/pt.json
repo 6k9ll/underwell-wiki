@@ -78,7 +78,7 @@
   "sameDepth": "Na mesma profundidade",
   "inGame": "No jogo: {n}",
   "showsAt": "Ver na profundidade",
-  "anyDepth": "Qualquer uma",
+  "anyDepth": "Perigos em qualquer profundidade",
   "carries": "Capacidade: {n}",
   "damage": "+{n}% de dano",
   "extra": "{n} de minério extra para forjar",
@@ -132,7 +132,7 @@
   "noCoords": "Ainda sem coordenadas",
   "noDepth": "Profundidade desconhecida",
   "mapHelp": "Escolha um marcador para ver o que há ali. Os tracejados são aproximados.",
-  "mapDown": "Role para descer de elevador. O painel mostra o lugar por onde você passa.",
+  "mapDown": "Role para baixo ou escolha um lugar. O painel mostra como chegar, os perigos e os minérios.",
   "notPlaced": "Ainda fora do mapa",
   "whoHere": "Quem você vai encontrar",
   "sells": "O que vende",
@@ -416,6 +416,12 @@
   "fWhat": "O que desbloqueia",
   "wEditList": "Editar a lista",
   "rOne": "Raça",
-  "uStop": "Última parada. Daqui em diante, é cavar.",
-  "uPort": "Só por teletransporte"
+  "uStop": "O elevador só chega até aqui. Mais abaixo, é cavar.",
+  "uPort": "Só por teletransporte",
+  "reach": "Como chegar",
+  "danger": "Cuidado com",
+  "oresHere": "Minérios daqui",
+  "related": "Combina com isto",
+  "layersTitle": "Todos os lugares, de cima a baixo",
+  "anyDepthHelp": "Dependem da sua luz e da sua sanidade, não de onde você está."
 }

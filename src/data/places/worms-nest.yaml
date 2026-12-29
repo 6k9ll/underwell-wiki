@@ -11,9 +11,10 @@ rough: true
 left: true
 beasts:
   - crystal-worm
-text: The furthest room of the red band. Follow the bloodworms' walkways and look for white crystal on dark stone.
+text: The furthest room of the red band. Look for white crystal on dark stone.
 tips:
   - When the floor cracks, move.
   - This is where you get the nest pearls that Rusk asks for.
   - Nest pearls come from a block called Broodglass.
 img: /img/wiki/sent/worms-nest-695256d2f7.webp
+reach: "Follow the walkways of the bloodworms to the furthest room of the red band."

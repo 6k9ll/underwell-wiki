@@ -78,7 +78,7 @@
   "sameDepth": "Aynı derinlikte",
   "inGame": "Oyunda: {n}",
   "showsAt": "Şu derinlikte göster",
-  "anyDepth": "Her derinlik",
+  "anyDepth": "Her derinlikteki tehlikeler",
   "carries": "Kapasite: {n}",
   "damage": "+%{n} hasar",
   "extra": "Dövmek için {n} ek cevher",
@@ -132,7 +132,7 @@
   "noCoords": "Henüz koordinat yok",
   "noDepth": "Derinlik bilinmiyor",
   "mapHelp": "Orada ne olduğunu görmek için bir işaret seç. Kesik çizgililer yaklaşıktır.",
-  "mapDown": "Asansörle inmek için kaydır. Panel, geçtiğin yeri gösterir.",
+  "mapDown": "Aşağı kaydır ya da bir yer seç. Panel; yolu, tehlikeleri ve madenleri gösterir.",
   "notPlaced": "Henüz haritada değil",
   "whoHere": "Kiminle karşılaşırsın",
   "sells": "Ne satar",
@@ -416,6 +416,12 @@
   "fWhat": "Ne açar",
   "wEditList": "Listesini düzenle",
   "rOne": "Irk",
-  "uStop": "Son durak. Buradan sonrası kazılır.",
-  "uPort": "Yalnızca ışınlanarak"
+  "uStop": "Asansör burada durur. Daha aşağısı kazılır.",
+  "uPort": "Yalnızca ışınlanarak",
+  "reach": "Nasıl gidilir",
+  "danger": "Dikkat et",
+  "oresHere": "Buradaki madenler",
+  "related": "Bununla ilgili",
+  "layersTitle": "Yukarıdan aşağıya tüm yerler",
+  "anyDepthHelp": "Bunlar nerede olduğuna değil, ışığına ve akıl sağlığına bağlıdır."
 }

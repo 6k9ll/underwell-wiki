@@ -1,5 +1,9 @@
-order: 8
+order: 10
 group: gear
 scene: /img/scenes/lush-caves.webp
-name: Lanterns and sanity
+name: Lanterns
 icon: /img/icons/lanterns.webp
+related:
+- sanity
+- creatures
+- npcs/duke

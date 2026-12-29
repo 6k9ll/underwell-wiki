@@ -30,7 +30,7 @@ const creatures = defineCollection({
 });
 const sections = defineCollection({
   loader: from('sections'),
-  schema: z.object({ order, group: z.enum(['world', 'gear', 'progress', 'news']), icon: z.string(), scene: z.string(), name: text }),
+  schema: z.object({ order, group: z.enum(['start', 'world', 'gear', 'progress', 'news', 'wiki']), icon: z.string(), scene: z.string(), name: text, related: z.array(z.string()).default([]) }),
 });
 const named = (name: string) => defineCollection({ loader: from(name), schema: z.object({ name: text }) });
 const items = named('items');
@@ -57,7 +57,7 @@ const places = defineCollection({
   loader: from('places'),
   schema: z.object({
     order, half, name: z.string().optional(), zone: z.string().optional(), depth: z.array(z.number()).min(1).max(2).optional(),
-    at: z.tuple([z.number(), z.number()]).optional(), rough: flag, left: flag, players: flag, xyz, img, beasts: z.array(z.string()).default([]), text, tips,
+    at: z.tuple([z.number(), z.number()]).optional(), rough: flag, left: flag, players: flag, xyz, img, beasts: z.array(z.string()).default([]), text, tips, reach: text.optional(),
     // stations: things to use there; `to` is the page that explains them.
     stations: z.array(z.object({ name: text, img: z.string(), text, to: z.string() })).default([]), shots: z.array(z.object({ img: z.string(), text })).default([]),
   }),

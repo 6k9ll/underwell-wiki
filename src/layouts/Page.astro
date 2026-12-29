@@ -2,6 +2,7 @@
 // Inner pages: scene header, a bar with the parts of the page that stays in sight, and the article.
 import Base from './Base.astro';
 import { ui, type Lang } from '../i18n/ui';
+import Related from '../components/Related.astro';
 import { sections, pick, link, icon, pixel, editOf, listOf } from '../lib/wiki';
 interface Props { lang: Lang; title: string; path: string; description?: string; accent?: string; picture?: string; shot?: string; backdrop?: string; sub?: string; wide?: boolean; hidden?: boolean; full?: string; modified?: string }
 const { lang, title, path, picture, backdrop, sub, wide } = Astro.props;
@@ -34,7 +35,7 @@ const html = (await Astro.slots.render('default')).replace(/<h2([^>]*)>([\s\S]*?
     </header>
     {tabs.length > 2 && <nav class="tabs" id="tabs" aria-label={t.onPage}><ul>{tabs.map(([id, text]) => <li><a href={`#${id}`} set:html={text} /></li>)}</ul></nav>}
     <div class:list={['cols', { wide: wide || inner }]}>
-      <article id="article" set:html={html} />
+      <div class="stack"><article id="article" set:html={html} />{!inner && <Related id={top} lang={lang} />}</div>
     </div>
   </main>
 </Base>

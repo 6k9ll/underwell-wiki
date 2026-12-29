@@ -1,5 +1,9 @@
-order: 4
+order: 6
 group: world
 scene: /img/scenes/forest.webp
 name: Creatures
 icon: /img/icons/creatures.webp
+related:
+- sanity
+- lanterns
+- underwell

@@ -1,5 +1,10 @@
-order: 18
+order: 20
 group: news
 scene: /img/scenes/sunwell-winter.webp
 name: Events
 icon: /img/icons/events.webp
+related:
+- npcs/father-underwell
+- sunwell/circus
+- npcs/jinglejack
+- codes

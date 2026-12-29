@@ -78,7 +78,7 @@
   "sameDepth": "At the same depth",
   "inGame": "In the game: {n}",
   "showsAt": "Show at depth",
-  "anyDepth": "Any depth",
+  "anyDepth": "Dangers at any depth",
   "carries": "Carries {n}",
   "damage": "+{n}% damage",
   "extra": "{n} extra ore to forge",
@@ -132,7 +132,7 @@
   "noCoords": "No coordinates yet",
   "noDepth": "Depth unknown",
   "mapHelp": "Pick a pin to see what is there. Dashed pins are approximate.",
-  "mapDown": "Scroll to ride the elevator down. The panel shows the place you are passing.",
+  "mapDown": "Scroll down or pick a place. The panel shows how to get there, its dangers and its ores.",
   "notPlaced": "Not on the map yet",
   "whoHere": "Who you will meet",
   "sells": "What they sell",
@@ -416,6 +416,12 @@
   "fWhat": "What it unlocks",
   "wEditList": "Edit its list",
   "rOne": "Race",
-  "uStop": "Last stop. From here on, you dig.",
-  "uPort": "Only by teleport"
+  "uStop": "The elevator stops here. Further down, you dig.",
+  "uPort": "Only by teleport",
+  "reach": "How to get there",
+  "danger": "Watch out for",
+  "oresHere": "Ores here",
+  "related": "Goes with this",
+  "layersTitle": "Every place from top to bottom",
+  "anyDepthHelp": "These depend on your light and your sanity, not on where you are."
 }

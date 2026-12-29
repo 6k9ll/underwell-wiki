@@ -31,7 +31,6 @@
  "icon:credits": "#ff7a8a",
  "icon:drill": "#c9d1da",
  "icon:events": "#ff9a5c",
- "icon:forge": "#d9b38a",
  "icon:guides": "#f3e3bb",
  "icon:jobs": "#f6c544",
  "icon:lanterns": "#ffb347",
@@ -87,5 +86,7 @@
  "tree-bug": "#acace1",
  "voidstone": "#6a4bff",
  "watcher": "#cdaa8b",
- "zinc": "#cdc5b1"
+ "zinc": "#cdc5b1",
+ "icon:sanity": "#8fd0e8",
+ "icon:helmets": "#e8b45a"
 }

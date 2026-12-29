@@ -1,5 +1,11 @@
-order: 6
+order: 8
 group: gear
 scene: /img/scenes/forge.webp
-name: Pickaxes
+name: Pickaxes and forging
 icon: /img/icons/pickaxes.webp
+related:
+- ores
+- sunwell/workshop
+- npcs/hook
+- npcs/quartermaster
+- shop

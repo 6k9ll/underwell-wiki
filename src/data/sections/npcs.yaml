@@ -1,5 +1,9 @@
-order: 3
+order: 5
 group: world
 scene: /img/scenes/market.webp
 name: NPCs
 icon: /img/icons/npcs.webp
+related:
+- quests
+- jobs
+- sunwell

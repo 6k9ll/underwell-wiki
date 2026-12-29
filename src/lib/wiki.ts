@@ -13,7 +13,7 @@ export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
 // What the workshop (/contribute/edit/) opens for each page: the entry, the text of a section or, when it has no text, its list.
 const ENTRIES: Record<string, string> = { quests: 'quests', npcs: 'npcs', sunwell: 'places', underwell: 'places', creatures: 'creatures', ores: 'ores', races: 'races' };
-const LISTED: Record<string, [string, string?]> = { quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], shop: ['gear'] };
+const LISTED: Record<string, [string, string?]> = { quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], helmets: ['gear', 'helmet'], shop: ['gear'] };
 export const editor = (lang: Lang, type: string, more = '') => `/${lang}/contribute/edit/?type=${type}${more}`;
 /** Address of the form of a page, or undefined when it cannot be changed (credits, contribute). */
 export const editOf = (path: string, lang: Lang) => {
@@ -48,7 +48,7 @@ const rock = (o: { data: { kind: string } }) => Number(o.data.kind === 'ground')
 export const ores = (await getCollection('ores')).sort((a, b) => rock(a) - rock(b) || a.data.depth.from - b.data.depth.from || (a.data.toughness ?? 0) - (b.data.toughness ?? 0));
 export const creatures = (await getCollection('creatures')).sort((a, b) => a.data.order - b.data.order);
 export const sections = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
-export const groups = ['world', 'gear', 'progress', 'news'] as const;
+export const groups = ['start', 'world', 'gear', 'progress', 'news', 'wiki'] as const;
 export const tint = (id: string) => (colors as Record<string, string>)[id] ?? '#f0dcae';
 export const icon = (id: string) => sections.find((s) => s.id === id)?.data.icon ?? `/img/icons/${id}.webp`;
 // Cut-out of an ore or a creature: its own picture, or img/cut/<id>.webp, or the "unknown" icon.
@@ -129,3 +129,12 @@ export const quests = (await getCollection('quests')).sort((a, b) => a.data.orde
 export type Quest = (typeof quests)[number];
 export const questsOf = (npc: string) => quests.filter((q) => q.data.npc === npc || q.data.with.includes(npc));
 export const pays = (q: Quest, lang: Lang) => [q.data.coins && fill(ui[lang].coins, { n: q.data.coins }), q.data.xp && `${q.data.xp} XP`, q.data.reward && tr(q.data.reward, lang)].filter(Boolean).join(', ');
+
+/** Name, address and picture of another page of the wiki: a section, a place or a person. */
+export const pageOf = (path: string, lang: Lang) => {
+  const [top, id] = path.split('/'), place = places.find((p) => p.id === id), npc = top === 'npcs' ? npcs.find((n) => n.id === id) : undefined, section = sections.find((s) => s.id === top);
+  if (npc) return { href: link(lang, path), name: npc.data.name, img: face(npc), kind: `face ${faceKind(npc)}` };
+  if (id && place) return { href: placeLink(place, lang), name: placeName(place, lang), img: place.data.img ?? icon(top), kind: place.data.img ? 'face photo' : 'face' };
+  if (id || !section) throw new Error(`No page "${path}" (related)`);
+  return { href: link(lang, top), name: pick(section.data.name, lang), img: section.data.icon, kind: 'face icon' };
+};

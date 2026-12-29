@@ -1,5 +1,10 @@
-order: 2
+order: 4
 group: world
 scene: /img/art/gate.webp
 name: Underwell
 icon: /img/icons/underwell.webp
+related:
+- ores
+- creatures
+- sanity
+- lanterns

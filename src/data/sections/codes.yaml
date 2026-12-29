@@ -1,5 +1,8 @@
-order: 20
-group: news
+order: 2
+group: start
 scene: /img/art/key.webp
 name: Codes
 icon: /img/icons/codes.webp
+related:
+- shop
+- events

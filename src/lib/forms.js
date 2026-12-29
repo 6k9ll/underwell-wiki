@@ -33,7 +33,7 @@ export const FORMS = {
     many('sells', 'sells', 'sells', { group: 'more' }), { key: 'shop', kind: 'flag', label: 'sellsThings', group: 'more' }, line('levels', 'fLevels', 60, { hints: 'whos', group: 'more' }), pick('page', 'fPage', 'sections', { group: 'more' }), shots, players, order,
   ],
   places: [
-    { ...name, required: false, unless: 'zone' }, image(), about('text', 'fText'), tips, world, pick('zone', 'fZone', 'zones', { group: 'where' }), { key: 'depth', kind: 'depth', label: 'depth', group: 'where' }, xyz, rough, pin, left,
+    { ...name, required: false, unless: 'zone' }, image(), about('text', 'fText'), line('reach', 'reach', 300), tips, world, pick('zone', 'fZone', 'zones', { group: 'where' }), { key: 'depth', kind: 'depth', label: 'depth', group: 'where' }, xyz, rough, pin, left,
     many('beasts', 'fBeasts', 'creatures', { group: 'more' }),
     { key: 'stations', kind: 'list', label: 'fStations', group: 'more', items: 12, of: [line('name', 'name', 60, { required: true }), image('img', 'picture', { required: true }), line('text', 'fText', 300, { required: true }), { key: 'to', kind: 'path', label: 'fLeads', required: true, max: 80 }] },
     shots, players, order,
@@ -77,7 +77,7 @@ export const LISTS = {
   effects: ['grabs', 'hallucinations', 'slams', 'traps', 'venom', 'sanity', 'spills', 'half-health', 'death', 'hunts'],
   gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'alter', 'hold'],
   sells: ['pack', 'schematic', 'drill', 'helmet', 'alter', 'hold', 'from:The Eclipsed', 'from:Circus'],
-  sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'forge', 'guides', 'jobs', 'lanterns', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'shop'],
+  sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'guides', 'helmets', 'jobs', 'lanterns', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
 };
 export const LIMITS = { images: 80, changes: 80, bytes: 3_000_000 };
 

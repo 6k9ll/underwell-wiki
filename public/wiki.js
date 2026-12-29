@@ -180,24 +180,30 @@
   }
   const drive = (y) => { const b = $('track').getBoundingClientRect(), c = $('cart').offsetHeight; scrollTo({ top: Math.max(0, Math.min(1, (y - b.top - c / 2) / (b.height - c))) * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }); };
   /* World map: the elevator goes down with you and the panel names the place you pass */
-  let picked = 0;
-  const inform = (id) => { all('#panel [data-info]').forEach((a) => (a.hidden = a.dataset.info !== id)); all('[data-pin]').forEach((a) => a.classList.toggle('on', a.dataset.pin === id)); };
-  const STOP = 604, BOTTOM = 812, WAY = [[312, 604], [312, 622], [338, 634], [362, 652], [392, 664], [384, 690], [352, 704], [330, 722], [330, 742], [344, 768], [330, 790], [342, 812]];
+  let picked = 0, aimed = '';
+  const inform = (id) => {
+    all('#panel [data-info]').forEach((a) => (a.hidden = a.dataset.info !== id)); all('[data-pin]').forEach((a) => a.classList.toggle('on', a.dataset.pin === id));
+    const band = $('band'), range = document.querySelector(`#panel [data-info="${id}"]`)?.dataset.range, bar = $('levels'); if (!band) return;
+    band.hidden = !range; if (range) { const [a, b] = range.split('-'), max = +$('world').dataset.depthMax; band.style.top = `${(a / max) * 100}%`; band.style.height = `${((b - a) / max) * 100}%`; }
+    for (const a of all('a', bar)) { const on = a.dataset.level === id; a.classList.toggle('on', on); if (on) bar.firstElementChild.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: calm.matches ? 'instant' : 'smooth' }); }
+  };
+  const STOP = 80, BOTTOM = 812, WAY = [[312, 80], [312, 622], [338, 634], [362, 652], [392, 664], [384, 690], [352, 704], [330, 722], [330, 742], [344, 768], [330, 790], [342, 812]];
   function shaft() {
     const world = $('world'), lift = $('lift'); if (!lift) return;
     const map = world.querySelector('.map').getBoundingClientRect(), max = +world.dataset.depthMax, at = Math.max(0, Math.min(1, (innerHeight * 0.5 - map.top) / map.height));
     const label = $('now'), digger = $('digger'), scale = map.height / max, gloom = $('gloom');
     ease('lift', Math.min(at * max, BOTTOM) * scale, mover(lift, (v) => {
-      // The elevator waits at its last stop; from there a pickaxe follows the way dug to the deep caves.
+      // The elevator only reaches the first cave; from there a pickaxe follows the way dug down.
       const d = v / scale, digs = d > STOP, i = Math.max(1, WAY.findIndex((p) => p[1] >= d)), [a, b] = [WAY[i - 1], WAY[i]], x = digs ? (a[0] + ((b[0] - a[0]) * (d - a[1])) / (b[1] - a[1]) - WAY[0][0]) * scale : 0;
       lift.style.transform = `translate3d(0,${Math.min(d, STOP) * scale}px,0)`; digger.hidden = !digs; digger.style.transform = label.style.transform = `translate3d(${x}px,${v}px,0)`;
       const n = String(-Math.round(d / 5) * 5); if (label.textContent !== n) label.textContent = n;
     }), 0.14);
     ease('gloom', (at - 0.5) * map.height, mover(gloom, (v) => (gloom.style.transform = `translate3d(0,${v}px,0)`)), 0.14);
-    if (map.top > innerHeight || map.bottom < 0) return;
+    if (map.top > innerHeight || map.bottom < 0) return $('panel').classList.remove('open');
     if (Math.abs(scrollY - picked) > 160) {
       picked = -1e4;
       const pins = all('.pin[data-from]', world), d = at * max, near = pins.reduce((a, b) => (Math.abs(b.dataset.from - d) < Math.abs(a.dataset.from - d) ? b : a));
+      if (aimed) { if (Math.abs(document.querySelector(`.pin[data-pin="${aimed}"]`).dataset.from - d) > 12) return at * max; picked = scrollY; aimed = ''; return at * max; }
       if (!near.classList.contains('on')) inform(near.dataset.pin);
     }
     return at * max;
@@ -241,7 +247,7 @@
     };
     requestAnimationFrame(step);
   }
-  for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => gliding++, { passive: true });
+  for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { gliding++; aimed = ''; }, { passive: true });
 
   /* A lantern on the track for every heading of the page */
   function stops() {
@@ -388,6 +394,10 @@
     if (on('[data-close]')) $('panel').classList.remove('open');
     if ((el = on('[data-layer]'))) { const off = el.getAttribute('aria-pressed') === 'true'; el.setAttribute('aria-pressed', !off); $('world').classList.toggle(`no-${el.dataset.layer}`, off); }
     if ((el = on('[data-jump]'))) depth(+el.dataset.jump);
+    if ((el = on('[data-level]')) && !e.ctrlKey && !e.metaKey) {
+      const pin = document.querySelector(`.pin[data-pin="${el.dataset.level}"]`), top = pin.getBoundingClientRect().top + scrollY - innerHeight / 2 + 15;
+      e.preventDefault(); history.replaceState(history.state, '', el.hash); aimed = el.dataset.level; inform(aimed); if (innerWidth <= 900) $('panel').classList.add('open'); return glide(top);
+    }
     if ((el = on('#tabs a')) && !e.ctrlKey && !e.metaKey) { const h = document.getElementById(decodeURIComponent(el.hash.slice(1))); if (h) { e.preventDefault(); history.replaceState(history.state, '', el.hash); glide(h.getBoundingClientRect().top + scrollY - 128); } }
     if ((el = on('#results a'))) { const k = el.pathname.split('/').slice(2).join('/'); store.set(RECENT, [k, ...store.get(RECENT, []).filter((x) => x !== k)].slice(0, 6)); $('search').close(); }
     if ((el = on('[data-beast]'))) choose(el, '[data-beast]', '.stage article');

@@ -78,7 +78,7 @@
   "sameDepth": "Ở cùng độ sâu",
   "inGame": "Trong game: {n}",
   "showsAt": "Xem ở độ sâu",
-  "anyDepth": "Mọi độ sâu",
+  "anyDepth": "Nguy hiểm ở mọi độ sâu",
   "carries": "Chứa {n}",
   "damage": "+{n}% sát thương",
   "extra": "Thêm {n} quặng khi rèn",
@@ -132,7 +132,7 @@
   "noCoords": "Chưa có tọa độ",
   "noDepth": "Chưa rõ độ sâu",
   "mapHelp": "Chọn một ghim để xem ở đó có gì. Ghim nét đứt chỉ là gần đúng.",
-  "mapDown": "Cuộn để đi thang máy xuống. Bảng bên cho biết nơi bạn đang đi qua.",
+  "mapDown": "Cuộn xuống hoặc chọn một nơi. Bảng cho biết cách đến, nguy hiểm và quặng ở đó.",
   "notPlaced": "Chưa có trên bản đồ",
   "whoHere": "Bạn sẽ gặp ai",
   "sells": "Bán gì",
@@ -416,6 +416,12 @@
   "fWhat": "Mở khóa gì",
   "wEditList": "Sửa danh sách",
   "rOne": "Tộc",
-  "uStop": "Trạm cuối. Từ đây phải tự đào.",
-  "uPort": "Chỉ bằng dịch chuyển"
+  "uStop": "Thang máy chỉ đến đây. Sâu hơn nữa thì phải đào.",
+  "uPort": "Chỉ bằng dịch chuyển",
+  "reach": "Cách đến đó",
+  "danger": "Hãy coi chừng",
+  "oresHere": "Quặng ở đây",
+  "related": "Liên quan",
+  "layersTitle": "Mọi địa điểm từ trên xuống dưới",
+  "anyDepthHelp": "Chúng phụ thuộc vào ánh sáng và độ tỉnh táo của bạn, không phải nơi bạn đứng."
 }

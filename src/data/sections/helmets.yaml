@@ -1,0 +1,10 @@
+order: 11
+group: gear
+scene: /img/scenes/circus.webp
+name: Helmets
+icon: /img/icons/helmets.webp
+related:
+- npcs/jinglejack
+- sunwell/circus
+- npcs/quartermaster
+- events

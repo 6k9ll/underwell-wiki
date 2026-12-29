@@ -1,5 +1,9 @@
-order: 15
+order: 16
 group: progress
 scene: /img/art/gate.webp
 name: Quests
 icon: /img/icons/quests.webp
+related:
+- npcs
+- jobs
+- races

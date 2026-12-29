@@ -78,7 +78,7 @@
   "sameDepth": "Di kedalaman yang sama",
   "inGame": "Di dalam game: {n}",
   "showsAt": "Tampilkan pada kedalaman",
-  "anyDepth": "Semua kedalaman",
+  "anyDepth": "Bahaya di semua kedalaman",
   "carries": "Muat {n}",
   "damage": "+{n}% kerusakan",
   "extra": "{n} bijih tambahan untuk menempa",
@@ -132,7 +132,7 @@
   "noCoords": "Belum ada koordinat",
   "noDepth": "Kedalaman tidak diketahui",
   "mapHelp": "Pilih penanda untuk melihat isinya. Penanda putus-putus hanya perkiraan.",
-  "mapDown": "Gulir untuk turun dengan lift. Panel menampilkan tempat yang kamu lewati.",
+  "mapDown": "Gulir ke bawah atau pilih tempat. Panel menampilkan cara ke sana, bahaya, dan bijihnya.",
   "notPlaced": "Belum ada di peta",
   "whoHere": "Siapa yang akan kamu temui",
   "sells": "Yang dijual",
@@ -416,6 +416,12 @@
   "fWhat": "Yang dibuka",
   "wEditList": "Ubah daftarnya",
   "rOne": "Ras",
-  "uStop": "Pemberhentian terakhir. Dari sini, kamu menggali.",
-  "uPort": "Hanya lewat teleportasi"
+  "uStop": "Lift berhenti di sini. Lebih dalam lagi, kamu menggali.",
+  "uPort": "Hanya lewat teleportasi",
+  "reach": "Cara ke sana",
+  "danger": "Waspadai",
+  "oresHere": "Bijih di sini",
+  "related": "Terkait dengan ini",
+  "layersTitle": "Semua tempat dari atas ke bawah",
+  "anyDepthHelp": "Ini bergantung pada cahaya dan kewarasanmu, bukan tempatmu."
 }

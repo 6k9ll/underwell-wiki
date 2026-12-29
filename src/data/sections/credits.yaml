@@ -1,5 +1,7 @@
-order: 21
-group: news
+order: 23
+group: wiki
 scene: /img/art/key.webp
 name: Credits
 icon: /img/icons/credits.webp
+related:
+- contribute

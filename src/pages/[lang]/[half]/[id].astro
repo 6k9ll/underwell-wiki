@@ -31,6 +31,7 @@ const list = places.filter((x) => x.data.half === p.half).map((x) => ({ id: x.id
     </div>
     <div class="prose">
       <p class="lead">{tr(p.text, lang)}</p>
+      {p.reach && <Fragment><h2>{t.reach}</h2><p>{tr(p.reach, lang)}</p></Fragment>}
       {p.stations.length > 0 && <ul class="stations">{p.stations.map((s) => <li><a href={link(lang, s.to)}><img src={s.img} alt="" loading="lazy" /><b>{tr(s.name, lang)}</b><span>{tr(s.text, lang)}</span></a></li>)}</ul>}
       {p.tips.length > 0 && <Fragment><h2>{t.goodToKnow}</h2><ul>{p.tips.map((x) => <li>{tr(x, lang)}</li>)}</ul></Fragment>}
       {p.shots.map((s) => <figure class="shot-out"><a href={s.img} target="_blank" rel="noopener"><img src={s.img} alt={tr(s.text, lang)} loading="lazy" /></a><figcaption>{tr(s.text, lang)}</figcaption></figure>)}

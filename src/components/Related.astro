@@ -1,0 +1,8 @@
+---
+// The pages that go with this one: `related` in src/data/sections.
+import { ui, type Lang } from '../i18n/ui';
+import { sections, pageOf } from '../lib/wiki';
+const { id, lang } = Astro.props as { id: string; lang: Lang };
+const list = (sections.find((s) => s.id === id)?.data.related ?? []).map((p) => pageOf(p, lang));
+---
+{list.length > 0 && <aside class="related"><h2 data-skip>{ui[lang].related}</h2><ul class="faces-row">{list.map((x) => <li><a href={x.href}><span class={x.kind}><img src={x.img} alt="" loading="lazy" /></span>{x.name}</a></li>)}</ul></aside>}

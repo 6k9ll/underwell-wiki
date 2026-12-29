@@ -78,7 +78,7 @@
   "sameDepth": "Alla stessa profondità",
   "inGame": "Nel gioco: {n}",
   "showsAt": "Mostra alla profondità",
-  "anyDepth": "Qualsiasi",
+  "anyDepth": "Pericoli a ogni profondità",
   "carries": "Capienza: {n}",
   "damage": "+{n}% di danno",
   "extra": "{n} minerale in più per forgiare",
@@ -132,7 +132,7 @@
   "noCoords": "Ancora senza coordinate",
   "noDepth": "Profondità sconosciuta",
   "mapHelp": "Scegli un segnaposto per vedere cosa c'è. Quelli tratteggiati sono approssimativi.",
-  "mapDown": "Scorri per scendere in ascensore. Il pannello mostra il luogo che stai attraversando.",
+  "mapDown": "Scorri o scegli un luogo. Il pannello mostra come arrivarci, i pericoli e i minerali.",
   "notPlaced": "Non ancora sulla mappa",
   "whoHere": "Chi incontrerai",
   "sells": "Cosa vende",
@@ -416,6 +416,12 @@
   "fWhat": "Cosa sblocca",
   "wEditList": "Modifica l'elenco",
   "rOne": "Razza",
-  "uStop": "Ultima fermata. Da qui in poi si scava.",
-  "uPort": "Solo con il teletrasporto"
+  "uStop": "L'ascensore si ferma qui. Più giù si scava.",
+  "uPort": "Solo con il teletrasporto",
+  "reach": "Come arrivarci",
+  "danger": "Attenzione a",
+  "oresHere": "Minerali qui",
+  "related": "Collegato a questo",
+  "layersTitle": "Tutti i luoghi, dall'alto in basso",
+  "anyDepthHelp": "Dipendono dalla tua luce e dalla tua sanità, non da dove sei."
 }

@@ -11,15 +11,15 @@ stations:
 - name: Anvil
   img: /img/wiki/station-anvil.webp
   text: Forge a pickaxe from a head, a handle and a shape.
-  to: forge
+  to: pickaxes
 - name: Smelter
   img: /img/wiki/station-smelter.webp
   text: Turns raw ore and coal into ingots.
-  to: forge
+  to: pickaxes
 - name: Gem cutter
   img: /img/wiki/station-cutter.webp
   text: Cuts raw gems for a few coins, without fuel.
-  to: forge
+  to: pickaxes
 - name: Hook's shop
   img: /img/wiki/station-hook.webp
   text: 'Packs, pickaxe schematics and drills: the basic gear that does not come from events or quests.'

@@ -1,5 +1,8 @@
-order: 16
+order: 19
 group: progress
 scene: /img/scenes/library.webp
 name: Clans
 icon: /img/icons/clans.webp
+related:
+- sanity
+- jobs

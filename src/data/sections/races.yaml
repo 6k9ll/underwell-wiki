@@ -1,5 +1,9 @@
-order: 12
+order: 18
 group: progress
 scene: /img/art/key.webp
 name: Races
 icon: /img/icons/races.webp
+related:
+- npcs/yonca
+- sunwell/camp
+- quests

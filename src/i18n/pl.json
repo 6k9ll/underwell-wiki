@@ -78,7 +78,7 @@
   "sameDepth": "Na tej samej głębokości",
   "inGame": "W grze: {n}",
   "showsAt": "Pokaż na głębokości",
-  "anyDepth": "Dowolna",
+  "anyDepth": "Zagrożenia na każdej głębokości",
   "carries": "Pojemność: {n}",
   "damage": "+{n}% obrażeń",
   "extra": "{n} dodatkowej rudy do kucia",
@@ -132,7 +132,7 @@
   "noCoords": "Jeszcze bez współrzędnych",
   "noDepth": "Głębokość nieznana",
   "mapHelp": "Wybierz znacznik, aby zobaczyć, co tam jest. Przerywane są przybliżone.",
-  "mapDown": "Przewijaj, aby zjechać windą. Panel pokazuje mijane miejsce.",
+  "mapDown": "Przewijaj lub wybierz miejsce. Panel pokazuje drogę, zagrożenia i rudy.",
   "notPlaced": "Jeszcze nie na mapie",
   "whoHere": "Kogo tu spotkasz",
   "sells": "Co sprzedaje",
@@ -416,6 +416,12 @@
   "fWhat": "Co odblokowuje",
   "wEditList": "Edytuj listę",
   "rOne": "Rasa",
-  "uStop": "Ostatni przystanek. Dalej trzeba kopać.",
-  "uPort": "Tylko teleportem"
+  "uStop": "Winda zatrzymuje się tutaj. Niżej trzeba kopać.",
+  "uPort": "Tylko teleportem",
+  "reach": "Jak się tam dostać",
+  "danger": "Uważaj na",
+  "oresHere": "Rudy tutaj",
+  "related": "Powiązane",
+  "layersTitle": "Wszystkie miejsca od góry do dołu",
+  "anyDepthHelp": "Zależą od twojego światła i poczytalności, a nie od miejsca."
 }

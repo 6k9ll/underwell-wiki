@@ -1,0 +1,10 @@
+---
+// Creatures that come with the dark or with low sanity, wherever you are.
+import { ui, type Lang } from '../i18n/ui';
+import { creatures, pick, cut, link, term } from '../lib/wiki';
+const { lang } = Astro.props as { lang: Lang };
+const list = ['hands-in-the-dark', 'watcher', 'shade'].flatMap((id) => creatures.filter((c) => c.id === id));
+---
+<h2>{ui[lang].anyDepth}</h2>
+<p>{ui[lang].anyDepthHelp}</p>
+<ul class="dangers">{list.map(({ id, data: c }) => <li><a href={link(lang, `creatures/${id}`)}><span class="face whole beast"><img src={cut(id)} alt="" loading="lazy" /></span><b>{pick(c.name, lang)}</b>{c.effect && <small>{term(c.effect, lang)}</small>}</a><p>{pick(c.survive, lang)}</p></li>)}</ul>

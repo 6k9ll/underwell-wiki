@@ -1,5 +1,9 @@
-order: 1
+order: 3
 group: world
 scene: /img/art/sunwell.webp
 name: Sunwell
 icon: /img/icons/sunwell.webp
+related:
+- npcs
+- events
+- jobs

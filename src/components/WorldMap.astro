@@ -4,7 +4,7 @@
 import Coords from './Coords.astro';
 import Faces from './Faces.astro';
 import { ui, tr, type Lang } from '../i18n/ui';
-import { MAPS, pixel, places as allPlaces, standing, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, placeDepth, oresIn, oreName, below, mapIcon } from '../lib/wiki';
+import { MAPS, pixel, places as allPlaces, standing, ores, creatures, sections, link, pick, cut, face, faceKind, placeName, placeLink, placeSpot, npcSpot, term, placeDepth, oresIn, oreName, below, mapIcon } from '../lib/wiki';
 const { half, lang } = Astro.props as { half: 'sunwell' | 'underwell'; lang: Lang };
 const t = ui[lang];
 const map = MAPS[half];
@@ -34,12 +34,13 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
     <p>{deep ? t.mapDown : t.mapHelp}</p>
     <div class="seg layers">{layers.map(([k, label]) => <button data-layer={k} aria-pressed="true">{label}</button>)}</div>
   </div>
+  {deep && <nav class="levels" id="levels" aria-label={t.places}><ul>{[...placed].sort((a, b) => a.data.depth?.[0] === undefined || b.data.depth?.[0] === undefined ? a.data.at![1] - b.data.at![1] : a.data.depth[0] - b.data.depth[0]).map((p) => <li><a href={`#${p.id}`} data-level={p.id}><small>{p.data.depth ? below(p.data.depth[0]) : '?'}</small>{placeName(p, lang)}</a></li>)}</ul></nav>}
   <div class="map" id="map">
    <div class="canvas" id="canvas">
     <img class="px" src={map.img} alt="" width={map.w} height={map.h} />
     {deep && [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map((d) => <span class="mark" style={`top:${(d / map.h) * 100}%`}>{below(d)}</span>)}
-    {deep && <Fragment><div class="gloom" id="gloom" aria-hidden="true"></div><div class="shaft" aria-hidden="true"><i id="lift"></i><i id="digger" hidden></i><b id="now">0</b></div></Fragment>}
-    {deep && <Fragment><p class="sign" style={at(MAPS.underwell.spot([286, 604]))}>{t.uStop}</p><p class="sign gate-sign" style={at(MAPS.underwell.spot([300, 978]))}>{t.uPort}</p></Fragment>}
+    {deep && <Fragment><i class="band" id="band" aria-hidden="true"></i><div class="gloom" id="gloom" aria-hidden="true"></div><div class="shaft" aria-hidden="true"><i id="lift"></i><i id="digger" hidden></i><b id="now">0</b></div></Fragment>}
+    {deep && <Fragment><p class="sign" style={at(MAPS.underwell.spot([292, 84]))}>{t.uStop}</p><p class="sign gate-sign" style={at(MAPS.underwell.spot([300, 978]))}>{t.uPort}</p></Fragment>}
     {veins.map(({ o, spot }) => <a class="vein" href={link(lang, `ores/${o.id}`)} style={at(spot)}><img src={cut(o.id)} alt={oreName(o.data, lang)} loading="lazy" /></a>)}
     {placed.map((p) => {
       const crew = of(p.id).filter((n) => !own(n));
@@ -65,12 +66,15 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
   <aside class="panel" id="panel">
     <button class="shut" data-close aria-label={t.close}>×</button>
     {places.filter((p) => p.data.at).map((p, i) => (
-      <article data-info={p.id} hidden={deep ? i > 0 : p.id !== 'elevator'}>
+      <article data-info={p.id} data-range={deep && p.data.depth ? `${p.data.depth[0]}-${p.data.depth[1] ?? p.data.depth[0] + 6}` : undefined} hidden={deep ? i > 0 : p.id !== 'elevator'}>
         {p.data.img && <img class:list={['shot', { px: pixel(p.data.img) }]} src={p.data.img} alt="" loading="lazy" />}
         <h3>{placeName(p, lang)}</h3>
         {deep ? <p class="dim">{p.data.depth && `${t.depth}: `}{placeDepth(p, lang)}</p> : <Coords xyz={p.data.xyz} lang={lang} />}
         <p>{tr(p.data.text, lang)}</p>
-        {(of(p.id).length > 0 || p.data.beasts.length > 0) && <Faces people={of(p.id)} beasts={p.data.beasts} lang={lang} />}
+        {p.data.reach && <Fragment><h4>{t.reach}</h4><p>{tr(p.data.reach, lang)}</p></Fragment>}
+        {p.data.beasts.length > 0 && <Fragment><h4>{t.danger}</h4><ul class="perils">{p.data.beasts.map((id) => { const c = creatures.find((x) => x.id === id)!; return <li><a href={link(lang, `creatures/${id}`)}><span class="face whole beast"><img src={cut(id)} alt="" loading="lazy" /></span><b>{pick(c.data.name, lang)}</b>{c.data.effect && <small>{term(c.data.effect, lang)}</small>}</a></li>; })}</ul></Fragment>}
+        {of(p.id).length > 0 && <Fragment>{deep && <h4>{t.people}</h4>}<Faces people={of(p.id)} lang={lang} /></Fragment>}
+        {oresIn(p).length > 0 && <h4>{t.oresHere}</h4>}
         {oresIn(p).length > 0 && <p class="ore-row">{oresIn(p).slice(0, 14).map((o) => <a href={link(lang, `ores/${o.id}`)} title={oreName(o.data, lang)}><img src={cut(o.id)} alt={oreName(o.data, lang)} loading="lazy" /></a>)}</p>}
         <a class="btn" href={placeLink(p, lang)}>{t.openPage}</a>
       </article>

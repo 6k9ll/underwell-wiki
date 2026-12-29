@@ -1,5 +1,10 @@
-order: 11
+order: 14
 group: gear
 scene: /img/scenes/market.webp
-name: Boxes and potions
+name: Robux shop
 icon: /img/icons/shop.webp
+related:
+- codes
+- pickaxes
+- backpacks
+- sanity
