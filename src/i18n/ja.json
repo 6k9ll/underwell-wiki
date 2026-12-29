@@ -307,7 +307,7 @@
   "gMain": "基本",
   "gWhere": "場所",
   "gStats": "数値",
-  "gMore": "その他の詳細",
+  "gMore": "ほかの同じ種類",
   "tUnlocks": "レベルごとの解放",
   "tItems": "アイテム名",
   "tTexts": "セクションの文章",
@@ -444,5 +444,6 @@
   "fDesc": "説明",
   "fCap": "ダメージ上限（%）",
   "cap": "ダメージ上限 +{n}%",
-  "k-eventlantern": "イベントのランタン"
+  "k-eventlantern": "イベントのランタン",
+  "gGet": "入手方法"
 }

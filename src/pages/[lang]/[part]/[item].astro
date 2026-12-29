@@ -1,0 +1,63 @@
+---
+// One piece of gear or one item, inside the section that lists it: what it does, what it costs, who has it and where.
+import Page from '../../../layouts/Page.astro';
+import Pager from '../../../components/Pager.astro';
+import Glance from '../../../components/Glance.astro';
+import Mini from '../../../components/Mini.astro';
+import Authors from '../../../components/Authors.astro';
+import { ui, langs, tr, type Lang } from '../../../i18n/ui';
+import { gear, gearPath, getting, paid, npcs, places, quests, face, faceKind, icon, brief, fill, link, report, npcSpot, placeSpot } from '../../../lib/wiki';
+import { things, UNKNOWN } from '../../../lib/things';
+export const getStaticPaths = () => langs.flatMap((lang) => gear.map((g) => { const [part, item] = gearPath(g).split('/'); return { params: { lang, part, item }, props: { g } }; }));
+const lang = Astro.params.lang as Lang;
+const { g: entry } = Astro.props;
+const g = entry.data, t = ui[lang], { of } = things(), name = tr(g.name, lang), path = gearPath(entry);
+const shot = (x: typeof g) => x.img ?? of(x.name);
+const pic = shot(g), blank = pic === UNKNOWN, how = getting(g, lang), at = (label: string) => how.find((r) => r.label === label && r.name !== '?');
+const who = npcs.find((n) => n.data.name === g.from?.replace(/'s quests$/, '')), spot = places.find((p) => p.id === (g.place ?? who?.data.place)) ?? (g.from ? places.find((p) => p.data.name === g.from) : undefined);
+const price = paid(g, lang), rank = g.rarity && g.kind !== 'card' && t[`q-${g.rarity}`], from = at(t.gFrom) ?? at(t.rFrom);
+const does = [g.damage && fill(t.damage, { n: g.damage }), g.carry && fill(t.carries, { n: g.carry }), g.cap && fill(t.cap, { n: g.cap })].filter(Boolean) as string[];
+// A note with several numbers ("+2% carry, +2% stamina") becomes one line for each
+const en = g.note?.split(/, | · /) ?? [], own = g.note ? tr(g.note, lang).split(/, | · |、|，/) : [], apart = en.length > 1 && en.length === own.length && en.every((s) => /\d|·/.test(s) || g.note!.includes(' · '));
+const notes = !g.note ? [] : (apart ? own : [tr(g.note, lang)]).map((s) => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1));
+const same = gear.filter((x) => x.data.kind === g.kind), max = Math.max(...same.map((x) => x.data.carry ?? x.data.damage ?? 0));
+const like = same.filter((x) => x.id !== entry.id).slice(0, 12);
+const missing = [!g.img && t.picture, !does.length && !notes.length && !g.extra && t.fNote, !price && g.kind !== 'relic' && !g.quest && t.gPrice, how[0].name === '?' && t.gFrom].filter(Boolean);
+const facts = `${t.gPrice}: ${price}`;
+---
+<Page lang={lang} title={name} path={path} picture="cut" shot={blank ? undefined : pic} sub={lang !== 'en' && name !== g.name ? fill(t.inGame, { n: g.name }) : undefined}
+  description={brief(name, lang, rank, [...does, ...notes].join(', '), from && `${from.label}: ${from.name}`, price && facts, at(t.gEvent) && `${t.gEvent}: ${at(t.gEvent)!.name}`)}>
+  <Glance lang={lang} facts={[
+    { label: t.gPrice, value: price || (g.kind !== 'relic' && !g.quest && '?') },
+    rank && { label: t.rarity, value: rank },
+    g.level && { label: t.fLevel, value: g.level },
+    g.chance && { label: t.odds, value: `${g.chance.toLocaleString(lang)}%` },
+    at(t.gEvent) && { label: t.gEvent, links: [[at(t.gEvent)!.href!, at(t.gEvent)!.name]] },
+  ]} />
+  <div class="entry">
+    <div class={`card q-${g.rarity}`} style={`--c:var(--q);${g.color ? `--q:${g.color}` : ''}`}>
+      <div class:list={['light', 'item-pic', { none: blank, full: !blank && !pic.includes('/cut/') }]}><img src={pic} alt={blank ? '' : name} /></div>
+      {who && npcSpot(who) ? <Mini npc={who} lang={lang} small /> : spot && placeSpot(spot) && <Mini place={spot} lang={lang} small />}
+    </div>
+    <div class="prose">
+      {g.about && <p class="lead told">{tr(g.about, lang)}</p>}
+      <h2 data-skip>{t.fNote}</h2>
+      {does.length + notes.length > 0 || g.extra ? <ul class={`effects q-${g.rarity}`}>
+        {does.map((s, i) => <li>{s}{i === 0 && max > 0 && <i class="meter" style={`--v:${((g.carry ?? g.damage)! / max) * 100}%`}></i>}</li>)}
+        {g.extra && <li class="gold">{fill(t.extra, { n: g.extra })}</li>}
+        {notes.map((s) => <li>{s}</li>)}
+      </ul> : <p class="dim">{t.eNoSteps}</p>}
+      <h2 data-skip>{t.gGet}</h2>
+      <ul class="ways">
+        {how.map((r) => <li>
+          {who && r.href?.includes('/npcs/') ? <span class={`face ${faceKind(who)}`}><img src={face(who)} alt="" loading="lazy" /></span> : <span class="face"><img src={r.label === t.gPlace ? icon(spot?.data.half ?? 'sunwell') : r.label === t.gEvent ? icon('events') : r.label === t.gQuest ? icon('quests') : r.name === '?' ? UNKNOWN : icon('shop')} alt="" loading="lazy" /></span>}
+          <span><small>{r.label}</small>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</span>
+        </li>)}
+      </ul>
+      {like.length > 0 && <Fragment><h2 data-skip>{t.gMore}</h2><ul class="mini">{like.map((x) => <li><a href={link(lang, gearPath(x))}><img class:list={{ dimmed: shot(x.data) === UNKNOWN }} src={shot(x.data)} alt="" loading="lazy" />{tr(x.data.name, lang)}</a></li>)}</ul></Fragment>}
+      {missing.length > 0 && <aside class="missing"><h2 data-skip>{t.toRecord}</h2><ul>{missing.map((m) => <li>{m}</li>)}</ul><a href={report(link(lang, path))}>{t.report}</a></aside>}
+      <Authors entry={`gear/${entry.id}`} lang={lang} href={link(lang, path)} />
+    </div>
+  </div>
+  <Pager lang={lang} list={same.map((x) => ({ id: gearPath(x).split('/')[1], data: { name: tr(x.data.name, lang) } }))} id={path.split('/')[1]} base={path.split('/')[0]} />
+</Page>

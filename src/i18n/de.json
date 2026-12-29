@@ -307,7 +307,7 @@
   "gMain": "Grundlagen",
   "gWhere": "Wo es ist",
   "gStats": "Zahlen",
-  "gMore": "Weitere Details",
+  "gMore": "Ähnliches",
   "tUnlocks": "Freischaltungen nach Level",
   "tItems": "Gegenstandsnamen",
   "tTexts": "Abschnittstexte",
@@ -444,5 +444,6 @@
   "fDesc": "Beschreibung",
   "fCap": "Schadensgrenze in %",
   "cap": "Schadensgrenze +{n} %",
-  "k-eventlantern": "Event-Laternen"
+  "k-eventlantern": "Event-Laternen",
+  "gGet": "So bekommst du es"
 }

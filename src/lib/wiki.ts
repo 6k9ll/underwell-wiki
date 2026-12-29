@@ -18,6 +18,7 @@ export const editor = (lang: Lang, type: string, more = '') => `/${lang}/contrib
 /** Address of the form of a page, or undefined when it cannot be changed (credits, contribute). */
 export const editOf = (path: string, lang: Lang) => {
   const [top, id] = path.split('/');
+  const own = id && gear.find((g) => gearPath(g) === path); if (own) return editor(lang, 'gear', `&id=${own.id}`);
   if (id) return ENTRIES[top] && editor(lang, ENTRIES[top], `&id=${id}`);
   return existsSync(`src/content/pages/en/${top}.md`) && !FIXED_PAGES.includes(top) ? editor(lang, 'pages', `&id=${top}`) : undefined;
 };
@@ -80,6 +81,14 @@ export const overlaps = (a: Ore, b: Ore) => a.depth.from <= (b.depth.to ?? MAX_D
 
 export const races = (await getCollection('races')).sort((a, b) => a.data.order - b.data.order);
 export const gear = (await getCollection('gear')).sort((a, b) => a.data.order - b.data.order);
+// The section that lists each kind of gear. Every piece has its own page inside it: /helmets/jinglejacks-cap/
+export const GEAR_AT = { pack: 'backpacks', packbox: 'backpacks', eventpack: 'backpacks', schematic: 'pickaxes', hold: 'pickaxes', pickbox: 'pickaxes', burlpick: 'pickaxes', eventpick: 'pickaxes', drill: 'drill', lantern: 'lanterns', eventlantern: 'lanterns', helmet: 'helmets', alter: 'helmets', outfit: 'outfits', item: 'items', shipitem: 'items', eventitem: 'items', consumable: 'items', relic: 'relics', card: 'shop' } as const;
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const paths = new Map<string, string>();
+for (const g of gear) { const p = `${GEAR_AT[g.data.kind]}/${slug(g.data.name)}`; paths.set(g.id, !slug(g.data.name) || [...paths.values()].includes(p) ? `${GEAR_AT[g.data.kind]}/${g.id}` : p); }
+export const gearPath = (g: { id: string }) => paths.get(g.id)!;
+/** What it costs, in words; empty when nobody has written it. */
+export const paid = (g: (typeof gear)[number]['data'], lang: Lang) => { const t = ui[lang]; return g.price ? fill(t.coins, { n: g.price.toLocaleString(lang) }) : g.trade ? fill(t.tradeCoins, { n: g.trade.toLocaleString(lang) }) : g.cost ? tr(g.cost, lang) : g.kind === 'card' ? fill(t.robux, { n: 5 }) : g.kind.endsWith('box') ? fill(t.robux, { n: 50 }) : ''; };
 export const raceIcon = (r: (typeof races)[number]) => r.data.icon;
 
 export function stats(o: Ore, lang: Lang): [string, string][] {
@@ -149,7 +158,7 @@ export const brief = (name: string, lang: Lang, ...parts: (string | false | unde
 export function getting(g: (typeof gear)[number]['data'], lang: Lang) {
   const t = ui[lang], who = npcs.find((n) => n.data.name === g.from?.replace(/'s quests$/, '')), spot = places.find((p) => p.id === (g.place ?? who?.data.place)) ?? (g.from ? places.find((p) => p.data.name === g.from) : undefined), quest = quests.find((q) => q.id === g.quest);
   const rows: { label: string; name: string; href?: string }[] = [];
-  if (g.from && !(spot && spot.data.name === g.from)) rows.push({ label: who && g.from === who.data.name ? t.gFrom : t.rFrom, name: tr(g.from, lang), href: who ? link(lang, `npcs/${who.id}`) : g.from === 'Robux shop' ? link(lang, 'shop') : undefined });
+  if (g.from && !(spot && spot.data.name === g.from)) rows.push({ label: who && g.from === who.data.name && g.kind !== 'relic' ? t.gFrom : t.rFrom, name: tr(g.from, lang), href: who ? link(lang, `npcs/${who.id}`) : g.from === 'Robux shop' ? link(lang, 'shop') : undefined });
   if (spot) rows.push({ label: t.gPlace, name: placeName(spot, lang), href: placeLink(spot, lang) });
   if (g.event) rows.push({ label: t.gEvent, name: tr(g.event, lang), href: link(lang, 'events') });
   if (quest) rows.push({ label: t.gQuest, name: tr(quest.data.name, lang), href: link(lang, `quests/${quest.id}`) });

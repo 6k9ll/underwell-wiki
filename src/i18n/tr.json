@@ -307,7 +307,7 @@
   "gMain": "Temel bilgiler",
   "gWhere": "Nerede",
   "gStats": "Sayılar",
-  "gMore": "Daha fazla ayrıntı",
+  "gMore": "Benzerleri",
   "tUnlocks": "Seviye kilitleri",
   "tItems": "Eşya adları",
   "tTexts": "Bölüm metinleri",
@@ -444,5 +444,6 @@
   "fDesc": "Açıklama",
   "fCap": "Hasar sınırı, %",
   "cap": "Hasar sınırı +%{n}",
-  "k-eventlantern": "Etkinlik fenerleri"
+  "k-eventlantern": "Etkinlik fenerleri",
+  "gGet": "Nasıl alınır"
 }

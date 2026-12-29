@@ -307,7 +307,7 @@
   "gMain": "Podstawy",
   "gWhere": "Gdzie to jest",
   "gStats": "Liczby",
-  "gMore": "Więcej szczegółów",
+  "gMore": "Podobne",
   "tUnlocks": "Odblokowania według poziomu",
   "tItems": "Nazwy przedmiotów",
   "tTexts": "Teksty działów",
@@ -444,5 +444,6 @@
   "fDesc": "Opis",
   "fCap": "Limit obrażeń w %",
   "cap": "Limit obrażeń +{n}%",
-  "k-eventlantern": "Latarnie z wydarzeń"
+  "k-eventlantern": "Latarnie z wydarzeń",
+  "gGet": "Jak zdobyć"
 }

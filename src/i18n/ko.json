@@ -307,7 +307,7 @@
   "gMain": "기본 정보",
   "gWhere": "위치",
   "gStats": "수치",
-  "gMore": "자세한 정보",
+  "gMore": "비슷한 것",
   "tUnlocks": "레벨별 해금",
   "tItems": "아이템 이름",
   "tTexts": "섹션 글",
@@ -444,5 +444,6 @@
   "fDesc": "설명",
   "fCap": "피해 상한(%)",
   "cap": "피해 상한 +{n}%",
-  "k-eventlantern": "이벤트 랜턴"
+  "k-eventlantern": "이벤트 랜턴",
+  "gGet": "얻는 방법"
 }

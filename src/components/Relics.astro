@@ -3,7 +3,7 @@
 // public/wiki.js moves the relics in and out of the two slots.
 import { ui, tr, type Lang } from '../i18n/ui';
 import GearTable from './GearTable.astro';
-import { gear, fill } from '../lib/wiki';
+import { gear, gearPath, link, fill } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const list = gear.filter((g) => g.data.kind === 'relic');
@@ -18,7 +18,7 @@ const shot = (g: (typeof list)[number]) => g.data.img ?? '/img/icons/relic-unkno
     <ul>{[0, 1].map((i) => <li style={tone(first[i])} data-slot={first[i]?.id ?? ''}><span class:list={{ none: !first[i]?.data.img }}><img src={first[i] ? shot(first[i]) : '/img/icons/relic-unknown.webp'} alt="" width="116" height="116" /></span></li>)}</ul>
     <div class="about" aria-live="polite">
       {list.map((g) => <article style={`${tone(g)};order:${first.indexOf(g)}`} data-about={g.id} hidden={!first.includes(g)}>
-        <h4>{tr(g.data.name, lang)}</h4>
+        <h4><a href={link(lang, gearPath(g))}>{tr(g.data.name, lang)}</a></h4>
         {g.data.note && <p>{tr(g.data.note, lang)}</p>}
         <small>{[g.data.from && fill(t.from, { n: tr(g.data.from, lang) }), g.data.level && fill(t.level, { n: g.data.level })].filter(Boolean).join('. ')}</small>
       </article>)}

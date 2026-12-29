@@ -1,7 +1,7 @@
 ---
-// Everything in gear.yaml. Boxes show their odds, relics a list, and the rest cards with a bar to compare them.
+// A list of gear. Boxes show their odds and the rest are cards with the essentials: each one opens its own page with everything.
 import { ui, tr, type Lang } from '../i18n/ui';
-import { gear, icon, fill, getting } from '../lib/wiki';
+import { gear, gearPath, icon, fill, link } from '../lib/wiki';
 import GearTable from './GearTable.astro';
 import { things, UNKNOWN } from '../lib/things';
 // kind can also be "from:<name>": relics that come from someone.
@@ -12,36 +12,30 @@ const list = gear.filter((g) => (!by || g.data.from === by) && (kind.startsWith(
 const top = Math.max(...list.map((g) => g.data.carry ?? g.data.damage ?? 0));
 const main = (g: (typeof list)[number]['data']) => (g.carry ? fill(t.carries, { n: g.carry }) : g.damage ? fill(t.damage, { n: g.damage }) : '');
 const { of } = things(), shot = (g: (typeof list)[number]['data']) => g.img ?? of(g.name);
-const START = 'The one you start with';
 const box = kind.endsWith('box');
 ---
 <div data-as="grid">
 {box ? (
   <ul class="odds">
-    {list.map(({ data: g }) => (
+    {list.map(({ id, data: g }) => (
       <li class={`q-${g.rarity}`}>
         <img class:list={{ none: shot(g) === UNKNOWN }} src={shot(g)} alt="" width="48" height="48" loading="lazy" />
-        <b>{g.name}</b><em>{g.chance!.toLocaleString(lang)}%</em>
+        <b><a class="open" href={link(lang, gearPath({ id }))}>{tr(g.name, lang)}</a></b><em>{g.chance!.toLocaleString(lang)}%</em>
         <i style={`--v:${Math.max(0.6, g.chance!)}%`}></i>
-        <span>{t[`q-${g.rarity}`]}</span><span>{g.rarity && <span class="rank">{t[`q-${g.rarity}`]}. </span>}{main(g)}{g.cap && `. ${fill(t.cap, { n: g.cap })}`}{g.extra && <Fragment>. <b class="gold">{fill(t.extra, { n: g.extra })}</b></Fragment>}{g.note && `. ${tr(g.note, lang)}`}{g.about && <q>{tr(g.about, lang)}</q>}</span>
+        <span>{t[`q-${g.rarity}`]}</span><span>{g.rarity && <span class="rank">{t[`q-${g.rarity}`]}. </span>}{main(g)}{g.cap && `. ${fill(t.cap, { n: g.cap })}`}{g.extra && <Fragment>. <b class="gold">{fill(t.extra, { n: g.extra })}</b></Fragment>}{g.note && `. ${tr(g.note, lang)}`}</span>
       </li>
     ))}
   </ul>
 ) : (
   <ul class="gear">
-    {list.map(({ data: g }) => (
+    {list.map(({ id, data: g }) => (
       <li class={`q-${g.rarity}`}>
         <img class:list={{ none: shot(g) === UNKNOWN, cut: shot(g).includes('/cut/') }} src={shot(g)} alt="" loading="lazy" />
-        <b>{g.name}</b>
-        {g.rarity && <em class="rank">{t[`q-${g.rarity}`]}</em>}
-        {main(g) && <Fragment><span>{main(g)}</span><i class="meter" style={`--v:${((g.carry ?? g.damage)! / top) * 100}%`}></i></Fragment>}
-        {g.cap && <span>{fill(t.cap, { n: g.cap })}</span>}
+        <b><a class="open" href={link(lang, gearPath({ id }))}>{tr(g.name, lang)}</a></b>
+        {g.rarity && g.kind !== 'card' && <em class="rank">{t[`q-${g.rarity}`]}</em>}
+        {main(g) ? <Fragment><span>{main(g)}</span><i class="meter" style={`--v:${((g.carry ?? g.damage)! / top) * 100}%`}></i></Fragment> : g.note && <span class="brief">{tr(g.note, lang)}</span>}
         {g.extra && <span class="gold">{fill(t.extra, { n: g.extra })}</span>}
-        {g.note && <span>{tr(g.note, lang)}</span>}
-        {g.about && <q>{tr(g.about, lang)}</q>}
-        {getting(g, lang).filter((r) => !seller || ![t.gFrom, t.gPlace, t.rFrom].includes(r.label)).map((r) => <span class="get"><i>{r.label}</i>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</span>)}
-        {kind === 'card' && <span class="dim">{fill(t.robux, { n: 5 })}</span>}
-        {(kind !== 'card' && !g.quest || g.level) && <small>{!g.price && !g.trade && !g.cost && kind !== 'card' && !g.quest && g.from !== START && <b>{t.gPrice}: ?</b>}{g.price && <Fragment><img src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price.toLocaleString(lang) })}</Fragment>}{g.trade && <b class="trade">{fill(t.tradeCoins, { n: g.trade })}</b>}{g.cost && <b>{tr(g.cost, lang)}</b>}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>}
+        <small>{g.price ? <Fragment><img src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price.toLocaleString(lang) })}</Fragment> : g.trade ? <b class="trade">{fill(t.tradeCoins, { n: g.trade })}</b> : g.cost ? <span>{tr(g.cost, lang)}</span> : g.kind === 'card' ? <span>{fill(t.robux, { n: 5 })}</span> : ''}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>
       </li>
     ))}
   </ul>

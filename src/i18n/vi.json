@@ -307,7 +307,7 @@
   "gMain": "Cơ bản",
   "gWhere": "Ở đâu",
   "gStats": "Con số",
-  "gMore": "Chi tiết khác",
+  "gMore": "Món tương tự",
   "tUnlocks": "Mở khóa theo cấp",
   "tItems": "Tên vật phẩm",
   "tTexts": "Nội dung các mục",
@@ -444,5 +444,6 @@
   "fDesc": "Mô tả",
   "fCap": "Giới hạn sát thương, %",
   "cap": "Giới hạn sát thương +{n}%",
-  "k-eventlantern": "Đèn sự kiện"
+  "k-eventlantern": "Đèn sự kiện",
+  "gGet": "Cách nhận"
 }

@@ -2,9 +2,8 @@
 import type { APIRoute } from 'astro';
 import { getCollection, render } from 'astro:content';
 import { ui, tr, type Lang } from '../../i18n/ui';
-import { langPaths, link, ores, creatures, sections, races, gear, raceIcon, pick, icon, cut, places, placeName, placeLink, placeDepth, npcs, face, quests, pays, depthShort, breaks, oreName, term, fill } from '../../lib/wiki';
+import { langPaths, link, ores, creatures, sections, races, gear, gearPath, GEAR_AT, raceIcon, pick, icon, cut, places, placeName, placeLink, placeDepth, npcs, face, quests, pays, depthShort, breaks, oreName, term, fill } from '../../lib/wiki';
 export const getStaticPaths = langPaths;
-const where = { pack: 'backpacks', schematic: 'pickaxes', drill: 'drill', pickbox: 'shop', packbox: 'shop', relic: 'relics', card: 'shop', helmet: 'helmets', outfit: 'outfits', alter: 'helmets', hold: 'pickaxes', item: 'items', shipitem: 'items', eventitem: 'items', consumable: 'items', lantern: 'lanterns', eventlantern: 'lanterns', burlpick: 'pickaxes', eventpick: 'pickaxes', eventpack: 'backpacks' } as const;
 export const GET: APIRoute = async ({ params }) => {
   const lang = params.lang as Lang, t = ui[lang];
   const of = (id: string) => pick(sections.find((s) => s.id === id.split('/')[0])!.data.name, lang);
@@ -22,7 +21,7 @@ export const GET: APIRoute = async ({ params }) => {
     ...creatures.map((c) => [pick(c.data.name, lang), c.data.name, of('creatures'), link(lang, `creatures/${c.id}`), cut(c.id), [c.data.effect && term(c.data.effect, lang), c.data.zones.map((z) => term(z, lang)).join(', ')].filter(Boolean), pick(c.data.about, lang)]),
     ...ores.filter((o) => o.data.kind !== 'unknown').map((o) => [pick(o.data.name, lang), o.data.name, of('ores'), link(lang, `ores/${o.id}`), cut(o.id), [depthShort(o.data.depth), upper(breaks(o.data, lang)), o.data.price && fill(t.coins, { n: o.data.price })].filter(Boolean), '', oreName(o.data, lang)]),
     ...races.map((r) => [r.data.name, r.data.name, of('races'), link(lang, `races/${r.id}`), raceIcon(r), [t[`q-${r.data.rarity}`]], r.data.gives.map((x) => tr(x, lang)).join('. ')]),
-    ...gear.map((g) => [g.data.name, g.data.name, of(where[g.data.kind]), link(lang, where[g.data.kind]), g.data.img ?? icon(where[g.data.kind].split('/')[0]), [g.data.price && fill(t.coins, { n: g.data.price.toLocaleString(lang) }), g.data.level && fill(t.level, { n: g.data.level })].filter(Boolean), g.data.note ? tr(g.data.note, lang) : '']),
+    ...gear.map((g) => [pick(g.data.name, lang), g.data.name, of(GEAR_AT[g.data.kind]), link(lang, gearPath(g)), g.data.img ?? icon(GEAR_AT[g.data.kind]), [g.data.rarity && t[`q-${g.data.rarity}`], g.data.from && tr(g.data.from, lang), g.data.price && fill(t.coins, { n: g.data.price.toLocaleString(lang) }), g.data.level && fill(t.level, { n: g.data.level })].filter(Boolean), g.data.note ? tr(g.data.note, lang) : '']),
     ...codes.map((c) => [c.id, c.id, of('codes'), link(lang, 'codes'), icon('codes'), [pick(c.data.reward, lang)]]),
     ...heads,
   ];

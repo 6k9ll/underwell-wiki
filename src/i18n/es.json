@@ -307,7 +307,7 @@
   "gMain": "Lo básico",
   "gWhere": "Dónde está",
   "gStats": "Números",
-  "gMore": "Más detalles",
+  "gMore": "Otros parecidos",
   "tUnlocks": "Desbloqueos por nivel",
   "tItems": "Nombres de objetos",
   "tTexts": "Textos de sección",
@@ -444,5 +444,6 @@
   "fDesc": "Descripción",
   "fCap": "Límite de daño, en %",
   "cap": "Límite de daño +{n}%",
-  "k-eventlantern": "Linternas de eventos"
+  "k-eventlantern": "Linternas de eventos",
+  "gGet": "Cómo conseguirlo"
 }

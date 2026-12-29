@@ -307,7 +307,7 @@
   "gMain": "Dasar",
   "gWhere": "Lokasinya",
   "gStats": "Angka",
-  "gMore": "Detail lain",
+  "gMore": "Yang serupa",
   "tUnlocks": "Pembuka per level",
   "tItems": "Nama barang",
   "tTexts": "Teks bagian",
@@ -444,5 +444,6 @@
   "fDesc": "Deskripsi",
   "fCap": "Batas kerusakan, dalam %",
   "cap": "Batas kerusakan +{n}%",
-  "k-eventlantern": "Lentera acara"
+  "k-eventlantern": "Lentera acara",
+  "gGet": "Cara mendapatkannya"
 }

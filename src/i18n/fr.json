@@ -307,7 +307,7 @@
   "gMain": "L'essentiel",
   "gWhere": "Où c'est",
   "gStats": "Chiffres",
-  "gMore": "Plus de détails",
+  "gMore": "Dans le même genre",
   "tUnlocks": "Déblocages par niveau",
   "tItems": "Noms d'objets",
   "tTexts": "Textes des sections",
@@ -444,5 +444,6 @@
   "fDesc": "Description",
   "fCap": "Plafond de dégâts, en %",
   "cap": "Plafond de dégâts +{n} %",
-  "k-eventlantern": "Lanternes d'événements"
+  "k-eventlantern": "Lanternes d'événements",
+  "gGet": "Comment l'obtenir"
 }

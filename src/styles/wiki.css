@@ -466,3 +466,11 @@ body:has(.p-faq) #tabs { display: none; } .p-faq h2 { margin: 1.6rem 0 .35rem; f
 @media (max-width: 1240px) { .gear-table .told { min-width: 9rem; } .gear-table th:first-child + .plain { min-width: 8rem; } .gear-table .mat { min-width: 8rem; } .gear-table .nowrap { white-space: normal; } }
 .rank { display: block; font: 600 .8125rem/1.4 var(--body); color: var(--q); } .gear .rank { margin-bottom: .2rem; } .odds span .rank { display: inline; }
 .odds li > span:last-child .rank { color: var(--q); }
+
+/* Cards of gear open their page; the page of one item */
+.gear li, .odds li { position: relative; } .open { color: inherit; text-decoration: none; } .open::after { content: ''; position: absolute; inset: 0; z-index: 1; } .gear li { transition: background-color .15s; } .gear li:has(.open:hover), .gear li:has(.open:focus-visible) { background: #ffffff12; } .gear li:hover > img { filter: brightness(1.15); } .odds li:hover b { text-decoration: underline; text-underline-offset: .2em; } .gear small:empty { display: none; }
+.gear .brief { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.item-pic.full { display: block; } .item-pic.full img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; filter: none; } .item-pic.none img { height: 46%; opacity: .5; image-rendering: pixelated; }
+.told { font-style: italic; color: var(--dim); } .prose .effects { list-style: none; padding: 0; font-size: 1.0625rem; } .prose .effects li { padding: .55rem 0; margin: 0; border-bottom: 1px solid var(--line); } .prose .effects li::before { content: none; } .effects .meter { display: block; margin-top: .4rem; }
+.prose .ways { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; padding: 0; list-style: none; max-width: none; } .prose .ways li { display: flex; align-items: center; gap: .8rem; margin: 0; padding: 0; } .prose .ways li::before { content: none; } .ways .face { --f: 52px; flex: none; } .ways small { display: block; font-size: .8125rem; color: var(--dim); } .mini img.dimmed { padding: 7px; opacity: .5; }
+.box:has([data-as=table]:not([hidden])) { grid-template-columns: 1fr; } .box:has([data-as=table]:not([hidden])) > img { display: none; }

@@ -307,7 +307,7 @@
   "gMain": "基本信息",
   "gWhere": "位置",
   "gStats": "数值",
-  "gMore": "更多细节",
+  "gMore": "同类物品",
   "tUnlocks": "等级解锁",
   "tItems": "物品名称",
   "tTexts": "栏目文字",
@@ -444,5 +444,6 @@
   "fDesc": "描述",
   "fCap": "伤害上限（%）",
   "cap": "伤害上限 +{n}%",
-  "k-eventlantern": "活动提灯"
+  "k-eventlantern": "活动提灯",
+  "gGet": "获取方式"
 }

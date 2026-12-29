@@ -307,7 +307,7 @@
   "gMain": "Basics",
   "gWhere": "Where it is",
   "gStats": "Numbers",
-  "gMore": "More details",
+  "gMore": "Others like this",
   "tUnlocks": "Level unlocks",
   "tItems": "Item names",
   "tTexts": "Section texts",
@@ -444,5 +444,6 @@
   "fDesc": "Description",
   "fCap": "Damage cap, in %",
   "cap": "Damage cap +{n}%",
-  "k-eventlantern": "Event lanterns"
+  "k-eventlantern": "Event lanterns",
+  "gGet": "How to get it"
 }
