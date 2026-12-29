@@ -404,7 +404,7 @@
   "fUse": "Cara kerja kemampuannya",
   "fIcon": "Ikon",
   "fSource": "Asal data",
-  "fNote": "Efek atau catatan",
+  "fNote": "Efek",
   "fPrice": "Harga dalam koin",
   "fTrade": "Harga dalam koin dagang",
   "fCarry": "Daya angkut",
@@ -438,5 +438,9 @@
   "gEvent": "Acara",
   "gQuest": "Misi",
   "gPrice": "Harga",
-  "k-outfit": "Pakaian"
+  "k-outfit": "Pakaian",
+  "fDesc": "Deskripsi",
+  "fCap": "Batas kerusakan, dalam %",
+  "cap": "Batas kerusakan +{n}%",
+  "k-eventlantern": "Lentera acara"
 }

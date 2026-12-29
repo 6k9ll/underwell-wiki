@@ -404,7 +404,7 @@
   "fUse": "Come funziona l'abilità",
   "fIcon": "Icona",
   "fSource": "Da dove vengono i dati",
-  "fNote": "Effetto o nota",
+  "fNote": "Effetto",
   "fPrice": "Prezzo in monete",
   "fTrade": "Prezzo in monete commerciali",
   "fCarry": "Quanto porta",
@@ -438,5 +438,9 @@
   "gEvent": "Evento",
   "gQuest": "Missione",
   "gPrice": "Prezzo",
-  "k-outfit": "Abiti"
+  "k-outfit": "Abiti",
+  "fDesc": "Descrizione",
+  "fCap": "Limite di danno, in %",
+  "cap": "Limite di danno +{n}%",
+  "k-eventlantern": "Lanterne degli eventi"
 }

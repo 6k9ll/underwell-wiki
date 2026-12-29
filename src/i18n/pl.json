@@ -404,7 +404,7 @@
   "fUse": "Jak działa zdolność",
   "fIcon": "Ikona",
   "fSource": "Skąd pochodzą dane",
-  "fNote": "Efekt lub uwaga",
+  "fNote": "Efekt",
   "fPrice": "Cena w monetach",
   "fTrade": "Cena w monetach handlowych",
   "fCarry": "Pojemność",
@@ -438,5 +438,9 @@
   "gEvent": "Wydarzenie",
   "gQuest": "Zadanie",
   "gPrice": "Cena",
-  "k-outfit": "Stroje"
+  "k-outfit": "Stroje",
+  "fDesc": "Opis",
+  "fCap": "Limit obrażeń w %",
+  "cap": "Limit obrażeń +{n}%",
+  "k-eventlantern": "Latarnie z wydarzeń"
 }

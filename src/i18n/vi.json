@@ -404,7 +404,7 @@
   "fUse": "Kỹ năng hoạt động thế nào",
   "fIcon": "Biểu tượng",
   "fSource": "Nguồn dữ liệu",
-  "fNote": "Tác dụng hoặc ghi chú",
+  "fNote": "Hiệu ứng",
   "fPrice": "Giá bằng xu",
   "fTrade": "Giá bằng xu thương mại",
   "fCarry": "Sức chứa",
@@ -438,5 +438,9 @@
   "gEvent": "Sự kiện",
   "gQuest": "Nhiệm vụ",
   "gPrice": "Giá",
-  "k-outfit": "Trang phục"
+  "k-outfit": "Trang phục",
+  "fDesc": "Mô tả",
+  "fCap": "Giới hạn sát thương, %",
+  "cap": "Giới hạn sát thương +{n}%",
+  "k-eventlantern": "Đèn sự kiện"
 }

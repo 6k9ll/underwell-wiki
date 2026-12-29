@@ -404,7 +404,7 @@
   "fUse": "How its ability works",
   "fIcon": "Icon",
   "fSource": "Where the data comes from",
-  "fNote": "Effect or note",
+  "fNote": "Effect",
   "fPrice": "Price in coins",
   "fTrade": "Price in trade coins",
   "fCarry": "How much it carries",
@@ -438,5 +438,9 @@
   "gEvent": "Event",
   "gQuest": "Quest",
   "gPrice": "Price",
-  "k-outfit": "Outfits"
+  "k-outfit": "Outfits",
+  "fDesc": "Description",
+  "fCap": "Damage cap, in %",
+  "cap": "Damage cap +{n}%",
+  "k-eventlantern": "Event lanterns"
 }

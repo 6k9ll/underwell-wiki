@@ -404,7 +404,7 @@
   "fUse": "Fonctionnement de sa capacité",
   "fIcon": "Icône",
   "fSource": "D'où viennent les données",
-  "fNote": "Effet ou note",
+  "fNote": "Effet",
   "fPrice": "Prix en pièces",
   "fTrade": "Prix en pièces de commerce",
   "fCarry": "Capacité",
@@ -438,5 +438,9 @@
   "gEvent": "Événement",
   "gQuest": "Quête",
   "gPrice": "Prix",
-  "k-outfit": "Tenues"
+  "k-outfit": "Tenues",
+  "fDesc": "Description",
+  "fCap": "Plafond de dégâts, en %",
+  "cap": "Plafond de dégâts +{n} %",
+  "k-eventlantern": "Lanternes d'événements"
 }

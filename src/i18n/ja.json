@@ -404,7 +404,7 @@
   "fUse": "能力の仕組み",
   "fIcon": "アイコン",
   "fSource": "データの出どころ",
-  "fNote": "効果またはメモ",
+  "fNote": "効果",
   "fPrice": "コインでの値段",
   "fTrade": "交易コインでの値段",
   "fCarry": "容量",
@@ -438,5 +438,9 @@
   "gEvent": "イベント",
   "gQuest": "クエスト",
   "gPrice": "値段",
-  "k-outfit": "衣装"
+  "k-outfit": "衣装",
+  "fDesc": "説明",
+  "fCap": "ダメージ上限（%）",
+  "cap": "ダメージ上限 +{n}%",
+  "k-eventlantern": "イベントのランタン"
 }

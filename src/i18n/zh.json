@@ -404,7 +404,7 @@
   "fUse": "能力如何运作",
   "fIcon": "图标",
   "fSource": "数据来源",
-  "fNote": "效果或备注",
+  "fNote": "效果",
   "fPrice": "金币价格",
   "fTrade": "贸易币价格",
   "fCarry": "容量",
@@ -438,5 +438,9 @@
   "gEvent": "活动",
   "gQuest": "任务",
   "gPrice": "价格",
-  "k-outfit": "服装"
+  "k-outfit": "服装",
+  "fDesc": "描述",
+  "fCap": "伤害上限（%）",
+  "cap": "伤害上限 +{n}%",
+  "k-eventlantern": "活动提灯"
 }

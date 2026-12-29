@@ -404,7 +404,7 @@
   "fUse": "Yeteneği nasıl çalışır",
   "fIcon": "Simge",
   "fSource": "Veriler nereden geliyor",
-  "fNote": "Etki veya not",
+  "fNote": "Etki",
   "fPrice": "Jeton fiyatı",
   "fTrade": "Ticaret jetonu fiyatı",
   "fCarry": "Ne kadar taşır",
@@ -438,5 +438,9 @@
   "gEvent": "Etkinlik",
   "gQuest": "Görev",
   "gPrice": "Fiyat",
-  "k-outfit": "Kıyafetler"
+  "k-outfit": "Kıyafetler",
+  "fDesc": "Açıklama",
+  "fCap": "Hasar sınırı, %",
+  "cap": "Hasar sınırı +%{n}",
+  "k-eventlantern": "Etkinlik fenerleri"
 }

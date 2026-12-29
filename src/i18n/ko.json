@@ -404,7 +404,7 @@
   "fUse": "능력 작동 방식",
   "fIcon": "아이콘",
   "fSource": "데이터 출처",
-  "fNote": "효과 또는 메모",
+  "fNote": "효과",
   "fPrice": "코인 가격",
   "fTrade": "교역 주화 가격",
   "fCarry": "용량",
@@ -438,5 +438,9 @@
   "gEvent": "이벤트",
   "gQuest": "퀘스트",
   "gPrice": "가격",
-  "k-outfit": "의상"
+  "k-outfit": "의상",
+  "fDesc": "설명",
+  "fCap": "피해 상한(%)",
+  "cap": "피해 상한 +{n}%",
+  "k-eventlantern": "이벤트 랜턴"
 }

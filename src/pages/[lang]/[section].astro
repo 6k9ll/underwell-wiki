@@ -67,6 +67,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
     <Fragment>
       <h2>{t.schematics}</h2><Gear kind="schematic" lang={lang} />
       <h2>{t['k-hold']}</h2><Gear kind="hold" lang={lang} />
+      <GearList kind="pickbox" title={t.pickBox} lang={lang} />
       <GearList kind="burlpick" title={t['k-burlpick']} lang={lang} />
       <GearList kind="eventpick" title={t['k-eventpick']} lang={lang} />
       <h2>{t.headsTable}</h2>
@@ -94,8 +95,8 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
       </table></div>
     </Fragment>
   )}
-  {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /><GearList kind="eventpack" title={t['k-eventpack']} lang={lang} /></Fragment>}
-  {s.id === 'lanterns' && <Fragment><GearList kind="lantern" title={t['k-lantern']} lang={lang} /></Fragment>}
+  {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /><GearList kind="packbox" title={t.packBox} lang={lang} /><GearList kind="eventpack" title={t['k-eventpack']} lang={lang} /></Fragment>}
+  {s.id === 'lanterns' && <Fragment><GearList kind="lantern" title={t['k-lantern']} lang={lang} /><GearList kind="eventlantern" title={t['k-eventlantern']} lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
   {s.id === 'helmets' && <Fragment><h2>{t['k-helmet']}</h2><Gear kind="helmet" lang={lang} /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
   {s.id === 'outfits' && <GearList kind="outfit" title={t['k-outfit']} lang={lang} />}

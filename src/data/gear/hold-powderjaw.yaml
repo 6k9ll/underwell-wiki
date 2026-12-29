@@ -5,7 +5,8 @@ rarity: legendary
 damage: 34
 extra: 2
 trade: 380
-note: After 5 hits, every 3rd hit blasts and weakens ore nearby. loud | packed with something that spoils. the rocks around it give. so does the silence.
+note: "After 5 hits, every third hit blasts and weakens the ore around it. Loud"
+about: "Packed with something that spoils. The rocks around it give. So does the silence."
 img: /img/wiki/sent/powderjaw-2ccd6157bf.webp
 from: Quartermaster
 place: trading-ship

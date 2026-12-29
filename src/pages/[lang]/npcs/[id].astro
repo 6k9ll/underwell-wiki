@@ -19,7 +19,7 @@ const n = npc.data;
 const t = ui[lang];
 const home = places.find((p) => p.id === n.place);
 const levels = (await getCollection('unlocks')).filter((u) => n.levels && u.data.who === n.levels).sort((a, b) => a.data.level - b.data.level);
-const kinds: Record<string, string> = { pack: t.packs, schematic: t.schematics, drill: t.drills, hold: t['k-hold'], helmet: t['k-helmet'], outfit: t['k-outfit'], alter: t['k-alter'], lantern: t['k-lantern'], item: t['k-item'], shipitem: t['k-shipitem'], eventitem: t['k-eventitem'], consumable: t['k-consumable'], burlpick: t['k-burlpick'], eventpick: t['k-eventpick'], eventpack: t['k-eventpack'] };
+const kinds: Record<string, string> = { pack: t.packs, schematic: t.schematics, drill: t.drills, hold: t['k-hold'], helmet: t['k-helmet'], outfit: t['k-outfit'], alter: t['k-alter'], lantern: t['k-lantern'], eventlantern: t['k-eventlantern'], item: t['k-item'], shipitem: t['k-shipitem'], eventitem: t['k-eventitem'], consumable: t['k-consumable'], burlpick: t['k-burlpick'], eventpick: t['k-eventpick'], eventpack: t['k-eventpack'] };
 const spots = standing.filter((x) => x.id === npc.id);
 const homes = spots.map((x) => places.find((p) => p.id === x.data.place)).filter((p) => p !== undefined);
 const jobs = questsOf(npc.id);
