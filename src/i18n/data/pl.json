@@ -258,7 +258,6 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Skupuje rudę i sprzedaje węgiel po 12 monet. Jego ceny zmieniają się co kilka minut.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Sprzedaje relikty, latarnie i gadżety, takie jak drabiny, ognisko i pistolet do tyrolki.",
  "Guides your first descent and gives jobs.": "Prowadzi pierwsze zejście i daje zlecenia.",
- "Keeps the tribute. Found behind Jinglejack's tent.": "Strzeże daniny. Znajdziesz go za namiotem Jinglejacka.",
  "Trades gingerbread men for winter items during the event.": "Podczas wydarzenia wymienia piernikowe ludziki na zimowe przedmioty.",
  "Starts the eye cultists quest above the blood caves.": "Zaczyna zadanie kultystów oka nad krwawymi jaskiniami.",
  "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Kończy zadanie kultystów oka w rejonie robaka z kanionu. Tak jak Blink, Hush znika, jeśli nikt tam nie zostanie.",
@@ -687,5 +686,13 @@
  "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Cumuje w porcie. Quartermaster daje zamówienia i sprzedaje z ładowni za monety handlowe, a tablica na nabrzeżu pokazuje ładunek, zapłatę i czas do odpłynięcia.",
  "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Blink znika, jeśli nikt go nie zajmuje. Podczas zadania kultystów oka niech ktoś z nim zostanie.",
  "This is where you get the nest pearls that Rusk asks for.": "Tu zdobędziesz perły z gniazda, o które prosi Rusk.",
- "Nest pearls come from a block called Broodglass.": "Perły z gniazda pochodzą z bloku o nazwie Broodglass."
+ "Nest pearls come from a block called Broodglass.": "Perły z gniazda pochodzą z bloku o nazwie Broodglass.",
+ "Winged statue": "Skrzydlaty posąg",
+ "A snowy overlook above the sea, behind the circus. A statue with golden wings stands among broken walls, and Arpeax keeps it company.": "Ośnieżony punkt widokowy nad morzem, za cyrkiem. Wśród zburzonych murów stoi posąg o złotych skrzydłach, a towarzyszy mu Arpeax.",
+ "Seen from above: the statue is inside the red square, past the circus tent.": "Widok z góry: posąg jest w czerwonym kwadracie, za namiotem cyrku.",
+ "Keeps the tribute beside the winged statue, behind Jinglejack's tent. Ask about the statue, the ancient miners, other mines or advice for miners.": "Strzeże daniny przy skrzydlatym posągu, za namiotem Jinglejacka. Zapytaj o posąg, dawnych górników, inne kopalnie albo o rady dla górników.",
+ "Who are you, really?": "Kim naprawdę jesteś?",
+ "An old miner who no longer digs and spends the time remembering.": "Stary górnik, który już nie kopie i spędza czas na wspomnieniach.",
+ "A blue cat at a small table with a red cloth. It is outside the town wall, on the ledge over the sea, below the house beside the circus.": "Niebieski kot przy małym stoliku z czerwonym obrusem. Jest za murem miasta, na półce nad morzem, poniżej domu obok cyrku.",
+ "Seen from the sea: the blue Hate is inside the red square.": "Widok od morza: niebieski Hate jest w czerwonym kwadracie."
 }

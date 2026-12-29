@@ -415,5 +415,7 @@
   "fWho": "Who gives it",
   "fWhat": "What it unlocks",
   "wEditList": "Edit its list",
-  "rOne": "Race"
+  "rOne": "Race",
+  "uStop": "Last stop. From here on, you dig.",
+  "uPort": "Only by teleport"
 }

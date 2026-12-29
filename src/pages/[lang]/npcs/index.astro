@@ -9,7 +9,7 @@ const t = ui[lang];
 const all = npcs.map((n) => {
   const quests = questsOf(n.id).length > 0, sells = n.data.sells.length > 0 || n.data.shop;
   const home = places.find((p) => p.id === n.data.place);
-  return { ...n, home, where: home ? placeName(home, lang) : n.data.xyz ? pick(sections.find((s) => s.id === n.data.half)!.data.name, lang) : t.notPlaced, tags: [quests && 'quests', sells && 'sells'].filter(Boolean).join(' '), offers: [quests && t.givesQuests, sells && t.sellsThings].filter(Boolean) as string[] };
+  return { ...n, home, where: home ? placeName(home, lang) : n.data.xyz || n.data.at ? pick(sections.find((s) => s.id === n.data.half)!.data.name, lang) : t.notPlaced, tags: [quests && 'quests', sells && 'sells'].filter(Boolean).join(' '), offers: [quests && t.givesQuests, sells && t.sellsThings].filter(Boolean) as string[] };
 });
 const groups = [[t.town, all.filter((n) => n.data.half === 'sunwell' && !n.data.visitor)], [t.visitor, all.filter((n) => n.data.half === 'sunwell' && n.data.visitor)], [t.cave, all.filter((n) => n.data.half === 'underwell')]] as const;
 const words = (n: (typeof all)[number]) => `${n.data.name} ${n.where}`;

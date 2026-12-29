@@ -258,7 +258,6 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "鉱石を買い、石炭を12コインで売ります。値段は数分ごとに変わります。",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "レリック、ランタン、はしご、たき火、ジップラインガンなどの道具を売ります。",
  "Guides your first descent and gives jobs.": "最初の降下を案内し、仕事をくれます。",
- "Keeps the tribute. Found behind Jinglejack's tent.": "貢ぎ物を守っています。Jinglejackのテントの裏にいます。",
  "Trades gingerbread men for winter items during the event.": "イベント中、ジンジャーブレッドマンを冬のアイテムと交換します。",
  "Starts the eye cultists quest above the blood caves.": "血の洞窟の上で目の教団のクエストを始めます。",
  "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "キャニオンワームのエリアで目の教団のクエストを終えます。Blinkと同じく、誰も残っていないとHushは消えます。",
@@ -687,5 +686,13 @@
  "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "港に停まる船です。Quartermasterが注文を出し、船倉の品を交易コインで売ります。桟橋の掲示板には積み荷、報酬、出航までの時間が表示されます。",
  "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "誰も相手をしていないとBlinkは消えます。目の教団のクエスト中は、誰かがそばに残りましょう。",
  "This is where you get the nest pearls that Rusk asks for.": "Ruskが求める巣の真珠はここで手に入ります。",
- "Nest pearls come from a block called Broodglass.": "巣の真珠はBroodglassというブロックから出ます。"
+ "Nest pearls come from a block called Broodglass.": "巣の真珠はBroodglassというブロックから出ます。",
+ "Winged statue": "翼の像",
+ "A snowy overlook above the sea, behind the circus. A statue with golden wings stands among broken walls, and Arpeax keeps it company.": "サーカスの裏手にある、海を見下ろす雪の高台。崩れた壁の間に金の翼を持つ像が立ち、Arpeaxが寄り添っています。",
+ "Seen from above: the statue is inside the red square, past the circus tent.": "上から見た様子：像はサーカスのテントの先、赤い枠の中にあります。",
+ "Keeps the tribute beside the winged statue, behind Jinglejack's tent. Ask about the statue, the ancient miners, other mines or advice for miners.": "Jinglejackのテントの裏、翼の像のそばで貢ぎ物を守っています。像や昔の鉱夫、ほかの鉱山のこと、鉱夫への助言を聞けます。",
+ "Who are you, really?": "あなたは本当は誰？",
+ "An old miner who no longer digs and spends the time remembering.": "もう掘ることをやめ、思い出とともに過ごす老いた鉱夫です。",
+ "A blue cat at a small table with a red cloth. It is outside the town wall, on the ledge over the sea, below the house beside the circus.": "赤い布をかけた小さなテーブルにいる青い猫。町の壁の外、サーカス横の家の下にある、海に面した岩棚にいます。",
+ "Seen from the sea: the blue Hate is inside the red square.": "海側から見た様子：青いHateは赤い枠の中にいます。"
 }

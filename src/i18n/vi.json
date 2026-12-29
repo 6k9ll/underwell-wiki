@@ -415,5 +415,7 @@
   "fWho": "Ai trao",
   "fWhat": "Mở khóa gì",
   "wEditList": "Sửa danh sách",
-  "rOne": "Tộc"
+  "rOne": "Tộc",
+  "uStop": "Trạm cuối. Từ đây phải tự đào.",
+  "uPort": "Chỉ bằng dịch chuyển"
 }

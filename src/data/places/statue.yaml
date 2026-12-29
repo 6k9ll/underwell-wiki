@@ -1,0 +1,12 @@
+half: sunwell
+order: 7
+name: Winged statue
+at:
+- 44
+- 152
+rough: true
+img: /img/wiki/statue.webp
+text: A snowy overlook above the sea, behind the circus. A statue with golden wings stands among broken walls, and Arpeax keeps it company.
+shots:
+- img: /img/wiki/statue-above.webp
+  text: "Seen from above: the statue is inside the red square, past the circus tent."

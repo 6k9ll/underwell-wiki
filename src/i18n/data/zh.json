@@ -258,7 +258,6 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "收购矿石，以12金币出售煤。他的价格每隔几分钟就变。",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "出售遗物、提灯，以及梯子、营火、滑索枪等道具。",
  "Guides your first descent and gives jobs.": "带你第一次下井，并发布工作。",
- "Keeps the tribute. Found behind Jinglejack's tent.": "看守贡品。就在 Jinglejack 的帐篷后面。",
  "Trades gingerbread men for winter items during the event.": "活动期间用姜饼人兑换冬季物品。",
  "Starts the eye cultists quest above the blood caves.": "在血洞上方开启眼之教团任务。",
  "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "在峡谷蠕虫的区域完成眼之教团任务。和 Blink 一样，如果没人留在那里，Hush 就会离开。",
@@ -687,5 +686,13 @@
  "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "停靠在港口。Quartermaster 发布订单，并用贸易币出售船舱货物；码头的告示板显示货物、报酬和离港倒计时。",
  "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "如果没人拖住 Blink，他就会离开。做眼之教团任务时，请留一个人陪着他。",
  "This is where you get the nest pearls that Rusk asks for.": "Rusk 要的巢穴珍珠就在这里获得。",
- "Nest pearls come from a block called Broodglass.": "巢穴珍珠来自名为 Broodglass 的方块。"
+ "Nest pearls come from a block called Broodglass.": "巢穴珍珠来自名为 Broodglass 的方块。",
+ "Winged statue": "带翼雕像",
+ "A snowy overlook above the sea, behind the circus. A statue with golden wings stands among broken walls, and Arpeax keeps it company.": "马戏团后方、俯瞰大海的雪地平台。一座金翼雕像立在残墙之间，Arpeax 在旁陪伴。",
+ "Seen from above: the statue is inside the red square, past the circus tent.": "俯视图：雕像在红框内，位于马戏团帐篷后面。",
+ "Keeps the tribute beside the winged statue, behind Jinglejack's tent. Ask about the statue, the ancient miners, other mines or advice for miners.": "在 Jinglejack 帐篷后的带翼雕像旁看守贡品。可以向他询问雕像、古代矿工、其他矿井，或请教挖矿建议。",
+ "Who are you, really?": "你到底是谁？",
+ "An old miner who no longer digs and spends the time remembering.": "一位不再挖矿、以回忆度日的老矿工。",
+ "A blue cat at a small table with a red cloth. It is outside the town wall, on the ledge over the sea, below the house beside the circus.": "一只蓝猫坐在铺着红布的小桌旁。它在城墙外、临海的岩台上，位于马戏团旁那栋房子的下方。",
+ "Seen from the sea: the blue Hate is inside the red square.": "从海上看：蓝色的 Hate 在红框内。"
 }

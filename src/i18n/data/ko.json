@@ -258,7 +258,6 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "광석을 사고 석탄을 12코인에 팝니다. 가격은 몇 분마다 바뀝니다.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "유물, 랜턴, 그리고 사다리, 모닥불, 집라인 건 같은 도구를 팝니다.",
  "Guides your first descent and gives jobs.": "첫 하강을 안내하고 일감을 줍니다.",
- "Keeps the tribute. Found behind Jinglejack's tent.": "공물을 지킵니다. Jinglejack의 천막 뒤에 있습니다.",
  "Trades gingerbread men for winter items during the event.": "이벤트 동안 진저브레드맨을 겨울 아이템으로 바꿔 줍니다.",
  "Starts the eye cultists quest above the blood caves.": "피의 동굴 위에서 눈의 교단 퀘스트를 시작합니다.",
  "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "협곡 벌레 구역에서 눈의 교단 퀘스트를 끝냅니다. Blink처럼 Hush도 아무도 남아 있지 않으면 사라집니다.",
@@ -687,5 +686,13 @@
  "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "항구에 정박합니다. Quartermaster가 주문을 내고 화물칸 물건을 교역 주화로 팝니다. 부두의 게시판에는 실린 화물과 보상, 출항까지 남은 시간이 나옵니다.",
  "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "아무도 붙잡아 두지 않으면 Blink는 사라집니다. 눈의 교단 퀘스트 중에는 누군가 곁에 남아 있으세요.",
  "This is where you get the nest pearls that Rusk asks for.": "Rusk가 부탁하는 둥지 진주를 여기서 얻습니다.",
- "Nest pearls come from a block called Broodglass.": "둥지 진주는 Broodglass라는 블록에서 나옵니다."
+ "Nest pearls come from a block called Broodglass.": "둥지 진주는 Broodglass라는 블록에서 나옵니다.",
+ "Winged statue": "날개 달린 석상",
+ "A snowy overlook above the sea, behind the circus. A statue with golden wings stands among broken walls, and Arpeax keeps it company.": "서커스 뒤편, 바다가 내려다보이는 눈 덮인 전망대입니다. 무너진 벽 사이에 금빛 날개 석상이 서 있고 Arpeax가 곁을 지킵니다.",
+ "Seen from above: the statue is inside the red square, past the circus tent.": "위에서 본 모습: 석상은 서커스 천막 너머 빨간 네모 안에 있습니다.",
+ "Keeps the tribute beside the winged statue, behind Jinglejack's tent. Ask about the statue, the ancient miners, other mines or advice for miners.": "Jinglejack의 천막 뒤, 날개 달린 석상 옆에서 공물을 지킵니다. 석상, 옛 광부들, 다른 광산에 대해 묻거나 조언을 구하세요.",
+ "Who are you, really?": "당신은 정말 누구인가요?",
+ "An old miner who no longer digs and spends the time remembering.": "이제는 땅을 파지 않고 추억하며 지내는 늙은 광부입니다.",
+ "A blue cat at a small table with a red cloth. It is outside the town wall, on the ledge over the sea, below the house beside the circus.": "빨간 천을 깐 작은 탁자에 있는 파란 고양이입니다. 마을 벽 바깥, 서커스 옆 집 아래의 바다 쪽 턱에 있습니다.",
+ "Seen from the sea: the blue Hate is inside the red square.": "바다에서 본 모습: 파란 Hate는 빨간 네모 안에 있습니다."
 }

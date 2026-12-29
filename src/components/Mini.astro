@@ -7,7 +7,7 @@ const half = (place ?? npc)!.data.half;
 const spot = npc ? npcSpot(npc) : placeSpot(place);
 const map = MAPS[half];
 const home = place ?? places.find((p) => p.id === npc!.data.place);
-const own = Boolean(npc?.data.xyz && half === 'sunwell');
+const own = Boolean(half === 'sunwell' && (npc?.data.xyz || (npc?.data.at && !npc.data.place)));
 const rough = own ? npc!.data.rough : home?.data.rough;
 const [px, py] = spot ?? [50, 50];
 // Keep the drawing's edges out of the frame: the pin moves instead.

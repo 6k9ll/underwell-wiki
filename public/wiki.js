@@ -182,11 +182,17 @@
   /* World map: the elevator goes down with you and the panel names the place you pass */
   let picked = 0;
   const inform = (id) => { all('#panel [data-info]').forEach((a) => (a.hidden = a.dataset.info !== id)); all('[data-pin]').forEach((a) => a.classList.toggle('on', a.dataset.pin === id)); };
+  const STOP = 604, BOTTOM = 812, WAY = [[312, 604], [312, 622], [338, 634], [362, 652], [392, 664], [384, 690], [352, 704], [330, 722], [330, 742], [344, 768], [330, 790], [342, 812]];
   function shaft() {
     const world = $('world'), lift = $('lift'); if (!lift) return;
     const map = world.querySelector('.map').getBoundingClientRect(), max = +world.dataset.depthMax, at = Math.max(0, Math.min(1, (innerHeight * 0.5 - map.top) / map.height));
-    const label = lift.firstElementChild, scale = map.height / max, gloom = $('gloom');
-    ease('lift', Math.min(at * max, 604) * scale, mover(lift, (v) => { lift.style.transform = `translate3d(0,${v}px,0)`; const n = String(-Math.round(v / scale / 5) * 5); if (label.textContent !== n) label.textContent = n; }), 0.14);
+    const label = $('now'), digger = $('digger'), scale = map.height / max, gloom = $('gloom');
+    ease('lift', Math.min(at * max, BOTTOM) * scale, mover(lift, (v) => {
+      // The elevator waits at its last stop; from there a pickaxe follows the way dug to the deep caves.
+      const d = v / scale, digs = d > STOP, i = Math.max(1, WAY.findIndex((p) => p[1] >= d)), [a, b] = [WAY[i - 1], WAY[i]], x = digs ? (a[0] + ((b[0] - a[0]) * (d - a[1])) / (b[1] - a[1]) - WAY[0][0]) * scale : 0;
+      lift.style.transform = `translate3d(0,${Math.min(d, STOP) * scale}px,0)`; digger.hidden = !digs; digger.style.transform = label.style.transform = `translate3d(${x}px,${v}px,0)`;
+      const n = String(-Math.round(d / 5) * 5); if (label.textContent !== n) label.textContent = n;
+    }), 0.14);
     ease('gloom', (at - 0.5) * map.height, mover(gloom, (v) => (gloom.style.transform = `translate3d(0,${v}px,0)`)), 0.14);
     if (map.top > innerHeight || map.bottom < 0) return;
     if (Math.abs(scrollY - picked) > 160) {

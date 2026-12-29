@@ -1,6 +1,9 @@
 order: 11
 name: Arpeax
 half: sunwell
-text: Keeps the tribute. Found behind Jinglejack's tent.
+text: Keeps the tribute beside the winged statue, behind Jinglejack's tent. Ask about the statue, the ancient miners, other mines or advice for miners.
 img: /img/wiki/sent/arpeax-d5148d6816.webp
-place: circus
+place: statue
+talk:
+- ask: Who are you, really?
+  says: An old miner who no longer digs and spends the time remembering.

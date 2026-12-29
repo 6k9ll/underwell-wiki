@@ -1,0 +1,12 @@
+order: 13.5
+name: Hate (blue)
+half: sunwell
+at:
+- -58
+- 166
+rough: true
+img: /img/wiki/hate-blue.webp
+text: A blue cat at a small table with a red cloth. It is outside the town wall, on the ledge over the sea, below the house beside the circus.
+shots:
+- img: /img/wiki/hate-blue-place.webp
+  text: "Seen from the sea: the blue Hate is inside the red square."

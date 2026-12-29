@@ -415,5 +415,7 @@
   "fWho": "Kto to daje",
   "fWhat": "Co odblokowuje",
   "wEditList": "Edytuj listę",
-  "rOne": "Rasa"
+  "rOne": "Rasa",
+  "uStop": "Ostatni przystanek. Dalej trzeba kopać.",
+  "uPort": "Tylko teleportem"
 }

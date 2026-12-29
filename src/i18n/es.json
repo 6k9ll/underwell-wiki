@@ -415,5 +415,7 @@
   "fWho": "Quién lo da",
   "fWhat": "Qué desbloquea",
   "wEditList": "Editar su lista",
-  "rOne": "Raza"
+  "rOne": "Raza",
+  "uStop": "Última parada. Desde aquí, se cava.",
+  "uPort": "Solo por teletransporte"
 }

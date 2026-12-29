@@ -415,5 +415,7 @@
   "fWho": "Wer es gibt",
   "fWhat": "Was es freischaltet",
   "wEditList": "Liste bearbeiten",
-  "rOne": "Volk"
+  "rOne": "Volk",
+  "uStop": "Letzter Halt. Ab hier wird gegraben.",
+  "uPort": "Nur per Teleport"
 }

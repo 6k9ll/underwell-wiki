@@ -415,5 +415,7 @@
   "fWho": "Chi lo dà",
   "fWhat": "Cosa sblocca",
   "wEditList": "Modifica l'elenco",
-  "rOne": "Razza"
+  "rOne": "Razza",
+  "uStop": "Ultima fermata. Da qui in poi si scava.",
+  "uPort": "Solo con il teletrasporto"
 }

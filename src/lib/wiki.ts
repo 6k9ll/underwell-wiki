@@ -115,7 +115,7 @@ export const faceKind = (n: Npc) => (n.data.img?.includes('/cut/') ? 'whole' : n
 
 // The two maps. Pins are placed in % of the drawing.
 export const MAPS = {
-  sunwell: { img: scene('plan'), w: 390, h: 378, spot: ([x, z]: number[]) => [((x + 290) / 390) * 100, ((z + 228) / 378) * 100] },
+  sunwell: { img: scene('plan'), w: 390, h: 446, spot: ([x, z]: number[]) => [((x + 290) / 390) * 100, ((z + 228) / 446) * 100] },
   underwell: { img: scene('underwell'), w: 480, h: 1020, spot: ([x, d]: number[]) => [(x / 480) * 100, (d / 1020) * 100] },
 };
 export const mapIcon = (p: Place) => `/img/icons/map/${existsSync(`public/img/icons/map/${p.id}.webp`) ? p.id : 'spot'}.webp`;

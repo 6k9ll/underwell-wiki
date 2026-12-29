@@ -415,5 +415,7 @@
   "fWho": "Qui le donne",
   "fWhat": "Ce que cela débloque",
   "wEditList": "Modifier sa liste",
-  "rOne": "Race"
+  "rOne": "Race",
+  "uStop": "Dernier arrêt. À partir d'ici, il faut creuser.",
+  "uPort": "Par téléportation seulement"
 }

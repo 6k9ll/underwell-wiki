@@ -415,5 +415,7 @@
   "fWho": "Siapa yang memberi",
   "fWhat": "Yang dibuka",
   "wEditList": "Ubah daftarnya",
-  "rOne": "Ras"
+  "rOne": "Ras",
+  "uStop": "Pemberhentian terakhir. Dari sini, kamu menggali.",
+  "uPort": "Hanya lewat teleportasi"
 }

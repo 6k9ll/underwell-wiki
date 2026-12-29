@@ -12,7 +12,7 @@ const deep = half === 'underwell';
 const places = allPlaces.filter((p) => p.data.half === half);
 const people = standing.filter((n) => n.data.half === half);
 const of = (id: string) => people.filter((n) => n.data.place === id);
-const own = (n: (typeof people)[number]) => half === 'sunwell' && n.data.xyz;
+const own = (n: (typeof people)[number]) => half === 'sunwell' && (n.data.xyz || (n.data.at && !n.data.place));
 const at = ([x, y]: number[]) => `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`;
 const placed = places.filter((p) => p.data.at);
 const lost = [...places.filter((p) => !p.data.at).map((p) => [placeLink(p, lang), placeName(p, lang)]), ...people.filter((n) => !npcSpot(n)).map((n) => [link(lang, `npcs/${n.id}`), n.data.name])];
@@ -38,7 +38,8 @@ const layers = [['places', t.places], ['people', t.people], ...(deep ? [['beasts
    <div class="canvas" id="canvas">
     <img class="px" src={map.img} alt="" width={map.w} height={map.h} />
     {deep && [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map((d) => <span class="mark" style={`top:${(d / map.h) * 100}%`}>{below(d)}</span>)}
-    {deep && <Fragment><div class="gloom" id="gloom" aria-hidden="true"></div><div class="shaft" aria-hidden="true"><i id="lift"><b>0</b></i></div></Fragment>}
+    {deep && <Fragment><div class="gloom" id="gloom" aria-hidden="true"></div><div class="shaft" aria-hidden="true"><i id="lift"></i><i id="digger" hidden></i><b id="now">0</b></div></Fragment>}
+    {deep && <Fragment><p class="sign" style={at(MAPS.underwell.spot([286, 604]))}>{t.uStop}</p><p class="sign gate-sign" style={at(MAPS.underwell.spot([300, 978]))}>{t.uPort}</p></Fragment>}
     {veins.map(({ o, spot }) => <a class="vein" href={link(lang, `ores/${o.id}`)} style={at(spot)}><img src={cut(o.id)} alt={oreName(o.data, lang)} loading="lazy" /></a>)}
     {placed.map((p) => {
       const crew = of(p.id).filter((n) => !own(n));

@@ -415,5 +415,7 @@
   "fWho": "Kim verir",
   "fWhat": "Ne açar",
   "wEditList": "Listesini düzenle",
-  "rOne": "Irk"
+  "rOne": "Irk",
+  "uStop": "Son durak. Buradan sonrası kazılır.",
+  "uPort": "Yalnızca ışınlanarak"
 }

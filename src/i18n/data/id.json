@@ -258,7 +258,6 @@
  "Buys ore and sells coal for 12 coins. His prices change every few minutes.": "Membeli bijih dan menjual batu bara seharga 12 koin. Harganya berubah tiap beberapa menit.",
  "Sells relics, lanterns and gadgets such as ladders, a campfire and a zipline gun.": "Menjual relik, lentera, dan alat seperti tangga, api unggun, dan pistol zipline.",
  "Guides your first descent and gives jobs.": "Memandu penurunan pertamamu dan memberi pekerjaan.",
- "Keeps the tribute. Found behind Jinglejack's tent.": "Menjaga upeti. Berada di belakang tenda Jinglejack.",
  "Trades gingerbread men for winter items during the event.": "Menukar manusia jahe dengan barang musim dingin selama acara.",
  "Starts the eye cultists quest above the blood caves.": "Memulai misi pemuja mata di atas gua darah.",
  "Finishes the eye cultists quest in the canyon worm's area. Like Blink, Hush leaves if nobody stays there.": "Menyelesaikan misi pemuja mata di wilayah cacing ngarai. Seperti Blink, Hush pergi jika tidak ada yang tinggal di sana.",
@@ -687,5 +686,13 @@
  "It docks at the Harbour. The Quartermaster gives its orders and sells from the hold for trade coins, and the board on the dock shows the cargo, the pay and the time left to sail.": "Berlabuh di pelabuhan. Quartermaster memberi pesanan dan menjual isi palka dengan koin dagang, sedangkan papan di dermaga menampilkan muatan, bayaran, dan waktu menuju keberangkatan.",
  "Blink leaves if nobody keeps him busy. During the eye cultists quest, have someone stay with him.": "Blink pergi jika tidak ada yang menemaninya. Selama misi pemuja mata, minta seseorang tetap bersamanya.",
  "This is where you get the nest pearls that Rusk asks for.": "Di sinilah kamu mendapatkan mutiara sarang yang diminta Rusk.",
- "Nest pearls come from a block called Broodglass.": "Mutiara sarang berasal dari blok bernama Broodglass."
+ "Nest pearls come from a block called Broodglass.": "Mutiara sarang berasal dari blok bernama Broodglass.",
+ "Winged statue": "Patung bersayap",
+ "A snowy overlook above the sea, behind the circus. A statue with golden wings stands among broken walls, and Arpeax keeps it company.": "Tempat pandang bersalju di atas laut, di belakang sirkus. Patung bersayap emas berdiri di antara tembok runtuh, ditemani Arpeax.",
+ "Seen from above: the statue is inside the red square, past the circus tent.": "Dilihat dari atas: patung ada di dalam kotak merah, melewati tenda sirkus.",
+ "Keeps the tribute beside the winged statue, behind Jinglejack's tent. Ask about the statue, the ancient miners, other mines or advice for miners.": "Menjaga upeti di samping patung bersayap, di belakang tenda Jinglejack. Tanyakan soal patung, penambang kuno, tambang lain, atau saran untuk penambang.",
+ "Who are you, really?": "Siapa kamu sebenarnya?",
+ "An old miner who no longer digs and spends the time remembering.": "Penambang tua yang tak lagi menggali dan mengisi waktu dengan mengenang.",
+ "A blue cat at a small table with a red cloth. It is outside the town wall, on the ledge over the sea, below the house beside the circus.": "Kucing biru di meja kecil bertaplak merah. Letaknya di luar tembok kota, di tepian atas laut, di bawah rumah dekat sirkus.",
+ "Seen from the sea: the blue Hate is inside the red square.": "Dilihat dari laut: Hate biru ada di dalam kotak merah."
 }
