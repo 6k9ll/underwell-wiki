@@ -780,5 +780,20 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux, event items, and special currencies.": "Yeniden doğuşla biter: o kayıtta kalıntılar, Robux ile alınanlar, etkinlik eşyaları ve özel para birimleri dışında neredeyse her şeyi kaybedersin.",
  "Items and gadgets": "Eşyalar ve aletler",
  "The one you start with": "Başlangıçta sahip olduğun fener",
- "Winter event 2026": "2026 kış etkinliği"
+ "Winter event 2026": "2026 kış etkinliği",
+ "2.8× faster, burns 2.3x coal, feeds itself": "2,8× daha hızlı, 2,3× kömür yakar, kendini besler",
+ "The first shape every digger learns to want.": "Her kazıcının istemeyi öğrendiği ilk şekil.",
+ "An old miner on a bench. His quests vary and are neverending.": "Bankta oturan yaşlı bir madenci. Görevleri değişir ve hiç bitmez.",
+ "The explosion from the powderjaw pickaxe attracts the blood worms.": "Powderjaw kazmasının patlaması kan solucanlarını çeker.",
+ "Dig around Y level -300. You will know you're close to the blood caves when you're digging through bloodstone. Then, you will have to find the blood worms' nest in order to find the nest pearls. You can find the nest in the main area of the blood caves, or by listening for the audio cue of blood worms burrowing and slithering around.": "-300 derinliği civarında kaz. Kan taşı kazmaya başladığında kan mağaralarına yaklaştığını anlarsın. Sonra yuva incilerini bulmak için kan solucanlarının yuvasını bul. Yuva, kan mağaralarının ana bölümündedir; solucanların kazma ve sürünme seslerini de takip edebilirsin.",
+ "Note: the blood worms official index name are \"Crystal worms,\" but the community of underwell refers to them as blood worms.": "Not: oyunun dizinindeki adları \"kristal solucan\", ama Underwell topluluğu onlara kan solucanı diyor.",
+ "In order to complete this quest, you have to have cargo in the trading ship before the ship sails. You can do this by completing a different quartermaster quest or by doing any other available quest.": "Bu görevi tamamlamak için ticaret gemisi yola çıkmadan önce içinde yük olmalı. Bunun için Quartermaster'ın başka bir görevini ya da mevcut herhangi bir görevi tamamla.",
+ "Any completed quest adds cargo to the trading ship, even if miniscule.": "Tamamlanan her görev, çok az da olsa ticaret gemisine yük ekler.",
+ "In order to be reborn as the eclipseborn race, you first have to find the eclipse npc that spawns inside of the gloom keep's safe rooms. in order to find the gloom keep, dig down to the valley where the cavern worm is and look for an archway made of stone surrounded by gloomstone. Then, you will find the eclipse npc in any room inside the gloom keep that has a door.": "Eclipseborn olarak yeniden doğmak için önce kasvet kalesinin güvenli odalarında beliren The Eclipsed'i bul. Kaleyi bulmak için kanyon solucanının olduğu vadiye kadar kaz ve gloomstone ile çevrili taş bir kemer ara. Onu kalede kapısı olan odalardan birinde bulursun.",
+ "Note: the safe rooms inside gloom keep can spawn on any floor inside the maze.": "Not: kasvet kalesindeki güvenli odalar labirentin herhangi bir katında belirebilir.",
+ "The eclipse only has a 1/5 chance to spawn in the gloom keep per mine reset. You will know if he spawns if there is a sun and moon mask bordering the underwell sign above the elevator in sunwell.": "The Eclipsed'in her maden sıfırlanışında kasvet kalesinde belirme şansı yalnızca 5'te 1'dir. Sunwell'deki asansörün üstündeki Underwell tabelasının yanlarında güneş ve ay maskesi varsa oradadır.",
+ "Yuma fruit": "Yuma meyvesi",
+ "Restores 30 sanity": "30 akıl sağlığı geri getirir",
+ "Seed orb": "Tohum küresi",
+ "Restores 20 sanity": "20 akıl sağlığı geri getirir"
 }

@@ -780,5 +780,20 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux, event items, and special currencies.": "환생으로 끝납니다. 유물, Robux로 산 것, 이벤트 아이템, 특별 화폐를 빼고 그 저장의 거의 모든 것을 잃습니다.",
  "Items and gadgets": "아이템과 도구",
  "The one you start with": "처음부터 가지고 있는 랜턴",
- "Winter event 2026": "2026 겨울 이벤트"
+ "Winter event 2026": "2026 겨울 이벤트",
+ "2.8× faster, burns 2.3x coal, feeds itself": "2.8배 빠름, 석탄 2.3배 소모, 스스로 연료 보충",
+ "The first shape every digger learns to want.": "모든 채굴꾼이 가장 먼저 갖고 싶어 하는 모양.",
+ "An old miner on a bench. His quests vary and are neverending.": "벤치에 앉은 늙은 광부. 퀘스트가 계속 바뀌고 끝이 없습니다.",
+ "The explosion from the powderjaw pickaxe attracts the blood worms.": "powderjaw 곡괭이의 폭발은 피 벌레를 끌어들입니다.",
+ "Dig around Y level -300. You will know you're close to the blood caves when you're digging through bloodstone. Then, you will have to find the blood worms' nest in order to find the nest pearls. You can find the nest in the main area of the blood caves, or by listening for the audio cue of blood worms burrowing and slithering around.": "깊이 -300 근처를 파세요. 피의 돌을 파기 시작하면 피의 동굴이 가까운 것입니다. 그다음 둥지 진주가 있는 피 벌레의 둥지를 찾으세요. 둥지는 피의 동굴 중심부에 있으며, 벌레가 땅을 파고 기어가는 소리를 따라가도 됩니다.",
+ "Note: the blood worms official index name are \"Crystal worms,\" but the community of underwell refers to them as blood worms.": "참고: 게임 도감의 이름은 \"수정 벌레\"지만, Underwell 커뮤니티에서는 피 벌레라고 부릅니다.",
+ "In order to complete this quest, you have to have cargo in the trading ship before the ship sails. You can do this by completing a different quartermaster quest or by doing any other available quest.": "이 퀘스트를 완료하려면 무역선이 출항하기 전에 화물이 실려 있어야 합니다. Quartermaster의 다른 퀘스트나 받을 수 있는 아무 퀘스트를 완료하면 됩니다.",
+ "Any completed quest adds cargo to the trading ship, even if miniscule.": "퀘스트를 완료할 때마다 아주 적더라도 무역선에 화물이 추가됩니다.",
+ "In order to be reborn as the eclipseborn race, you first have to find the eclipse npc that spawns inside of the gloom keep's safe rooms. in order to find the gloom keep, dig down to the valley where the cavern worm is and look for an archway made of stone surrounded by gloomstone. Then, you will find the eclipse npc in any room inside the gloom keep that has a door.": "Eclipseborn으로 다시 태어나려면 먼저 음침한 요새의 안전한 방에 나타나는 The Eclipsed를 찾아야 합니다. 요새를 찾으려면 협곡 벌레가 있는 계곡까지 파 내려가 gloomstone으로 둘러싸인 돌 아치를 찾으세요. 요새에서 문이 있는 방 중 한 곳에 있습니다.",
+ "Note: the safe rooms inside gloom keep can spawn on any floor inside the maze.": "참고: 음침한 요새의 안전한 방은 미궁의 어느 층에나 나타날 수 있습니다.",
+ "The eclipse only has a 1/5 chance to spawn in the gloom keep per mine reset. You will know if he spawns if there is a sun and moon mask bordering the underwell sign above the elevator in sunwell.": "The Eclipsed는 광산이 초기화될 때마다 5분의 1 확률로만 음침한 요새에 나타납니다. Sunwell 엘리베이터 위 Underwell 간판 양옆에 해와 달 가면이 있으면 그곳에 있습니다.",
+ "Yuma fruit": "유마 열매",
+ "Restores 30 sanity": "정신력 30 회복",
+ "Seed orb": "씨앗 구슬",
+ "Restores 20 sanity": "정신력 20 회복"
 }

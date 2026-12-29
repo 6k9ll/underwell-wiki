@@ -780,5 +780,20 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux, event items, and special currencies.": "以重生结束：除圣物、用 Robux 买的东西、活动物品和特殊货币外，该存档的几乎一切都会失去。",
  "Items and gadgets": "物品与道具",
  "The one you start with": "开局自带的提灯",
- "Winter event 2026": "2026 年冬季活动"
+ "Winter event 2026": "2026 年冬季活动",
+ "2.8× faster, burns 2.3x coal, feeds itself": "速度 2.8 倍，耗煤 2.3 倍，自动添煤",
+ "The first shape every digger learns to want.": "每个挖掘者最先学会渴望的形状。",
+ "An old miner on a bench. His quests vary and are neverending.": "坐在长椅上的老矿工。他的任务各不相同，永远做不完。",
+ "The explosion from the powderjaw pickaxe attracts the blood worms.": "powderjaw 镐的爆炸会引来血蠕虫。",
+ "Dig around Y level -300. You will know you're close to the blood caves when you're digging through bloodstone. Then, you will have to find the blood worms' nest in order to find the nest pearls. You can find the nest in the main area of the blood caves, or by listening for the audio cue of blood worms burrowing and slithering around.": "在深度 -300 附近挖掘。挖到血石时，就说明血洞窟不远了。然后找到血蠕虫的巢穴，巢穴珍珠就在那里。巢穴位于血洞窟的主要区域，也可以循着蠕虫钻地和爬行的声音去找。",
+ "Note: the blood worms official index name are \"Crystal worms,\" but the community of underwell refers to them as blood worms.": "注意：它们在游戏图鉴中的名字是“水晶蠕虫”，但 Underwell 社区称它们为血蠕虫。",
+ "In order to complete this quest, you have to have cargo in the trading ship before the ship sails. You can do this by completing a different quartermaster quest or by doing any other available quest.": "要完成这个任务，贸易船启航前船上必须有货物。完成 Quartermaster 的其他任务或任何可接的任务即可。",
+ "Any completed quest adds cargo to the trading ship, even if miniscule.": "每完成一个任务都会给贸易船增加货物，哪怕只有一点点。",
+ "In order to be reborn as the eclipseborn race, you first have to find the eclipse npc that spawns inside of the gloom keep's safe rooms. in order to find the gloom keep, dig down to the valley where the cavern worm is and look for an archway made of stone surrounded by gloomstone. Then, you will find the eclipse npc in any room inside the gloom keep that has a door.": "要重生为 Eclipseborn，先找到出现在幽暗要塞安全房间里的 The Eclipsed。要找到要塞，就向下挖到峡谷蠕虫所在的山谷，寻找被 gloomstone 环绕的石拱门。他会在要塞中某个有门的房间里。",
+ "Note: the safe rooms inside gloom keep can spawn on any floor inside the maze.": "注意：幽暗要塞的安全房间可能出现在迷宫的任何一层。",
+ "The eclipse only has a 1/5 chance to spawn in the gloom keep per mine reset. You will know if he spawns if there is a sun and moon mask bordering the underwell sign above the elevator in sunwell.": "每次矿井重置后，The Eclipsed 只有五分之一的几率出现在幽暗要塞。如果 Sunwell 电梯上方的 Underwell 招牌两侧挂着太阳和月亮面具，就说明他在那里。",
+ "Yuma fruit": "尤玛果",
+ "Restores 30 sanity": "恢复 30 点理智",
+ "Seed orb": "种子球",
+ "Restores 20 sanity": "恢复 20 点理智"
 }

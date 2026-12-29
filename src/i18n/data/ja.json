@@ -780,5 +780,20 @@
  "It ends in a rebirth: you lose almost everything on that save except relics, items bought with Robux, event items, and special currencies.": "最後は転生です。レリック、Robuxで買ったもの、イベントアイテム、特別な通貨を除き、そのセーブのほぼすべてを失います。",
  "Items and gadgets": "アイテムと道具",
  "The one you start with": "最初に持っているランタン",
- "Winter event 2026": "2026年冬のイベント"
+ "Winter event 2026": "2026年冬のイベント",
+ "2.8× faster, burns 2.3x coal, feeds itself": "2.8倍速い、石炭の消費は2.3倍、自動で補給",
+ "The first shape every digger learns to want.": "掘り手なら誰もが最初に憧れる形。",
+ "An old miner on a bench. His quests vary and are neverending.": "ベンチに座る老鉱夫。クエストは毎回変わり、尽きることがありません。",
+ "The explosion from the powderjaw pickaxe attracts the blood worms.": "powderjawのつるはしの爆発はブラッドワームを引き寄せます。",
+ "Dig around Y level -300. You will know you're close to the blood caves when you're digging through bloodstone. Then, you will have to find the blood worms' nest in order to find the nest pearls. You can find the nest in the main area of the blood caves, or by listening for the audio cue of blood worms burrowing and slithering around.": "深さ-300あたりを掘りましょう。血の石を掘り始めたら、血の洞窟はすぐ近くです。次に、巣の真珠があるブラッドワームの巣を探します。巣は血の洞窟の中心部にあり、ワームが掘ったり這ったりする音を頼りに探すこともできます。",
+ "Note: the blood worms official index name are \"Crystal worms,\" but the community of underwell refers to them as blood worms.": "注：ゲーム内の図鑑での名前は「クリスタルワーム」ですが、Underwellのコミュニティではブラッドワームと呼ばれています。",
+ "In order to complete this quest, you have to have cargo in the trading ship before the ship sails. You can do this by completing a different quartermaster quest or by doing any other available quest.": "このクエストを達成するには、出航前の交易船に積み荷が必要です。Quartermasterの別のクエストか、受けられるほかのクエストを達成しましょう。",
+ "Any completed quest adds cargo to the trading ship, even if miniscule.": "クエストを達成するたびに、わずかでも交易船に積み荷が加わります。",
+ "In order to be reborn as the eclipseborn race, you first have to find the eclipse npc that spawns inside of the gloom keep's safe rooms. in order to find the gloom keep, dig down to the valley where the cavern worm is and look for an archway made of stone surrounded by gloomstone. Then, you will find the eclipse npc in any room inside the gloom keep that has a door.": "Eclipsebornに生まれ変わるには、まず陰鬱の砦の安全な部屋に現れるThe Eclipsedを見つけます。砦へは、キャニオンワームのいる谷まで掘り進み、gloomstoneに囲まれた石のアーチを探してください。砦の中の、扉のある部屋のどれかにいます。",
+ "Note: the safe rooms inside gloom keep can spawn on any floor inside the maze.": "注：陰鬱の砦の安全な部屋は、迷宮のどの階にも現れます。",
+ "The eclipse only has a 1/5 chance to spawn in the gloom keep per mine reset. You will know if he spawns if there is a sun and moon mask bordering the underwell sign above the elevator in sunwell.": "The Eclipsedが陰鬱の砦に現れる確率は、鉱山のリセットごとに5分の1だけです。Sunwellのエレベーターの上にあるUnderwellの看板の両脇に太陽と月の仮面があれば、そこにいます。",
+ "Yuma fruit": "ユマの実",
+ "Restores 30 sanity": "正気度を30回復",
+ "Seed orb": "種の玉",
+ "Restores 20 sanity": "正気度を20回復"
 }
