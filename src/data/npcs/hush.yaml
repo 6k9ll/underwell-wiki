@@ -4,5 +4,5 @@ half: underwell
 place: great-canyon
 players: true
 page: quests
-text: Finishes the eye cultists quest in the canyon worm's area.
+text: Finishes the eye cultists quest in the canyon worm's area. Despawns the same as blink when no player is stalling it.
 img: /img/wiki/sent/hush-a45373953e.webp
