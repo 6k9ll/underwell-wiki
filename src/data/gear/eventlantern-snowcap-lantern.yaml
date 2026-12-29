@@ -1,6 +1,7 @@
 kind: eventlantern
 name: Snowcap lantern
-rarity: mythic
-note: +30% light, coal lasts 43% longer
-about: Earned through opening one of the free presents given during the Christmas event.
+note: +30% light · coal lasts 43% longer
+about: A red storm lamp with a cap of snow that never melts and a sprig of holly for luck. it burns warm, and slowly. (Earned by opening one of the presents during the Christmas event 2026.)
 event: Christmas Event 2026
+img: /img/wiki/sent/snowcap-lantern-2fc8489403.webp
+place: square
