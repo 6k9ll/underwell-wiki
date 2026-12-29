@@ -5,8 +5,9 @@ rarity: legendary
 damage: 32
 extra: 2
 trade: 350
-note: "Every hit gives you 4 health"
+note: "Leech: every hit gives you 4 health"
 about: "It takes a little from everything it bites, and gives it to you."
 img: /img/wiki/sent/bloodwing-1183d2c479.webp
 from: Quartermaster
 place: trading-ship
+cap: 15
