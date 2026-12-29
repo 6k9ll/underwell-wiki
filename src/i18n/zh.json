@@ -445,5 +445,7 @@
   "fCap": "伤害上限（%）",
   "cap": "伤害上限 +{n}%",
   "k-eventlantern": "活动提灯",
-  "gGet": "获取方式"
+  "gGet": "获取方式",
+  "fGinger": "姜饼价格",
+  "ginger": "{n} 个姜饼"
 }

@@ -14,4 +14,7 @@ export const ui = Object.fromEntries(langs.map((l) => [l, { ...en, ...files[`./$
 
 // Text that lives in src/data (notes, names, descriptions): ./data/<lang>.json maps the English text to its translation.
 const dict = import.meta.glob<{ default: Record<string, string> }>('./data/*.json', { eager: true });
-export const tr = (s: string, lang: Lang) => dict[`./data/${lang}.json`]?.default[s] ?? s;
+// A text whose capitals or last full stop change keeps its translation.
+const loose = (s: string) => s.toLowerCase().replace(/[.!]+$/, '');
+const near = Object.fromEntries(langs.map((l) => [l, new Map(Object.entries(dict[`./data/${l}.json`]?.default ?? {}).map(([k, v]) => [loose(k), v]))]));
+export const tr = (s: string, lang: Lang) => dict[`./data/${lang}.json`]?.default[s] ?? near[lang].get(loose(s)) ?? s;

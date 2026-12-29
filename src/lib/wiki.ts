@@ -88,7 +88,7 @@ const paths = new Map<string, string>();
 for (const g of gear) { const p = `${GEAR_AT[g.data.kind]}/${slug(g.data.name)}`; paths.set(g.id, !slug(g.data.name) || [...paths.values()].includes(p) ? `${GEAR_AT[g.data.kind]}/${g.id}` : p); }
 export const gearPath = (g: { id: string }) => paths.get(g.id)!;
 /** What it costs, in words; empty when nobody has written it. */
-export const paid = (g: (typeof gear)[number]['data'], lang: Lang) => { const t = ui[lang]; return g.price ? fill(t.coins, { n: g.price.toLocaleString(lang) }) : g.trade ? fill(t.tradeCoins, { n: g.trade.toLocaleString(lang) }) : g.cost ? tr(g.cost, lang) : g.kind === 'card' ? fill(t.robux, { n: 5 }) : g.kind.endsWith('box') ? fill(t.robux, { n: 50 }) : ''; };
+export const paid = (g: (typeof gear)[number]['data'], lang: Lang) => { const t = ui[lang]; return g.price ? fill(t.coins, { n: g.price.toLocaleString(lang) }) : g.trade ? fill(t.tradeCoins, { n: g.trade.toLocaleString(lang) }) : g.ginger ? fill(t.ginger, { n: g.ginger.toLocaleString(lang) }) : g.cost ? tr(g.cost, lang) : g.kind === 'card' ? fill(t.robux, { n: 5 }) : g.kind.endsWith('box') ? fill(t.robux, { n: 50 }) : ''; };
 export const raceIcon = (r: (typeof races)[number]) => r.data.icon;
 
 export function stats(o: Ore, lang: Lang): [string, string][] {

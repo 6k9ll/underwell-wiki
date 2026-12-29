@@ -445,5 +445,7 @@
   "fCap": "Límite de daño, en %",
   "cap": "Límite de daño +{n}%",
   "k-eventlantern": "Linternas de eventos",
-  "gGet": "Cómo conseguirlo"
+  "gGet": "Cómo conseguirlo",
+  "fGinger": "Precio en jengibre",
+  "ginger": "{n} de jengibre"
 }

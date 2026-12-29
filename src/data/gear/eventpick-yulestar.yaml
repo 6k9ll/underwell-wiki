@@ -5,8 +5,9 @@ from: Father Underwell
 event: Winter event 2026
 img: /img/wiki/sent/yulestar-5b1c2cb3dd.webp
 about: The star off the top of the tree, with the lights still on.
-cost: "160"
+ginger: 160
 damage: 30
 cap: 8
 extra: 2
 place: square
+rarity: legendary

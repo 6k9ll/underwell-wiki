@@ -445,5 +445,7 @@
   "fCap": "Damage cap, in %",
   "cap": "Damage cap +{n}%",
   "k-eventlantern": "Event lanterns",
-  "gGet": "How to get it"
+  "gGet": "How to get it",
+  "fGinger": "Price in gingerbread",
+  "ginger": "{n} gingerbread"
 }

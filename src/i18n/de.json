@@ -445,5 +445,7 @@
   "fCap": "Schadensgrenze in %",
   "cap": "Schadensgrenze +{n} %",
   "k-eventlantern": "Event-Laternen",
-  "gGet": "So bekommst du es"
+  "gGet": "So bekommst du es",
+  "fGinger": "Preis in Lebkuchen",
+  "ginger": "{n} Lebkuchen"
 }

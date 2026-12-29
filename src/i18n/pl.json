@@ -445,5 +445,7 @@
   "fCap": "Limit obrażeń w %",
   "cap": "Limit obrażeń +{n}%",
   "k-eventlantern": "Latarnie z wydarzeń",
-  "gGet": "Jak zdobyć"
+  "gGet": "Jak zdobyć",
+  "fGinger": "Cena w piernikach",
+  "ginger": "{n} pierników"
 }

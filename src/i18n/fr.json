@@ -445,5 +445,7 @@
   "fCap": "Plafond de dégâts, en %",
   "cap": "Plafond de dégâts +{n} %",
   "k-eventlantern": "Lanternes d'événements",
-  "gGet": "Comment l'obtenir"
+  "gGet": "Comment l'obtenir",
+  "fGinger": "Prix en pain d'épices",
+  "ginger": "{n} pains d'épices"
 }

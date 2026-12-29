@@ -445,5 +445,7 @@
   "fCap": "Hasar sınırı, %",
   "cap": "Hasar sınırı +%{n}",
   "k-eventlantern": "Etkinlik fenerleri",
-  "gGet": "Nasıl alınır"
+  "gGet": "Nasıl alınır",
+  "fGinger": "Zencefilli kurabiye fiyatı",
+  "ginger": "{n} zencefilli kurabiye"
 }

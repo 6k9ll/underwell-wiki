@@ -18,7 +18,7 @@ const who = npcs.find((n) => n.data.name === g.from?.replace(/'s quests$/, '')),
 const price = paid(g, lang), rank = g.rarity && g.kind !== 'card' && t[`q-${g.rarity}`], from = at(t.gFrom) ?? at(t.rFrom);
 const does = [g.damage && fill(t.damage, { n: g.damage }), g.carry && fill(t.carries, { n: g.carry }), g.cap && fill(t.cap, { n: g.cap })].filter(Boolean) as string[];
 // A note with several numbers ("+2% carry, +2% stamina") becomes one line for each
-const en = g.note?.split(/, | · /) ?? [], own = g.note ? tr(g.note, lang).split(/, | · |、|，/) : [], apart = en.length > 1 && en.length === own.length && en.every((s) => /\d|·/.test(s) || g.note!.includes(' · '));
+const en = g.note?.split(/, | · /) ?? [], own = g.note ? tr(g.note, lang).split(/, | · |、|，/) : [], apart = en.length > 1 && en.length === own.length && (g.note!.includes(' · ') || en.every((s) => /^[+×\d-]/.test(s)));
 const notes = !g.note ? [] : (apart ? own : [tr(g.note, lang)]).map((s) => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1));
 const same = gear.filter((x) => x.data.kind === g.kind), max = Math.max(...same.map((x) => x.data.carry ?? x.data.damage ?? 0));
 const like = same.filter((x) => x.id !== entry.id).slice(0, 12);

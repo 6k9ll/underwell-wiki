@@ -55,7 +55,7 @@ export const FORMS = {
   ],
   gear: [
     pick('kind', 'type', 'gearKinds', { required: true }), name, pick('rarity', 'rarity', 'rarities'), image('img', 'picture', { square: true, clear: true }), line('note', 'fNote', 200), line('about', 'fDesc', 300),
-    count('level', 'fLevel', 999), count('price', 'fPrice'), count('trade', 'fTrade', 1e7, { when: ['hold', 'outfit', 'helmet', 'shipitem', 'eventitem', 'consumable', 'lantern', 'eventlantern'] }), count('carry', 'fCarry', 1e5, { when: ['pack', 'packbox', 'eventpack'] }),
+    count('level', 'fLevel', 999), count('price', 'fPrice'), count('trade', 'fTrade', 1e7, { when: ['hold', 'outfit', 'helmet', 'shipitem', 'eventitem', 'consumable', 'lantern', 'eventlantern'] }), count('ginger', 'fGinger', 1e6, { when: ['eventpick', 'eventpack', 'eventitem', 'eventlantern', 'outfit', 'helmet', 'lantern', 'relic', 'consumable'] }), count('carry', 'fCarry', 1e5, { when: ['pack', 'packbox', 'eventpack'] }),
     line('cost', 'fCost', 60), count('damage', 'fDamage', 1e5, { when: ['schematic', 'pickbox', 'hold', 'burlpick', 'eventpick'] }), count('cap', 'fCap', 1e5, { dec: true, when: ['schematic', 'pickbox', 'hold', 'burlpick', 'eventpick'] }), count('extra', 'fExtra', 999, { when: ['schematic', 'pickbox', 'hold', 'burlpick', 'eventpick'] }), count('chance', 'fChance', 100, { dec: true, when: ['pickbox', 'packbox'], must: true }),
     // How to get it: who has it, where (the place of that person unless it is another), and the event or quest it belongs to
     line('from', 'gFrom', 60, { hints: 'sources2' }), pick('place', 'gPlace', 'places'), line('event', 'gEvent', 60, { hints: 'events' }), pick('quest', 'gQuest', 'quests'), { key: 'color', kind: 'color', label: 'fColor', group: 'more', when: ['relic'] }, order,

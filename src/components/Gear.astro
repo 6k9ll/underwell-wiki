@@ -35,7 +35,7 @@ const box = kind.endsWith('box');
         {g.rarity && g.kind !== 'card' && <em class="rank">{t[`q-${g.rarity}`]}</em>}
         {main(g) ? <Fragment><span>{main(g)}</span><i class="meter" style={`--v:${((g.carry ?? g.damage)! / top) * 100}%`}></i></Fragment> : g.note && <span class="brief">{tr(g.note, lang)}</span>}
         {g.extra && <span class="gold">{fill(t.extra, { n: g.extra })}</span>}
-        <small>{g.price ? <Fragment><img src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price.toLocaleString(lang) })}</Fragment> : g.trade ? <b class="trade">{fill(t.tradeCoins, { n: g.trade })}</b> : g.cost ? <span>{tr(g.cost, lang)}</span> : g.kind === 'card' ? <span>{fill(t.robux, { n: 5 })}</span> : ''}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>
+        <small>{g.price ? <Fragment><img src={icon('jobs')} alt="" width="16" height="16" />{fill(t.coins, { n: g.price.toLocaleString(lang) })}</Fragment> : g.trade ? <b class="trade">{fill(t.tradeCoins, { n: g.trade })}</b> : g.ginger ? <b class="ginger">{fill(t.ginger, { n: g.ginger })}</b> : g.cost ? <span>{tr(g.cost, lang)}</span> : g.kind === 'card' ? <span>{fill(t.robux, { n: 5 })}</span> : ''}{g.level && <em>{fill(t.level, { n: g.level })}</em>}</small>
       </li>
     ))}
   </ul>

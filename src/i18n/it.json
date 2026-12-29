@@ -445,5 +445,7 @@
   "fCap": "Limite di danno, in %",
   "cap": "Limite di danno +{n}%",
   "k-eventlantern": "Lanterne degli eventi",
-  "gGet": "Come ottenerlo"
+  "gGet": "Come ottenerlo",
+  "fGinger": "Prezzo in pan di zenzero",
+  "ginger": "{n} pan di zenzero"
 }
