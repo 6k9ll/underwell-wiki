@@ -20,6 +20,7 @@ A homeward totem takes you back to Sunwell. A resurrection totem wakes you where
 | 2× lantern fuel, 149 Robux | Every lantern holds twice as much |
 | Third save slot, 79 Robux | One more character |
 | Stall extra slot, 120 Robux | One more slot on your market stall |
+| Starter pack, 72 Robux | 2 resurrection totems, jewel colours, a card background, and 15 minutes of all 4 potion boosts. |
 
 ## Boxes
 A single box costs 50 Robux. If you already own what comes out, you get coins instead.
