@@ -82,7 +82,7 @@ export const overlaps = (a: Ore, b: Ore) => a.depth.from <= (b.depth.to ?? MAX_D
 export const races = (await getCollection('races')).sort((a, b) => a.data.order - b.data.order);
 export const gear = (await getCollection('gear')).sort((a, b) => a.data.order - b.data.order);
 // The section that lists each kind of gear. Every piece has its own page inside it: /helmets/jinglejacks-cap/
-export const GEAR_AT = { pack: 'backpacks', packbox: 'backpacks', eventpack: 'backpacks', schematic: 'pickaxes', hold: 'pickaxes', pickbox: 'pickaxes', burlpick: 'pickaxes', eventpick: 'pickaxes', drill: 'drill', lantern: 'lanterns', eventlantern: 'lanterns', helmet: 'helmets', alter: 'helmets', outfit: 'outfits', item: 'items', shipitem: 'items', eventitem: 'items', consumable: 'items', relic: 'relics', card: 'shop', pass: 'shop' } as const;
+export const GEAR_AT = { pack: 'backpacks', packbox: 'backpacks', eventpack: 'backpacks', schematic: 'pickaxes', hold: 'pickaxes', pickbox: 'pickaxes', burlpick: 'pickaxes', eventpick: 'pickaxes', drill: 'drill', lantern: 'lanterns', eventlantern: 'lanterns', helmet: 'helmets', alter: 'helmets', outfit: 'outfits', item: 'items', shipitem: 'items', eventitem: 'items', consumable: 'items', relic: 'relics', card: 'shop', pass: 'shop', potion: 'shop' } as const;
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const paths = new Map<string, string>();
 for (const g of gear) { const p = `${GEAR_AT[g.data.kind]}/${slug(g.data.name)}`; paths.set(g.id, !slug(g.data.name) || [...paths.values()].includes(p) ? `${GEAR_AT[g.data.kind]}/${g.id}` : p); }

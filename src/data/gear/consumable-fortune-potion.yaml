@@ -1,5 +1,5 @@
 order: 4
-kind: consumable
+kind: potion
 name: Fortune potion
 note: '+25% coins'
 from: Robux shop

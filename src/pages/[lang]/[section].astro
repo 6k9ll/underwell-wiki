@@ -58,7 +58,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'credits' && <p class="motto">{credits[2]}</p>}
   {s.id === 'fanart' && Content && <FanArt lang={lang}><div class="prose"><Content /></div></FanArt>}
   {s.id === 'relics' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><GearView lang={lang} /><GearList kind="relic" title={pick(s.data.name, lang)} lang={lang} events /></Fragment>}
-  {s.id === 'shop' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><GearView lang={lang} /><GearList kind="pass" title={t['k-pass']} lang={lang} /><GearList kind="consumable" by="Robux shop" title={t['k-consumable']} lang={lang} /></Fragment>}
+  {s.id === 'shop' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><GearView lang={lang} /><GearList kind="pass" title={t['k-pass']} lang={lang} /><GearList kind="potion" title={t['k-potion']} lang={lang} /></Fragment>}
   {Content && !['races', 'credits', 'fanart'].includes(s.id) && <div class={`prose p-${s.id}`}><Content /></div>}
   {s.id === 'relics' && <Relics lang={lang} />}
   {s.id === 'events' && <EventGear lang={lang} />}
@@ -110,7 +110,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'helmets' && <Fragment><GearList kind="helmet" title={t['k-helmet']} lang={lang} events /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
   {s.id === 'outfits' && <GearList kind="outfit" title={t['k-outfit']} lang={lang} events />}
   {s.id === 'money' && <Currencies lang={lang} />}
-  {s.id === 'items' && (['item', 'shipitem', 'consumable', 'eventitem'] as const).map((k) => <GearList kind={k} title={k === 'eventitem' ? events : t[`k-${k}`]} lang={lang} />)}
+  {s.id === 'items' && (['item', 'shipitem', 'consumable', 'potion', 'eventitem'] as const).map((k) => <GearList kind={k} title={k === 'eventitem' ? events : t[`k-${k}`]} lang={lang} />)}
   {s.id === 'sanity' && <Dangers lang={lang} />}
   {s.id === 'shop' && (
     <Fragment>

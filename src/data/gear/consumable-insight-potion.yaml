@@ -1,5 +1,5 @@
 order: 3
-kind: consumable
+kind: potion
 name: Insight potion
 note: '+50% XP'
 from: Robux shop
