@@ -1,0 +1,6 @@
+order: 4
+kind: pass
+name: Stall extra slot
+note: One more slot on your market stall
+robux: 120
+from: Robux shop

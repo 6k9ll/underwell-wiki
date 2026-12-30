@@ -954,5 +954,20 @@
  "On your back now from the backpack box. legendary.": "배낭 상자에서 나와 이제 당신의 등에. 전설.",
  "On your back now from the backpack box. epic.": "배낭 상자에서 나와 이제 당신의 등에. 영웅.",
  "On your back now from the backpack box. rare.": "배낭 상자에서 나와 이제 당신의 등에. 희귀.",
- "Gingerbread is lost when the event ends, so spend it before then.": "진저브레드는 이벤트가 끝나면 사라지니 그 전에 쓰세요."
+ "Gingerbread is lost when the event ends, so spend it before then.": "진저브레드는 이벤트가 끝나면 사라지니 그 전에 쓰세요.",
+ "Your miner's helmet, rebuilt: a wider lamp, a cable, a pouch, and it still needs paint.": "다시 만든 광부의 헬멧. 더 넓은 램프, 케이블, 주머니가 달렸고 아직 칠이 덜 됐습니다.",
+ "A padded cap with thick glass goggles. The dark is a little easier to read through them.": "두꺼운 유리 고글이 달린 솜 모자. 이걸 쓰면 어둠이 조금 더 잘 읽힙니다.",
+ "A visored iron helm with a cold lamp. harder swings, and it takes a knock for you.": "차가운 램프가 달린 면갑 철투구. 더 세게 휘두르고, 충격도 한 번 대신 받아 줍니다.",
+ "The jester's own bells. a little of everything, and the darkness laughs back a little less.": "광대 본인의 방울. 모든 것이 조금씩, 그리고 어둠이 조금 덜 비웃습니다.",
+ "The helmet you wore when you climbed down": "내려올 때 쓰고 있던 헬멧",
+ "A dark felt brim that has seen a lot of rock. its owner swung a little harder.": "수많은 바위를 본 어두운 펠트 챙. 주인은 조금 더 세게 휘둘렀습니다.",
+ "A different light, nothing more": "다른 빛, 그뿐",
+ "A steel shell with a red band and two lamps on the brow. nothing more than a different light.": "붉은 띠와 이마에 램프 두 개가 달린 강철 껍데기. 다른 빛일 뿐 그 이상은 아닙니다.",
+ "+1% speed": "속도 +1%",
+ "A wide woven hat with a lamp tied to the front. Light on the head, light on the feet.": "앞에 램프를 묶은 넓은 짚모자. 머리도 가볍고 발도 가볍습니다.",
+ "+8% light": "빛 +8%",
+ "+3% mining damage · +3% health": "채굴 피해 +3% · 체력 +3%",
+ "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "채굴 피해 +2% · 적재량 +2% · 지구력 +2% · 정신력 감소 2% 느려짐",
+ "Miner's helmet, 6 iron ingot, 4 copper ingot": "광부의 헬멧, 6 철 주괴, 4 구리 주괴",
+ "Starter pack": "스타터 팩"
 }

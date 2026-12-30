@@ -13,7 +13,7 @@ export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
 // What the workshop (/contribute/edit/) opens for each page: the entry, the text of a section or, when it has no text, its list.
 const ENTRIES: Record<string, string> = { fanart: 'arts', quests: 'quests', npcs: 'npcs', sunwell: 'places', underwell: 'places', creatures: 'creatures', ores: 'ores', races: 'races' };
-const LISTED: Record<string, [string, string?]> = { fanart: ['arts'], quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], helmets: ['gear', 'helmet'], outfits: ['gear', 'outfit'], items: ['gear', 'item'], lanterns: ['gear', 'lantern'], shop: ['gear'] };
+const LISTED: Record<string, [string, string?]> = { fanart: ['arts'], quests: ['quests'], npcs: ['npcs'], sunwell: ['places', 'sunwell'], underwell: ['places', 'underwell'], creatures: ['creatures'], ores: ['ores'], races: ['races'], codes: ['codes'], jobs: ['unlocks'], backpacks: ['gear', 'pack'], drill: ['gear', 'drill'], pickaxes: ['gear', 'schematic'], relics: ['gear', 'relic'], helmets: ['gear', 'helmet'], outfits: ['gear', 'outfit'], items: ['gear', 'item'], lanterns: ['gear', 'lantern'], shop: ['gear', 'pass'] };
 export const editor = (lang: Lang, type: string, more = '') => `/${lang}/contribute/edit/?type=${type}${more}`;
 /** Address of the form of a page, or undefined when it cannot be changed (credits, contribute). */
 export const editOf = (path: string, lang: Lang) => {
@@ -82,7 +82,7 @@ export const overlaps = (a: Ore, b: Ore) => a.depth.from <= (b.depth.to ?? MAX_D
 export const races = (await getCollection('races')).sort((a, b) => a.data.order - b.data.order);
 export const gear = (await getCollection('gear')).sort((a, b) => a.data.order - b.data.order);
 // The section that lists each kind of gear. Every piece has its own page inside it: /helmets/jinglejacks-cap/
-export const GEAR_AT = { pack: 'backpacks', packbox: 'backpacks', eventpack: 'backpacks', schematic: 'pickaxes', hold: 'pickaxes', pickbox: 'pickaxes', burlpick: 'pickaxes', eventpick: 'pickaxes', drill: 'drill', lantern: 'lanterns', eventlantern: 'lanterns', helmet: 'helmets', alter: 'helmets', outfit: 'outfits', item: 'items', shipitem: 'items', eventitem: 'items', consumable: 'items', relic: 'relics', card: 'shop' } as const;
+export const GEAR_AT = { pack: 'backpacks', packbox: 'backpacks', eventpack: 'backpacks', schematic: 'pickaxes', hold: 'pickaxes', pickbox: 'pickaxes', burlpick: 'pickaxes', eventpick: 'pickaxes', drill: 'drill', lantern: 'lanterns', eventlantern: 'lanterns', helmet: 'helmets', alter: 'helmets', outfit: 'outfits', item: 'items', shipitem: 'items', eventitem: 'items', consumable: 'items', relic: 'relics', card: 'shop', pass: 'shop' } as const;
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const paths = new Map<string, string>();
 for (const g of gear) { const p = `${GEAR_AT[g.data.kind]}/${slug(g.data.name)}`; paths.set(g.id, !slug(g.data.name) || [...paths.values()].includes(p) ? `${GEAR_AT[g.data.kind]}/${g.id}` : p); }
@@ -90,7 +90,7 @@ export const gearPath = (g: { id: string }) => paths.get(g.id)!;
 /** Its currency when it has a picture: coins, trade coins or gingerbread. */
 export const moneyOf = (g: { price?: number; trade?: number; ginger?: number }) => (g.price ? 'coins' : g.trade ? 'trade' : g.ginger ? 'ginger' : undefined);
 /** What it costs, in words; empty when nobody has written it. */
-export const paid = (g: (typeof gear)[number]['data'], lang: Lang) => { const t = ui[lang]; return g.price ? fill(t.coins, { n: g.price.toLocaleString(lang) }) : g.trade ? fill(t.tradeCoins, { n: g.trade.toLocaleString(lang) }) : g.ginger ? fill(t.ginger, { n: g.ginger.toLocaleString(lang) }) : g.cost ? tr(g.cost, lang) : g.kind === 'card' ? fill(t.robux, { n: 5 }) : g.kind.endsWith('box') ? fill(t.robux, { n: 50 }) : ''; };
+export const paid = (g: (typeof gear)[number]['data'], lang: Lang) => { const t = ui[lang]; return g.price ? fill(t.coins, { n: g.price.toLocaleString(lang) }) : g.trade ? fill(t.tradeCoins, { n: g.trade.toLocaleString(lang) }) : g.ginger ? fill(t.ginger, { n: g.ginger.toLocaleString(lang) }) : g.robux ? fill(t.robux, { n: g.robux.toLocaleString(lang) }) : g.cost ? tr(g.cost, lang) : g.kind === 'card' ? fill(t.robux, { n: 5 }) : g.kind.endsWith('box') ? fill(t.robux, { n: 50 }) : ''; };
 // Newest first
 export const arts = (await getCollection('arts')).sort((a, b) => Number(b.data.date ?? 0) - Number(a.data.date ?? 0));
 export const raceIcon = (r: (typeof races)[number]) => r.data.icon;

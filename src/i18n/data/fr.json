@@ -954,5 +954,20 @@
  "On your back now from the backpack box. legendary.": "Désormais sur votre dos, du coffre de sacs. Légendaire.",
  "On your back now from the backpack box. epic.": "Désormais sur votre dos, du coffre de sacs. Épique.",
  "On your back now from the backpack box. rare.": "Désormais sur votre dos, du coffre de sacs. Rare.",
- "Gingerbread is lost when the event ends, so spend it before then.": "Le pain d'épices est perdu à la fin de l'événement, alors dépensez-le avant."
+ "Gingerbread is lost when the event ends, so spend it before then.": "Le pain d'épices est perdu à la fin de l'événement, alors dépensez-le avant.",
+ "Your miner's helmet, rebuilt: a wider lamp, a cable, a pouch, and it still needs paint.": "Votre casque de mineur, refait : une lampe plus large, un câble, une poche, et il manque encore la peinture.",
+ "A padded cap with thick glass goggles. The dark is a little easier to read through them.": "Un bonnet rembourré avec d'épaisses lunettes de verre. L'obscurité se lit un peu mieux au travers.",
+ "A visored iron helm with a cold lamp. harder swings, and it takes a knock for you.": "Un heaume de fer à visière avec une lampe froide. Des coups plus forts, et il en encaisse un pour vous.",
+ "The jester's own bells. a little of everything, and the darkness laughs back a little less.": "Les grelots du bouffon lui-même. Un peu de tout, et l'obscurité vous rit un peu moins au nez.",
+ "The helmet you wore when you climbed down": "Le casque que vous portiez en descendant",
+ "A dark felt brim that has seen a lot of rock. its owner swung a little harder.": "Un bord de feutre sombre qui a vu beaucoup de roche. Son propriétaire frappait un peu plus fort.",
+ "A different light, nothing more": "Une lumière différente, rien de plus",
+ "A steel shell with a red band and two lamps on the brow. nothing more than a different light.": "Une coque d'acier avec une bande rouge et deux lampes sur le front. Rien de plus qu'une lumière différente.",
+ "+1% speed": "+1% de vitesse",
+ "A wide woven hat with a lamp tied to the front. Light on the head, light on the feet.": "Un large chapeau tressé avec une lampe attachée devant. Léger sur la tête, léger aux pieds.",
+ "+8% light": "+8% de lumière",
+ "+3% mining damage · +3% health": "+3% de dégâts de minage · +3% de vie",
+ "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+2% de dégâts de minage · +2% de charge · +2% d'endurance · perte de raison 2% plus lente",
+ "Miner's helmet, 6 iron ingot, 4 copper ingot": "Casque de mineur, 6 Lingot de fer, 4 Lingot de cuivre",
+ "Starter pack": "Pack de départ"
 }

@@ -1,15 +1,16 @@
 ---
 // A heading, the gear of one kind and the way to add to it. It also shows while the list is empty, so people can fill it.
+// by: only what this seller has.
 // events: what comes from the circus and from other events goes in two lists of its own, by the "Event" of each piece.
 import Gear from './Gear.astro';
 import { ui, tr, type Lang } from '../i18n/ui';
 import { gear, editor, inEvent, sections, pick, type When } from '../lib/wiki';
-const { kind, title, lang, events } = Astro.props as { kind: string; title: string; lang: Lang; events?: boolean };
+const { kind, title, lang, events, by } = Astro.props as { kind: string; title: string; lang: Lang; events?: boolean; by?: string };
 const t = ui[lang], href = editor(lang, 'gear', `&view=table&kind=${kind}`);
 const lists: [string, When | undefined][] = events ? [[title, 'always'], [tr('Circus', lang), 'circus'], [pick(sections.find((s) => s.id === 'events')!.data.name, lang), 'events']] : [[title, undefined]];
 ---
 {lists.map(([name, when]) => <Fragment>
   <h2>{name}</h2>
-  {gear.some((g) => g.data.kind === kind && inEvent(g.data, when)) ? <Gear kind={kind} when={when} lang={lang} /> : <p class="dim">{t.eNoSteps}</p>}
+  {gear.some((g) => g.data.kind === kind && inEvent(g.data, when)) ? <Gear kind={kind} by={by} when={when} lang={lang} /> : <p class="dim">{t.eNoSteps}</p>}
 </Fragment>)}
 <p class="grow"><a class="btn quiet" href={href}>{t.wEditList}</a></p>

@@ -954,5 +954,20 @@
  "On your back now from the backpack box. legendary.": "Artık sırtında, sırt çantası kutusundan. Efsanevi.",
  "On your back now from the backpack box. epic.": "Artık sırtında, sırt çantası kutusundan. Destansı.",
  "On your back now from the backpack box. rare.": "Artık sırtında, sırt çantası kutusundan. Nadir.",
- "Gingerbread is lost when the event ends, so spend it before then.": "Etkinlik bitince zencefilli kurabiyeler kaybolur, o yüzden önceden harca."
+ "Gingerbread is lost when the event ends, so spend it before then.": "Etkinlik bitince zencefilli kurabiyeler kaybolur, o yüzden önceden harca.",
+ "Your miner's helmet, rebuilt: a wider lamp, a cable, a pouch, and it still needs paint.": "Madenci kaskın yeniden yapıldı: daha geniş bir lamba, bir kablo, bir kese ve hâlâ boyası eksik.",
+ "A padded cap with thick glass goggles. The dark is a little easier to read through them.": "Kalın camlı gözlükleri olan dolgulu bir başlık. Karanlığı bunlarla okumak biraz daha kolay.",
+ "A visored iron helm with a cold lamp. harder swings, and it takes a knock for you.": "Soğuk lambalı, siperlikli demir bir miğfer. Daha sert vuruşlar, üstelik senin yerine bir darbe yer.",
+ "The jester's own bells. a little of everything, and the darkness laughs back a little less.": "Soytarının kendi çanları. Her şeyden biraz, ve karanlık sana biraz daha az güler.",
+ "The helmet you wore when you climbed down": "Aşağı inerken taktığın kask",
+ "A dark felt brim that has seen a lot of rock. its owner swung a little harder.": "Çok kaya görmüş koyu keçe bir siper. Sahibi biraz daha sert vururdu.",
+ "A different light, nothing more": "Farklı bir ışık, hepsi bu",
+ "A steel shell with a red band and two lamps on the brow. nothing more than a different light.": "Kırmızı bantlı, alnında iki lamba olan çelik bir kabuk. Farklı bir ışıktan fazlası değil.",
+ "+1% speed": "+%1 hız",
+ "A wide woven hat with a lamp tied to the front. Light on the head, light on the feet.": "Önüne lamba bağlanmış geniş hasır bir şapka. Başta hafif, ayakta hafif.",
+ "+8% light": "+%8 ışık",
+ "+3% mining damage · +3% health": "+%3 kazı hasarı · +%3 can",
+ "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+%2 kazı hasarı · +%2 taşıma · +%2 dayanıklılık · akıl sağlığı %2 daha yavaş düşer",
+ "Miner's helmet, 6 iron ingot, 4 copper ingot": "Madenci kaskı, 6 Demir külçesi, 4 Bakır külçesi",
+ "Starter pack": "Başlangıç paketi"
 }

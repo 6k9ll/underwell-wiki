@@ -954,5 +954,20 @@
  "On your back now from the backpack box. legendary.": "Теперь у вас на спине, из ящика с рюкзаками. Легендарная.",
  "On your back now from the backpack box. epic.": "Теперь у вас на спине, из ящика с рюкзаками. Эпическая.",
  "On your back now from the backpack box. rare.": "Теперь у вас на спине, из ящика с рюкзаками. Редкая.",
- "Gingerbread is lost when the event ends, so spend it before then.": "Пряники пропадут, когда событие закончится, поэтому потратьте их заранее."
+ "Gingerbread is lost when the event ends, so spend it before then.": "Пряники пропадут, когда событие закончится, поэтому потратьте их заранее.",
+ "Your miner's helmet, rebuilt: a wider lamp, a cable, a pouch, and it still needs paint.": "Ваш шлем шахтёра, собранный заново: лампа шире, кабель, подсумок, и краски всё ещё не хватает.",
+ "A padded cap with thick glass goggles. The dark is a little easier to read through them.": "Мягкая шапка с очками из толстого стекла. Сквозь них темнота читается чуть легче.",
+ "A visored iron helm with a cold lamp. harder swings, and it takes a knock for you.": "Железный шлем с забралом и холодной лампой. Удары сильнее, и один удар он примет за вас.",
+ "The jester's own bells. a little of everything, and the darkness laughs back a little less.": "Бубенцы самого шута. Всего понемногу, и темнота смеётся в ответ чуть меньше.",
+ "The helmet you wore when you climbed down": "Шлем, в котором вы спустились вниз",
+ "A dark felt brim that has seen a lot of rock. its owner swung a little harder.": "Тёмные фетровые поля, повидавшие немало камня. Их хозяин бил чуть сильнее.",
+ "A different light, nothing more": "Другой свет, не более",
+ "A steel shell with a red band and two lamps on the brow. nothing more than a different light.": "Стальной корпус с красной полосой и двумя лампами на лбу. Не более чем другой свет.",
+ "+1% speed": "+1% скорости",
+ "A wide woven hat with a lamp tied to the front. Light on the head, light on the feet.": "Широкая плетёная шляпа с лампой спереди. Легка на голове, легка на ногах.",
+ "+8% light": "+8% света",
+ "+3% mining damage · +3% health": "+3% урона добычи · +3% здоровья",
+ "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+2% урона добычи · +2% вместимости · +2% выносливости · рассудок падает на 2% медленнее",
+ "Miner's helmet, 6 iron ingot, 4 copper ingot": "Шлем шахтёра, 6 Слиток железа, 4 Слиток меди",
+ "Starter pack": "Стартовый набор"
 }

@@ -954,5 +954,20 @@
  "On your back now from the backpack box. legendary.": "Kini di punggungmu, dari kotak tas. Legendaris.",
  "On your back now from the backpack box. epic.": "Kini di punggungmu, dari kotak tas. Epik.",
  "On your back now from the backpack box. rare.": "Kini di punggungmu, dari kotak tas. Langka.",
- "Gingerbread is lost when the event ends, so spend it before then.": "Kue jahe hilang saat event berakhir, jadi habiskan sebelum itu."
+ "Gingerbread is lost when the event ends, so spend it before then.": "Kue jahe hilang saat event berakhir, jadi habiskan sebelum itu.",
+ "Your miner's helmet, rebuilt: a wider lamp, a cable, a pouch, and it still needs paint.": "Helm penambangmu, dirakit ulang: lampu lebih lebar, kabel, kantong, dan catnya masih kurang.",
+ "A padded cap with thick glass goggles. The dark is a little easier to read through them.": "Topi berlapis dengan kacamata tebal. Kegelapan sedikit lebih mudah dibaca lewat kacamata ini.",
+ "A visored iron helm with a cold lamp. harder swings, and it takes a knock for you.": "Helm besi berpelindung wajah dengan lampu dingin. Ayunan lebih keras, dan ia menahan satu benturan untukmu.",
+ "The jester's own bells. a little of everything, and the darkness laughs back a little less.": "Lonceng milik si badut sendiri. Sedikit dari semuanya, dan kegelapan sedikit lebih jarang menertawakanmu.",
+ "The helmet you wore when you climbed down": "Helm yang kamu pakai saat turun",
+ "A dark felt brim that has seen a lot of rock. its owner swung a little harder.": "Pinggiran topi kain gelap yang sudah melihat banyak batu. Pemiliknya mengayun sedikit lebih keras.",
+ "A different light, nothing more": "Cahaya yang berbeda, itu saja",
+ "A steel shell with a red band and two lamps on the brow. nothing more than a different light.": "Cangkang baja dengan pita merah dan dua lampu di dahi. Tidak lebih dari cahaya yang berbeda.",
+ "+1% speed": "+1% kecepatan",
+ "A wide woven hat with a lamp tied to the front. Light on the head, light on the feet.": "Topi anyaman lebar dengan lampu terikat di depan. Ringan di kepala, ringan di kaki.",
+ "+8% light": "+8% cahaya",
+ "+3% mining damage · +3% health": "+3% kerusakan tambang · +3% nyawa",
+ "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+2% kerusakan tambang · +2% daya angkut · +2% stamina · kewarasan turun 2% lebih lambat",
+ "Miner's helmet, 6 iron ingot, 4 copper ingot": "Helm penambang, 6 Batangan besi, 4 Batangan tembaga",
+ "Starter pack": "Paket pemula"
 }

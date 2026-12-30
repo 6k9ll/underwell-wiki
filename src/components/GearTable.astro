@@ -10,7 +10,7 @@ const t = ui[lang], { of } = things();
 const rows = list.map(({ id, data: g }) => {
   const how = getting(g, lang), at = (...labels: string[]) => how.filter((r) => labels.includes(r.label) && r.name !== '?');
   const does = [g.carry && fill(t.carries, { n: g.carry }), g.damage && fill(t.damage, { n: g.damage }), g.cap && fill(t.cap, { n: g.cap }), g.note && tr(g.note, lang)].filter(Boolean).join('. ');
-  const paid = g.price ? 'coins' : g.trade ? 'trade' : g.ginger ? 'ginger' : g.cost ? 'cost' : g.kind === 'card' || g.kind.endsWith('box') ? 'robux' : g.quest || g.kind === 'relic' || g.from === 'The one you start with' ? 'free' : '';
+  const paid = g.price ? 'coins' : g.trade ? 'trade' : g.ginger ? 'ginger' : g.cost ? 'cost' : g.robux || g.kind === 'card' || g.kind.endsWith('box') ? 'robux' : g.quest || g.kind === 'relic' || g.from === 'The one you start with' ? 'free' : '';
   return { id, g, does, paid, pic: g.img ?? (g.kind === 'relic' ? '/img/icons/relic-unknown.webp' : of(g.name)), who: at(t.gFrom, t.rFrom), spot: at(t.gPlace), event: at(t.gEvent), quest: at(t.gQuest) };
 });
 const has = (f: (r: (typeof rows)[number]) => unknown) => rows.some((r) => f(r));
@@ -28,7 +28,7 @@ const cols = { does: has((r) => r.does || r.g.extra), about: has((r) => r.g.abou
   </tr></thead>
   <tbody>
     {rows.map(({ id, g, does, paid, pic, who, spot, event, quest }) => (
-      <tr data-name={tr(g.name, lang)} data-price={g.price ?? g.trade ?? g.ginger ?? -1} data-level={g.level ?? 0} data-chance={g.chance ?? 0}>
+      <tr data-name={tr(g.name, lang)} data-price={g.price ?? g.trade ?? g.ginger ?? g.robux ?? -1} data-level={g.level ?? 0} data-chance={g.chance ?? 0}>
         <td><span class={`mat q-${g.rarity}`} style={g.color && `--q:${g.color}`}><img class:list={{ none: pic === UNKNOWN || pic.includes('relic-unknown') }} src={pic} alt="" loading="lazy" /><b><a href={link(lang, gearPath({ id }))}>{tr(g.name, lang)}</a>{g.rarity && g.kind !== 'card' && <em class="rank">{t[`q-${g.rarity}`]}</em>}</b></span></td>
         {cols.does && <td>{does}{g.extra && <span class="gold">{fill(t.extra, { n: g.extra })}</span>}</td>}
         {cols.about && <td class="told">{g.about && tr(g.about, lang)}</td>}

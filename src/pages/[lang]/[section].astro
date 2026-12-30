@@ -58,10 +58,11 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'credits' && <p class="motto">{credits[2]}</p>}
   {s.id === 'fanart' && Content && <FanArt lang={lang}><div class="prose"><Content /></div></FanArt>}
   {s.id === 'relics' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><GearView lang={lang} /><GearList kind="relic" title={pick(s.data.name, lang)} lang={lang} events /></Fragment>}
+  {s.id === 'shop' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><GearView lang={lang} /><GearList kind="pass" title={t['k-pass']} lang={lang} /><GearList kind="consumable" by="Robux shop" title={t['k-consumable']} lang={lang} /></Fragment>}
   {Content && !['races', 'credits', 'fanart'].includes(s.id) && <div class={`prose p-${s.id}`}><Content /></div>}
   {s.id === 'relics' && <Relics lang={lang} />}
   {s.id === 'events' && <EventGear lang={lang} />}
-  {['pickaxes', 'backpacks', 'lanterns', 'drill', 'helmets', 'outfits', 'items', 'shop'].includes(s.id) && <GearView lang={lang} />}
+  {['pickaxes', 'backpacks', 'lanterns', 'drill', 'helmets', 'outfits', 'items'].includes(s.id) && <GearView lang={lang} />}
   {s.id === 'quests' && (
     <Fragment>
       <Quests list={quests} lang={lang} giver />
@@ -115,7 +116,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
     <Fragment>
       <h2>{t.pickBox}</h2><div class="box"><img src="/img/gear/pickaxe-box.webp" alt="" /><Gear kind="pickbox" lang={lang} /></div>
       <h2>{t.packBox}</h2><div class="box"><img src="/img/gear/backpack-box.webp" alt="" /><Gear kind="packbox" lang={lang} /></div>
-      <h2>{t.cards}</h2><Gear kind="card" lang={lang} />
+      <GearList kind="card" title={t.cards} lang={lang} />
     </Fragment>
   )}
   {s.id === 'contribute' && <Contribute lang={lang} />}

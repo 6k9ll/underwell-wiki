@@ -954,5 +954,20 @@
  "On your back now from the backpack box. legendary.": "バックパックボックスから、今あなたの背中に。レジェンダリー。",
  "On your back now from the backpack box. epic.": "バックパックボックスから、今あなたの背中に。エピック。",
  "On your back now from the backpack box. rare.": "バックパックボックスから、今あなたの背中に。レア。",
- "Gingerbread is lost when the event ends, so spend it before then.": "ジンジャーブレッドはイベントが終わると失われるので、その前に使いましょう。"
+ "Gingerbread is lost when the event ends, so spend it before then.": "ジンジャーブレッドはイベントが終わると失われるので、その前に使いましょう。",
+ "Your miner's helmet, rebuilt: a wider lamp, a cable, a pouch, and it still needs paint.": "作り直した鉱夫のヘルメット。ランプは広く、ケーブルと小袋が付き、塗装はまだ足りない。",
+ "A padded cap with thick glass goggles. The dark is a little easier to read through them.": "厚いガラスのゴーグルが付いた詰め物入りの帽子。これ越しだと闇が少し読みやすい。",
+ "A visored iron helm with a cold lamp. harder swings, and it takes a knock for you.": "冷たいランプが付いた面頬つきの鉄兜。振りは強くなり、一撃を代わりに受けてくれる。",
+ "The jester's own bells. a little of everything, and the darkness laughs back a little less.": "道化師本人の鈴。何もかも少しずつ、そして闇が笑い返すのも少し減る。",
+ "The helmet you wore when you climbed down": "降りてきたときにかぶっていたヘルメット",
+ "A dark felt brim that has seen a lot of rock. its owner swung a little harder.": "たくさんの岩を見てきた暗い色のフェルトのつば。持ち主は少し強く振っていた。",
+ "A different light, nothing more": "違う明かり、それだけ",
+ "A steel shell with a red band and two lamps on the brow. nothing more than a different light.": "赤い帯と額に2つのランプが付いた鋼の殻。違う明かりというだけのもの。",
+ "+1% speed": "速度+1%",
+ "A wide woven hat with a lamp tied to the front. Light on the head, light on the feet.": "前にランプを結んだ幅広の編み帽子。頭に軽く、足にも軽い。",
+ "+8% light": "明るさ+8%",
+ "+3% mining damage · +3% health": "採掘ダメージ+3% · 体力+3%",
+ "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "採掘ダメージ+2% · 容量+2% · スタミナ+2% · 正気度の減少が2%遅い",
+ "Miner's helmet, 6 iron ingot, 4 copper ingot": "鉱夫のヘルメット、6 鉄インゴット、4 銅インゴット",
+ "Starter pack": "スターターパック"
 }
