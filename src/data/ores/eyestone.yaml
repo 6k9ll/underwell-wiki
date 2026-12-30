@@ -9,9 +9,10 @@ zones:
 breaksWith:
   - gold
   - titanium
-rarity: soft
+rarity: legendary
 toughness: 520
 xp: 70
 drops:
   item: eyestone
   qty: "1"
+img: /img/wiki/sent/eyestone-45b3bc248e.webp
