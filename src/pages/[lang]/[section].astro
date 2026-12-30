@@ -101,8 +101,8 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /><GearList kind="packbox" title={t.packBox} lang={lang} /><GearList kind="eventpack" title={t['k-eventpack']} lang={lang} /></Fragment>}
   {s.id === 'lanterns' && <Fragment><GearList kind="lantern" title={t['k-lantern']} lang={lang} /><GearList kind="eventlantern" title={t['k-eventlantern']} lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
-  {s.id === 'helmets' && <Fragment><h2>{t['k-helmet']}</h2><Gear kind="helmet" lang={lang} /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
-  {s.id === 'outfits' && <GearList kind="outfit" title={t['k-outfit']} lang={lang} />}
+  {s.id === 'helmets' && <Fragment><GearList kind="helmet" title={t['k-helmet']} lang={lang} events /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
+  {s.id === 'outfits' && <GearList kind="outfit" title={t['k-outfit']} lang={lang} events />}
   {s.id === 'money' && <Currencies lang={lang} />}
   {s.id === 'items' && (['item', 'shipitem', 'eventitem', 'consumable'] as const).map((k) => <GearList kind={k} title={t[`k-${k}`]} lang={lang} />)}
   {s.id === 'sanity' && <Dangers lang={lang} />}

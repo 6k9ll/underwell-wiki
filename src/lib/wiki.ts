@@ -158,6 +158,10 @@ export const brief = (name: string, lang: Lang, ...parts: (string | false | unde
   return s.length > max ? `${s.slice(0, max - 1).replace(/[\s,.:;]+\S*$/, '')}…` : s;
 };
 
+/** Whether a piece belongs to a list: always there, from the circus or from another event. */
+export type When = 'always' | 'circus' | 'events';
+export const inEvent = (g: { event?: string }, when?: When) => !when || when === (!g.event ? 'always' : /^circus$/i.test(g.event.trim()) ? 'circus' : 'events');
+
 /** How to get a piece of gear: who has it, where, and the event or quest it belongs to. Names of people and places become links. */
 export function getting(g: (typeof gear)[number]['data'], lang: Lang) {
   const t = ui[lang], who = npcs.find((n) => n.data.name === g.from?.replace(/'s quests$/, '')), spot = places.find((p) => p.id === (g.place ?? who?.data.place)) ?? (g.from ? places.find((p) => p.data.name === g.from) : undefined), quest = quests.find((q) => q.id === g.quest);

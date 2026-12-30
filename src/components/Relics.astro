@@ -3,13 +3,14 @@
 // public/wiki.js moves the relics in and out of the two slots.
 import { ui, tr, type Lang } from '../i18n/ui';
 import GearTable from './GearTable.astro';
-import { gear, gearPath, link, fill } from '../lib/wiki';
+import { gear, gearPath, link, fill, inEvent, sections, pick, type When } from '../lib/wiki';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const list = gear.filter((g) => g.data.kind === 'relic');
 // The pair worn when the page opens
 const first = ['relic-sun-stone', 'relic-veinseer-reliquary'].map((id) => list.find((g) => g.id === id)).filter((g) => g !== undefined);
 const tone = (g?: (typeof list)[number]) => `--q:${g?.data.color ?? '#aab3b9'}`;
+const groups = ([[t.rAll, 'always'], [tr('Circus', lang), 'circus'], [pick(sections.find((s) => s.id === 'events')!.data.name, lang), 'events']] as [string, When][]).map(([name, when]) => ({ name, when, own: list.filter((g) => inEvent(g.data, when)) }));
 const shot = (g: (typeof list)[number]) => g.data.img ?? '/img/icons/relic-unknown.webp';
 ---
 <div class="relics" id="relics">
@@ -26,9 +27,8 @@ const shot = (g: (typeof list)[number]) => g.data.img ?? '/img/icons/relic-unkno
     <p class="note">{t.rPick}</p>
   </div>
   <div class="owned">
-    <h3>{t.rAll}</h3>
-    <ul>{list.map((g) => <li><button style={tone(g)} class:list={{ none: !g.data.img }} data-relic={g.id} aria-pressed={first.includes(g) ? 'true' : 'false'}><span><img src={shot(g)} alt="" width="116" height="116" /></span><b>{tr(g.data.name, lang)}</b></button></li>)}</ul>
+    {groups.filter((x) => x.own.length).map(({ name, own }) => <Fragment><h3>{name}</h3>
+    <ul>{own.map((g) => <li><button style={tone(g)} class:list={{ none: !g.data.img }} data-relic={g.id} aria-pressed={first.includes(g) ? 'true' : 'false'}><span><img src={shot(g)} alt="" width="116" height="116" /></span><b>{tr(g.data.name, lang)}</b></button></li>)}</ul></Fragment>)}
   </div>
 </div>
-<h2>{t.rEffect}</h2>
-<GearTable list={list} lang={lang} />
+{groups.map(({ name, when, own }) => <Fragment><h2>{when === 'always' ? t.rEffect : name}</h2>{own.length ? <GearTable list={own} lang={lang} /> : <p class="dim">{t.eNoSteps}</p>}</Fragment>)}
