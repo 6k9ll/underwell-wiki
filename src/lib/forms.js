@@ -78,7 +78,7 @@ export const LISTS = {
   zones: ['near-top', 'first-cave', 'geodes', 'lush-caves', 'red-band', 'red-band-crystals', 'worms-nest', 'second-cave', 'great-canyon', 'gloom-keep', 'third-cave', 'deep-reaches', 'lower-caves', 'valley', 'halls', 'limestone', 'granite', 'everywhere'],
   effects: ['grabs', 'hallucinations', 'slams', 'traps', 'venom', 'sanity', 'spills', 'half-health', 'death', 'hunts'],
   gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'outfit', 'alter', 'hold', 'item', 'shipitem', 'eventitem', 'consumable', 'lantern', 'eventlantern', 'burlpick', 'eventpick', 'eventpack'],
-  sells: ['pack', 'schematic', 'drill', 'lantern', 'eventlantern', 'item', 'shipitem', 'eventitem', 'consumable', 'helmet', 'outfit', 'alter', 'hold', 'burlpick', 'eventpick', 'eventpack', 'from:The Eclipsed', 'from:Circus'],
+  sells: ['pack', 'schematic', 'drill', 'lantern', 'eventlantern', 'item', 'shipitem', 'eventitem', 'consumable', 'helmet', 'outfit', 'alter', 'hold', 'burlpick', 'eventpick', 'eventpack', 'relic', 'from:The Eclipsed', 'from:Circus'],
   sections: ['backpacks', 'clans', 'codes', 'creatures', 'drill', 'events', 'fanart', 'faq', 'guides', 'helmets', 'outfits', 'items', 'jobs', 'lanterns', 'money', 'npcs', 'ores', 'pickaxes', 'quests', 'races', 'relics', 'sanity', 'shop'],
 };
 export const LIMITS = { images: 80, changes: 80, bytes: 3_000_000 };
