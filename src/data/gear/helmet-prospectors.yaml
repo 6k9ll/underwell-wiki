@@ -1,9 +1,12 @@
 order: 62
 kind: helmet
-name: Prospector's lamp hat
+name: Prospector's lamp line
 rarity: rare
 price: 4000
 level: 14
 note: +2% mining damage
 from: Jinglejack
 event: Circus
+img: /img/wiki/sent/prospector-s-lamp-line-ef59821ee6.webp
+about: A dark felt brim that has seen a lot of rock. its owner swung a little harder.
+place: circus

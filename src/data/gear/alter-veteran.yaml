@@ -4,6 +4,10 @@ name: Veteran miner's helmet
 rarity: uncommon
 price: 2000
 level: 8
-note: Ingredients not recorded
+note: +8% light
 from: Jinglejack
 event: Circus
+img: /img/wiki/sent/veteran-miner-s-helmet-0ff33763a5.webp
+about: "Your miner's helmet, rebuilt: a wider lamp, a cable, a pouch, and it still needs paint."
+cost: Miner's helmet, 6 iron ingot, 4 copper ingot
+place: circus
