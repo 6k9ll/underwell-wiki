@@ -9,7 +9,7 @@ const all = await getCollection('codes');
 const codes = all.filter((c) => c.data.active), old = expired ? all.filter((c) => !c.data.active) : [];
 ---
 <ul class="codes">
-  {codes.map((c) => <li><code>{c.id}</code><span>{pick(c.data.reward, lang)}</span><button class="btn" data-copy={c.id} data-done={t.copied}>{t.copy}</button></li>)}
+  {codes.map((c) => <li><code>{c.id}</code><span>{/gingerbread/i.test(c.data.reward) && <img src="/img/icons/money-ginger.webp" alt="" width="16" height="16" />}{pick(c.data.reward, lang)}</span><button class="btn" data-copy={c.id} data-done={t.copied}>{t.copy}</button></li>)}
 </ul>
 {old.length > 0 && <Fragment>
   <h2>{t.codesOld}</h2>

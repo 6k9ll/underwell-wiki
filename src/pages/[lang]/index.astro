@@ -5,7 +5,7 @@ import Depths from '../../components/Depths.astro';
 import Bestiary from '../../components/Bestiary.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, type Lang } from '../../i18n/ui';
-import { npcs, face, langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, checked, GAME, GROUP } from '../../lib/wiki';
+import { npcs, face, langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, checked, NOW, GAME, GROUP } from '../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
@@ -44,7 +44,7 @@ const quick = [['guides', cut('trader')], ['ores', cut('ruby')], ['npcs', face(n
       </div>
       <a class="winter" href={link(lang, 'events')}>
         <img class="px" src={scene('sunwell-winter')} alt="" loading="lazy" />
-        <span class="count" data-until="2027-01-01T00:00:00Z" data-days={t.days} data-hours={t.hours} data-over={t.eventOver}><span>{t.eventEnds}</span><b></b></span>
+        <span class="count" data-until={NOW.ends} data-days={t.days} data-hours={t.hours} data-over={t.eventOver}><span>{t.eventEnds}</span><b></b></span>
       </a>
     </section>
     <Depths lang={lang} />

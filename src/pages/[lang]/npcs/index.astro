@@ -1,8 +1,9 @@
 ---
 // Everyone, as cards or as a table with their coordinates. The buttons narrow the list down.
 import Page from '../../../layouts/Page.astro';
+import EventTag from '../../../components/EventTag.astro';
 import { ui, type Lang } from '../../../i18n/ui';
-import { langPaths, sections, npcs, places, pick, link, face, faceKind, placeName, placeLink, questsOf } from '../../../lib/wiki';
+import { langPaths, sections, npcs, places, pick, link, face, faceKind, placeName, placeLink, questsOf, eventOf } from '../../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
@@ -28,7 +29,7 @@ const words = (n: (typeof all)[number]) => `${n.data.name} ${n.where}`;
         <h2>{title}</h2>
         <ul class="cast">
           {list.map((n) => (
-            <li data-name={words(n)} data-kind={n.tags}><a href={link(lang, `npcs/${n.id}`)}><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span><b>{n.data.name}</b><small>{n.where}</small>{n.offers.length > 0 && <em>{n.offers.join(', ')}</em>}</a></li>
+            <li data-name={words(n)} data-kind={n.tags}><a href={link(lang, `npcs/${n.id}`)}><span class={`face ${faceKind(n)}`}><img src={face(n)} alt="" loading="lazy" /></span><EventTag event={eventOf(n)} lang={lang} /><b>{n.data.name}</b><small>{n.where}</small>{n.offers.length > 0 && <em>{n.offers.join(', ')}</em>}</a></li>
           ))}
         </ul>
       </section>

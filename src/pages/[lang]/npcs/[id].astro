@@ -11,7 +11,8 @@ import GearView from '../../../components/GearView.astro';
 import Gear from '../../../components/Gear.astro';
 import { getCollection } from 'astro:content';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
-import { gear, npcs, standing, places, sections, pick, report, editor, questsOf, brief, link, fill, face, faceKind, placeName, placeLink, npcSpot } from '../../../lib/wiki';
+import { gear, npcs, standing, places, sections, pick, report, editor, questsOf, brief, link, fill, face, faceKind, placeName, placeLink, npcSpot, eventOf } from '../../../lib/wiki';
+import EventTag from '../../../components/EventTag.astro';
 export const getStaticPaths = () => langs.flatMap((lang) => npcs.map((npc) => ({ params: { lang, id: npc.id }, props: { npc } })));
 const lang = Astro.params.lang as Lang;
 const { npc } = Astro.props;
@@ -37,6 +38,7 @@ const more = sections.find((s) => s.id === n.page);
     <div class="card">
       <div class={`portrait ${faceKind(npc)}`}><img src={face(npc)} alt={n.name} /></div>
       {spots.length === 1 && npcSpot(npc) && <Mini npc={npc} lang={lang} small />}
+      <EventTag event={eventOf(npc)} lang={lang} />
       {n.visitor && <p class="tag">{t.comesAndGoes}</p>}
     </div>
     <div class="prose">

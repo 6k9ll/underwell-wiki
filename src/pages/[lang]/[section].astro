@@ -13,6 +13,7 @@ import Contribute from '../../components/Contribute.astro';
 import Quests from '../../components/Quests.astro';
 import FanArt from '../../components/FanArt.astro';
 import Currencies from '../../components/Currencies.astro';
+import EventGear from '../../components/EventGear.astro';
 import Relics from '../../components/Relics.astro';
 import Dangers from '../../components/Dangers.astro';
 import Codes from '../../components/Codes.astro';
@@ -28,6 +29,8 @@ const Content = entry && (await render(entry)).Content;
 // The first sentences of the page double as its description in search results.
 const plain = (entry?.body ?? '').split('\n').filter((l) => l && !/^(#|\||-|!\[|\d+[. ])/.test(l)).join(' ').replace(/<[^>]+>|\*\*/g, '');
 const summary = plain.length > 170 ? `${plain.slice(0, 167).replace(/\s+\S*$/, '')}…` : plain || undefined;
+// Every list of gear ends with what the events bring, under the same heading.
+const events = pick(sections.find((x) => x.id === 'events')!.data.name, lang);
 const day = new Date(CHECKED);
 const place = lang === 'en' ? 'en-GB' : lang;
 const working = (await getCollection('codes')).filter((c) => c.data.active).map((c) => c.id), active = working.length;
@@ -54,8 +57,10 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
   )}
   {s.id === 'credits' && <p class="motto">{credits[2]}</p>}
   {s.id === 'fanart' && Content && <FanArt lang={lang}><div class="prose"><Content /></div></FanArt>}
-  {s.id === 'relics' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><Relics lang={lang} /></Fragment>}
+  {s.id === 'relics' && <Fragment><p class="intro-line">{entry?.body?.trim().split('\n')[0]}</p><GearView lang={lang} /><GearList kind="relic" title={pick(s.data.name, lang)} lang={lang} events /></Fragment>}
   {Content && !['races', 'credits', 'fanart'].includes(s.id) && <div class={`prose p-${s.id}`}><Content /></div>}
+  {s.id === 'relics' && <Relics lang={lang} />}
+  {s.id === 'events' && <EventGear lang={lang} />}
   {['pickaxes', 'backpacks', 'lanterns', 'drill', 'helmets', 'outfits', 'items', 'shop'].includes(s.id) && <GearView lang={lang} />}
   {s.id === 'quests' && (
     <Fragment>
@@ -72,7 +77,7 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
       <h2>{t['k-hold']}</h2><Gear kind="hold" lang={lang} />
       <GearList kind="pickbox" title={t.pickBox} lang={lang} />
       <GearList kind="burlpick" title={t['k-burlpick']} lang={lang} />
-      <GearList kind="eventpick" title={t['k-eventpick']} lang={lang} />
+      <GearList kind="eventpick" title={events} lang={lang} />
       <h2>{t.headsTable}</h2>
       <table>
         <thead><tr><th>{t.material}</th><th>{t.tier}</th><th>{t.power}</th><th>{t.handle}</th></tr></thead>
@@ -98,13 +103,13 @@ const power = Math.max(...heads.map((o) => o.data.head!.power));
       </table></div>
     </Fragment>
   )}
-  {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /><GearList kind="packbox" title={t.packBox} lang={lang} /><GearList kind="eventpack" title={t['k-eventpack']} lang={lang} /></Fragment>}
-  {s.id === 'lanterns' && <Fragment><GearList kind="lantern" title={t['k-lantern']} lang={lang} /><GearList kind="eventlantern" title={t['k-eventlantern']} lang={lang} /></Fragment>}
+  {s.id === 'backpacks' && <Fragment><h2>{t.packs}</h2><Gear kind="pack" lang={lang} /><GearList kind="packbox" title={t.packBox} lang={lang} /><GearList kind="eventpack" title={events} lang={lang} /></Fragment>}
+  {s.id === 'lanterns' && <Fragment><GearList kind="lantern" title={t['k-lantern']} lang={lang} /><GearList kind="eventlantern" title={events} lang={lang} /></Fragment>}
   {s.id === 'drill' && <Fragment><h2>{t.drills}</h2><Gear kind="drill" lang={lang} /></Fragment>}
   {s.id === 'helmets' && <Fragment><GearList kind="helmet" title={t['k-helmet']} lang={lang} events /><h2>{t['k-alter']}</h2><Gear kind="alter" lang={lang} /></Fragment>}
   {s.id === 'outfits' && <GearList kind="outfit" title={t['k-outfit']} lang={lang} events />}
   {s.id === 'money' && <Currencies lang={lang} />}
-  {s.id === 'items' && (['item', 'shipitem', 'eventitem', 'consumable'] as const).map((k) => <GearList kind={k} title={t[`k-${k}`]} lang={lang} />)}
+  {s.id === 'items' && (['item', 'shipitem', 'consumable', 'eventitem'] as const).map((k) => <GearList kind={k} title={k === 'eventitem' ? events : t[`k-${k}`]} lang={lang} />)}
   {s.id === 'sanity' && <Dangers lang={lang} />}
   {s.id === 'shop' && (
     <Fragment>

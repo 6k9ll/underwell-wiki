@@ -1,0 +1,16 @@
+---
+// Everything each event brings, by section: what is written in the "Event" of each piece ends up here on its own. The newest event goes first and the circus, which always comes back, last.
+import { ui, tr, type Lang } from '../i18n/ui';
+import { gear, sections, pick, link, low, isCircus, GEAR_AT } from '../lib/wiki';
+import Gear from './Gear.astro';
+import GearView from './GearView.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const events = [...new Set(gear.map((g) => g.data.event?.trim()).filter((e) => e !== undefined))].sort((a, b) => Number(isCircus(a)) - Number(isCircus(b)) || b.localeCompare(a));
+const parts = (event: string) => sections.filter((s) => gear.some((g) => g.data.event?.trim() === event && GEAR_AT[g.data.kind] === s.id));
+---
+<GearView lang={lang} />
+{events.map((event) => <Fragment>
+  <h2>{tr(event, lang)}: {low(t.gear, lang)}</h2>
+  {parts(event).map((s) => <Fragment><h3 class="kind"><a href={link(lang, s.id)}>{pick(s.data.name, lang)}</a></h3><Gear kind="" event={event} part={s.id} lang={lang} /></Fragment>)}
+</Fragment>)}

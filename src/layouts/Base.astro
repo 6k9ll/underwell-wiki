@@ -8,9 +8,9 @@ import '@fontsource/titillium-web/600.css';
 import '@fontsource/exo-2/400.css';
 import '@fontsource/exo-2/600.css';
 import '../styles/wiki.css';
-import { ui, languages, langs, type Lang } from '../i18n/ui';
+import { ui, languages, langs, tr, type Lang } from '../i18n/ui';
 import { seo, entry } from '../i18n/seo';
-import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, checked, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
+import { sections, groups, pick, link, icon, tint, places, placeName, placeLink, report, checked, eventIcon, NOW, GAME, DISCORD, GROUP, GOOGLE } from '../lib/wiki';
 interface Props { lang: Lang; title?: string; path?: string; description?: string; accent?: string; missing?: boolean; hidden?: boolean; full?: string; modified?: string }
 const { lang, title, path = '', description, accent, missing, hidden, full, modified } = Astro.props;
 const t = ui[lang];
@@ -89,6 +89,7 @@ const glow = `--a:${accent ?? tint(`icon:${top || 'lanterns'}`)}`;
           <button class="burger" data-menu aria-label={t.menu} aria-controls="rail"><i></i></button>
           <a class="brand small" href={link(lang)}><img src="/img/icons/wordmark.webp" alt="Underwell" width="740" height="168" /><span>Wiki</span></a>
           <button class="find" data-search aria-label={t.search}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>{t.search}</span><kbd>/</kbd></button>
+          {path && !missing && <a class="now" href={link(lang, 'events')} data-until={NOW.ends} data-days={t.days} data-hours={t.hours} data-leaves title={t.eventEnds} hidden><img src={eventIcon(NOW.event)} alt="" width="22" height="22" /><span>{t.eventEnds}</span><b></b></a>}
           <a class="play" href={GAME}>{t.play}</a>
           <button class="lang" popovertarget="langs" aria-label={`${t.language}: ${languages[lang]}`}>
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>

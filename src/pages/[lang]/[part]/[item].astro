@@ -5,8 +5,9 @@ import Pager from '../../../components/Pager.astro';
 import Glance from '../../../components/Glance.astro';
 import Mini from '../../../components/Mini.astro';
 import Authors from '../../../components/Authors.astro';
+import EventTag from '../../../components/EventTag.astro';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
-import { gear, gearPath, getting, paid, moneyOf, npcs, places, quests, face, faceKind, icon, brief, fill, link, report, npcSpot, placeSpot } from '../../../lib/wiki';
+import { gear, gearPath, getting, paid, moneyOf, eventIcon, npcs, places, quests, face, faceKind, icon, brief, fill, link, report, npcSpot, placeSpot } from '../../../lib/wiki';
 import { things, UNKNOWN } from '../../../lib/things';
 export const getStaticPaths = () => langs.flatMap((lang) => gear.map((g) => { const [part, item] = gearPath(g).split('/'); return { params: { lang, part, item }, props: { g } }; }));
 const lang = Astro.params.lang as Lang;
@@ -36,7 +37,7 @@ const facts = `${t.gPrice}: ${price}`;
   ]} />
   <div class="entry">
     <div class={`card q-${g.rarity}`} style={`--c:var(--q);${g.color ? `--q:${g.color}` : ''}`}>
-      <div class:list={['light', 'item-pic', { none: blank, full: !blank && !pic.includes('/cut/') }]}><img src={pic} alt={blank ? '' : name} /></div>
+      <div class:list={['light', 'item-pic', { none: blank, full: !blank && !pic.includes('/cut/') }]}><img src={pic} alt={blank ? '' : name} /><EventTag event={g.event} lang={lang} /></div>
       {who && npcSpot(who) ? <Mini npc={who} lang={lang} small /> : spot && placeSpot(spot) && <Mini place={spot} lang={lang} small />}
     </div>
     <div class="prose">
@@ -50,7 +51,7 @@ const facts = `${t.gPrice}: ${price}`;
       <h2 data-skip>{t.gGet}</h2>
       <ul class="ways">
         {how.map((r) => <li>
-          {who && r.href?.includes('/npcs/') ? <span class={`face ${faceKind(who)}`}><img src={face(who)} alt="" loading="lazy" /></span> : <span class="face"><img src={r.label === t.gPlace ? icon(spot?.data.half ?? 'sunwell') : r.label === t.gEvent ? icon('events') : r.label === t.gQuest ? icon('quests') : r.name === '?' ? UNKNOWN : icon('shop')} alt="" loading="lazy" /></span>}
+          {who && r.href?.includes('/npcs/') ? <span class={`face ${faceKind(who)}`}><img src={face(who)} alt="" loading="lazy" /></span> : <span class="face"><img src={r.label === t.gPlace ? icon(spot?.data.half ?? 'sunwell') : r.label === t.gEvent ? eventIcon(g.event!) : r.label === t.gQuest ? icon('quests') : r.name === '?' ? UNKNOWN : icon('shop')} alt="" loading="lazy" /></span>}
           <span><small>{r.label}</small>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</span>
         </li>)}
       </ul>

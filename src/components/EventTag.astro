@@ -1,0 +1,7 @@
+---
+// The mark of whatever belongs to the circus or to another event. The same one on every card of the wiki.
+import { tr, type Lang } from '../i18n/ui';
+import { eventIcon } from '../lib/wiki';
+const { event, lang } = Astro.props as { event?: string; lang: Lang };
+---
+{event && <i class="event-tag"><img src={eventIcon(event)} alt="" width="16" height="16" />{tr(event, lang)}</i>}

@@ -160,7 +160,13 @@ export const brief = (name: string, lang: Lang, ...parts: (string | false | unde
 
 /** Whether a piece belongs to a list: always there, from the circus or from another event. */
 export type When = 'always' | 'circus' | 'events';
-export const inEvent = (g: { event?: string }, when?: When) => !when || when === (!g.event ? 'always' : /^circus$/i.test(g.event.trim()) ? 'circus' : 'events');
+export const isCircus = (event: string) => /^circus$/i.test(event.trim());
+export const inEvent = (g: { event?: string }, when?: When) => !when || when === (!g.event ? 'always' : isCircus(g.event) ? 'circus' : 'events');
+export const eventIcon = (event: string) => (isCircus(event) ? '/img/icons/map/circus.webp' : icon('events'));
+/** The event somebody comes with: the one of the things they sell. */
+export const eventOf = (n: Npc) => gear.find((g) => g.data.from === n.data.name && g.data.event)?.data.event;
+// The event going on now. Its countdown shows at the top of every page and on the home page, and leaves the top strip on its own when it ends.
+export const NOW = { event: 'Winter event 2026', ends: '2027-01-01T00:00:00Z' };
 
 /** How to get a piece of gear: who has it, where, and the event or quest it belongs to. Names of people and places become links. */
 export function getting(g: (typeof gear)[number]['data'], lang: Lang) {

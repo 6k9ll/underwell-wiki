@@ -375,11 +375,13 @@
   }
 
   /* Event countdown */
+  const span = (n, unit, many) => (n === 1 ? new Intl.NumberFormat(document.documentElement.lang, { style: 'unit', unit, unitDisplay: 'long' }).format(1) : `${n} ${many}`);
   function count() {
     all('[data-until]').forEach((el) => {
       const h = Math.floor((new Date(el.dataset.until) - Date.now()) / 36e5), b = el.querySelector('b');
-      if (h < 0) { el.querySelector('span').textContent = el.dataset.over; b.textContent = ''; }
-      else b.textContent = `${Math.floor(h / 24)} ${el.dataset.days} ${h % 24} ${el.dataset.hours}`;
+      if ('leaves' in el.dataset) el.hidden = h < 0; // The one at the top of every page
+      if (h < 0 && el.dataset.over) { el.querySelector('span').textContent = el.dataset.over; b.textContent = ''; }
+      else if (h >= 0) b.textContent = `${span(Math.floor(h / 24), 'day', el.dataset.days)} ${span(h % 24, 'hour', el.dataset.hours)}`;
     });
   }
 
