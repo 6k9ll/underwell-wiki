@@ -4,6 +4,9 @@ name: Ironvisor helmet
 rarity: epic
 price: 8000
 level: 24
-note: +3% mining damage, +3% health
+note: +3% mining damage · +3% health
 from: Jinglejack
 event: Circus
+img: /img/wiki/sent/ironvisor-helmet-4709547212.webp
+about: A visored iron helm with a cold lamp. harder swings, and it takes a knock for you.
+place: circus

@@ -4,6 +4,9 @@ name: Redband lamp helmet
 rarity: uncommon
 price: 1200
 level: 5
-note: Only changes the light
+note: A different light, nothing more
 from: Jinglejack
 event: Circus
+img: /img/wiki/sent/redband-lamp-helmet-f321339113.webp
+about: A steel shell with a red band and two lamps on the brow. nothing more than a different light.
+place: circus

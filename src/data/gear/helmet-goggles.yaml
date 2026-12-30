@@ -1,8 +1,12 @@
 order: 63
 kind: helmet
-name: Tunneler's goggles
+name: Tunnels' goggles
 rarity: epic
 level: 18
 note: +2% light
 from: Jinglejack
 event: Circus
+img: /img/wiki/sent/tunnels-goggles-24fdcbdd6d.webp
+about: A padded cap with thick glass goggles. The dark is a little easier to read through them.
+price: 4500
+place: circus

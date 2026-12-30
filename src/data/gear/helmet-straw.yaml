@@ -4,6 +4,9 @@ name: Straw lamp hat
 rarity: rare
 price: 2500
 level: 10
-note: Effect not recorded
+note: +1% speed
 from: Jinglejack
 event: Circus
+img: /img/wiki/sent/straw-lamp-hat-00fac4cfde.webp
+about: A wide woven hat with a lamp tied to the front. Light on the head, light on the feet.
+place: circus
