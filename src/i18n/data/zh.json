@@ -969,5 +969,13 @@
  "+3% mining damage · +3% health": "采矿伤害 +3% · 生命 +3%",
  "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "采矿伤害 +2% · 负重 +2% · 耐力 +2% · 理智流失减慢 2%",
  "Miner's helmet, 6 iron ingot, 4 copper ingot": "矿工头盔，6 铁锭，4 铜锭",
- "Starter pack": "新手礼包"
+ "Starter pack": "新手礼包",
+ "Advent calendar": "降临节日历",
+ "1 Diamond": "1 颗钻石",
+ "A quill knight's helm, traded for a diamond to paint with. The dark looks thinner through it.": "一顶 quill knight 的头盔，用一颗作画的钻石换来。透过它看，黑暗显得更薄。",
+ "Green felt, a sprig of holly and one bell. The bell tells everything down there where you are. It has not mattered yet. (Only obtainable from a present in the Advent Calendar Christmas event 2026.)": "绿色毛毡、一枝冬青和一只铃铛。铃铛会告诉下面的一切你在哪里。至今还没出过事。（仅可从 2026 圣诞活动降临节日历的礼物中获得。）",
+ "The crew's own helmet: a pick on the crown and a violet lamp on the brow. Whoever wears the colours learns the rock a little faster. (Obtainable by joining or creating a clan.)": "队伍自己的头盔：顶上一把镐，额前一盏紫灯。戴上这身颜色的人，学会认石头会快一点。（加入或创建公会即可获得。）",
+ "-10% coal at stonetaker": "在 Stonetaker 处煤炭价格 -10%",
+ "Stonetaker's old wide brim. He knocks a little off the coal for anyone wearing it.": "Stonetaker 的旧宽檐帽。谁戴着它，他就把煤价便宜一点。",
+ "+10% light": "光照 +10%"
 }

@@ -969,5 +969,13 @@
  "+3% mining damage · +3% health": "+3% урона добычи · +3% здоровья",
  "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+2% урона добычи · +2% вместимости · +2% выносливости · рассудок падает на 2% медленнее",
  "Miner's helmet, 6 iron ingot, 4 copper ingot": "Шлем шахтёра, 6 Слиток железа, 4 Слиток меди",
- "Starter pack": "Стартовый набор"
+ "Starter pack": "Стартовый набор",
+ "Advent calendar": "Адвент-календарь",
+ "1 Diamond": "1 алмаз",
+ "A quill knight's helm, traded for a diamond to paint with. The dark looks thinner through it.": "Шлем рыцаря quill knight, обменянный на алмаз для красок. Сквозь него темнота кажется тоньше.",
+ "Green felt, a sprig of holly and one bell. The bell tells everything down there where you are. It has not mattered yet. (Only obtainable from a present in the Advent Calendar Christmas event 2026.)": "Зелёный фетр, веточка остролиста и один бубенец. Бубенец сообщает всему внизу, где вы. Пока это не имело значения. (Только из подарка в адвент-календаре рождественского события 2026.)",
+ "The crew's own helmet: a pick on the crown and a violet lamp on the brow. Whoever wears the colours learns the rock a little faster. (Obtainable by joining or creating a clan.)": "Шлем самой бригады: кирка на макушке и фиолетовая лампа на лбу. Кто носит эти цвета, чуть быстрее познаёт камень. (Даётся за вступление в клан или его создание.)",
+ "-10% coal at stonetaker": "-10% к цене угля у Stonetaker",
+ "Stonetaker's old wide brim. He knocks a little off the coal for anyone wearing it.": "Старая широкополая шляпа Stonetaker. Тому, кто её носит, он немного уступает на угле.",
+ "+10% light": "+10% света"
 }

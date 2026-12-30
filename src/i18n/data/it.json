@@ -969,5 +969,13 @@
  "+3% mining damage · +3% health": "+3% danni da scavo · +3% salute",
  "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+2% danni da scavo · +2% carico · +2% resistenza · perdita di sanità più lenta del 2%",
  "Miner's helmet, 6 iron ingot, 4 copper ingot": "Elmetto da minatore, 6 Lingotto di ferro, 4 Lingotto di rame",
- "Starter pack": "Pacchetto iniziale"
+ "Starter pack": "Pacchetto iniziale",
+ "Advent calendar": "Calendario dell'avvento",
+ "1 Diamond": "1 diamante",
+ "A quill knight's helm, traded for a diamond to paint with. The dark looks thinner through it.": "L'elmo di un quill knight, scambiato con un diamante per dipingere. Attraverso di esso il buio sembra più sottile.",
+ "Green felt, a sprig of holly and one bell. The bell tells everything down there where you are. It has not mattered yet. (Only obtainable from a present in the Advent Calendar Christmas event 2026.)": "Feltro verde, un rametto di agrifoglio e un campanello. Il campanello dice a tutto ciò che sta laggiù dove sei. Finora non ha avuto importanza. (Solo da un regalo del calendario dell'avvento di Natale 2026.)",
+ "The crew's own helmet: a pick on the crown and a violet lamp on the brow. Whoever wears the colours learns the rock a little faster. (Obtainable by joining or creating a clan.)": "L'elmetto della squadra: un piccone in cima e una lampada viola sulla fronte. Chi porta i colori impara la roccia un po' più in fretta. (Si ottiene unendosi a un clan o creandone uno.)",
+ "-10% coal at stonetaker": "-10% sul carbone da Stonetaker",
+ "Stonetaker's old wide brim. He knocks a little off the coal for anyone wearing it.": "Il vecchio cappello a tesa larga di Stonetaker. Fa un piccolo sconto sul carbone a chi lo indossa.",
+ "+10% light": "+10% luce"
 }

@@ -969,5 +969,13 @@
  "+3% mining damage · +3% health": "+3% Abbauschaden · +3% Leben",
  "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+2% Abbauschaden · +2% Traglast · +2% Ausdauer · 2% langsamerer Verstandsverlust",
  "Miner's helmet, 6 iron ingot, 4 copper ingot": "Bergmannshelm, 6 Eisenbarren, 4 Kupferbarren",
- "Starter pack": "Starterpaket"
+ "Starter pack": "Starterpaket",
+ "Advent calendar": "Adventskalender",
+ "1 Diamond": "1 Diamant",
+ "A quill knight's helm, traded for a diamond to paint with. The dark looks thinner through it.": "Der Helm eines Quill Knight, getauscht gegen einen Diamanten zum Malen. Durch ihn wirkt die Dunkelheit dünner.",
+ "Green felt, a sprig of holly and one bell. The bell tells everything down there where you are. It has not mattered yet. (Only obtainable from a present in the Advent Calendar Christmas event 2026.)": "Grüner Filz, ein Stechpalmenzweig und eine Glocke. Die Glocke verrät allem da unten, wo du bist. Bisher war es egal. (Nur aus einem Geschenk im Adventskalender zu Weihnachten 2026.)",
+ "The crew's own helmet: a pick on the crown and a violet lamp on the brow. Whoever wears the colours learns the rock a little faster. (Obtainable by joining or creating a clan.)": "Der Helm der eigenen Truppe: eine Hacke auf der Krone und eine violette Lampe an der Stirn. Wer die Farben trägt, lernt den Fels etwas schneller. (Erhältlich, wenn du einem Clan beitrittst oder einen gründest.)",
+ "-10% coal at stonetaker": "-10% auf Kohle bei Stonetaker",
+ "Stonetaker's old wide brim. He knocks a little off the coal for anyone wearing it.": "Stonetakers alter breitkrempiger Hut. Wer ihn trägt, bekommt die Kohle etwas billiger.",
+ "+10% light": "+10% Licht"
 }

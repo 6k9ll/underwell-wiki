@@ -969,5 +969,13 @@
  "+3% mining damage · +3% health": "+3% obrażeń kopania · +3% zdrowia",
  "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+2% obrażeń kopania · +2% udźwigu · +2% wytrzymałości · zmysły tracisz 2% wolniej",
  "Miner's helmet, 6 iron ingot, 4 copper ingot": "Hełm górnika, 6 Sztabka żelaza, 4 Sztabka miedzi",
- "Starter pack": "Pakiet startowy"
+ "Starter pack": "Pakiet startowy",
+ "Advent calendar": "Kalendarz adwentowy",
+ "1 Diamond": "1 diament",
+ "A quill knight's helm, traded for a diamond to paint with. The dark looks thinner through it.": "Hełm quill knighta, wymieniony na diament do malowania. Ciemność wygląda przez niego na rzadszą.",
+ "Green felt, a sprig of holly and one bell. The bell tells everything down there where you are. It has not mattered yet. (Only obtainable from a present in the Advent Calendar Christmas event 2026.)": "Zielony filc, gałązka ostrokrzewu i jeden dzwonek. Dzwonek mówi wszystkiemu na dole, gdzie jesteś. Jak dotąd nie miało to znaczenia. (Tylko z prezentu w kalendarzu adwentowym na Boże Narodzenie 2026.)",
+ "The crew's own helmet: a pick on the crown and a violet lamp on the brow. Whoever wears the colours learns the rock a little faster. (Obtainable by joining or creating a clan.)": "Hełm własnej ekipy: kilof na czubku i fioletowa lampa na czole. Kto nosi barwy, trochę szybciej poznaje skałę. (Do zdobycia po dołączeniu do klanu lub założeniu go.)",
+ "-10% coal at stonetaker": "-10% ceny węgla u Stonetakera",
+ "Stonetaker's old wide brim. He knocks a little off the coal for anyone wearing it.": "Stary kapelusz Stonetakera z szerokim rondem. Kto go nosi, dostaje węgiel trochę taniej.",
+ "+10% light": "+10% światła"
 }

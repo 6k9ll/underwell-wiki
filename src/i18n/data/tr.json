@@ -969,5 +969,13 @@
  "+3% mining damage · +3% health": "+%3 kazı hasarı · +%3 can",
  "+2% mining damage · +2% carry · +2% stamina · +2% slower sanity loss": "+%2 kazı hasarı · +%2 taşıma · +%2 dayanıklılık · akıl sağlığı %2 daha yavaş düşer",
  "Miner's helmet, 6 iron ingot, 4 copper ingot": "Madenci kaskı, 6 Demir külçesi, 4 Bakır külçesi",
- "Starter pack": "Başlangıç paketi"
+ "Starter pack": "Başlangıç paketi",
+ "Advent calendar": "Advent takvimi",
+ "1 Diamond": "1 elmas",
+ "A quill knight's helm, traded for a diamond to paint with. The dark looks thinner through it.": "Bir quill knight'ın miğferi, boyamak için bir elmasla takas edilmiş. Karanlık onun içinden daha ince görünür.",
+ "Green felt, a sprig of holly and one bell. The bell tells everything down there where you are. It has not mattered yet. (Only obtainable from a present in the Advent Calendar Christmas event 2026.)": "Yeşil keçe, bir dal çobanpüskülü ve bir çan. Çan, aşağıdaki her şeye nerede olduğunu söyler. Şimdiye kadar fark etmedi. (Yalnızca 2026 Noel etkinliğinin advent takvimindeki bir hediyeden çıkar.)",
+ "The crew's own helmet: a pick on the crown and a violet lamp on the brow. Whoever wears the colours learns the rock a little faster. (Obtainable by joining or creating a clan.)": "Ekibin kendi kaskı: tepesinde bir kazma, alnında mor bir lamba. Bu renkleri takan kayayı biraz daha hızlı öğrenir. (Bir klana katılarak veya klan kurarak alınır.)",
+ "-10% coal at stonetaker": "Stonetaker'da kömür -%10",
+ "Stonetaker's old wide brim. He knocks a little off the coal for anyone wearing it.": "Stonetaker'ın eski geniş kenarlı şapkası. Takana kömürde biraz indirim yapar.",
+ "+10% light": "+%10 ışık"
 }
