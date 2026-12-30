@@ -194,7 +194,7 @@
  "Winter event": "Kış etkinliği",
  "From 19 December until 1 January. Sunwell is covered in snow and the Christmas tree stands in the square, with mine carts to ride around it.": "19 Aralık'tan 1 Ocak'a kadar. Sunwell karla kaplanır, meydanda Noel ağacı ve çevresinde dolaşan maden arabaları vardır.",
  "**Gingerbread men** run loose in the caves. Follow the jingle, catch them, and trade them with Father Underwell.": "**Zencefilli kurabiye adamlar** mağaralarda başıboş koşar. Çıngırtıyı izle, yakala ve Father Underwell ile takas et.",
- "**Father Underwell's sack** has a santa hat and beard, a santa suit, walking companions, the stocking relic, four winter pickaxe shapes and winter packs.": "**Father Underwell'in çuvalında** şapka ve sakal, Noel Baba kıyafeti, yoldaşlar, stocking yadigârı, dört kazma şekli ve kış çantaları bulunur.",
+ "**Father Underwell's sack** has his Hat, Beard and Suit, the Little Reindeer and the Gingerbread Friend to walk beside you, the Bottomless Stocking, four winter pickaxes and six winter packs.": "**Father Underwell'in çuvalında** kendi Hat, Beard ve Suit'i (şapka, sakal ve kıyafet), yanında yürüyen Little Reindeer ve Gingerbread Friend, Bottomless Stocking, dört kış kazması ve altı kış çantası var.",
  "**Sleigh Run**, on the arcade machine, pays 10 gingerbread men for your first win each day.": "**Sleigh Run**, atari makinesinde, her gün ilk galibiyetine 10 zencefilli kurabiye adam verir.",
  "**Advent calendar:** 14 doors, one a day. A missed door waits for you.": "**Advent takvimi:** 14 kapı, günde bir tane. Kaçırdığın kapı seni bekler.",
  "**Winter gift:** open one of two boxes in town and keep its lantern.": "**Kış hediyesi:** kasabadaki iki kutudan birini aç ve fenerini al.",
@@ -940,7 +940,7 @@
  "+8% mining damage, 5% slower sanity loss": "+%8 kazma hasarı, akıl sağlığı %5 daha yavaş azalır",
  "Red wool, white cuffs, and a scarf that has been down more chimneys than you have been down wells.": "Kırmızı yün, beyaz manşetler ve senin indiğin kuyudan çok bacaya inmiş bir atkı.",
  "+4% slower sanity loss": "Akıl sağlığı %4 daha yavaş azalır",
- "Red felt with a thick fur brim. It comes down over your ears, and the deep sounds further off.": "Kalın kürk kenarlı kırmızı keçe. Kulaklarını örter ve derinlik daha uzaktan duyulur.",
+ "Red felt with a thick fur brim. It comes down over the ears, and the deep sounds further off.": "Kalın kürk kenarlı kırmızı keçe. Kulaklarını örter ve derinlik daha uzaktan duyulur.",
  "Looks towards waking stones and burns when one is close, only its wearer can see and break them in bag.": "Uyanık taşlara bakar ve biri yakındayken yanar. Onları yalnızca takan görüp kırabilir.",
  "One of theirs. It floats where you can see it and looks where the waking stones are. It does not blink. You have checked.": "Onlardan biri. Görebileceğin yerde süzülür ve uyanık taşlara bakar. Göz kırpmaz. Kontrol ettin.",
  "Starter pack, 72 Robux": "Başlangıç paketi, 72 Robux",
@@ -953,5 +953,6 @@
  "On your back now from the backpack box. uncommon.": "Artık sırtında, sırt çantası kutusundan. Seyrek.",
  "On your back now from the backpack box. legendary.": "Artık sırtında, sırt çantası kutusundan. Efsanevi.",
  "On your back now from the backpack box. epic.": "Artık sırtında, sırt çantası kutusundan. Destansı.",
- "On your back now from the backpack box. rare.": "Artık sırtında, sırt çantası kutusundan. Nadir."
+ "On your back now from the backpack box. rare.": "Artık sırtında, sırt çantası kutusundan. Nadir.",
+ "Gingerbread is lost when the event ends, so spend it before then.": "Etkinlik bitince zencefilli kurabiyeler kaybolur, o yüzden önceden harca."
 }

@@ -284,7 +284,7 @@
  "Winter event": "Winterevent",
  "From 19 December until 1 January. Sunwell is covered in snow and the Christmas tree stands in the square, with mine carts to ride around it.": "Vom 19. Dezember bis 1. Januar. Sunwell liegt unter Schnee, und auf dem Platz steht der Weihnachtsbaum mit Loren, die ihn umrunden.",
  "**Gingerbread men** run loose in the caves. Follow the jingle, catch them, and trade them with Father Underwell.": "**Lebkuchenmänner** laufen frei durch die Höhlen. Folge dem Klingeln, fang sie und tausche sie bei Father Underwell ein.",
- "**Father Underwell's sack** has a santa hat and beard, a santa suit, walking companions, the stocking relic, four winter pickaxe shapes and winter packs.": "**Father Underwells Sack** enthält Mütze und Bart, ein Weihnachtsmannkostüm, Begleiter, das Relikt stocking, vier Hackenformen und Winterrucksäcke.",
+ "**Father Underwell's sack** has his Hat, Beard and Suit, the Little Reindeer and the Gingerbread Friend to walk beside you, the Bottomless Stocking, four winter pickaxes and six winter packs.": "**Father Underwells Sack** enthält seinen Hat, Beard und Suit (Mütze, Bart und Anzug), das Little Reindeer und den Gingerbread Friend, die neben dir laufen, den Bottomless Stocking, vier Winterhacken und sechs Winterrucksäcke.",
  "**Sleigh Run**, on the arcade machine, pays 10 gingerbread men for your first win each day.": "**Sleigh Run** am Spielautomaten gibt 10 Lebkuchenmänner für den ersten Sieg am Tag.",
  "**Advent calendar:** 14 doors, one a day. A missed door waits for you.": "**Adventskalender:** 14 Türchen, eins pro Tag. Ein verpasstes Türchen wartet auf dich.",
  "**Winter gift:** open one of two boxes in town and keep its lantern.": "**Wintergeschenk:** Öffne eine von zwei Kisten in der Stadt und behalte ihre Laterne.",
@@ -940,7 +940,7 @@
  "+8% mining damage, 5% slower sanity loss": "+8 % Abbauschaden, Verstand sinkt 5 % langsamer",
  "Red wool, white cuffs, and a scarf that has been down more chimneys than you have been down wells.": "Rote Wolle, weiße Bündchen und ein Schal, der in mehr Kaminen war als du in Brunnen.",
  "+4% slower sanity loss": "Verstand sinkt 4 % langsamer",
- "Red felt with a thick fur brim. It comes down over your ears, and the deep sounds further off.": "Roter Filz mit dickem Pelzrand. Er reicht über die Ohren, und die Tiefe klingt weiter weg.",
+ "Red felt with a thick fur brim. It comes down over the ears, and the deep sounds further off.": "Roter Filz mit dickem Pelzrand. Er reicht über die Ohren, und die Tiefe klingt weiter weg.",
  "Looks towards waking stones and burns when one is close, only its wearer can see and break them in bag.": "Blickt zu wachen Steinen und brennt, wenn einer nah ist. Nur wer es trägt, kann sie sehen und abbauen.",
  "One of theirs. It floats where you can see it and looks where the waking stones are. It does not blink. You have checked.": "Eines von ihren. Es schwebt in deinem Blickfeld und schaut zu den wachen Steinen. Es blinzelt nicht. Du hast nachgesehen.",
  "Starter pack, 72 Robux": "Starterpaket, 72 Robux",
@@ -953,5 +953,6 @@
  "On your back now from the backpack box. uncommon.": "Jetzt auf deinem Rücken, aus der Rucksackkiste. Ungewöhnlich.",
  "On your back now from the backpack box. legendary.": "Jetzt auf deinem Rücken, aus der Rucksackkiste. Legendär.",
  "On your back now from the backpack box. epic.": "Jetzt auf deinem Rücken, aus der Rucksackkiste. Episch.",
- "On your back now from the backpack box. rare.": "Jetzt auf deinem Rücken, aus der Rucksackkiste. Selten."
+ "On your back now from the backpack box. rare.": "Jetzt auf deinem Rücken, aus der Rucksackkiste. Selten.",
+ "Gingerbread is lost when the event ends, so spend it before then.": "Lebkuchen geht verloren, wenn das Event endet, also gib ihn vorher aus."
 }

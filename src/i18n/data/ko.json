@@ -284,7 +284,7 @@
  "Winter event": "겨울 이벤트",
  "From 19 December until 1 January. Sunwell is covered in snow and the Christmas tree stands in the square, with mine carts to ride around it.": "12월 19일부터 1월 1일까지. Sunwell이 눈에 덮이고, 광장의 크리스마스트리 둘레를 광차로 돌 수 있습니다.",
  "**Gingerbread men** run loose in the caves. Follow the jingle, catch them, and trade them with Father Underwell.": "**진저브레드맨**이 동굴을 뛰어다닙니다. 방울 소리를 따라가 잡은 뒤 Father Underwell과 바꾸세요.",
- "**Father Underwell's sack** has a santa hat and beard, a santa suit, walking companions, the stocking relic, four winter pickaxe shapes and winter packs.": "**Father Underwell의 자루**에는 산타 모자와 수염, 산타 옷, 동행, 유물 stocking, 겨울 곡괭이 형태 네 가지, 겨울 가방이 있습니다.",
+ "**Father Underwell's sack** has his Hat, Beard and Suit, the Little Reindeer and the Gingerbread Friend to walk beside you, the Bottomless Stocking, four winter pickaxes and six winter packs.": "**Father Underwell의 자루**에는 그의 Hat, Beard, Suit(모자, 수염, 의상), 곁에서 함께 걷는 Little Reindeer와 Gingerbread Friend, Bottomless Stocking, 겨울 곡괭이 4종과 겨울 배낭 6종이 있습니다.",
  "**Sleigh Run**, on the arcade machine, pays 10 gingerbread men for your first win each day.": "**Sleigh Run**은 오락기에서 하며, 매일 첫 승리에 진저브레드맨 10개를 줍니다.",
  "**Advent calendar:** 14 doors, one a day. A missed door waits for you.": "**강림절 달력:** 문 14개, 하루에 하나. 놓친 문도 기다려 줍니다.",
  "**Winter gift:** open one of two boxes in town and keep its lantern.": "**겨울 선물:** 마을의 상자 두 개 중 하나를 열고 그 랜턴을 가지세요.",
@@ -940,7 +940,7 @@
  "+8% mining damage, 5% slower sanity loss": "채굴 피해 +8%, 정신력 감소 5% 느려짐",
  "Red wool, white cuffs, and a scarf that has been down more chimneys than you have been down wells.": "빨간 양털, 하얀 소매, 그리고 당신이 내려간 우물보다 더 많은 굴뚝을 내려간 목도리.",
  "+4% slower sanity loss": "정신력 감소 4% 느려짐",
- "Red felt with a thick fur brim. It comes down over your ears, and the deep sounds further off.": "두툼한 털 테두리의 빨간 펠트. 귀까지 덮어 깊은 곳의 소리가 멀어진다.",
+ "Red felt with a thick fur brim. It comes down over the ears, and the deep sounds further off.": "두툼한 털 테두리의 빨간 펠트. 귀까지 덮어 깊은 곳의 소리가 멀어진다.",
  "Looks towards waking stones and burns when one is close, only its wearer can see and break them in bag.": "깨어난 돌을 바라보고 가까우면 타오른다. 착용한 사람만 그 돌을 보고 부술 수 있다.",
  "One of theirs. It floats where you can see it and looks where the waking stones are. It does not blink. You have checked.": "그들의 것 중 하나. 보이는 곳에 떠서 깨어난 돌을 바라본다. 눈을 깜빡이지 않는다. 확인해 봤다.",
  "Starter pack, 72 Robux": "스타터 팩, 72 Robux",
@@ -953,5 +953,6 @@
  "On your back now from the backpack box. uncommon.": "배낭 상자에서 나와 이제 당신의 등에. 고급.",
  "On your back now from the backpack box. legendary.": "배낭 상자에서 나와 이제 당신의 등에. 전설.",
  "On your back now from the backpack box. epic.": "배낭 상자에서 나와 이제 당신의 등에. 영웅.",
- "On your back now from the backpack box. rare.": "배낭 상자에서 나와 이제 당신의 등에. 희귀."
+ "On your back now from the backpack box. rare.": "배낭 상자에서 나와 이제 당신의 등에. 희귀.",
+ "Gingerbread is lost when the event ends, so spend it before then.": "진저브레드는 이벤트가 끝나면 사라지니 그 전에 쓰세요."
 }

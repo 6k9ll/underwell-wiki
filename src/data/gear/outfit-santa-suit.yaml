@@ -1,9 +1,10 @@
 order: 77
 kind: outfit
 name: Father Underwell’s Hat
+img: /img/wiki/father-underwells-hat.webp
 from: Father Underwell
 event: Winter event 2026
 rarity: epic
 note: +4% slower sanity loss
-about: Red felt with a thick fur brim. It comes down over your ears, and the deep sounds further off.
+about: Red felt with a thick fur brim. It comes down over the ears, and the deep sounds further off.
 ginger: 120

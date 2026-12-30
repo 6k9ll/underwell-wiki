@@ -284,7 +284,7 @@
  "Winter event": "Зимнее событие",
  "From 19 December until 1 January. Sunwell is covered in snow and the Christmas tree stands in the square, with mine carts to ride around it.": "С 19 декабря по 1 января. Sunwell засыпан снегом, а на площади стоит ёлка, вокруг которой ездят вагонетки.",
  "**Gingerbread men** run loose in the caves. Follow the jingle, catch them, and trade them with Father Underwell.": "**Пряничные человечки** бегают по пещерам. Идите на звон, ловите их и меняйте у Father Underwell.",
- "**Father Underwell's sack** has a santa hat and beard, a santa suit, walking companions, the stocking relic, four winter pickaxe shapes and winter packs.": "**В мешке Father Underwell** лежат шапка и борода, костюм Санты, спутники, реликвия stocking, четыре формы кирки и зимние рюкзаки.",
+ "**Father Underwell's sack** has his Hat, Beard and Suit, the Little Reindeer and the Gingerbread Friend to walk beside you, the Bottomless Stocking, four winter pickaxes and six winter packs.": "**В мешке Father Underwell** есть его Hat, Beard и Suit (шапка, борода и костюм), Little Reindeer и Gingerbread Friend, которые ходят рядом с вами, Bottomless Stocking, четыре зимние кирки и шесть зимних рюкзаков.",
  "**Sleigh Run**, on the arcade machine, pays 10 gingerbread men for your first win each day.": "**Sleigh Run** на игровом автомате даёт 10 пряничных человечков за первую победу дня.",
  "**Advent calendar:** 14 doors, one a day. A missed door waits for you.": "**Адвент-календарь:** 14 дверей, по одной в день. Пропущенная дверь вас дождётся.",
  "**Winter gift:** open one of two boxes in town and keep its lantern.": "**Зимний подарок:** откройте одну из двух коробок в городе и оставьте себе её фонарь.",
@@ -940,7 +940,7 @@
  "+8% mining damage, 5% slower sanity loss": "+8% к урону при добыче, рассудок падает на 5% медленнее",
  "Red wool, white cuffs, and a scarf that has been down more chimneys than you have been down wells.": "Красная шерсть, белые манжеты и шарф, побывавший в большем числе труб, чем вы в колодцах.",
  "+4% slower sanity loss": "Рассудок падает на 4% медленнее",
- "Red felt with a thick fur brim. It comes down over your ears, and the deep sounds further off.": "Красный войлок с густым мехом. Закрывает уши, и глубина звучит дальше.",
+ "Red felt with a thick fur brim. It comes down over the ears, and the deep sounds further off.": "Красный войлок с густым мехом. Закрывает уши, и глубина звучит дальше.",
  "Looks towards waking stones and burns when one is close, only its wearer can see and break them in bag.": "Смотрит на пробудившиеся камни и горит, когда один рядом. Видеть и ломать их может только владелец.",
  "One of theirs. It floats where you can see it and looks where the waking stones are. It does not blink. You have checked.": "Один из их глаз. Парит на виду и смотрит на пробудившиеся камни. Он не моргает. Вы проверяли.",
  "Starter pack, 72 Robux": "Стартовый набор, 72 Robux",
@@ -953,5 +953,6 @@
  "On your back now from the backpack box. uncommon.": "Теперь у вас на спине, из ящика с рюкзаками. Необычная.",
  "On your back now from the backpack box. legendary.": "Теперь у вас на спине, из ящика с рюкзаками. Легендарная.",
  "On your back now from the backpack box. epic.": "Теперь у вас на спине, из ящика с рюкзаками. Эпическая.",
- "On your back now from the backpack box. rare.": "Теперь у вас на спине, из ящика с рюкзаками. Редкая."
+ "On your back now from the backpack box. rare.": "Теперь у вас на спине, из ящика с рюкзаками. Редкая.",
+ "Gingerbread is lost when the event ends, so spend it before then.": "Пряники пропадут, когда событие закончится, поэтому потратьте их заранее."
 }

@@ -284,7 +284,7 @@
  "Winter event": "Wydarzenie zimowe",
  "From 19 December until 1 January. Sunwell is covered in snow and the Christmas tree stands in the square, with mine carts to ride around it.": "Od 19 grudnia do 1 stycznia. Sunwell pokrywa śnieg, a na placu stoi choinka z wagonikami, którymi można ją objechać.",
  "**Gingerbread men** run loose in the caves. Follow the jingle, catch them, and trade them with Father Underwell.": "**Piernikowe ludziki** biegają po jaskiniach. Idź za dzwonieniem, złap je i wymień u Father Underwella.",
- "**Father Underwell's sack** has a santa hat and beard, a santa suit, walking companions, the stocking relic, four winter pickaxe shapes and winter packs.": "**W worku Father Underwella** są czapka i broda, strój Mikołaja, towarzysze, relikt stocking, cztery kształty kilofa i zimowe plecaki.",
+ "**Father Underwell's sack** has his Hat, Beard and Suit, the Little Reindeer and the Gingerbread Friend to walk beside you, the Bottomless Stocking, four winter pickaxes and six winter packs.": "**Worek Father Underwella** zawiera jego Hat, Beard i Suit (czapkę, brodę i strój), Little Reindeer i Gingerbread Friend, którzy chodzą obok ciebie, Bottomless Stocking, cztery zimowe kilofy i sześć zimowych plecaków.",
  "**Sleigh Run**, on the arcade machine, pays 10 gingerbread men for your first win each day.": "**Sleigh Run** na automacie daje 10 piernikowych ludzików za pierwszą wygraną dnia.",
  "**Advent calendar:** 14 doors, one a day. A missed door waits for you.": "**Kalendarz adwentowy:** 14 drzwiczek, jedne dziennie. Pominięte drzwiczki czekają.",
  "**Winter gift:** open one of two boxes in town and keep its lantern.": "**Zimowy prezent:** otwórz jedno z dwóch pudeł w mieście i zachowaj jego latarnię.",
@@ -940,7 +940,7 @@
  "+8% mining damage, 5% slower sanity loss": "+8% obrażeń kopania, poczytalność spada o 5% wolniej",
  "Red wool, white cuffs, and a scarf that has been down more chimneys than you have been down wells.": "Czerwona wełna, białe mankiety i szalik, który zjechał przez więcej kominów niż ty do studni.",
  "+4% slower sanity loss": "Poczytalność spada o 4% wolniej",
- "Red felt with a thick fur brim. It comes down over your ears, and the deep sounds further off.": "Czerwony filc z grubym futrem. Zakrywa uszy, a głębia brzmi dalej.",
+ "Red felt with a thick fur brim. It comes down over the ears, and the deep sounds further off.": "Czerwony filc z grubym futrem. Zakrywa uszy, a głębia brzmi dalej.",
  "Looks towards waking stones and burns when one is close, only its wearer can see and break them in bag.": "Patrzy na przebudzone kamienie i płonie, gdy jeden jest blisko. Tylko noszący może je zobaczyć i rozbić.",
  "One of theirs. It floats where you can see it and looks where the waking stones are. It does not blink. You have checked.": "Jedno z ich oczu. Unosi się w zasięgu wzroku i patrzy na przebudzone kamienie. Nie mruga. Sprawdzone.",
  "Starter pack, 72 Robux": "Pakiet startowy, 72 Robux",
@@ -953,5 +953,6 @@
  "On your back now from the backpack box. uncommon.": "Teraz na twoich plecach, ze skrzyni z plecakami. Niepospolita.",
  "On your back now from the backpack box. legendary.": "Teraz na twoich plecach, ze skrzyni z plecakami. Legendarna.",
  "On your back now from the backpack box. epic.": "Teraz na twoich plecach, ze skrzyni z plecakami. Epicka.",
- "On your back now from the backpack box. rare.": "Teraz na twoich plecach, ze skrzyni z plecakami. Rzadka."
+ "On your back now from the backpack box. rare.": "Teraz na twoich plecach, ze skrzyni z plecakami. Rzadka.",
+ "Gingerbread is lost when the event ends, so spend it before then.": "Pierniki przepadają po zakończeniu wydarzenia, więc wydaj je wcześniej."
 }

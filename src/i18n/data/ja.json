@@ -284,7 +284,7 @@
  "Winter event": "冬のイベント",
  "From 19 December until 1 January. Sunwell is covered in snow and the Christmas tree stands in the square, with mine carts to ride around it.": "12月19日から1月1日まで。Sunwellは雪に覆われ、広場のクリスマスツリーの周りをトロッコで回れます。",
  "**Gingerbread men** run loose in the caves. Follow the jingle, catch them, and trade them with Father Underwell.": "**ジンジャーブレッドマン**が洞窟を走り回ります。鈴の音を追って捕まえ、Father Underwellと交換しましょう。",
- "**Father Underwell's sack** has a santa hat and beard, a santa suit, walking companions, the stocking relic, four winter pickaxe shapes and winter packs.": "**Father Underwellの袋**には、サンタの帽子とひげ、サンタの衣装、お供、レリックstocking、冬のツルハシの形4種、冬のバックパックがあります。",
+ "**Father Underwell's sack** has his Hat, Beard and Suit, the Little Reindeer and the Gingerbread Friend to walk beside you, the Bottomless Stocking, four winter pickaxes and six winter packs.": "**Father Underwellの袋**には、彼のHat、Beard、Suit（帽子、ひげ、衣装）、隣を歩くLittle ReindeerとGingerbread Friend、Bottomless Stocking、冬のツルハシ4種、冬のバックパック6種があります。",
  "**Sleigh Run**, on the arcade machine, pays 10 gingerbread men for your first win each day.": "**Sleigh Run**はアーケード機で遊べ、毎日の初勝利で10個のジンジャーブレッドマンがもらえます。",
  "**Advent calendar:** 14 doors, one a day. A missed door waits for you.": "**アドベントカレンダー：**扉は14枚、1日1枚。逃した扉も待っていてくれます。",
  "**Winter gift:** open one of two boxes in town and keep its lantern.": "**冬の贈り物：**町にある2つの箱から1つを開け、中のランタンをもらえます。",
@@ -940,7 +940,7 @@
  "+8% mining damage, 5% slower sanity loss": "採掘ダメージ+8%、正気度の減少が5%遅くなる",
  "Red wool, white cuffs, and a scarf that has been down more chimneys than you have been down wells.": "赤いウールに白い袖口、そしてあなたが降りた井戸より多くの煙突を降りてきたマフラー。",
  "+4% slower sanity loss": "正気度の減少が4%遅くなる",
- "Red felt with a thick fur brim. It comes down over your ears, and the deep sounds further off.": "厚い毛皮で縁取った赤いフェルト。耳まで覆い、深みの音が遠くなる。",
+ "Red felt with a thick fur brim. It comes down over the ears, and the deep sounds further off.": "厚い毛皮で縁取った赤いフェルト。耳まで覆い、深みの音が遠くなる。",
  "Looks towards waking stones and burns when one is close, only its wearer can see and break them in bag.": "目覚めた石の方を見つめ、近いと燃える。見て壊せるのは身に着けた者だけ。",
  "One of theirs. It floats where you can see it and looks where the waking stones are. It does not blink. You have checked.": "彼らのもの。見えるところに浮かび、目覚めた石の方を見る。まばたきはしない。確かめ済みだ。",
  "Starter pack, 72 Robux": "スターターパック、72 Robux",
@@ -953,5 +953,6 @@
  "On your back now from the backpack box. uncommon.": "バックパックボックスから、今あなたの背中に。アンコモン。",
  "On your back now from the backpack box. legendary.": "バックパックボックスから、今あなたの背中に。レジェンダリー。",
  "On your back now from the backpack box. epic.": "バックパックボックスから、今あなたの背中に。エピック。",
- "On your back now from the backpack box. rare.": "バックパックボックスから、今あなたの背中に。レア。"
+ "On your back now from the backpack box. rare.": "バックパックボックスから、今あなたの背中に。レア。",
+ "Gingerbread is lost when the event ends, so spend it before then.": "ジンジャーブレッドはイベントが終わると失われるので、その前に使いましょう。"
 }

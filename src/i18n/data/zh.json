@@ -284,7 +284,7 @@
  "Winter event": "冬季活动",
  "From 19 December until 1 January. Sunwell is covered in snow and the Christmas tree stands in the square, with mine carts to ride around it.": "从12月19日到1月1日。Sunwell被白雪覆盖，广场上立着圣诞树，可以坐矿车绕行。",
  "**Gingerbread men** run loose in the caves. Follow the jingle, catch them, and trade them with Father Underwell.": "**姜饼人**在洞穴里乱跑。循着铃声抓住它们，再找Father Underwell兑换。",
- "**Father Underwell's sack** has a santa hat and beard, a santa suit, walking companions, the stocking relic, four winter pickaxe shapes and winter packs.": "**Father Underwell的袋子**里有圣诞帽和胡子、圣诞服、随行伙伴、遗物stocking、四种冬季镐形和冬季背包。",
+ "**Father Underwell's sack** has his Hat, Beard and Suit, the Little Reindeer and the Gingerbread Friend to walk beside you, the Bottomless Stocking, four winter pickaxes and six winter packs.": "**Father Underwell 的袋子**里有他的 Hat、Beard 和 Suit（帽子、胡子和套装）、会走在你身边的 Little Reindeer 和 Gingerbread Friend、Bottomless Stocking、四把冬季镐和六个冬季背包。",
  "**Sleigh Run**, on the arcade machine, pays 10 gingerbread men for your first win each day.": "**Sleigh Run**在街机上玩，每天首胜可得10个姜饼人。",
  "**Advent calendar:** 14 doors, one a day. A missed door waits for you.": "**降临节日历：**14扇门，每天一扇。错过的门会一直等你。",
  "**Winter gift:** open one of two boxes in town and keep its lantern.": "**冬季礼物：**打开镇上两个盒子中的一个，留下里面的提灯。",
@@ -940,7 +940,7 @@
  "+8% mining damage, 5% slower sanity loss": "挖掘伤害 +8%，理智下降减慢 5%",
  "Red wool, white cuffs, and a scarf that has been down more chimneys than you have been down wells.": "红羊毛、白袖口，还有一条钻过的烟囱比你下过的井还多的围巾。",
  "+4% slower sanity loss": "理智下降减慢 4%",
- "Red felt with a thick fur brim. It comes down over your ears, and the deep sounds further off.": "红毡配厚毛边。盖住耳朵后，深处的声音也远了些。",
+ "Red felt with a thick fur brim. It comes down over the ears, and the deep sounds further off.": "红毡配厚毛边。盖住耳朵后，深处的声音也远了些。",
  "Looks towards waking stones and burns when one is close, only its wearer can see and break them in bag.": "望向苏醒之石，靠近时会燃烧。只有佩戴者能看见并打碎它们。",
  "One of theirs. It floats where you can see it and looks where the waking stones are. It does not blink. You have checked.": "他们的眼睛之一。飘在你看得见的地方，望着苏醒之石。它不眨眼，你确认过了。",
  "Starter pack, 72 Robux": "新手礼包，72 Robux",
@@ -953,5 +953,6 @@
  "On your back now from the backpack box. uncommon.": "来自背包箱，如今在你背上。优秀。",
  "On your back now from the backpack box. legendary.": "来自背包箱，如今在你背上。传说。",
  "On your back now from the backpack box. epic.": "来自背包箱，如今在你背上。史诗。",
- "On your back now from the backpack box. rare.": "来自背包箱，如今在你背上。稀有。"
+ "On your back now from the backpack box. rare.": "来自背包箱，如今在你背上。稀有。",
+ "Gingerbread is lost when the event ends, so spend it before then.": "活动结束后姜饼会消失，请在那之前用完。"
 }

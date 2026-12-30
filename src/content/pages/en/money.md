@@ -12,6 +12,7 @@ The three currencies are always in sight at the top of the screen.
 ## Gingerbread
 - The money of the winter event, until 1 January. Father Underwell trades it for pickaxes and winter items.
 - Catch the gingerbread men in the caves, win Sleigh Run once a day for 10 more, and use codes.
+- Gingerbread is lost when the event ends, so spend it before then.
 
 ## If you are reborn
 Being reborn as another race takes all your coins. Trade coins and gingerbread stay with you.
