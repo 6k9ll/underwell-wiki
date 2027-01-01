@@ -3,3 +3,6 @@ order: 13
 zone: halls
 text: Stone halls of marble, sandstone and basalt.
 img: /img/wiki/sent/halls-352e41396c.webp
+shots:
+  - img: /img/wiki/sent/halls-ba037cd524.webp
+    text: Mossy halls.
