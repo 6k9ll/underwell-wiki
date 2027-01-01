@@ -3,3 +3,6 @@ kind: consumable
 name: Seed orb
 note: Restores 20 sanity
 rarity: uncommon
+about: A seedling’s orb, taken from a tree bug that never noticed. It hums against your teeth, and the darkness steps back a pace.
+from: Tree Bug
+place: lush-caves
