@@ -1,4 +1,7 @@
 order: 6
 kind: consumable
 name: Yuma fruit
-note: Restores 30 sanity
+note: Restores 33 sanity
+rarity: rare
+about: A soft violet fruit that grows out of the bark in something you can’t name. One bite and the noise in your head goes quiet.
+place: painted-tree
