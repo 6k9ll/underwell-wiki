@@ -4,3 +4,5 @@ name: Deepminer coat
 rarity: uncommon
 img: /img/wiki/deepminer-coat.webp
 note: +2% mining damage
+from: Bram
+quest: the-first-camp
