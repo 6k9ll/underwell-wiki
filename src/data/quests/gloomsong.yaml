@@ -1,0 +1,21 @@
+name: Gloomsong
+npc: gloomsong
+asks: A lot of back-tracking.
+steps:
+  - text: "The first verse: Read the keep's carved verses. These verses can spawn randomly anywhere inside gloomkeep, just follow the coordinates."
+    tip: "Rewards: 700 coins - 800 XP."
+  - text: "The dark halls: Walk the keep's halls with no torch near."
+    tip: "Rewards: 800 coins - 900 XP."
+  - text: "Light for the dead: Stand 20 seconds in the burning ring. The burning ring can be found on the very top floor where you first enter the gloomkeep."
+    tip: "Rewards: 1,000 coins - 1,100 XP."
+  - text: "The warden's key: Step 1. Find the key's pieces in the safe rooms. There are three pieces scattered around different safe rooms that spawn in chests. Step 2. Mine one adamantite, four mithril, and six moonstone. A emerald, crystallium, or better pickaxe is required to mine adamantite."
+    tip: "Rewards: 900 coins - 1,000 XP."
+  - text: "The third call: Live through two hunts in the keep. In order to complete this quest, simply wait for the dweller to start hunting you, then wait in a safe room until you hear a roar and your heart stops beating."
+    tip: "Rewards: 1,300 coins - 1,500 XP."
+  - text: "The scratched name: Find the name on the keep's lowest walls. These signs are randomly spawned in as well inside the keep. HOWEVER if you die, the quest resets and you have to re-accept it from gloomsong."
+    tip: "Rewards: 1,400 coins - 1,600 XP."
+  - text: "The last verse: Sing the last verse in the burning ring. The burning ring is still found on the very top floor."
+    tip: "Rewards: 2,000 coins - 2,500 XP."
+level: 20
+reward: The warden's bell relic.
+order: -1
