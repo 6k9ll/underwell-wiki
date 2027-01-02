@@ -7,7 +7,7 @@ import Mini from '../../../components/Mini.astro';
 import Authors from '../../../components/Authors.astro';
 import EventTag from '../../../components/EventTag.astro';
 import { ui, langs, tr, type Lang } from '../../../i18n/ui';
-import { gear, gearPath, getting, paid, moneyOf, eventIcon, npcs, places, quests, face, faceKind, icon, brief, fill, link, report, npcSpot, placeSpot } from '../../../lib/wiki';
+import { gear, gearPath, getting, paid, moneyOf, eventIcon, NOW, OVER, npcs, places, quests, face, faceKind, icon, brief, fill, link, report, npcSpot, placeSpot } from '../../../lib/wiki';
 import { things, UNKNOWN } from '../../../lib/things';
 export const getStaticPaths = () => langs.flatMap((lang) => gear.map((g) => { const [part, item] = gearPath(g).split('/'); return { params: { lang, part, item }, props: { g } }; }));
 const lang = Astro.params.lang as Lang;
@@ -42,6 +42,7 @@ const facts = `${t.gPrice}: ${price}`;
     </div>
     <div class="prose">
       {g.about && <p class="lead told">{tr(g.about, lang)}</p>}
+      {OVER && g.event === NOW.event && <p class="note">{t.eventOver}</p>}
       <h2 data-skip>{t.fNote}</h2>
       {does.length + notes.length > 0 || g.extra ? <ul class={`effects q-${g.rarity}`}>
         {does.map((s, i) => <li>{s}{i === 0 && max > 0 && <i class="meter" style={`--v:${((g.carry ?? g.damage)! / max) * 100}%`}></i>}</li>)}

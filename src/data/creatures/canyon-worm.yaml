@@ -1,7 +1,7 @@
 order: 5
 name: Canyon worm
 zones:
-  - great-canyon
+  - valley
 effect: death
-about: A worm the length of a street. It circles the great canyon through a tunnel it chewed itself and never strays from it.
+about: A worm the length of a street. It circles the valley through a tunnel it chewed itself and never strays from it.
 survive: Contact kills. It is drawn to noise, so stop mining and move away when the rock starts to rumble. Watching it drains your sanity.

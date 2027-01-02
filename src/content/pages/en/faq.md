@@ -16,7 +16,7 @@ Do the Quartermaster's orders on the trading ship. From level 25 his weekly cont
 You need cargo on board. Complete another order for the Quartermaster first, then wait until the ship sails.
 
 ## How do I find the gloom keep?
-Dig straight down beside the elevator to the great canyon and look for a stone archway, near depth -500. It changes place with every new cave.
+Dig straight down beside the elevator to the valley and look for a stone archway, near depth -500. It changes place with every new cave.
 
 ## How do I survive the Dweller?
 It attacks about every 3 minutes and 40 seconds, after two warnings: the lights flicker, the screen shakes and it screams. Be in a safe room by the second one. Open only after three knocks, a pause, three knocks, a pause and three more.*
@@ -26,6 +26,9 @@ Many-Eyed comes from the quest of Blink and Hush, from level 20. Eclipseborn com
 
 ## What do I lose in a rebirth?
 Almost everything on that save. You keep relics, items bought with Robux, event items and special currencies.
+
+## Who are the miners resting in the first cave?
+Wanderers who appear at random, like Gorbert near depth -95. They offer small jobs, and both the miner and the job change each time.
 
 ## Where is Blink?
 Above the red band, often near the big tree of the lush caves. He appears at random and leaves if nobody stays close to him.*

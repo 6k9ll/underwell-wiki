@@ -41,6 +41,26 @@
       "source": "/:lang/forge/",
       "destination": "/:lang/pickaxes/",
       "permanent": true
+    },
+    {
+      "source": "/:lang/underwell/great-canyon/",
+      "destination": "/:lang/underwell/valley/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang/npcs/gorbert/",
+      "destination": "/:lang/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang/outfits/father-underwells-hat/",
+      "destination": "/:lang/helmets/father-underwells-hat/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang/outfits/father-underwells-beard/",
+      "destination": "/:lang/helmets/father-underwells-beard/",
+      "permanent": true
     }
   ]
 }

@@ -5,7 +5,7 @@ import Depths from '../../components/Depths.astro';
 import Bestiary from '../../components/Bestiary.astro';
 import Codes from '../../components/Codes.astro';
 import { ui, type Lang } from '../../i18n/ui';
-import { npcs, face, langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, checked, NOW, GAME, GROUP } from '../../lib/wiki';
+import { npcs, face, langPaths, link, sections, pick, icon, tint, scene, cut, places, placeName, checked, NOW, OVER, GAME, GROUP } from '../../lib/wiki';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
@@ -42,10 +42,13 @@ const quick = [['guides', cut('trader')], ['ores', cut('ruby')], ['npcs', face(n
         <ul>{body.trim().split('\n').slice(0, 4).map((l) => <li>{l.slice(2)}</li>)}</ul>
         <a class="btn quiet" href={link(lang, 'updates')}>{t.allUpdates}</a>
       </div>
-      <a class="winter" href={link(lang, 'events')}>
+      {OVER ? <a class="winter tellus" href={link(lang, 'contribute')}>
+        <img class="px" src={scene('library')} alt="" loading="lazy" />
+        <span class="count"><b>{t.report}</b></span>
+      </a> : <a class="winter" href={link(lang, 'events')}>
         <img class="px" src={scene('sunwell-winter')} alt="" loading="lazy" />
         <span class="count" data-until={NOW.ends} data-days={t.days} data-hours={t.hours} data-over={t.eventOver}><span>{t.eventEnds}</span><b></b></span>
-      </a>
+      </a>}
     </section>
     <Depths lang={lang} />
     <section class="halves">

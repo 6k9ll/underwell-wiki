@@ -1,5 +1,5 @@
 ## Winter event
-From 19 December until 1 January. Sunwell is covered in snow and the Christmas tree stands in the square, with mine carts to ride around it.
+It ran from 19 December 2026 to 1 January 2027. Sunwell was covered in snow and the Christmas tree stood in the square, with mine carts to ride around it.
 
 - **Gingerbread men** run loose in the caves. Follow the jingle, catch them, and trade them with Father Underwell.
 - **Father Underwell's sack** has his Hat, Beard and Suit, the Little Reindeer and the Gingerbread Friend to walk beside you, the Bottomless Stocking, four winter pickaxes and six winter packs.

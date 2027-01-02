@@ -1,4 +1,19 @@
 half: underwell
-order: 12
+order: 7
 zone: valley
-text: An open valley of shale and limestone.
+depth:
+  - 380
+  - 500
+at:
+  - 390
+  - 462
+rough: true
+players: true
+beasts:
+  - canyon-worm
+  - burrow-hands
+text: A huge open space where the canyon worm circles. A doorway here leads to the gloom keep.
+img: /img/wiki/sent/great-canyon-dfaf893e8c.webp
+reach: "The easiest way in is to dig straight down beside the elevator. Slow down at -430: growling means the worm is close."
+tips:
+  - An open valley of shale and limestone.

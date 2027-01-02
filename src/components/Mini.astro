@@ -16,7 +16,7 @@ const keep = (n: number, m: number) => Math.min(100 - m, Math.max(m, n));
 const [x, y] = [keep(px, mx), keep(py, my)];
 const dot = `translate:${(((px - x) * w) / 100).toFixed(2)}rem ${(((py - y) * w * map.h) / map.w / 100).toFixed(2)}rem`;
 ---
-<a class:list={['minimap', half, { lost: !spot }]} href={`${link(lang, half)}${own ? '#' + npc!.id : home ? '#' + home.id : ''}`}>
+<a class:list={['minimap', half, { lost: !spot }]} href={`${link(lang, half)}${own ? '#' + npc!.id : home && spot ? '#' + home.id : ''}`}>
   <img class="px" src={map.img} alt="" loading="lazy" style={`aspect-ratio:${map.w}/${map.h};transform:translate(-${x}%,-${y}%)`} />
   {spot && <i class:list={['dot', { rough }]} style={dot}></i>}
   <span>{own || !home ? npc!.data.name : placeName(home, lang)}</span>

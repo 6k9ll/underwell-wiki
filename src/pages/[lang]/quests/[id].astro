@@ -14,9 +14,11 @@ const { quest } = Astro.props;
 const q = quest.data;
 const t = ui[lang];
 const giver = npcs.find((n) => n.id === q.npc);
+// Two quests can share a name (Blink's and Hush's): the giver tells them apart
+const name = tr(q.name, lang), title = giver && quests.some((x) => x.id !== quest.id && x.data.name === q.name) ? `${name} (${giver.data.name})` : name;
 const others = q.with.map((id) => npcs.find((n) => n.id === id)).filter((n) => n !== undefined);
 ---
-<Page lang={lang} title={tr(q.name, lang)} path={`quests/${quest.id}`} picture="quest" description={brief(tr(q.name, lang), lang, giver && `${t.fNpc}: ${giver.data.name}`, tr(q.asks, lang), pays(quest, lang) && `${t.reward}: ${pays(quest, lang)}`, q.needs && `${t.needsFirst}: ${tr(q.needs, lang)}`)}>
+<Page lang={lang} title={title} path={`quests/${quest.id}`} picture="quest" description={brief(title, lang, giver && `${t.fNpc}: ${giver.data.name}`, tr(q.asks, lang), pays(quest, lang) && `${t.reward}: ${pays(quest, lang)}`, q.needs && `${t.needsFirst}: ${tr(q.needs, lang)}`)}>
   <Glance lang={lang} facts={[
     { label: t.fNpc, links: giver && [[link(lang, `npcs/${giver.id}`), giver.data.name]], value: '?' },
     { label: t.needsFirst, value: [q.level && fill(t.level, { n: q.level }), q.needs && tr(q.needs, lang)].filter(Boolean).join('. ') },

@@ -75,7 +75,7 @@ export const fileOf = (type, id) => (type === 'pages' ? `src/content/pages/en/${
 export const LISTS = {
   worlds: ['sunwell', 'underwell'], kinds: ['ore', 'gem', 'ground', 'unknown'], rarities: ['common', 'uncommon', 'rare', 'rare-plus', 'epic', 'epic-plus', 'legendary', 'mythic', 'secret'],
   oreRarities: ['everywhere', 'soft', 'common', 'uncommon', 'rare', 'very-rare', 'legendary'], forms: ['veins', 'pockets'], ways: ['smelt', 'cut'], sources: ['game', 'players'],
-  zones: ['near-top', 'first-cave', 'geodes', 'lush-caves', 'red-band', 'red-band-crystals', 'worms-nest', 'second-cave', 'great-canyon', 'gloom-keep', 'third-cave', 'deep-reaches', 'lower-caves', 'valley', 'halls', 'limestone', 'granite', 'everywhere'],
+  zones: ['near-top', 'first-cave', 'geodes', 'lush-caves', 'red-band', 'red-band-crystals', 'worms-nest', 'second-cave', 'gloom-keep', 'third-cave', 'deep-reaches', 'lower-caves', 'valley', 'halls', 'limestone', 'granite', 'everywhere'],
   effects: ['grabs', 'hallucinations', 'slams', 'traps', 'venom', 'sanity', 'spills', 'half-health', 'death', 'hunts'],
   gearKinds: ['pack', 'schematic', 'drill', 'pickbox', 'packbox', 'relic', 'card', 'helmet', 'outfit', 'alter', 'hold', 'item', 'shipitem', 'eventitem', 'consumable', 'lantern', 'eventlantern', 'burlpick', 'eventpick', 'eventpack', 'pass', 'potion'],
   sells: ['pack', 'schematic', 'drill', 'lantern', 'eventlantern', 'item', 'shipitem', 'eventitem', 'consumable', 'helmet', 'outfit', 'alter', 'hold', 'burlpick', 'eventpick', 'eventpack', 'relic', 'from:The Eclipsed', 'from:Circus'],

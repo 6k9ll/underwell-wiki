@@ -7,7 +7,7 @@ import { FIXED_PAGES } from './forms.js';
 export const GAME = 'https://www.roblox.com/games/92696620593560/Underwell';
 export const GROUP = 'https://www.roblox.com/communities/734359111';
 // Day the codes and the data were last checked. Every date of that kind on the site comes from here.
-export const CHECKED = '2026-12-27';
+export const CHECKED = '2027-01-02';
 // Code from Google Search Console (Settings, Ownership, HTML tag). Leave empty until you have it.
 export const GOOGLE = '';
 export const DISCORD = 'https://discord.com/invite/QbVfGwMvwM';
@@ -167,12 +167,14 @@ export const eventIcon = (event: string) => (isCircus(event) ? '/img/icons/map/c
 export const eventOf = (n: Npc) => gear.find((g) => g.data.from === n.data.name && g.data.event)?.data.event;
 // The event going on now. Its countdown shows at the top of every page and on the home page, and leaves the top strip on its own when it ends.
 export const NOW = { event: 'Winter event 2026', ends: '2027-01-01T00:00:00Z' };
+/** Pages are built after the event ended: home stops announcing it and its things say so. */
+export const OVER = Date.now() > Date.parse(NOW.ends);
 
 /** How to get a piece of gear: who has it, where, and the event or quest it belongs to. Names of people and places become links. */
 export function getting(g: (typeof gear)[number]['data'], lang: Lang) {
-  const t = ui[lang], who = npcs.find((n) => n.data.name === g.from?.replace(/'s quests$/, '')), spot = places.find((p) => p.id === (g.place ?? who?.data.place)) ?? (g.from ? places.find((p) => p.data.name === g.from) : undefined), quest = quests.find((q) => q.id === g.quest);
+  const t = ui[lang], who = npcs.find((n) => n.data.name === g.from?.replace(/'s quests$/, '')), beast = creatures.find((c) => c.data.name.toLowerCase() === g.from?.toLowerCase()), spot = places.find((p) => p.id === (g.place ?? who?.data.place)) ?? (g.from ? places.find((p) => p.data.name === g.from) : undefined), quest = quests.find((q) => q.id === g.quest);
   const rows: { label: string; name: string; href?: string }[] = [];
-  if (g.from && !(spot && spot.data.name === g.from)) rows.push({ label: who && g.from === who.data.name && g.kind !== 'relic' ? t.gFrom : t.rFrom, name: tr(g.from, lang), href: who ? link(lang, `npcs/${who.id}`) : g.from === 'Robux shop' ? link(lang, 'shop') : undefined });
+  if (g.from && !(spot && spot.data.name === g.from)) rows.push({ label: who && g.from === who.data.name && g.kind !== 'relic' ? t.gFrom : t.rFrom, name: tr(g.from, lang), href: who ? link(lang, `npcs/${who.id}`) : g.from === 'Robux shop' ? link(lang, 'shop') : beast ? link(lang, `creatures/${beast.id}`) : g.from === 'Advent calendar' ? link(lang, 'events') : undefined });
   if (spot) rows.push({ label: t.gPlace, name: placeName(spot, lang), href: placeLink(spot, lang) });
   if (g.event) rows.push({ label: t.gEvent, name: tr(g.event, lang), href: link(lang, 'events') });
   if (quest) rows.push({ label: t.gQuest, name: tr(quest.data.name, lang), href: link(lang, `quests/${quest.id}`) });
